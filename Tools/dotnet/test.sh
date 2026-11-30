@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# 유니티 밖에서 PD.Core, PD.Data를 컴파일하고 EditMode 테스트(Assets/_Project/Tests/EditMode)를 돌린다.
+# 유니티 밖에서 PD.Core, PD.Data, PD.Save를 컴파일하고 EditMode 테스트(Assets/_Project/Tests/EditMode)를 돌린다.
 #   쓰는 법 (어디서든): Tools/dotnet/test.sh            모두
 #                       Tools/dotnet/test.sh --where "class == PD.Tests.U2aTableTests"
 # 필요한 것: .NET SDK 8 이상, curl, unzip. 실패한 테스트가 있으면 0이 아닌 코드로 끝난다.

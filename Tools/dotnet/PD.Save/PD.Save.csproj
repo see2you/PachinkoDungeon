@@ -1,0 +1,14 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- Assets/_Project/Scripts/Save (asmdef PD.Save): 저장 파일, JSON 쓰기, 버전 올리기. PD.Core만 쓴다 -->
+  <PropertyGroup>
+    <TargetFramework>netstandard2.1</TargetFramework>
+    <AssemblyName>PD.Save</AssemblyName>
+    <RootNamespace>PD.Save</RootNamespace>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="$(ProjRoot)Assets\_Project\Scripts\Save\**\*.cs" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\PD.Core\PD.Core.csproj" />
+  </ItemGroup>
+</Project>

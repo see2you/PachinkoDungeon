@@ -5,7 +5,8 @@ namespace PD.Core.Rules
     /// <summary>
     /// 저장 하나. HTML <c>rules.js</c>의 <c>newSave()</c>가 만드는 객체와 같은 모양이고, 규칙 함수들이 이것을 고친다.
     /// 사전(캐릭터, 쌓인 장비, 하나씩 둔 장비 등)은 JS 객체의 차례를 지키는 <see cref="JsDict{T}"/>다 (차례가 결과를 바꾸는 곳이 있다).
-    /// 파일로 쓰고 읽는 일, 버전을 올리는 일(<c>loadSave</c>)은 PD.Save가 한다 (U3). 지속 콘텐츠의 기록(<c>cc</c>)은 U5.
+    /// 읽어 온 저장을 표에 맞추는 일은 <see cref="GameRules.LoadSave(RulesDb, JsNode, IRandom)"/>(HTML <c>loadSave</c>), JSON 글로 쓰는 일과 파일, 버전을 올리는 일은 PD.Save가 한다 (U3).
+    /// 지속 콘텐츠의 기록(<c>cc</c>)의 규칙은 U5.
     /// </summary>
     public sealed class SaveState
     {
@@ -22,6 +23,11 @@ namespace PD.Core.Rules
         public JsDict<double> Flag = new JsDict<double>();
         public SaveSettings Set = new SaveSettings();
         public InventoryState Inv = new InventoryState();
+        /// <summary>
+        /// cc: 지속 콘텐츠의 기록 (System/10, HTML <c>js/content.js</c>가 모양을 맞춘다). 규칙은 U5에서 옮긴다. 그때까지 읽은 JSON 그대로 담아
+        /// 다시 쓴다 (<c>loadSave</c>의 <c>JSON.parse(JSON.stringify(s.cc))</c>). 없으면 null (JSON에 쓰지 않는다).
+        /// </summary>
+        public JsNode Cc;
     }
 
     /// <summary>save.cur. 표에 없는 이름(grant_start의 잘못된 재화 등)은 <see cref="Extra"/>에 둔다 (HTML은 객체에 새 칸을 만든다).</summary>

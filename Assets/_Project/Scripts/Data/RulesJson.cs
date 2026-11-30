@@ -20,6 +20,10 @@ namespace PD.Data
 
             var bursts = t.Value("cfg_pinball")["bursts"] as JArray;
             if (bursts != null) foreach (JToken b in bursts) db.PinballBursts.Add(Raw(b));
+            var shotMults = t.Value("cfg_pinball")["shot_mults"];
+            if (DungeonJson.Truthy(shotMults)) db.PinballShotMults = Strictly(shotMults);   // (db.pinball.shot_mults || [1])
+            var speeds = t.Value("cfg_dungeon")["speeds"];
+            if (speeds != null) db.DungeonSpeeds = Strictly(speeds);
             JObject param = t.Value("stage_param");
             db.Param.BaseCp = Raw(param["base_cp"]);
             db.Param.RoomScale = Raw(param["room_scale"]);
@@ -399,6 +403,18 @@ namespace PD.Data
         static double Strict(JToken v)
         {
             return v != null && (v.Type == JTokenType.Integer || v.Type == JTokenType.Float) ? JsValue.ToNumber(v) : double.NaN;
+        }
+
+        /// <summary>
+        /// <c>목록.indexOf(값)</c>으로 견주는 목록 (저장의 배속, 발사 배수): 수인 칸만 그 값, 아니면 NaN (JS의 <c>===</c>는 수와 글을 같다고 보지 않는다).
+        /// 배열이 아니면 빈 목록.
+        /// </summary>
+        static List<double> Strictly(JToken list)
+        {
+            var a = new List<double>();
+            var arr = list as JArray;
+            if (arr != null) foreach (JToken x in arr) a.Add(Strict(x));
+            return a;
         }
 
         static double OrZero(double x)

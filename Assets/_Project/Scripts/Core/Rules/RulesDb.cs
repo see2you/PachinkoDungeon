@@ -20,6 +20,10 @@ namespace PD.Core.Rules
 
         // ───── 한 판, 보상, 시작 지급 ─────
         public List<double> PinballBursts = new List<double>();   // db.pinball.bursts
+        /// <summary>db.pinball.shot_mults (핀볼 발사 배수의 목록). 표에 없으면 null (HTML은 <c>|| [1]</c>로 읽는다).</summary>
+        public List<double> PinballShotMults;
+        /// <summary>db.dungeon.speeds (배속의 목록). 표에 없으면 null.</summary>
+        public List<double> DungeonSpeeds;
         public StageParam Param = new StageParam();               // db.param (stage_param.value)
         public RunCfg RunCfg = new RunCfg();                       // db.runCfg
         public JsDict<double> RewardCfg = new JsDict<double>();   // db.rewardCfg (gold, exp, box, ticket: 1이면 보상 배율을 곱한다)

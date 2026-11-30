@@ -7,7 +7,7 @@ namespace PD.Core.Rules
     /// 판 사이의 규칙: 계정 레벨, 능력치와 전투력, 저장의 시작, 뽑기, 강화, 인벤토리와 상자, 장비, 덱 편성, 스킬, 스테이지 진행과 구슬.
     /// HTML <c>js/rules.js</c>의 같은 이름 함수를 셈의 차례까지 그대로 옮겼다 (규칙의 원본: System/01, 02, 04, 05, 07, 09, 10과 표).
     /// 화면을 모르고, 난수는 <see cref="IRandom"/>으로 받는다 (HTML은 <c>Math.random</c>을 쓴다: 부르는 쪽이 하나를 넘긴다).
-    /// 옮기지 않은 것: 표의 검사(<c>validate</c>)와 저장 읽기(<c>loadSave</c>)는 U3, 수의 표기(<c>fmtNum</c>)는 U4.
+    /// 저장 읽기(<c>loadSave</c>)는 GameRules.Load.cs (U3-a). 옮기지 않은 것: 표의 검사(<c>validate</c>)는 U3-b, 수의 표기(<c>fmtNum</c>)는 U4.
     /// 확인: Tests/Golden/u2d_rules.json (HTML의 rules.js를 node로 돌린 결과와 한 글자도 다르지 않은지).
     /// </summary>
     public static partial class GameRules
