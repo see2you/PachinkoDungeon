@@ -167,7 +167,7 @@ namespace PD.Game
 
             // 발사부
             Abs(f, "pin-rule");
-            _leave = Btn(f, "pin-leave", OnLeave, "off");
+            _leave = Btn(f, "pin-leave", OnLeave);          // HTML 표시는 class "off"로 시작하지만 첫 화면이 곧 정한다 (화면 모형은 빈 class에서 센다)
             _leave.text = "로비로";
             _fire = Abs(f, "pin-fire", "shot");
             _fireLabel = Txt(_fire, "pin-fire-label", "발사");
