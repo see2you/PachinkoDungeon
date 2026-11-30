@@ -1,0 +1,2795 @@
+{
+ "hero": {
+  "id": "hero",
+  "pixels_per_unit_suggest": 100,
+  "anims": {
+   "idle": {
+    "file": "hero_idle.png",
+    "frames": 8,
+    "cell_w": 244,
+    "cell_h": 300,
+    "pivot_px": [
+     125,
+     286
+    ],
+    "pivot_norm": [
+     0.5123,
+     0.0467
+    ]
+   },
+   "attack": {
+    "file": "hero_attack.png",
+    "frames": 8,
+    "cell_w": 320,
+    "cell_h": 316,
+    "pivot_px": [
+     155,
+     304
+    ],
+    "pivot_norm": [
+     0.4844,
+     0.038
+    ]
+   },
+   "run": {
+    "file": "hero_run.png",
+    "frames": 8,
+    "cell_w": 236,
+    "cell_h": 296,
+    "pivot_px": [
+     117,
+     283
+    ],
+    "pivot_norm": [
+     0.4958,
+     0.0439
+    ]
+   },
+   "die": {
+    "file": "hero_die.png",
+    "frames": 8,
+    "cell_w": 484,
+    "cell_h": 328,
+    "pivot_px": [
+     246,
+     285
+    ],
+    "pivot_norm": [
+     0.5083,
+     0.1311
+    ]
+   }
+  },
+  "timing": {
+   "idle": {
+    "loop": true,
+    "length_sec": 2.4,
+    "frame_sec": [
+     0.3,
+     0.3,
+     0.3,
+     0.3,
+     0.3,
+     0.3,
+     0.3,
+     0.3
+    ]
+   },
+   "run": {
+    "loop": true,
+    "length_sec": 0.6,
+    "frame_sec": [
+     0.075,
+     0.075,
+     0.075,
+     0.075,
+     0.075,
+     0.075,
+     0.075,
+     0.075
+    ]
+   },
+   "attack": {
+    "loop": false,
+    "length_sec": 0.6,
+    "hit_sec": 0.24,
+    "hit_frame": 4,
+    "frame_sec": [
+     0.06,
+     0.06,
+     0.06,
+     0.06,
+     0.09,
+     0.09,
+     0.09,
+     0.09
+    ]
+   },
+   "die": {
+    "loop": false,
+    "length_sec": 0.8,
+    "frame_sec": [
+     0.1143,
+     0.1143,
+     0.1143,
+     0.1143,
+     0.1143,
+     0.1143,
+     0.1143,
+     0
+    ],
+    "then": "hold frame 7, fade out 0.3 sec, hide"
+   }
+  },
+  "face_px": {
+   "x": 6.2,
+   "y": 201.0,
+   "size": 30.4
+  },
+  "weapon_tip_px": {
+   "x": 149.6,
+   "y": 52.2
+  },
+  "note": "px 값은 발(피벗)에서 잰 픽셀, 오른쪽 +x, 위 +y (유니티 방향)"
+ },
+ "rian": {
+  "id": "rian",
+  "pixels_per_unit_suggest": 100,
+  "anims": {
+   "idle": {
+    "file": "rian_idle.png",
+    "frames": 8,
+    "cell_w": 244,
+    "cell_h": 300,
+    "pivot_px": [
+     125,
+     286
+    ],
+    "pivot_norm": [
+     0.5123,
+     0.0467
+    ]
+   },
+   "attack": {
+    "file": "rian_attack.png",
+    "frames": 8,
+    "cell_w": 320,
+    "cell_h": 316,
+    "pivot_px": [
+     155,
+     304
+    ],
+    "pivot_norm": [
+     0.4844,
+     0.038
+    ]
+   },
+   "run": {
+    "file": "rian_run.png",
+    "frames": 8,
+    "cell_w": 236,
+    "cell_h": 296,
+    "pivot_px": [
+     117,
+     283
+    ],
+    "pivot_norm": [
+     0.4958,
+     0.0439
+    ]
+   },
+   "die": {
+    "file": "rian_die.png",
+    "frames": 8,
+    "cell_w": 484,
+    "cell_h": 328,
+    "pivot_px": [
+     246,
+     285
+    ],
+    "pivot_norm": [
+     0.5083,
+     0.1311
+    ]
+   }
+  },
+  "timing": {
+   "idle": {
+    "loop": true,
+    "length_sec": 2.4,
+    "frame_sec": [
+     0.3,
+     0.3,
+     0.3,
+     0.3,
+     0.3,
+     0.3,
+     0.3,
+     0.3
+    ]
+   },
+   "run": {
+    "loop": true,
+    "length_sec": 0.6,
+    "frame_sec": [
+     0.075,
+     0.075,
+     0.075,
+     0.075,
+     0.075,
+     0.075,
+     0.075,
+     0.075
+    ]
+   },
+   "attack": {
+    "loop": false,
+    "length_sec": 0.6,
+    "hit_sec": 0.24,
+    "hit_frame": 4,
+    "frame_sec": [
+     0.06,
+     0.06,
+     0.06,
+     0.06,
+     0.09,
+     0.09,
+     0.09,
+     0.09
+    ]
+   },
+   "die": {
+    "loop": false,
+    "length_sec": 0.8,
+    "frame_sec": [
+     0.1143,
+     0.1143,
+     0.1143,
+     0.1143,
+     0.1143,
+     0.1143,
+     0.1143,
+     0
+    ],
+    "then": "hold frame 7, fade out 0.3 sec, hide"
+   }
+  },
+  "face_px": {
+   "x": 3.1,
+   "y": 207.3,
+   "size": 28.8
+  },
+  "weapon_tip_px": {
+   "x": 143.4,
+   "y": 179.2
+  },
+  "note": "px 값은 발(피벗)에서 잰 픽셀, 오른쪽 +x, 위 +y (유니티 방향)"
+ },
+ "fin": {
+  "id": "fin",
+  "pixels_per_unit_suggest": 100,
+  "anims": {
+   "idle": {
+    "file": "fin_idle.png",
+    "frames": 8,
+    "cell_w": 244,
+    "cell_h": 300,
+    "pivot_px": [
+     125,
+     286
+    ],
+    "pivot_norm": [
+     0.5123,
+     0.0467
+    ]
+   },
+   "attack": {
+    "file": "fin_attack.png",
+    "frames": 8,
+    "cell_w": 320,
+    "cell_h": 316,
+    "pivot_px": [
+     155,
+     304
+    ],
+    "pivot_norm": [
+     0.4844,
+     0.038
+    ]
+   },
+   "run": {
+    "file": "fin_run.png",
+    "frames": 8,
+    "cell_w": 236,
+    "cell_h": 296,
+    "pivot_px": [
+     117,
+     283
+    ],
+    "pivot_norm": [
+     0.4958,
+     0.0439
+    ]
+   },
+   "die": {
+    "file": "fin_die.png",
+    "frames": 8,
+    "cell_w": 484,
+    "cell_h": 328,
+    "pivot_px": [
+     246,
+     285
+    ],
+    "pivot_norm": [
+     0.5083,
+     0.1311
+    ]
+   }
+  },
+  "timing": {
+   "idle": {
+    "loop": true,
+    "length_sec": 2.4,
+    "frame_sec": [
+     0.3,
+     0.3,
+     0.3,
+     0.3,
+     0.3,
+     0.3,
+     0.3,
+     0.3
+    ]
+   },
+   "run": {
+    "loop": true,
+    "length_sec": 0.6,
+    "frame_sec": [
+     0.075,
+     0.075,
+     0.075,
+     0.075,
+     0.075,
+     0.075,
+     0.075,
+     0.075
+    ]
+   },
+   "attack": {
+    "loop": false,
+    "length_sec": 0.4,
+    "hit_sec": 0.16,
+    "hit_frame": 4,
+    "frame_sec": [
+     0.04,
+     0.04,
+     0.04,
+     0.04,
+     0.06,
+     0.06,
+     0.06,
+     0.06
+    ]
+   },
+   "die": {
+    "loop": false,
+    "length_sec": 0.8,
+    "frame_sec": [
+     0.1143,
+     0.1143,
+     0.1143,
+     0.1143,
+     0.1143,
+     0.1143,
+     0.1143,
+     0
+    ],
+    "then": "hold frame 7, fade out 0.3 sec, hide"
+   }
+  },
+  "face_px": {
+   "x": 7.8,
+   "y": 201.0,
+   "size": 21.0
+  },
+  "weapon_tip_px": {
+   "x": 102.1,
+   "y": 158.2
+  },
+  "note": "px 값은 발(피벗)에서 잰 픽셀, 오른쪽 +x, 위 +y (유니티 방향)"
+ },
+ "lia": {
+  "id": "lia",
+  "pixels_per_unit_suggest": 100,
+  "anims": {
+   "idle": {
+    "file": "lia_idle.png",
+    "frames": 8,
+    "cell_w": 244,
+    "cell_h": 300,
+    "pivot_px": [
+     125,
+     286
+    ],
+    "pivot_norm": [
+     0.5123,
+     0.0467
+    ]
+   },
+   "attack": {
+    "file": "lia_attack.png",
+    "frames": 8,
+    "cell_w": 320,
+    "cell_h": 316,
+    "pivot_px": [
+     155,
+     304
+    ],
+    "pivot_norm": [
+     0.4844,
+     0.038
+    ]
+   },
+   "run": {
+    "file": "lia_run.png",
+    "frames": 8,
+    "cell_w": 236,
+    "cell_h": 296,
+    "pivot_px": [
+     117,
+     283
+    ],
+    "pivot_norm": [
+     0.4958,
+     0.0439
+    ]
+   },
+   "die": {
+    "file": "lia_die.png",
+    "frames": 8,
+    "cell_w": 484,
+    "cell_h": 328,
+    "pivot_px": [
+     246,
+     285
+    ],
+    "pivot_norm": [
+     0.5083,
+     0.1311
+    ]
+   }
+  },
+  "timing": {
+   "idle": {
+    "loop": true,
+    "length_sec": 2.4,
+    "frame_sec": [
+     0.3,
+     0.3,
+     0.3,
+     0.3,
+     0.3,
+     0.3,
+     0.3,
+     0.3
+    ]
+   },
+   "run": {
+    "loop": true,
+    "length_sec": 0.6,
+    "frame_sec": [
+     0.075,
+     0.075,
+     0.075,
+     0.075,
+     0.075,
+     0.075,
+     0.075,
+     0.075
+    ]
+   },
+   "attack": {
+    "loop": false,
+    "length_sec": 0.6,
+    "hit_sec": 0.24,
+    "hit_frame": 4,
+    "frame_sec": [
+     0.06,
+     0.06,
+     0.06,
+     0.06,
+     0.09,
+     0.09,
+     0.09,
+     0.09
+    ]
+   },
+   "die": {
+    "loop": false,
+    "length_sec": 0.8,
+    "frame_sec": [
+     0.1143,
+     0.1143,
+     0.1143,
+     0.1143,
+     0.1143,
+     0.1143,
+     0.1143,
+     0
+    ],
+    "then": "hold frame 7, fade out 0.3 sec, hide"
+   }
+  },
+  "face_px": {
+   "x": 4.7,
+   "y": 196.4,
+   "size": 24.2
+  },
+  "weapon_tip_px": {
+   "x": 120.0,
+   "y": 166.8
+  },
+  "note": "px 값은 발(피벗)에서 잰 픽셀, 오른쪽 +x, 위 +y (유니티 방향)"
+ },
+ "bram": {
+  "id": "bram",
+  "pixels_per_unit_suggest": 100,
+  "anims": {
+   "idle": {
+    "file": "bram_idle.png",
+    "frames": 8,
+    "cell_w": 244,
+    "cell_h": 300,
+    "pivot_px": [
+     125,
+     286
+    ],
+    "pivot_norm": [
+     0.5123,
+     0.0467
+    ]
+   },
+   "attack": {
+    "file": "bram_attack.png",
+    "frames": 8,
+    "cell_w": 320,
+    "cell_h": 316,
+    "pivot_px": [
+     155,
+     304
+    ],
+    "pivot_norm": [
+     0.4844,
+     0.038
+    ]
+   },
+   "run": {
+    "file": "bram_run.png",
+    "frames": 8,
+    "cell_w": 236,
+    "cell_h": 296,
+    "pivot_px": [
+     117,
+     283
+    ],
+    "pivot_norm": [
+     0.4958,
+     0.0439
+    ]
+   },
+   "die": {
+    "file": "bram_die.png",
+    "frames": 8,
+    "cell_w": 484,
+    "cell_h": 328,
+    "pivot_px": [
+     246,
+     285
+    ],
+    "pivot_norm": [
+     0.5083,
+     0.1311
+    ]
+   }
+  },
+  "timing": {
+   "idle": {
+    "loop": true,
+    "length_sec": 2.4,
+    "frame_sec": [
+     0.3,
+     0.3,
+     0.3,
+     0.3,
+     0.3,
+     0.3,
+     0.3,
+     0.3
+    ]
+   },
+   "run": {
+    "loop": true,
+    "length_sec": 0.6,
+    "frame_sec": [
+     0.075,
+     0.075,
+     0.075,
+     0.075,
+     0.075,
+     0.075,
+     0.075,
+     0.075
+    ]
+   },
+   "attack": {
+    "loop": false,
+    "length_sec": 0.6,
+    "hit_sec": 0.24,
+    "hit_frame": 4,
+    "frame_sec": [
+     0.06,
+     0.06,
+     0.06,
+     0.06,
+     0.09,
+     0.09,
+     0.09,
+     0.09
+    ]
+   },
+   "die": {
+    "loop": false,
+    "length_sec": 0.8,
+    "frame_sec": [
+     0.1143,
+     0.1143,
+     0.1143,
+     0.1143,
+     0.1143,
+     0.1143,
+     0.1143,
+     0
+    ],
+    "then": "hold frame 7, fade out 0.3 sec, hide"
+   }
+  },
+  "face_px": {
+   "x": 17.1,
+   "y": 188.6,
+   "size": 25.7
+  },
+  "weapon_tip_px": {
+   "x": 149.6,
+   "y": 59.2
+  },
+  "note": "px 값은 발(피벗)에서 잰 픽셀, 오른쪽 +x, 위 +y (유니티 방향)"
+ },
+ "sena": {
+  "id": "sena",
+  "pixels_per_unit_suggest": 100,
+  "anims": {
+   "idle": {
+    "file": "sena_idle.png",
+    "frames": 8,
+    "cell_w": 244,
+    "cell_h": 300,
+    "pivot_px": [
+     125,
+     286
+    ],
+    "pivot_norm": [
+     0.5123,
+     0.0467
+    ]
+   },
+   "attack": {
+    "file": "sena_attack.png",
+    "frames": 8,
+    "cell_w": 320,
+    "cell_h": 316,
+    "pivot_px": [
+     155,
+     304
+    ],
+    "pivot_norm": [
+     0.4844,
+     0.038
+    ]
+   },
+   "run": {
+    "file": "sena_run.png",
+    "frames": 8,
+    "cell_w": 236,
+    "cell_h": 296,
+    "pivot_px": [
+     117,
+     283
+    ],
+    "pivot_norm": [
+     0.4958,
+     0.0439
+    ]
+   },
+   "die": {
+    "file": "sena_die.png",
+    "frames": 8,
+    "cell_w": 484,
+    "cell_h": 328,
+    "pivot_px": [
+     246,
+     285
+    ],
+    "pivot_norm": [
+     0.5083,
+     0.1311
+    ]
+   }
+  },
+  "timing": {
+   "idle": {
+    "loop": true,
+    "length_sec": 2.4,
+    "frame_sec": [
+     0.3,
+     0.3,
+     0.3,
+     0.3,
+     0.3,
+     0.3,
+     0.3,
+     0.3
+    ]
+   },
+   "run": {
+    "loop": true,
+    "length_sec": 0.6,
+    "frame_sec": [
+     0.075,
+     0.075,
+     0.075,
+     0.075,
+     0.075,
+     0.075,
+     0.075,
+     0.075
+    ]
+   },
+   "attack": {
+    "loop": false,
+    "length_sec": 0.6,
+    "hit_sec": 0.24,
+    "hit_frame": 4,
+    "frame_sec": [
+     0.06,
+     0.06,
+     0.06,
+     0.06,
+     0.09,
+     0.09,
+     0.09,
+     0.09
+    ]
+   },
+   "die": {
+    "loop": false,
+    "length_sec": 0.8,
+    "frame_sec": [
+     0.1143,
+     0.1143,
+     0.1143,
+     0.1143,
+     0.1143,
+     0.1143,
+     0.1143,
+     0
+    ],
+    "then": "hold frame 7, fade out 0.3 sec, hide"
+   }
+  },
+  "face_px": {
+   "x": -10.9,
+   "y": 207.3,
+   "size": 27.3
+  },
+  "weapon_tip_px": {
+   "x": 99.7,
+   "y": 179.2
+  },
+  "note": "px 값은 발(피벗)에서 잰 픽셀, 오른쪽 +x, 위 +y (유니티 방향)"
+ },
+ "dor": {
+  "id": "dor",
+  "pixels_per_unit_suggest": 100,
+  "anims": {
+   "idle": {
+    "file": "dor_idle.png",
+    "frames": 8,
+    "cell_w": 244,
+    "cell_h": 300,
+    "pivot_px": [
+     125,
+     286
+    ],
+    "pivot_norm": [
+     0.5123,
+     0.0467
+    ]
+   },
+   "attack": {
+    "file": "dor_attack.png",
+    "frames": 8,
+    "cell_w": 320,
+    "cell_h": 316,
+    "pivot_px": [
+     155,
+     304
+    ],
+    "pivot_norm": [
+     0.4844,
+     0.038
+    ]
+   },
+   "run": {
+    "file": "dor_run.png",
+    "frames": 8,
+    "cell_w": 236,
+    "cell_h": 296,
+    "pivot_px": [
+     117,
+     283
+    ],
+    "pivot_norm": [
+     0.4958,
+     0.0439
+    ]
+   },
+   "die": {
+    "file": "dor_die.png",
+    "frames": 8,
+    "cell_w": 484,
+    "cell_h": 328,
+    "pivot_px": [
+     246,
+     285
+    ],
+    "pivot_norm": [
+     0.5083,
+     0.1311
+    ]
+   }
+  },
+  "timing": {
+   "idle": {
+    "loop": true,
+    "length_sec": 2.4,
+    "frame_sec": [
+     0.3,
+     0.3,
+     0.3,
+     0.3,
+     0.3,
+     0.3,
+     0.3,
+     0.3
+    ]
+   },
+   "run": {
+    "loop": true,
+    "length_sec": 0.6,
+    "frame_sec": [
+     0.075,
+     0.075,
+     0.075,
+     0.075,
+     0.075,
+     0.075,
+     0.075,
+     0.075
+    ]
+   },
+   "attack": {
+    "loop": false,
+    "length_sec": 0.6,
+    "hit_sec": 0.24,
+    "hit_frame": 4,
+    "frame_sec": [
+     0.06,
+     0.06,
+     0.06,
+     0.06,
+     0.09,
+     0.09,
+     0.09,
+     0.09
+    ]
+   },
+   "die": {
+    "loop": false,
+    "length_sec": 0.8,
+    "frame_sec": [
+     0.1143,
+     0.1143,
+     0.1143,
+     0.1143,
+     0.1143,
+     0.1143,
+     0.1143,
+     0
+    ],
+    "then": "hold frame 7, fade out 0.3 sec, hide"
+   }
+  },
+  "face_px": {
+   "x": 6.2,
+   "y": 194.8,
+   "size": 24.2
+  },
+  "weapon_tip_px": {
+   "x": 127.0,
+   "y": 90.4
+  },
+  "note": "px 값은 발(피벗)에서 잰 픽셀, 오른쪽 +x, 위 +y (유니티 방향)"
+ },
+ "teo": {
+  "id": "teo",
+  "pixels_per_unit_suggest": 100,
+  "anims": {
+   "idle": {
+    "file": "teo_idle.png",
+    "frames": 8,
+    "cell_w": 244,
+    "cell_h": 300,
+    "pivot_px": [
+     125,
+     286
+    ],
+    "pivot_norm": [
+     0.5123,
+     0.0467
+    ]
+   },
+   "attack": {
+    "file": "teo_attack.png",
+    "frames": 8,
+    "cell_w": 320,
+    "cell_h": 316,
+    "pivot_px": [
+     155,
+     304
+    ],
+    "pivot_norm": [
+     0.4844,
+     0.038
+    ]
+   },
+   "run": {
+    "file": "teo_run.png",
+    "frames": 8,
+    "cell_w": 236,
+    "cell_h": 296,
+    "pivot_px": [
+     117,
+     283
+    ],
+    "pivot_norm": [
+     0.4958,
+     0.0439
+    ]
+   },
+   "die": {
+    "file": "teo_die.png",
+    "frames": 8,
+    "cell_w": 484,
+    "cell_h": 328,
+    "pivot_px": [
+     246,
+     285
+    ],
+    "pivot_norm": [
+     0.5083,
+     0.1311
+    ]
+   }
+  },
+  "timing": {
+   "idle": {
+    "loop": true,
+    "length_sec": 2.4,
+    "frame_sec": [
+     0.3,
+     0.3,
+     0.3,
+     0.3,
+     0.3,
+     0.3,
+     0.3,
+     0.3
+    ]
+   },
+   "run": {
+    "loop": true,
+    "length_sec": 0.6,
+    "frame_sec": [
+     0.075,
+     0.075,
+     0.075,
+     0.075,
+     0.075,
+     0.075,
+     0.075,
+     0.075
+    ]
+   },
+   "attack": {
+    "loop": false,
+    "length_sec": 0.6,
+    "hit_sec": 0.24,
+    "hit_frame": 4,
+    "frame_sec": [
+     0.06,
+     0.06,
+     0.06,
+     0.06,
+     0.09,
+     0.09,
+     0.09,
+     0.09
+    ]
+   },
+   "die": {
+    "loop": false,
+    "length_sec": 0.8,
+    "frame_sec": [
+     0.1143,
+     0.1143,
+     0.1143,
+     0.1143,
+     0.1143,
+     0.1143,
+     0.1143,
+     0
+    ],
+    "then": "hold frame 7, fade out 0.3 sec, hide"
+   }
+  },
+  "face_px": {
+   "x": 8.6,
+   "y": 210.4,
+   "size": 30.4
+  },
+  "weapon_tip_px": {
+   "x": 141.0,
+   "y": 183.9
+  },
+  "note": "px 값은 발(피벗)에서 잰 픽셀, 오른쪽 +x, 위 +y (유니티 방향)"
+ },
+ "goro": {
+  "id": "goro",
+  "pixels_per_unit_suggest": 100,
+  "anims": {
+   "idle": {
+    "file": "goro_idle.png",
+    "frames": 8,
+    "cell_w": 244,
+    "cell_h": 300,
+    "pivot_px": [
+     125,
+     286
+    ],
+    "pivot_norm": [
+     0.5123,
+     0.0467
+    ]
+   },
+   "attack": {
+    "file": "goro_attack.png",
+    "frames": 8,
+    "cell_w": 320,
+    "cell_h": 316,
+    "pivot_px": [
+     155,
+     304
+    ],
+    "pivot_norm": [
+     0.4844,
+     0.038
+    ]
+   },
+   "run": {
+    "file": "goro_run.png",
+    "frames": 8,
+    "cell_w": 236,
+    "cell_h": 296,
+    "pivot_px": [
+     117,
+     283
+    ],
+    "pivot_norm": [
+     0.4958,
+     0.0439
+    ]
+   },
+   "die": {
+    "file": "goro_die.png",
+    "frames": 8,
+    "cell_w": 484,
+    "cell_h": 328,
+    "pivot_px": [
+     246,
+     285
+    ],
+    "pivot_norm": [
+     0.5083,
+     0.1311
+    ]
+   }
+  },
+  "timing": {
+   "idle": {
+    "loop": true,
+    "length_sec": 2.4,
+    "frame_sec": [
+     0.3,
+     0.3,
+     0.3,
+     0.3,
+     0.3,
+     0.3,
+     0.3,
+     0.3
+    ]
+   },
+   "run": {
+    "loop": true,
+    "length_sec": 0.6,
+    "frame_sec": [
+     0.075,
+     0.075,
+     0.075,
+     0.075,
+     0.075,
+     0.075,
+     0.075,
+     0.075
+    ]
+   },
+   "attack": {
+    "loop": false,
+    "length_sec": 0.6,
+    "hit_sec": 0.24,
+    "hit_frame": 4,
+    "frame_sec": [
+     0.06,
+     0.06,
+     0.06,
+     0.06,
+     0.09,
+     0.09,
+     0.09,
+     0.09
+    ]
+   },
+   "die": {
+    "loop": false,
+    "length_sec": 0.8,
+    "frame_sec": [
+     0.1143,
+     0.1143,
+     0.1143,
+     0.1143,
+     0.1143,
+     0.1143,
+     0.1143,
+     0
+    ],
+    "then": "hold frame 7, fade out 0.3 sec, hide"
+   }
+  },
+  "face_px": {
+   "x": 17.9,
+   "y": 189.4,
+   "size": 27.3
+  },
+  "weapon_tip_px": {
+   "x": 116.9,
+   "y": 92.0
+  },
+  "note": "px 값은 발(피벗)에서 잰 픽셀, 오른쪽 +x, 위 +y (유니티 방향)"
+ },
+ "hans": {
+  "id": "hans",
+  "pixels_per_unit_suggest": 100,
+  "anims": {
+   "idle": {
+    "file": "hans_idle.png",
+    "frames": 8,
+    "cell_w": 244,
+    "cell_h": 300,
+    "pivot_px": [
+     125,
+     286
+    ],
+    "pivot_norm": [
+     0.5123,
+     0.0467
+    ]
+   },
+   "attack": {
+    "file": "hans_attack.png",
+    "frames": 8,
+    "cell_w": 320,
+    "cell_h": 316,
+    "pivot_px": [
+     155,
+     304
+    ],
+    "pivot_norm": [
+     0.4844,
+     0.038
+    ]
+   },
+   "run": {
+    "file": "hans_run.png",
+    "frames": 8,
+    "cell_w": 236,
+    "cell_h": 296,
+    "pivot_px": [
+     117,
+     283
+    ],
+    "pivot_norm": [
+     0.4958,
+     0.0439
+    ]
+   },
+   "die": {
+    "file": "hans_die.png",
+    "frames": 8,
+    "cell_w": 484,
+    "cell_h": 328,
+    "pivot_px": [
+     246,
+     285
+    ],
+    "pivot_norm": [
+     0.5083,
+     0.1311
+    ]
+   }
+  },
+  "timing": {
+   "idle": {
+    "loop": true,
+    "length_sec": 2.4,
+    "frame_sec": [
+     0.3,
+     0.3,
+     0.3,
+     0.3,
+     0.3,
+     0.3,
+     0.3,
+     0.3
+    ]
+   },
+   "run": {
+    "loop": true,
+    "length_sec": 0.6,
+    "frame_sec": [
+     0.075,
+     0.075,
+     0.075,
+     0.075,
+     0.075,
+     0.075,
+     0.075,
+     0.075
+    ]
+   },
+   "attack": {
+    "loop": false,
+    "length_sec": 0.6,
+    "hit_sec": 0.24,
+    "hit_frame": 4,
+    "frame_sec": [
+     0.06,
+     0.06,
+     0.06,
+     0.06,
+     0.09,
+     0.09,
+     0.09,
+     0.09
+    ]
+   },
+   "die": {
+    "loop": false,
+    "length_sec": 0.8,
+    "frame_sec": [
+     0.1143,
+     0.1143,
+     0.1143,
+     0.1143,
+     0.1143,
+     0.1143,
+     0.1143,
+     0
+    ],
+    "then": "hold frame 7, fade out 0.3 sec, hide"
+   }
+  },
+  "face_px": {
+   "x": 3.9,
+   "y": 191.7,
+   "size": 27.3
+  },
+  "weapon_tip_px": {
+   "x": 127.8,
+   "y": 181.6
+  },
+  "note": "px 값은 발(피벗)에서 잰 픽셀, 오른쪽 +x, 위 +y (유니티 방향)"
+ },
+ "orvin": {
+  "id": "orvin",
+  "pixels_per_unit_suggest": 100,
+  "anims": {
+   "idle": {
+    "file": "orvin_idle.png",
+    "frames": 8,
+    "cell_w": 244,
+    "cell_h": 300,
+    "pivot_px": [
+     125,
+     286
+    ],
+    "pivot_norm": [
+     0.5123,
+     0.0467
+    ]
+   },
+   "attack": {
+    "file": "orvin_attack.png",
+    "frames": 8,
+    "cell_w": 320,
+    "cell_h": 316,
+    "pivot_px": [
+     155,
+     304
+    ],
+    "pivot_norm": [
+     0.4844,
+     0.038
+    ]
+   },
+   "run": {
+    "file": "orvin_run.png",
+    "frames": 8,
+    "cell_w": 236,
+    "cell_h": 296,
+    "pivot_px": [
+     117,
+     283
+    ],
+    "pivot_norm": [
+     0.4958,
+     0.0439
+    ]
+   },
+   "die": {
+    "file": "orvin_die.png",
+    "frames": 8,
+    "cell_w": 484,
+    "cell_h": 328,
+    "pivot_px": [
+     246,
+     285
+    ],
+    "pivot_norm": [
+     0.5083,
+     0.1311
+    ]
+   }
+  },
+  "timing": {
+   "idle": {
+    "loop": true,
+    "length_sec": 2.4,
+    "frame_sec": [
+     0.3,
+     0.3,
+     0.3,
+     0.3,
+     0.3,
+     0.3,
+     0.3,
+     0.3
+    ]
+   },
+   "run": {
+    "loop": true,
+    "length_sec": 0.6,
+    "frame_sec": [
+     0.075,
+     0.075,
+     0.075,
+     0.075,
+     0.075,
+     0.075,
+     0.075,
+     0.075
+    ]
+   },
+   "attack": {
+    "loop": false,
+    "length_sec": 0.6,
+    "hit_sec": 0.24,
+    "hit_frame": 4,
+    "frame_sec": [
+     0.06,
+     0.06,
+     0.06,
+     0.06,
+     0.09,
+     0.09,
+     0.09,
+     0.09
+    ]
+   },
+   "die": {
+    "loop": false,
+    "length_sec": 0.8,
+    "frame_sec": [
+     0.1143,
+     0.1143,
+     0.1143,
+     0.1143,
+     0.1143,
+     0.1143,
+     0.1143,
+     0
+    ],
+    "then": "hold frame 7, fade out 0.3 sec, hide"
+   }
+  },
+  "face_px": {
+   "x": -3.9,
+   "y": 185.5,
+   "size": 25.7
+  },
+  "weapon_tip_px": {
+   "x": 115.3,
+   "y": 202.6
+  },
+  "note": "px 값은 발(피벗)에서 잰 픽셀, 오른쪽 +x, 위 +y (유니티 방향)"
+ },
+ "rumi": {
+  "id": "rumi",
+  "pixels_per_unit_suggest": 100,
+  "anims": {
+   "idle": {
+    "file": "rumi_idle.png",
+    "frames": 8,
+    "cell_w": 244,
+    "cell_h": 300,
+    "pivot_px": [
+     125,
+     286
+    ],
+    "pivot_norm": [
+     0.5123,
+     0.0467
+    ]
+   },
+   "attack": {
+    "file": "rumi_attack.png",
+    "frames": 8,
+    "cell_w": 320,
+    "cell_h": 316,
+    "pivot_px": [
+     155,
+     304
+    ],
+    "pivot_norm": [
+     0.4844,
+     0.038
+    ]
+   },
+   "run": {
+    "file": "rumi_run.png",
+    "frames": 8,
+    "cell_w": 236,
+    "cell_h": 296,
+    "pivot_px": [
+     117,
+     283
+    ],
+    "pivot_norm": [
+     0.4958,
+     0.0439
+    ]
+   },
+   "die": {
+    "file": "rumi_die.png",
+    "frames": 8,
+    "cell_w": 484,
+    "cell_h": 328,
+    "pivot_px": [
+     246,
+     285
+    ],
+    "pivot_norm": [
+     0.5083,
+     0.1311
+    ]
+   }
+  },
+  "timing": {
+   "idle": {
+    "loop": true,
+    "length_sec": 2.4,
+    "frame_sec": [
+     0.3,
+     0.3,
+     0.3,
+     0.3,
+     0.3,
+     0.3,
+     0.3,
+     0.3
+    ]
+   },
+   "run": {
+    "loop": true,
+    "length_sec": 0.6,
+    "frame_sec": [
+     0.075,
+     0.075,
+     0.075,
+     0.075,
+     0.075,
+     0.075,
+     0.075,
+     0.075
+    ]
+   },
+   "attack": {
+    "loop": false,
+    "length_sec": 0.6,
+    "hit_sec": 0.24,
+    "hit_frame": 4,
+    "frame_sec": [
+     0.06,
+     0.06,
+     0.06,
+     0.06,
+     0.09,
+     0.09,
+     0.09,
+     0.09
+    ]
+   },
+   "die": {
+    "loop": false,
+    "length_sec": 0.8,
+    "frame_sec": [
+     0.1143,
+     0.1143,
+     0.1143,
+     0.1143,
+     0.1143,
+     0.1143,
+     0.1143,
+     0
+    ],
+    "then": "hold frame 7, fade out 0.3 sec, hide"
+   }
+  },
+  "face_px": {
+   "x": -0.8,
+   "y": 197.9,
+   "size": 25.7
+  },
+  "weapon_tip_px": {
+   "x": 104.4,
+   "y": 190.9
+  },
+  "note": "px 값은 발(피벗)에서 잰 픽셀, 오른쪽 +x, 위 +y (유니티 방향)"
+ },
+ "karl": {
+  "id": "karl",
+  "pixels_per_unit_suggest": 100,
+  "anims": {
+   "idle": {
+    "file": "karl_idle.png",
+    "frames": 8,
+    "cell_w": 244,
+    "cell_h": 300,
+    "pivot_px": [
+     125,
+     286
+    ],
+    "pivot_norm": [
+     0.5123,
+     0.0467
+    ]
+   },
+   "attack": {
+    "file": "karl_attack.png",
+    "frames": 8,
+    "cell_w": 320,
+    "cell_h": 316,
+    "pivot_px": [
+     155,
+     304
+    ],
+    "pivot_norm": [
+     0.4844,
+     0.038
+    ]
+   },
+   "run": {
+    "file": "karl_run.png",
+    "frames": 8,
+    "cell_w": 236,
+    "cell_h": 296,
+    "pivot_px": [
+     117,
+     283
+    ],
+    "pivot_norm": [
+     0.4958,
+     0.0439
+    ]
+   },
+   "die": {
+    "file": "karl_die.png",
+    "frames": 8,
+    "cell_w": 484,
+    "cell_h": 328,
+    "pivot_px": [
+     246,
+     285
+    ],
+    "pivot_norm": [
+     0.5083,
+     0.1311
+    ]
+   }
+  },
+  "timing": {
+   "idle": {
+    "loop": true,
+    "length_sec": 2.4,
+    "frame_sec": [
+     0.3,
+     0.3,
+     0.3,
+     0.3,
+     0.3,
+     0.3,
+     0.3,
+     0.3
+    ]
+   },
+   "run": {
+    "loop": true,
+    "length_sec": 0.6,
+    "frame_sec": [
+     0.075,
+     0.075,
+     0.075,
+     0.075,
+     0.075,
+     0.075,
+     0.075,
+     0.075
+    ]
+   },
+   "attack": {
+    "loop": false,
+    "length_sec": 0.6,
+    "hit_sec": 0.24,
+    "hit_frame": 4,
+    "frame_sec": [
+     0.06,
+     0.06,
+     0.06,
+     0.06,
+     0.09,
+     0.09,
+     0.09,
+     0.09
+    ]
+   },
+   "die": {
+    "loop": false,
+    "length_sec": 0.8,
+    "frame_sec": [
+     0.1143,
+     0.1143,
+     0.1143,
+     0.1143,
+     0.1143,
+     0.1143,
+     0.1143,
+     0
+    ],
+    "then": "hold frame 7, fade out 0.3 sec, hide"
+   }
+  },
+  "face_px": {
+   "x": 7.0,
+   "y": 193.3,
+   "size": 24.2
+  },
+  "weapon_tip_px": {
+   "x": 151.2,
+   "y": 183.1
+  },
+  "note": "px 값은 발(피벗)에서 잰 픽셀, 오른쪽 +x, 위 +y (유니티 방향)"
+ },
+ "hana": {
+  "id": "hana",
+  "pixels_per_unit_suggest": 100,
+  "anims": {
+   "idle": {
+    "file": "hana_idle.png",
+    "frames": 8,
+    "cell_w": 244,
+    "cell_h": 300,
+    "pivot_px": [
+     125,
+     286
+    ],
+    "pivot_norm": [
+     0.5123,
+     0.0467
+    ]
+   },
+   "attack": {
+    "file": "hana_attack.png",
+    "frames": 8,
+    "cell_w": 320,
+    "cell_h": 316,
+    "pivot_px": [
+     155,
+     304
+    ],
+    "pivot_norm": [
+     0.4844,
+     0.038
+    ]
+   },
+   "run": {
+    "file": "hana_run.png",
+    "frames": 8,
+    "cell_w": 236,
+    "cell_h": 296,
+    "pivot_px": [
+     117,
+     283
+    ],
+    "pivot_norm": [
+     0.4958,
+     0.0439
+    ]
+   },
+   "die": {
+    "file": "hana_die.png",
+    "frames": 8,
+    "cell_w": 484,
+    "cell_h": 328,
+    "pivot_px": [
+     246,
+     285
+    ],
+    "pivot_norm": [
+     0.5083,
+     0.1311
+    ]
+   }
+  },
+  "timing": {
+   "idle": {
+    "loop": true,
+    "length_sec": 2.4,
+    "frame_sec": [
+     0.3,
+     0.3,
+     0.3,
+     0.3,
+     0.3,
+     0.3,
+     0.3,
+     0.3
+    ]
+   },
+   "run": {
+    "loop": true,
+    "length_sec": 0.6,
+    "frame_sec": [
+     0.075,
+     0.075,
+     0.075,
+     0.075,
+     0.075,
+     0.075,
+     0.075,
+     0.075
+    ]
+   },
+   "attack": {
+    "loop": false,
+    "length_sec": 0.6,
+    "hit_sec": 0.24,
+    "hit_frame": 4,
+    "frame_sec": [
+     0.06,
+     0.06,
+     0.06,
+     0.06,
+     0.09,
+     0.09,
+     0.09,
+     0.09
+    ]
+   },
+   "die": {
+    "loop": false,
+    "length_sec": 0.8,
+    "frame_sec": [
+     0.1143,
+     0.1143,
+     0.1143,
+     0.1143,
+     0.1143,
+     0.1143,
+     0.1143,
+     0
+    ],
+    "then": "hold frame 7, fade out 0.3 sec, hide"
+   }
+  },
+  "face_px": {
+   "x": 7.8,
+   "y": 202.6,
+   "size": 27.3
+  },
+  "weapon_tip_px": {
+   "x": 118.4,
+   "y": 194.8
+  },
+  "note": "px 값은 발(피벗)에서 잰 픽셀, 오른쪽 +x, 위 +y (유니티 방향)"
+ },
+ "taon": {
+  "id": "taon",
+  "pixels_per_unit_suggest": 100,
+  "anims": {
+   "idle": {
+    "file": "taon_idle.png",
+    "frames": 8,
+    "cell_w": 244,
+    "cell_h": 300,
+    "pivot_px": [
+     125,
+     286
+    ],
+    "pivot_norm": [
+     0.5123,
+     0.0467
+    ]
+   },
+   "attack": {
+    "file": "taon_attack.png",
+    "frames": 8,
+    "cell_w": 320,
+    "cell_h": 316,
+    "pivot_px": [
+     155,
+     304
+    ],
+    "pivot_norm": [
+     0.4844,
+     0.038
+    ]
+   },
+   "run": {
+    "file": "taon_run.png",
+    "frames": 8,
+    "cell_w": 236,
+    "cell_h": 296,
+    "pivot_px": [
+     117,
+     283
+    ],
+    "pivot_norm": [
+     0.4958,
+     0.0439
+    ]
+   },
+   "die": {
+    "file": "taon_die.png",
+    "frames": 8,
+    "cell_w": 484,
+    "cell_h": 328,
+    "pivot_px": [
+     246,
+     285
+    ],
+    "pivot_norm": [
+     0.5083,
+     0.1311
+    ]
+   }
+  },
+  "timing": {
+   "idle": {
+    "loop": true,
+    "length_sec": 2.4,
+    "frame_sec": [
+     0.3,
+     0.3,
+     0.3,
+     0.3,
+     0.3,
+     0.3,
+     0.3,
+     0.3
+    ]
+   },
+   "run": {
+    "loop": true,
+    "length_sec": 0.6,
+    "frame_sec": [
+     0.075,
+     0.075,
+     0.075,
+     0.075,
+     0.075,
+     0.075,
+     0.075,
+     0.075
+    ]
+   },
+   "attack": {
+    "loop": false,
+    "length_sec": 0.6,
+    "hit_sec": 0.24,
+    "hit_frame": 4,
+    "frame_sec": [
+     0.06,
+     0.06,
+     0.06,
+     0.06,
+     0.09,
+     0.09,
+     0.09,
+     0.09
+    ]
+   },
+   "die": {
+    "loop": false,
+    "length_sec": 0.8,
+    "frame_sec": [
+     0.1143,
+     0.1143,
+     0.1143,
+     0.1143,
+     0.1143,
+     0.1143,
+     0.1143,
+     0
+    ],
+    "then": "hold frame 7, fade out 0.3 sec, hide"
+   }
+  },
+  "face_px": {
+   "x": 5.5,
+   "y": 231.4,
+   "size": 32.7
+  },
+  "weapon_tip_px": {
+   "x": 130.9,
+   "y": 69.4
+  },
+  "note": "px 값은 발(피벗)에서 잰 픽셀, 오른쪽 +x, 위 +y (유니티 방향)"
+ },
+ "kiki": {
+  "id": "kiki",
+  "pixels_per_unit_suggest": 100,
+  "anims": {
+   "idle": {
+    "file": "kiki_idle.png",
+    "frames": 8,
+    "cell_w": 244,
+    "cell_h": 300,
+    "pivot_px": [
+     125,
+     286
+    ],
+    "pivot_norm": [
+     0.5123,
+     0.0467
+    ]
+   },
+   "attack": {
+    "file": "kiki_attack.png",
+    "frames": 8,
+    "cell_w": 320,
+    "cell_h": 316,
+    "pivot_px": [
+     155,
+     304
+    ],
+    "pivot_norm": [
+     0.4844,
+     0.038
+    ]
+   },
+   "run": {
+    "file": "kiki_run.png",
+    "frames": 8,
+    "cell_w": 236,
+    "cell_h": 296,
+    "pivot_px": [
+     117,
+     283
+    ],
+    "pivot_norm": [
+     0.4958,
+     0.0439
+    ]
+   },
+   "die": {
+    "file": "kiki_die.png",
+    "frames": 8,
+    "cell_w": 484,
+    "cell_h": 328,
+    "pivot_px": [
+     246,
+     285
+    ],
+    "pivot_norm": [
+     0.5083,
+     0.1311
+    ]
+   }
+  },
+  "timing": {
+   "idle": {
+    "loop": true,
+    "length_sec": 2.4,
+    "frame_sec": [
+     0.3,
+     0.3,
+     0.3,
+     0.3,
+     0.3,
+     0.3,
+     0.3,
+     0.3
+    ]
+   },
+   "run": {
+    "loop": true,
+    "length_sec": 0.6,
+    "frame_sec": [
+     0.075,
+     0.075,
+     0.075,
+     0.075,
+     0.075,
+     0.075,
+     0.075,
+     0.075
+    ]
+   },
+   "attack": {
+    "loop": false,
+    "length_sec": 0.6,
+    "hit_sec": 0.24,
+    "hit_frame": 4,
+    "frame_sec": [
+     0.06,
+     0.06,
+     0.06,
+     0.06,
+     0.09,
+     0.09,
+     0.09,
+     0.09
+    ]
+   },
+   "die": {
+    "loop": false,
+    "length_sec": 0.8,
+    "frame_sec": [
+     0.1143,
+     0.1143,
+     0.1143,
+     0.1143,
+     0.1143,
+     0.1143,
+     0.1143,
+     0
+    ],
+    "then": "hold frame 7, fade out 0.3 sec, hide"
+   }
+  },
+  "face_px": {
+   "x": 10.1,
+   "y": 194.8,
+   "size": 30.4
+  },
+  "weapon_tip_px": {
+   "x": 134.0,
+   "y": 171.4
+  },
+  "note": "px 값은 발(피벗)에서 잰 픽셀, 오른쪽 +x, 위 +y (유니티 방향)"
+ },
+ "pip": {
+  "id": "pip",
+  "pixels_per_unit_suggest": 100,
+  "anims": {
+   "idle": {
+    "file": "pip_idle.png",
+    "frames": 8,
+    "cell_w": 244,
+    "cell_h": 300,
+    "pivot_px": [
+     125,
+     286
+    ],
+    "pivot_norm": [
+     0.5123,
+     0.0467
+    ]
+   },
+   "attack": {
+    "file": "pip_attack.png",
+    "frames": 8,
+    "cell_w": 320,
+    "cell_h": 316,
+    "pivot_px": [
+     155,
+     304
+    ],
+    "pivot_norm": [
+     0.4844,
+     0.038
+    ]
+   },
+   "run": {
+    "file": "pip_run.png",
+    "frames": 8,
+    "cell_w": 236,
+    "cell_h": 296,
+    "pivot_px": [
+     117,
+     283
+    ],
+    "pivot_norm": [
+     0.4958,
+     0.0439
+    ]
+   },
+   "die": {
+    "file": "pip_die.png",
+    "frames": 8,
+    "cell_w": 484,
+    "cell_h": 328,
+    "pivot_px": [
+     246,
+     285
+    ],
+    "pivot_norm": [
+     0.5083,
+     0.1311
+    ]
+   }
+  },
+  "timing": {
+   "idle": {
+    "loop": true,
+    "length_sec": 2.4,
+    "frame_sec": [
+     0.3,
+     0.3,
+     0.3,
+     0.3,
+     0.3,
+     0.3,
+     0.3,
+     0.3
+    ]
+   },
+   "run": {
+    "loop": true,
+    "length_sec": 0.6,
+    "frame_sec": [
+     0.075,
+     0.075,
+     0.075,
+     0.075,
+     0.075,
+     0.075,
+     0.075,
+     0.075
+    ]
+   },
+   "attack": {
+    "loop": false,
+    "length_sec": 0.6,
+    "hit_sec": 0.24,
+    "hit_frame": 4,
+    "frame_sec": [
+     0.06,
+     0.06,
+     0.06,
+     0.06,
+     0.09,
+     0.09,
+     0.09,
+     0.09
+    ]
+   },
+   "die": {
+    "loop": false,
+    "length_sec": 0.8,
+    "frame_sec": [
+     0.1143,
+     0.1143,
+     0.1143,
+     0.1143,
+     0.1143,
+     0.1143,
+     0.1143,
+     0
+    ],
+    "then": "hold frame 7, fade out 0.3 sec, hide"
+   }
+  },
+  "face_px": {
+   "x": 5.5,
+   "y": 181.6,
+   "size": 22.6
+  },
+  "weapon_tip_px": {
+   "x": 88.1,
+   "y": 153.5
+  },
+  "note": "px 값은 발(피벗)에서 잰 픽셀, 오른쪽 +x, 위 +y (유니티 방향)"
+ },
+ "mira": {
+  "id": "mira",
+  "pixels_per_unit_suggest": 100,
+  "anims": {
+   "idle": {
+    "file": "mira_idle.png",
+    "frames": 8,
+    "cell_w": 244,
+    "cell_h": 300,
+    "pivot_px": [
+     125,
+     286
+    ],
+    "pivot_norm": [
+     0.5123,
+     0.0467
+    ]
+   },
+   "attack": {
+    "file": "mira_attack.png",
+    "frames": 8,
+    "cell_w": 320,
+    "cell_h": 316,
+    "pivot_px": [
+     155,
+     304
+    ],
+    "pivot_norm": [
+     0.4844,
+     0.038
+    ]
+   },
+   "run": {
+    "file": "mira_run.png",
+    "frames": 8,
+    "cell_w": 236,
+    "cell_h": 296,
+    "pivot_px": [
+     117,
+     283
+    ],
+    "pivot_norm": [
+     0.4958,
+     0.0439
+    ]
+   },
+   "die": {
+    "file": "mira_die.png",
+    "frames": 8,
+    "cell_w": 484,
+    "cell_h": 328,
+    "pivot_px": [
+     246,
+     285
+    ],
+    "pivot_norm": [
+     0.5083,
+     0.1311
+    ]
+   }
+  },
+  "timing": {
+   "idle": {
+    "loop": true,
+    "length_sec": 2.4,
+    "frame_sec": [
+     0.3,
+     0.3,
+     0.3,
+     0.3,
+     0.3,
+     0.3,
+     0.3,
+     0.3
+    ]
+   },
+   "run": {
+    "loop": true,
+    "length_sec": 0.6,
+    "frame_sec": [
+     0.075,
+     0.075,
+     0.075,
+     0.075,
+     0.075,
+     0.075,
+     0.075,
+     0.075
+    ]
+   },
+   "attack": {
+    "loop": false,
+    "length_sec": 0.6,
+    "hit_sec": 0.24,
+    "hit_frame": 4,
+    "frame_sec": [
+     0.06,
+     0.06,
+     0.06,
+     0.06,
+     0.09,
+     0.09,
+     0.09,
+     0.09
+    ]
+   },
+   "die": {
+    "loop": false,
+    "length_sec": 0.8,
+    "frame_sec": [
+     0.1143,
+     0.1143,
+     0.1143,
+     0.1143,
+     0.1143,
+     0.1143,
+     0.1143,
+     0
+    ],
+    "then": "hold frame 7, fade out 0.3 sec, hide"
+   }
+  },
+  "face_px": {
+   "x": 3.1,
+   "y": 212.0,
+   "size": 30.4
+  },
+  "weapon_tip_px": {
+   "x": 122.3,
+   "y": 191.7
+  },
+  "note": "px 값은 발(피벗)에서 잰 픽셀, 오른쪽 +x, 위 +y (유니티 방향)"
+ },
+ "nell": {
+  "id": "nell",
+  "pixels_per_unit_suggest": 100,
+  "anims": {
+   "idle": {
+    "file": "nell_idle.png",
+    "frames": 8,
+    "cell_w": 244,
+    "cell_h": 300,
+    "pivot_px": [
+     125,
+     286
+    ],
+    "pivot_norm": [
+     0.5123,
+     0.0467
+    ]
+   },
+   "attack": {
+    "file": "nell_attack.png",
+    "frames": 8,
+    "cell_w": 320,
+    "cell_h": 316,
+    "pivot_px": [
+     155,
+     304
+    ],
+    "pivot_norm": [
+     0.4844,
+     0.038
+    ]
+   },
+   "run": {
+    "file": "nell_run.png",
+    "frames": 8,
+    "cell_w": 236,
+    "cell_h": 296,
+    "pivot_px": [
+     117,
+     283
+    ],
+    "pivot_norm": [
+     0.4958,
+     0.0439
+    ]
+   },
+   "die": {
+    "file": "nell_die.png",
+    "frames": 8,
+    "cell_w": 484,
+    "cell_h": 328,
+    "pivot_px": [
+     246,
+     285
+    ],
+    "pivot_norm": [
+     0.5083,
+     0.1311
+    ]
+   }
+  },
+  "timing": {
+   "idle": {
+    "loop": true,
+    "length_sec": 2.4,
+    "frame_sec": [
+     0.3,
+     0.3,
+     0.3,
+     0.3,
+     0.3,
+     0.3,
+     0.3,
+     0.3
+    ]
+   },
+   "run": {
+    "loop": true,
+    "length_sec": 0.6,
+    "frame_sec": [
+     0.075,
+     0.075,
+     0.075,
+     0.075,
+     0.075,
+     0.075,
+     0.075,
+     0.075
+    ]
+   },
+   "attack": {
+    "loop": false,
+    "length_sec": 0.6,
+    "hit_sec": 0.24,
+    "hit_frame": 4,
+    "frame_sec": [
+     0.06,
+     0.06,
+     0.06,
+     0.06,
+     0.09,
+     0.09,
+     0.09,
+     0.09
+    ]
+   },
+   "die": {
+    "loop": false,
+    "length_sec": 0.8,
+    "frame_sec": [
+     0.1143,
+     0.1143,
+     0.1143,
+     0.1143,
+     0.1143,
+     0.1143,
+     0.1143,
+     0
+    ],
+    "then": "hold frame 7, fade out 0.3 sec, hide"
+   }
+  },
+  "face_px": {
+   "x": 10.9,
+   "y": 208.8,
+   "size": 28.8
+  },
+  "weapon_tip_px": {
+   "x": 91.2,
+   "y": 176.1
+  },
+  "note": "px 값은 발(피벗)에서 잰 픽셀, 오른쪽 +x, 위 +y (유니티 방향)"
+ },
+ "aila": {
+  "id": "aila",
+  "pixels_per_unit_suggest": 100,
+  "anims": {
+   "idle": {
+    "file": "aila_idle.png",
+    "frames": 8,
+    "cell_w": 244,
+    "cell_h": 300,
+    "pivot_px": [
+     125,
+     286
+    ],
+    "pivot_norm": [
+     0.5123,
+     0.0467
+    ]
+   },
+   "attack": {
+    "file": "aila_attack.png",
+    "frames": 8,
+    "cell_w": 320,
+    "cell_h": 316,
+    "pivot_px": [
+     155,
+     304
+    ],
+    "pivot_norm": [
+     0.4844,
+     0.038
+    ]
+   },
+   "run": {
+    "file": "aila_run.png",
+    "frames": 8,
+    "cell_w": 236,
+    "cell_h": 296,
+    "pivot_px": [
+     117,
+     283
+    ],
+    "pivot_norm": [
+     0.4958,
+     0.0439
+    ]
+   },
+   "die": {
+    "file": "aila_die.png",
+    "frames": 8,
+    "cell_w": 484,
+    "cell_h": 328,
+    "pivot_px": [
+     246,
+     285
+    ],
+    "pivot_norm": [
+     0.5083,
+     0.1311
+    ]
+   }
+  },
+  "timing": {
+   "idle": {
+    "loop": true,
+    "length_sec": 2.4,
+    "frame_sec": [
+     0.3,
+     0.3,
+     0.3,
+     0.3,
+     0.3,
+     0.3,
+     0.3,
+     0.3
+    ]
+   },
+   "run": {
+    "loop": true,
+    "length_sec": 0.6,
+    "frame_sec": [
+     0.075,
+     0.075,
+     0.075,
+     0.075,
+     0.075,
+     0.075,
+     0.075,
+     0.075
+    ]
+   },
+   "attack": {
+    "loop": false,
+    "length_sec": 0.6,
+    "hit_sec": 0.24,
+    "hit_frame": 4,
+    "frame_sec": [
+     0.06,
+     0.06,
+     0.06,
+     0.06,
+     0.09,
+     0.09,
+     0.09,
+     0.09
+    ]
+   },
+   "die": {
+    "loop": false,
+    "length_sec": 0.8,
+    "frame_sec": [
+     0.1143,
+     0.1143,
+     0.1143,
+     0.1143,
+     0.1143,
+     0.1143,
+     0.1143,
+     0
+    ],
+    "then": "hold frame 7, fade out 0.3 sec, hide"
+   }
+  },
+  "face_px": {
+   "x": 3.9,
+   "y": 197.9,
+   "size": 30.4
+  },
+  "weapon_tip_px": {
+   "x": 134.8,
+   "y": 177.7
+  },
+  "note": "px 값은 발(피벗)에서 잰 픽셀, 오른쪽 +x, 위 +y (유니티 방향)"
+ },
+ "mora": {
+  "id": "mora",
+  "pixels_per_unit_suggest": 100,
+  "anims": {
+   "idle": {
+    "file": "mora_idle.png",
+    "frames": 8,
+    "cell_w": 244,
+    "cell_h": 300,
+    "pivot_px": [
+     125,
+     286
+    ],
+    "pivot_norm": [
+     0.5123,
+     0.0467
+    ]
+   },
+   "attack": {
+    "file": "mora_attack.png",
+    "frames": 8,
+    "cell_w": 320,
+    "cell_h": 316,
+    "pivot_px": [
+     155,
+     304
+    ],
+    "pivot_norm": [
+     0.4844,
+     0.038
+    ]
+   },
+   "run": {
+    "file": "mora_run.png",
+    "frames": 8,
+    "cell_w": 236,
+    "cell_h": 296,
+    "pivot_px": [
+     117,
+     283
+    ],
+    "pivot_norm": [
+     0.4958,
+     0.0439
+    ]
+   },
+   "die": {
+    "file": "mora_die.png",
+    "frames": 8,
+    "cell_w": 484,
+    "cell_h": 328,
+    "pivot_px": [
+     246,
+     285
+    ],
+    "pivot_norm": [
+     0.5083,
+     0.1311
+    ]
+   }
+  },
+  "timing": {
+   "idle": {
+    "loop": true,
+    "length_sec": 2.4,
+    "frame_sec": [
+     0.3,
+     0.3,
+     0.3,
+     0.3,
+     0.3,
+     0.3,
+     0.3,
+     0.3
+    ]
+   },
+   "run": {
+    "loop": true,
+    "length_sec": 0.6,
+    "frame_sec": [
+     0.075,
+     0.075,
+     0.075,
+     0.075,
+     0.075,
+     0.075,
+     0.075,
+     0.075
+    ]
+   },
+   "attack": {
+    "loop": false,
+    "length_sec": 0.6,
+    "hit_sec": 0.24,
+    "hit_frame": 4,
+    "frame_sec": [
+     0.06,
+     0.06,
+     0.06,
+     0.06,
+     0.09,
+     0.09,
+     0.09,
+     0.09
+    ]
+   },
+   "die": {
+    "loop": false,
+    "length_sec": 0.8,
+    "frame_sec": [
+     0.1143,
+     0.1143,
+     0.1143,
+     0.1143,
+     0.1143,
+     0.1143,
+     0.1143,
+     0
+    ],
+    "then": "hold frame 7, fade out 0.3 sec, hide"
+   }
+  },
+  "face_px": {
+   "x": 11.7,
+   "y": 219.7,
+   "size": 30.4
+  },
+  "weapon_tip_px": {
+   "x": 137.1,
+   "y": 172.2
+  },
+  "note": "px 값은 발(피벗)에서 잰 픽셀, 오른쪽 +x, 위 +y (유니티 방향)"
+ }
+}

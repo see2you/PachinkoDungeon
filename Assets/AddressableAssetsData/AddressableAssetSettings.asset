@@ -63,6 +63,7 @@ MonoBehaviour:
   m_overridePlayerVersion: '[UnityEditor.PlayerSettings.bundleVersion]'
   m_GroupAssets:
   - {fileID: 11400000, guid: 385ca0bf044ae42df91f46414fff69ac, type: 2}
+  - {fileID: 11400000, guid: 102dac8cf0f1e435cb2c38747d67eb45, type: 2}
   m_BuildSettings:
     m_LogResourceManagerExceptions: 1
     m_BundleBuildPath: Temp/com.unity.addressables/AssetBundles
@@ -102,6 +103,32 @@ MonoBehaviour:
   m_LabelTable:
     m_LabelNames:
     - default
+    - combat_characters_aila
+    - combat_characters_bram
+    - combat_characters_dor
+    - combat_characters_fin
+    - combat_characters_goro
+    - combat_characters_hana
+    - combat_characters_hans
+    - combat_characters_hero
+    - combat_characters_karl
+    - combat_characters_kiki
+    - combat_characters_lia
+    - combat_characters_mira
+    - combat_characters_mora
+    - combat_characters_nell
+    - combat_characters_orvin
+    - combat_characters_pip
+    - combat_characters_rian
+    - combat_characters_rumi
+    - combat_characters_sena
+    - combat_characters_taon
+    - combat_characters_teo
+    - combat_monsters_waterslime
+    - combat_monsters_crystalbat
+    - combat_monsters_oregolem
+    - combat_monsters_g_rock
+    - combat_monsters_metadata
   m_SchemaTemplates: []
   m_GroupTemplateObjects:
   - {fileID: 11400000, guid: 4f9c0589ed597404aaa588ed04a9c4eb, type: 2}

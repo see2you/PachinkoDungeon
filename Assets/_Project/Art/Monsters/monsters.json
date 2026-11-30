@@ -1,0 +1,230 @@
+{
+ "waterslime": {
+  "id": "waterslime",
+  "anims": {
+   "idle": {
+    "file": "waterslime_idle.png",
+    "frames": 8,
+    "cell_w": 216,
+    "cell_h": 244,
+    "pivot_px": [
+     113,
+     234
+    ],
+    "pivot_norm": [
+     0.5231,
+     0.041
+    ]
+   },
+   "attack": {
+    "file": "waterslime_attack.png",
+    "frames": 8,
+    "cell_w": 256,
+    "cell_h": 208,
+    "pivot_px": [
+     158,
+     198
+    ],
+    "pivot_norm": [
+     0.6172,
+     0.0481
+    ]
+   }
+  },
+  "flying": false,
+  "timing": {
+   "idle": {
+    "loop": true,
+    "length_sec": 2.4,
+    "frame_sec": [
+     0.3,
+     0.3,
+     0.3,
+     0.3,
+     0.3,
+     0.3,
+     0.3,
+     0.3
+    ]
+   },
+   "attack": {
+    "loop": false,
+    "hit_frame": 4,
+    "note": "맞는 때는 게임의 몬스터 공격 규칙을 따른다. 5번째 칸(인덱스 4)이 타격"
+   }
+  },
+  "facing": "left",
+  "pixels_per_unit_suggest": 100
+ },
+ "crystalbat": {
+  "id": "crystalbat",
+  "anims": {
+   "idle": {
+    "file": "crystalbat_idle.png",
+    "frames": 8,
+    "cell_w": 296,
+    "cell_h": 208,
+    "pivot_px": [
+     149,
+     198
+    ],
+    "pivot_norm": [
+     0.5034,
+     0.0481
+    ]
+   },
+   "attack": {
+    "file": "crystalbat_attack.png",
+    "frames": 8,
+    "cell_w": 300,
+    "cell_h": 200,
+    "pivot_px": [
+     152,
+     190
+    ],
+    "pivot_norm": [
+     0.5067,
+     0.05
+    ]
+   }
+  },
+  "flying": true,
+  "timing": {
+   "idle": {
+    "loop": true,
+    "length_sec": 2.4,
+    "frame_sec": [
+     0.3,
+     0.3,
+     0.3,
+     0.3,
+     0.3,
+     0.3,
+     0.3,
+     0.3
+    ]
+   },
+   "attack": {
+    "loop": false,
+    "hit_frame": 4,
+    "note": "맞는 때는 게임의 몬스터 공격 규칙을 따른다. 5번째 칸(인덱스 4)이 타격"
+   }
+  },
+  "facing": "left",
+  "pixels_per_unit_suggest": 100
+ },
+ "oregolem": {
+  "id": "oregolem",
+  "anims": {
+   "idle": {
+    "file": "oregolem_idle.png",
+    "frames": 8,
+    "cell_w": 236,
+    "cell_h": 204,
+    "pivot_px": [
+     126,
+     194
+    ],
+    "pivot_norm": [
+     0.5339,
+     0.049
+    ]
+   },
+   "attack": {
+    "file": "oregolem_attack.png",
+    "frames": 8,
+    "cell_w": 280,
+    "cell_h": 208,
+    "pivot_px": [
+     156,
+     199
+    ],
+    "pivot_norm": [
+     0.5571,
+     0.0433
+    ]
+   }
+  },
+  "flying": false,
+  "timing": {
+   "idle": {
+    "loop": true,
+    "length_sec": 2.4,
+    "frame_sec": [
+     0.3,
+     0.3,
+     0.3,
+     0.3,
+     0.3,
+     0.3,
+     0.3,
+     0.3
+    ]
+   },
+   "attack": {
+    "loop": false,
+    "hit_frame": 4,
+    "note": "맞는 때는 게임의 몬스터 공격 규칙을 따른다. 5번째 칸(인덱스 4)이 타격"
+   }
+  },
+  "facing": "left",
+  "pixels_per_unit_suggest": 100
+ },
+ "g_rock": {
+  "id": "g_rock",
+  "anims": {
+   "idle": {
+    "file": "g_rock_idle.png",
+    "frames": 8,
+    "cell_w": 244,
+    "cell_h": 244,
+    "pivot_px": [
+     129,
+     234
+    ],
+    "pivot_norm": [
+     0.5287,
+     0.041
+    ]
+   },
+   "attack": {
+    "file": "g_rock_attack.png",
+    "frames": 8,
+    "cell_w": 292,
+    "cell_h": 252,
+    "pivot_px": [
+     155,
+     243
+    ],
+    "pivot_norm": [
+     0.5308,
+     0.0357
+    ]
+   }
+  },
+  "flying": false,
+  "timing": {
+   "idle": {
+    "loop": true,
+    "length_sec": 2.4,
+    "frame_sec": [
+     0.3,
+     0.3,
+     0.3,
+     0.3,
+     0.3,
+     0.3,
+     0.3,
+     0.3
+    ]
+   },
+   "attack": {
+    "loop": false,
+    "hit_frame": 4,
+    "note": "맞는 때는 게임의 몬스터 공격 규칙을 따른다. 5번째 칸(인덱스 4)이 타격"
+   }
+  },
+  "facing": "left",
+  "pixels_per_unit_suggest": 100
+ }
+}

@@ -1,0 +1,707 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: bbb281ee3bf0b054c82ac2347e9e782c, type: 3}
+  m_Name: Combat Sprites Remote
+  m_EditorClassIdentifier: Unity.Addressables.Editor::UnityEditor.AddressableAssets.Settings.AddressableAssetGroup
+  m_GroupName: Combat Sprites Remote
+  m_GUID: fe7c6023c7305433bb14c2adfe844de4
+  m_SerializeEntries:
+  - m_GUID: 024be3c690e574da69b2d4b3b3ff89ef
+    m_Address: combat/characters/hana/die
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - combat_characters_hana
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 0e4d9fb7915fe4f8b8d10626b0431889
+    m_Address: combat/characters/karl/run
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - combat_characters_karl
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 1496f3f615223496db789def7c288520
+    m_Address: combat/characters/aila/die
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - combat_characters_aila
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 151112117972e4782bc50d00f15304ce
+    m_Address: combat/characters/bram/run
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - combat_characters_bram
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 1673dcc26f0c446139ef22f0555d17c2
+    m_Address: combat/characters/taon/attack
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - combat_characters_taon
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 1a0048fbf92e54717bf0c9228a10fae2
+    m_Address: combat/monsters/g_rock/idle
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - combat_monsters_g_rock
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 1afbbf558546d4cef86d21a051ca0f1b
+    m_Address: combat/characters/rian/die
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - combat_characters_rian
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 1b8596a49d025414aaf97280380e2f90
+    m_Address: combat/characters/orvin/idle
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - combat_characters_orvin
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 1ca75cca1729743b4a560b1cb6ff68d4
+    m_Address: combat/monsters/waterslime/attack
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - combat_monsters_waterslime
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 1d89665b5b3d54156be929572c311abc
+    m_Address: combat/characters/fin/attack
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - combat_characters_fin
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 1dade7e6271504d59afbc03f50192c55
+    m_Address: combat/characters/orvin/attack
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - combat_characters_orvin
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 1ebf50a72332d45c08cfc063eb213ca2
+    m_Address: combat/characters/orvin/metadata
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - combat_characters_orvin
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 2096a03406c3b4333b84817c38ada251
+    m_Address: combat/monsters/oregolem/idle
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - combat_monsters_oregolem
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 22f2d935e819c4f2494ff6a9325efc15
+    m_Address: combat/characters/teo/metadata
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - combat_characters_teo
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 2320a71d7b99741c2b57b924842df3f5
+    m_Address: combat/monsters/crystalbat/attack
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - combat_monsters_crystalbat
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 28cf37ca54f97434e8d82fa1e24f60d6
+    m_Address: combat/characters/hans/idle
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - combat_characters_hans
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 2f4f4f1bfa01448e28b5e9e9c44181d5
+    m_Address: combat/characters/kiki/die
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - combat_characters_kiki
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 309a3657ed9c047239f61196264dba4c
+    m_Address: combat/characters/hana/metadata
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - combat_characters_hana
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 33b870f7362e84f92904aa301fdfb12c
+    m_Address: combat/characters/rumi/idle
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - combat_characters_rumi
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 34bb9e0c6f375457abc70b4f95a7bc37
+    m_Address: combat/characters/mira/idle
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - combat_characters_mira
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 37d22b5494a454cdfb528e3fd09cf428
+    m_Address: combat/characters/nell/metadata
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - combat_characters_nell
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 3aa84a01ddf2445acaf931b0b6707a52
+    m_Address: combat/characters/hero/run
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - combat_characters_hero
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 3c10aa10423314f17b3ecbd4f188de04
+    m_Address: combat/characters/pip/attack
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - combat_characters_pip
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 3c5845c51383d4551bceba0bd7c89929
+    m_Address: combat/characters/goro/run
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - combat_characters_goro
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 3ee135f2e15e74147a55e1c98fa908d6
+    m_Address: combat/characters/hana/run
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - combat_characters_hana
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 3f20d7269ef2a4e4eb0c2c21bd9cb430
+    m_Address: combat/characters/hero/metadata
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - combat_characters_hero
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 409296912fc3548ba83fc305eb62a4c0
+    m_Address: combat/characters/nell/idle
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - combat_characters_nell
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 433c8676dffaf46ddb0cc6c6a91c038a
+    m_Address: combat/characters/hans/attack
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - combat_characters_hans
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 434d7011dc6fb40e3aef097043bd8597
+    m_Address: combat/monsters/metadata
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - combat_monsters_metadata
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 4706b92c01724471bb75b74511d06b96
+    m_Address: combat/characters/hans/run
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - combat_characters_hans
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 4be17b6e852a145eca71c8ed68875dde
+    m_Address: combat/characters/taon/die
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - combat_characters_taon
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 4e5aa1da95cc44be18183ba7a359b1d5
+    m_Address: combat/characters/bram/die
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - combat_characters_bram
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 4e5b7e01d869f4bcc9ae0216c81303d0
+    m_Address: combat/characters/taon/run
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - combat_characters_taon
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 541cde3e421b54ac99494e9fd6b0a4e0
+    m_Address: combat/characters/lia/idle
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - combat_characters_lia
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 562db3f96241f4a2fa23adc39943fab5
+    m_Address: combat/characters/taon/idle
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - combat_characters_taon
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 57771698b0604472a8c23f6e5c3a1df9
+    m_Address: combat/characters/rumi/run
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - combat_characters_rumi
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 579e787ec69d54f3b88556e3ef86648e
+    m_Address: combat/characters/teo/idle
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - combat_characters_teo
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 5a34e33c35bcc4f16b902dff0d007b61
+    m_Address: combat/characters/mira/die
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - combat_characters_mira
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 5c9449a2f1c5c457cb1ce35446010de7
+    m_Address: combat/characters/rian/idle
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - combat_characters_rian
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 5d1f3a1ba87e142d0b3cd3d627833be8
+    m_Address: combat/characters/hero/attack
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - combat_characters_hero
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 5d33966981d4742cf96df38780a3f26a
+    m_Address: combat/characters/fin/idle
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - combat_characters_fin
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 6569b89e91b12411b89c2ea4195dfbd8
+    m_Address: combat/characters/pip/die
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - combat_characters_pip
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 6a2397a5939d8400d9ee3ccad879efe6
+    m_Address: combat/characters/kiki/metadata
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - combat_characters_kiki
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 6acc7f6691e5346b19ae309ab76b19e2
+    m_Address: combat/characters/fin/run
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - combat_characters_fin
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 6ae6638bf193944329eeb8b5bc0c7387
+    m_Address: combat/characters/mora/attack
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - combat_characters_mora
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 6b6b24f72180e455c88bc6175a36a5ca
+    m_Address: combat/characters/pip/idle
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - combat_characters_pip
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 6bfa9e0aaff2148d28725f23f06573f0
+    m_Address: combat/characters/hero/die
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - combat_characters_hero
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 6c2568f54e38a41ad9c30cf9f316c9e2
+    m_Address: combat/characters/mora/run
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - combat_characters_mora
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 6f5c85332e99a44f48d2222ab8a52c36
+    m_Address: combat/characters/pip/metadata
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - combat_characters_pip
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 7122eae4d41274494989a61a1a2b7114
+    m_Address: combat/characters/mora/metadata
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - combat_characters_mora
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 755bc39c662eb49bc90b84f79426898d
+    m_Address: combat/characters/lia/die
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - combat_characters_lia
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 75c599891028848d1a9c6633d6506c6c
+    m_Address: combat/characters/sena/idle
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - combat_characters_sena
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 76b6dca46e0aa44e8b98b1004e4ce2b3
+    m_Address: combat/characters/kiki/attack
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - combat_characters_kiki
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 7bb11677eac5a43aeab616a506a63e1c
+    m_Address: combat/characters/sena/run
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - combat_characters_sena
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 7c7986696425e44b8a7688cc16501659
+    m_Address: combat/characters/taon/metadata
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - combat_characters_taon
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 8108192214be74c9ba906778b95d808d
+    m_Address: combat/characters/fin/metadata
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - combat_characters_fin
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 81c018652590845f7ba70858001587cd
+    m_Address: combat/characters/hana/attack
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - combat_characters_hana
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 83bfacefbeab14749b6c3894bc03fe93
+    m_Address: combat/characters/rian/attack
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - combat_characters_rian
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 87f8104c0d36f42848f875e442fad8ac
+    m_Address: combat/characters/aila/attack
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - combat_characters_aila
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 890a3eda7dbe94220a5f0dbc8159b911
+    m_Address: combat/characters/dor/attack
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - combat_characters_dor
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 8bf525dab85074ed39c6ba249b8b3e02
+    m_Address: combat/characters/sena/metadata
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - combat_characters_sena
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 9169f633816154a6b9bc743dda51e7d9
+    m_Address: combat/characters/kiki/run
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - combat_characters_kiki
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 94c386dbac7be4d62baf8afedc1b8ef8
+    m_Address: combat/characters/lia/run
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - combat_characters_lia
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 94f85525e56fc444d9c83dc3bc1a0460
+    m_Address: combat/characters/sena/attack
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - combat_characters_sena
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 9a0049567ef4d498ab9f76882bed1d7d
+    m_Address: combat/characters/dor/die
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - combat_characters_dor
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 9c692cfec464e4bbe9849af3a8f0a9fe
+    m_Address: combat/characters/dor/idle
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - combat_characters_dor
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 9e80672f58c934dd9bb604ed13d2f116
+    m_Address: combat/characters/hans/die
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - combat_characters_hans
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: a2e6e561992d14ce0ade761324ae8d8d
+    m_Address: combat/characters/karl/metadata
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - combat_characters_karl
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: a4ed0b742a97b45b4b452d35076419f5
+    m_Address: combat/characters/teo/attack
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - combat_characters_teo
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: acaa9fb5f29d544eba526374948ba75d
+    m_Address: combat/characters/bram/metadata
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - combat_characters_bram
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: ae30e5c6236734beaa76d0b8a2ea6dca
+    m_Address: combat/characters/sena/die
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - combat_characters_sena
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: af13757cdc3214e32a544431eb8c6a80
+    m_Address: combat/characters/hero/idle
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - combat_characters_hero
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: af732fd64998a48abaf3395aebe30f24
+    m_Address: combat/monsters/oregolem/attack
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - combat_monsters_oregolem
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: b01a087bd39ab44409263f7d8c6d4b60
+    m_Address: combat/characters/mora/die
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - combat_characters_mora
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: b2b568e582b7043abb1eddd84042b693
+    m_Address: combat/characters/mora/idle
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - combat_characters_mora
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: b80f354983c734b4bb89a64c8497ca0e
+    m_Address: combat/characters/hans/metadata
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - combat_characters_hans
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: bde4e82c03e8546ef903b850f1b9044d
+    m_Address: combat/characters/bram/attack
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - combat_characters_bram
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: be090bede36de4d86819204cbbe9eb13
+    m_Address: combat/monsters/waterslime/idle
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - combat_monsters_waterslime
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: be3d92f06fddc4cb5a7cd09fa1b3d3e6
+    m_Address: combat/monsters/g_rock/attack
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - combat_monsters_g_rock
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: bebaa47013aa34ab6bb6f04980a3b4f2
+    m_Address: combat/characters/karl/die
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - combat_characters_karl
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: c27bbe460f2594facafc88dae097640a
+    m_Address: combat/characters/lia/metadata
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - combat_characters_lia
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: c356badd340ba4734b14664b1250b46f
+    m_Address: combat/characters/bram/idle
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - combat_characters_bram
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: c77bb00be6535450ab53d0bdb652adf8
+    m_Address: combat/characters/dor/run
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - combat_characters_dor
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: c8355041500cd4b2498f5337979d8d20
+    m_Address: combat/characters/pip/run
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - combat_characters_pip
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: ca29c12e28d814fa5a966c55a545bbb4
+    m_Address: combat/characters/orvin/die
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - combat_characters_orvin
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: cc1a4a55d651a43e2b92710f61258c2c
+    m_Address: combat/characters/nell/run
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - combat_characters_nell
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: cd60da290c2b44cab83fc876271c3f74
+    m_Address: combat/characters/aila/metadata
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - combat_characters_aila
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: cd96bbe75fa1642eda516abfe7c46ac6
+    m_Address: combat/characters/rumi/metadata
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - combat_characters_rumi
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: d285a39cc60f54baaa34f90333dc7203
+    m_Address: combat/characters/rumi/attack
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - combat_characters_rumi
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: d31dae6742a97421c8042603d574bfe3
+    m_Address: combat/characters/rian/metadata
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - combat_characters_rian
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: d364366be9e2e461e98df23b4107ed76
+    m_Address: combat/characters/goro/idle
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - combat_characters_goro
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: d443f8ead095b4dde9477f022ebf53af
+    m_Address: combat/characters/kiki/idle
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - combat_characters_kiki
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: d4aab6eaac98747c1b110b414a776d6d
+    m_Address: combat/characters/karl/attack
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - combat_characters_karl
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: d4afc38b890df40108aa5a1baf69e36e
+    m_Address: combat/characters/rumi/die
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - combat_characters_rumi
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: d7eb5fd781f1a47fb9a56d1d1897d5f3
+    m_Address: combat/characters/aila/idle
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - combat_characters_aila
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: ddb04c70a0655412c8025b185ebc0d80
+    m_Address: combat/characters/mira/run
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - combat_characters_mira
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: df0f608cf48094d699f494a585d795ec
+    m_Address: combat/characters/teo/die
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - combat_characters_teo
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: dff1566334bbd4b3aaa90dc7d23cd88f
+    m_Address: combat/characters/rian/run
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - combat_characters_rian
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: e36348486fd324d9a8ac55591bfbd714
+    m_Address: combat/characters/karl/idle
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - combat_characters_karl
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: e496ae079ae0e4b36bfdb2c259e53c9a
+    m_Address: combat/characters/dor/metadata
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - combat_characters_dor
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: e4dbd1782698941659ab2fd50bca1477
+    m_Address: combat/characters/hana/idle
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - combat_characters_hana
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: e7208a09270ef4e57aa2858038f59719
+    m_Address: combat/characters/fin/die
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - combat_characters_fin
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: e7218eb8c4a374c578d6c2eb89638071
+    m_Address: combat/characters/nell/attack
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - combat_characters_nell
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: e790874ff5b22468a90e0f39a9269048
+    m_Address: combat/characters/goro/metadata
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - combat_characters_goro
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: f19d16304ae644a619284ec493b20e7a
+    m_Address: combat/characters/orvin/run
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - combat_characters_orvin
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: f1a8c6be3d29d4f4baec708a0e2f0926
+    m_Address: combat/characters/lia/attack
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - combat_characters_lia
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: f26053217acc543d796d120772854f10
+    m_Address: combat/characters/goro/attack
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - combat_characters_goro
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: f45b500c569fc44598d796be7c93bb01
+    m_Address: combat/monsters/crystalbat/idle
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - combat_monsters_crystalbat
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: f4ef104f0c72242228994860560a417b
+    m_Address: combat/characters/mira/metadata
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - combat_characters_mira
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: f72634f9eba784c47bca5670b7b23dd8
+    m_Address: combat/characters/nell/die
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - combat_characters_nell
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: f7638c4f379f4434d9e3ed1d253c53da
+    m_Address: combat/characters/aila/run
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - combat_characters_aila
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: f94c44b93171742b4943326e85cfe26b
+    m_Address: combat/characters/teo/run
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - combat_characters_teo
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: fea0ba386aa154748a5ee90c4efaa989
+    m_Address: combat/characters/mira/attack
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - combat_characters_mira
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: ffd812efc73094a8f975076302ea41fa
+    m_Address: combat/characters/goro/die
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - combat_characters_goro
+    FlaggedDuringContentUpdateRestriction: 0
+  m_ReadOnly: 0
+  m_Settings: {fileID: 11400000, guid: 91e79751f7af849a7bbc04592b83c10d, type: 2}
+  m_SchemaSet:
+    m_Schemas:
+    - {fileID: 11400000, guid: 209768a87e8f44e9b965b68f0c92d0e6, type: 2}
+    - {fileID: 11400000, guid: 1ef84b836ebd14617984c7151dc84edc, type: 2}

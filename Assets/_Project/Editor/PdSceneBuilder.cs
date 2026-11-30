@@ -78,6 +78,12 @@ namespace PD.EditorTools
             var panel = AssetDatabase.LoadAssetAtPath<PanelSettings>(PanelPath);
             if (panel == null)
             {
+                // 파일은 있는데 PanelSettings로 읽히지 않으면 (유니티 6.3에서 다른 판의 파일) 지우고 새로 만든다
+                if (AssetDatabase.LoadMainAssetAtPath(PanelPath) != null || System.IO.File.Exists(PanelPath))
+                {
+                    Debug.Log("[PD] PanelSettings를 읽지 못해 새로 만든다: " + PanelPath + " (원래 형식: " + AssetDatabase.GetMainAssetTypeAtPath(PanelPath) + ")");
+                    AssetDatabase.DeleteAsset(PanelPath);
+                }
                 panel = ScriptableObject.CreateInstance<PanelSettings>();
                 AssetDatabase.CreateAsset(panel, PanelPath);
             }
@@ -86,6 +92,7 @@ namespace PD.EditorTools
             panel.referenceResolution = FrameSize;
             panel.screenMatchMode = PanelScreenMatchMode.Expand;
             EditorUtility.SetDirty(panel);
+            AssetDatabase.SaveAssets();
             return panel;
         }
 
@@ -157,7 +164,13 @@ namespace PD.EditorTools
 
             var ui = new GameObject("UI");
             var doc = ui.AddComponent<UIDocument>();
+            // 새 장면을 열 때 쓰지 않는 에셋이 내려가 panel 참조가 null이 된다 (유니티 6.3) → 장면마다 다시 읽는다
+            if (panel == null) panel = AssetDatabase.LoadAssetAtPath<PanelSettings>(PanelPath);
             doc.panelSettings = panel;
+            // 유니티 6.3: 편집 모드에서 속성 대입만으로는 장면에 저장되지 않아 (m_PanelSettings: 0) 직렬화 칸에도 직접 넣는다
+            var so = new SerializedObject(doc);
+            so.FindProperty("m_PanelSettings").objectReferenceValue = panel;
+            so.ApplyModifiedPropertiesWithoutUndo();
             if (name == SceneNames.Boot) ui.AddComponent<BootScreen>().SetTables(bundle);
             else if (name == SceneNames.Lobby) ui.AddComponent<LobbyScreen>().SetArt(art);
             else if (name == SceneNames.Dungeon) ui.AddComponent<DungeonScreen>();

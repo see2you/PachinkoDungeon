@@ -1,1 +1,11 @@
-{ "name": "PD.Game", "rootNamespace": "PD.Game", "references": ["PD.Core", "PD.Data", "PD.Save"] }
+{
+  "name": "PD.Game",
+  "rootNamespace": "PD.Game",
+  "references": [
+    "PD.Core",
+    "PD.Data",
+    "PD.Save",
+    "Unity.Addressables",
+    "Unity.ResourceManager"
+  ]
+}

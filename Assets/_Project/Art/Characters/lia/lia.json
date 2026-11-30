@@ -1,0 +1,133 @@
+{
+ "id": "lia",
+ "pixels_per_unit_suggest": 100,
+ "anims": {
+  "idle": {
+   "file": "lia_idle.png",
+   "frames": 8,
+   "cell_w": 244,
+   "cell_h": 300,
+   "pivot_px": [
+    125,
+    286
+   ],
+   "pivot_norm": [
+    0.5123,
+    0.0467
+   ]
+  },
+  "attack": {
+   "file": "lia_attack.png",
+   "frames": 8,
+   "cell_w": 320,
+   "cell_h": 316,
+   "pivot_px": [
+    155,
+    304
+   ],
+   "pivot_norm": [
+    0.4844,
+    0.038
+   ]
+  },
+  "run": {
+   "file": "lia_run.png",
+   "frames": 8,
+   "cell_w": 236,
+   "cell_h": 296,
+   "pivot_px": [
+    117,
+    283
+   ],
+   "pivot_norm": [
+    0.4958,
+    0.0439
+   ]
+  },
+  "die": {
+   "file": "lia_die.png",
+   "frames": 8,
+   "cell_w": 484,
+   "cell_h": 328,
+   "pivot_px": [
+    246,
+    285
+   ],
+   "pivot_norm": [
+    0.5083,
+    0.1311
+   ]
+  }
+ },
+ "timing": {
+  "idle": {
+   "loop": true,
+   "length_sec": 2.4,
+   "frame_sec": [
+    0.3,
+    0.3,
+    0.3,
+    0.3,
+    0.3,
+    0.3,
+    0.3,
+    0.3
+   ]
+  },
+  "run": {
+   "loop": true,
+   "length_sec": 0.6,
+   "frame_sec": [
+    0.075,
+    0.075,
+    0.075,
+    0.075,
+    0.075,
+    0.075,
+    0.075,
+    0.075
+   ]
+  },
+  "attack": {
+   "loop": false,
+   "length_sec": 0.6,
+   "hit_sec": 0.24,
+   "hit_frame": 4,
+   "frame_sec": [
+    0.06,
+    0.06,
+    0.06,
+    0.06,
+    0.09,
+    0.09,
+    0.09,
+    0.09
+   ]
+  },
+  "die": {
+   "loop": false,
+   "length_sec": 0.8,
+   "frame_sec": [
+    0.1143,
+    0.1143,
+    0.1143,
+    0.1143,
+    0.1143,
+    0.1143,
+    0.1143,
+    0
+   ],
+   "then": "hold frame 7, fade out 0.3 sec, hide"
+  }
+ },
+ "face_px": {
+  "x": 4.7,
+  "y": 196.4,
+  "size": 24.2
+ },
+ "weapon_tip_px": {
+  "x": 120.0,
+  "y": 166.8
+ },
+ "note": "px 값은 발(피벗)에서 잰 픽셀, 오른쪽 +x, 위 +y (유니티 방향)"
+}
