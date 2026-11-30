@@ -1,0 +1,3 @@
+PD/Import Design Art가 복사한 그림 (U4-c). 원본 폴더: /Users/hyeon/Documents/Pachinko Dungeon/Art/UI/핀볼_사제_45컷_좌우확장/frames
+frame_###.png ← Art/UI/핀볼_사제_45컷_좌우확장/frames/frame_###.png (바이트 그대로). HTML 빌드의 Build/sprites/pinball/frame_###.webp는 같은 폴더의 webp/와 같은 파일이다.
+45컷
