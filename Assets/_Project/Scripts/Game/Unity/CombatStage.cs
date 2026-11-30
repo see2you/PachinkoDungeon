@@ -47,7 +47,6 @@ namespace PD.Game
         readonly List<CombatSpritePlayer> heroes = new List<CombatSpritePlayer>();
         readonly Dictionary<MobUnit, CombatSpritePlayer> mobs = new Dictionary<MobUnit, CombatSpritePlayer>();
         readonly Dictionary<MobUnit, string> mobArt = new Dictionary<MobUnit, string>();
-        Sprite dot;
         DungeonPhase lastPhase = DungeonPhase.Done;
 
         public CombatStage()
@@ -149,7 +148,7 @@ namespace PD.Game
                 else if (lastPhase == DungeonPhase.Walk) SetHeroes(p => p.PlayIdle());
                 lastPhase = Run.Phase;
             }
-            double sx = Session.ShakeX, sy = Session.ShakeY;
+            float zoom = (float)Session.SceneZoom;                  // 이펙트의 당겨 보기 (흔들림과 함께 ScenePoint가 옮긴다)
             for (int i = 0; i < heroes.Count; i++)
             {
                 CombatSpritePlayer p = heroes[i];
@@ -161,11 +160,11 @@ namespace PD.Game
                     if (!Run.Heroes[i].Alive) r.enabled = false;   // 쓰러지고 1.1초가 지났거나 다음 방으로 걷기 시작했다 (HTML은 그리지 않는다)
                     continue;
                 }
-                p.transform.localScale = HeroScale;
-                p.transform.position = DesignToWorld(mk.X + sx, mk.Y + sy);
+                p.transform.localScale = HeroScale * zoom;
+                p.transform.position = ScenePos(mk.X, mk.Y);
                 r.sortingOrder = 30 + Math.Max(0, Session.HeroDrawOrder.IndexOf(i));   // HTML의 그리는 차례 (뒤 줄 → 앞 줄, 공격하는 캐릭터가 위)
             }
-            PlaceMobs(sx, sy);
+            PlaceMobs(zoom);
         }
 
         void SetHeroes(Action<CombatSpritePlayer> f)
@@ -175,7 +174,15 @@ namespace PD.Game
         }
 
         /// <summary>몬스터: session이 정한 종·칸·발 자리·크기·알파. 종이 바뀌면(새 방) 그림을 다시 부른다.</summary>
-        void PlaceMobs(double sx, double sy)
+        /// <summary>판 좌표의 점 → 이번 프레임의 장면 변환(흔들림, 이펙트의 흔들림과 당겨 보기) 뒤의 세계 좌표.</summary>
+        Vector3 ScenePos(double x, double y)
+        {
+            double px, py;
+            Session.ScenePoint(x, y, out px, out py);
+            return DesignToWorld(px, py);
+        }
+
+        void PlaceMobs(float zoom)
         {
             if (mobs.Count > 0)
             {
@@ -206,8 +213,8 @@ namespace PD.Game
                 if (!p.Loaded) continue;
                 p.ShowFrame(mk.Frame < 8 ? "idle" : "attack", mk.Frame % 8);
                 float k = (float)mk.Kk * Ppu;
-                p.transform.localScale = new Vector3(k * WorldPerDesignX, k * WorldPerDesign, 1);
-                p.transform.position = DesignToWorld(mk.FootX + sx, mk.FootY + sy);
+                p.transform.localScale = new Vector3(k * WorldPerDesignX * zoom, k * WorldPerDesign * zoom, 1);
+                p.transform.position = ScenePos(mk.FootX, mk.FootY);
                 Color c = Color.white;
                 if (!string.IsNullOrEmpty(mk.Tint) && ColorUtility.TryParseHtmlString(mk.Tint, out Color tint)) c = Color.Lerp(c, tint, (float)mk.TintA);
                 if (mk.Flash) c = Color.Lerp(c, new Color(0xf6 / 255f, 0xec / 255f, 0xd6 / 255f), 0.36f);
@@ -239,54 +246,6 @@ namespace PD.Game
             return h.Idx >= 0 && h.Idx < heroes.Count ? heroes[h.Idx] : null;
         }
 
-        void Shoot(Vector3 from, Vector3 to, Color c)
-        {
-            if (dot == null)
-            {
-                var tex = new Texture2D(16, 16, TextureFormat.RGBA32, false);
-                for (int y = 0; y < 16; y++)
-                    for (int x = 0; x < 16; x++)
-                    {
-                        float d = Vector2.Distance(new Vector2(x + .5f, y + .5f), new Vector2(8, 8)) / 8f;
-                        tex.SetPixel(x, y, new Color(1, 1, 1, Mathf.Clamp01(1.2f - d)));
-                    }
-                tex.Apply();
-                dot = Sprite.Create(tex, new Rect(0, 0, 16, 16), new Vector2(.5f, .5f), 100);
-            }
-            var go = new GameObject("shot");
-            go.transform.SetParent(transform, true);
-            go.transform.position = from;
-            go.transform.localScale = HeroScale * 1.6f * 2;
-            var r = go.AddComponent<SpriteRenderer>();
-            r.sprite = dot;
-            r.color = c;
-            r.sortingOrder = 80;
-            StartCoroutine(Fly(go.transform, from, to, .12f));
-        }
-
-        System.Collections.IEnumerator Fly(Transform t, Vector3 a, Vector3 b, float sec)
-        {
-            float k = 0;
-            while (k < 1 && t != null)
-            {
-                k += Time.deltaTime * (float)GameSpeed / sec;
-                t.position = Vector3.Lerp(a, b, Mathf.Clamp01(k));
-                yield return null;
-            }
-            if (t != null) Destroy(t.gameObject);
-        }
-
-        /// <summary>맨 앞 적의 가슴 (원거리 점이 날아가는 곳: 임시. HTML의 발사체는 Fx.attack, U4-d3).</summary>
-        Vector3 FrontChest()
-        {
-            if (Session == null || Run == null) return Vector3.zero;
-            MobUnit front = Run.Mobs.Find(m => m.Alive);
-            if (front == null || front.Idx >= Session.MobMarks.Count) return Vector3.zero;
-            MobMark mk = Session.MobMarks[front.Idx];
-            double top = Session.MobTopY(front);
-            return DesignToWorld(mk.FootX, (top + mk.FootY) / 2);
-        }
-
         sealed class StageHooks : DungeonHooks
         {
             readonly CombatStage s;
@@ -305,11 +264,7 @@ namespace PD.Game
             {
                 CombatSpritePlayer p = s.HeroOf(hero);
                 if (p == null || !p.Loaded) return;
-                bool ranged = hero.Def.AtkType == "ranged";
-                p.PlayAttack(() =>
-                {
-                    if (ranged && s.Run != null && s.Run.Mobs.Exists(m => m.Alive)) s.Shoot(p.WeaponTipWorld(), s.FrontChest(), new Color(1f, .92f, .6f));
-                });
+                p.PlayAttack(null);   // 공격의 이펙트(날아가는 것, 휘두른 자국, 맞은 자리)는 DungeonFx가 층 3에 그린다 (U4-d3b. 예전의 임시 점은 뺐다)
             }
 
             public override void OnFall(HeroUnit hero)

@@ -32,11 +32,12 @@ namespace PD.Game
 
     /// <summary>
     /// 던전의 이펙트 (HTML js/fx.js). U4-d3a: 시계(tick·reset), 속성의 색 단(theme), 큰 스킬의 컷인(startCut·endCut·drawCut·drawCutin)과
-    /// 그 그리는 조각(rgba, easeOut, add, glow, runeRing, drawMotif, streak). 기본 공격과 스킬의 이펙트, 파편, 흔들림·당겨 보기(sceneTransform), drawBack·drawFront는 U4-d3b.
+    /// 그 그리는 조각(rgba, easeOut, add, glow, runeRing, drawMotif, streak). U4-d3b1(DungeonFx.Battle.cs): 기본 공격(attack)과 적의 공격(enemyAttack), 파편(emit·stepParts·drawParts),
+    /// 잠깐 나오는 것(tr·drawTr), 흔들림·당겨 보기(sceneTransform), drawBack·drawFront, casting, releaseBattle·clearAttacks. 스킬의 이펙트(playSkill, FX 21종, skillAccent)는 U4-d3b2.
     /// 빛 알갱이(glowSpr)와 속성 문양(motifSprite)은 HTML이 미리 그려 두고 찍는 그림이라 'glow:r,g,b', 'motif:…'이라는 이름으로 적는다 (<see cref="FxSprites"/>가 같은 그림을 만든다).
     /// 확인: Tests/Golden/u4d3_fx.json (fx.js를 node로 돌린 것).
     /// </summary>
-    public sealed class DungeonFx
+    public sealed partial class DungeonFx
     {
         public const double W = 432, H = 674, Floor = 468, HudH = 200;
         const double TAU = Math.PI * 2;
@@ -124,18 +125,24 @@ namespace PD.Game
 
         // ───── 시계 ─────
 
-        /// <summary>HTML <c>reset()</c> (새 판).</summary>
+        /// <summary>HTML <c>reset()</c> (새 판): 이펙트, 잠깐 나오는 것, 파편, 컷인을 비우고 흔들림·당겨 보기·번쩍임을 끈다 (흔들림의 세기와 peak는 그대로).</summary>
         public void Reset()
         {
+            _fx.Clear();
+            _tr.Clear();
+            _parts.Clear();
             _cut = null;
+            ShakeUntil = 0;
+            ZoomUntil = 0;
             FlashUntil = 0;
         }
 
-        /// <summary>HTML <c>tick(dtReal, bt, dtBattle)</c> (파편의 걸음은 U4-d3b).</summary>
+        /// <summary>HTML <c>tick(dtReal, bt, dtBattle)</c>: 실제 시계를 보내고 전투 시계를 bt로, 파편을 걷게 한다 (전투 시계를 따르는 파편은 dtBattle만큼).</summary>
         public void Tick(double dtReal, double bt, double dtBattle)
         {
             Real += dtReal;
             Game = bt;
+            StepParts(dtReal, dtBattle);
         }
 
         // ───── 속성 ─────

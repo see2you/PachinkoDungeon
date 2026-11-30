@@ -117,6 +117,15 @@ namespace PD.Game
         readonly ViewCfg _view;
         readonly SaveState _save;
         readonly IRandom _rand, _fxRand;
+        /// <summary>HTML <c>fxHeroes</c> (이펙트가 아는 캐릭터의 자리. 장면을 그릴 때만), <c>fightWas</c>.</summary>
+        List<FxHero> _fxHeroes;
+        bool _fightWas;
+
+        /// <summary>이펙트를 부르는가 (장면을 그리고 <see cref="Effects"/>가 있을 때. HTML은 늘 부른다).</summary>
+        bool FxOn
+        {
+            get { return SceneArt && Effects != null && _fxHeroes != null; }
+        }
         readonly IDungeonGeometry _geo;
         readonly Func<string, double> _lead;
         double _now;                       // performance.now() (ms)
@@ -258,6 +267,15 @@ namespace PD.Game
             Effects?.Reset();
             List<PartyMemberDef> party = PartyOverride != null ? PartyOverride() : GameRules.PartyOf(_db, _save);
             foreach (PartyMemberDef p in party) p.Lead = _lead(p.Id);
+            if (SceneArt && Effects != null)
+            {
+                // HTML fxHeroes = party.map((p, i) => ({ i, x: heroX(i), fy: heroY(i) − FLOOR, grade: p.grade })); Fx.reset(); Fx.sync(fxHeroes, [])
+                _fxHeroes = new List<FxHero>();
+                for (int i = 0; i < party.Count; i++) _fxHeroes.Add(new FxHero { I = i, X = HeroX(i), Fy = HeroY(i) - Floor, Grade = party[i].Grade });
+                Effects.Rand = _fxRand;
+                Effects.Sync(_fxHeroes, new List<FxEnemy>());
+            }
+            else _fxHeroes = null;
             LastRun = new LastRunInfo
             {
                 Stage = StageNow.Label, StageId = StageNowId, Deck = new List<string>(_save.Deck), Credited = false, Earned = 0, Clear = null, Ended = null,
@@ -349,6 +367,8 @@ namespace PD.Game
                         Run.Step(d, d / speed);
                     }
                 }
+                if (_fightWas && Run.Phase != DungeonPhase.Fight) Effects?.ReleaseBattle();   // 전투가 끝난 뒤 전투 시계의 이펙트가 멈춰 남지 않게
+                _fightWas = Run.Phase == DungeonPhase.Fight;
                 Effects?.Tick(el, Run.Bt, Run.Bt - bt0);
                 if (Run.Phase == DungeonPhase.Done && LastRun != null && !LastRun.Popped)
                 {
@@ -595,12 +615,14 @@ namespace PD.Game
             {
                 string sub = kind == "mult" ? "배수 방 ×" + Mtxt(mult) : kind == "elite" ? "정예" : kind == "boss" ? "보스" : "";
                 s.Fx.Banner = new Banner { T0 = s.DNow(), Title = N(idx + 1) + "번 방", Sub = sub, Color = kind == "mult" ? Rose : kind == "boss" ? Ember : Cream };
+                if (s.FxOn) s.Effects.ClearAttacks();
                 if (kind == "mult") s.CheckMerge();
                 P?.OnRoom(idx, kind, mult);
             }
 
             public override void OnWindup(HeroUnit hero)
             {
+                if (s.FxOn) s.Effects.Attack(s._fxHeroes[hero.Idx], s.AtkSpecOf(hero.Def.Id), hero.WindB, false);
                 P?.OnWindup(hero);
             }
 
@@ -638,6 +660,7 @@ namespace PD.Game
 
             public override void OnHurt(MobUnit mob, HeroUnit h, double dmg, bool heavy)
             {
+                if (s.FxOn) s.Effects.EnemyAttack(s._fxHeroes[h.Idx]);
                 P?.OnHurt(mob, h, dmg, heavy);
                 if (!heavy) return;
                 s.Fx.ShakeUntil = s.DNow() + 0.18;

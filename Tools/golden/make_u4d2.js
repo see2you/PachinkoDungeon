@@ -10,9 +10,10 @@
    잘라 오는 것: make_u4d.js의 것 + heroStep, heroFront, seatOf, heroX, heroY, heroTopY, mobGeo, mobUp, mobTopY, mobXs, mobOrder, codexOf, resolveMobArt,
      zinfo, zk, blit, blitSpr, atkSpec, atkSince, drawHero, drawDunTiles, drawMobCodex, drawMob, drawScene. 상수 줄(TILE_D, HERO_H, HERO_SC, WALK_PX, SPR_WANT,
      C16, MOB_SLOT, MOB_STAGGER, SCENE, MOB_FADE 등)과 resize()의 스프라이트 배율 줄도 글 그대로인지 본다.
-   이펙트(js/fx.js)는 진짜 (fx_loader.js): reset, tick, theme, startCut, endCut, drawCutin (U4-d3a: 큰 스킬의 컷인). 등급의 빛 Art.light도 진짜 (art.js + kit.js).
-   가짜로 두는 것: 화면(DOM), 소리, 나머지 이펙트(Fx: attack, enemyAttack, playSkill, sceneTransform, drawBack, drawFront, sync, clearAttacks, releaseBattle은 아무것도 안 함,
-     casting은 거짓, atkCfg는 표 fx_{id}_atk: U4-d3b), 캐릭터 그림(Art.draw는 부른 인자를 'art|…'로 적는다: 유니티는 스프라이트로 그린다),
+   이펙트(js/fx.js)는 진짜 (fx_loader.js): reset, tick, theme, startCut, endCut, drawCutin (U4-d3a: 큰 스킬의 컷인), attack, enemyAttack, sync, clearAttacks, releaseBattle,
+     sceneTransform, drawBack, drawFront, casting, atkCfg (U4-d3b1: 기본 공격과 적의 공격의 이펙트, 파편). 등급의 빛 Art.light도 진짜 (art.js + kit.js).
+     Art.tipOf(id)는 js/art/cast_img.js의 MARK.attack_right_end (Cast[ID].TIP: 공격 이펙트를 붙이는 자리).
+   가짜로 두는 것: 화면(DOM), 소리, 스킬의 이펙트(Fx.playSkill은 아무것도 안 함: U4-d3b2), 캐릭터 그림(Art.draw는 부른 인자를 'art|…'로 적는다: 유니티는 스프라이트로 그린다),
      스킬 아트의 상태 표시(window.FxStatus 없음: U4-d3b),
      그림(몬스터 Codex 시트는 'codex:종', 그림자 'img:shadow'. 빛깔을 입히는 작은 캔버스 c16Cv와 키우는 캔버스 upCv는 그 위에 한 일을 이름에 붙인다),
      Codex 시트는 모두 불러와 있다 (유니티는 넷 모두 그림이 있다). 지속 콘텐츠(Content: U5).
@@ -86,6 +87,7 @@ if (nRand !== 5) fail('Math.random()의 수가 바뀌었다: ' + nRand);
 function inject(from, to) { const n = body.split(from).length - 1; if (n !== 1) fail('층을 넣을 자리가 ' + n + '개: ' + from); body = body.replace(from, to); }
 inject('    Fx.sceneTransform(c);', '    Fx.sceneTransform(c); env.layer(1);');
 inject('    // 피해와 획득 글자', '    env.layer(0);\n    // 피해와 획득 글자');
+inject('    Fx.drawFront(c);\n', '    env.layer(3); Fx.drawFront(c);\n');
 inject('    if (!dead && shadowImg) {                          // 그림자 폭', '    env.layer(1);\n    if (!dead && shadowImg) {                          // 그림자 폭');
 inject('    if (m.alive) {                                     // 체력 막대', '    env.layer(0);\n    if (m.alive) {                                     // 체력 막대');
 body += lineText("  const heroCol = function (id) { return (DB.charOf[id] && DB.charOf[id].color) || COL.stone; };");
@@ -220,6 +222,18 @@ function makeSmallCanvas(prefix) {
   return { cv: cv, ctx: ctx };
 }
 const env0 = { measure: null };
+/* Cast[ID].TIP (js/art/cast_img.js의 MARK.attack_right_end, 설계 단위): 공격 이펙트를 붙이는 자리. 표 fx_{id}_atk.sprite.tip과 같아야 한다 (유니티는 표의 것) */
+const TIP = {};
+{
+  const castImg = fs.readFileSync(path.join(build, 'js', 'art', 'cast_img.js'), 'utf8'), mk = /\n  const MARK = (\{.*\});\n/.exec(castImg);
+  if (!mk) fail('cast_img.js에 MARK가 없다');
+  const MARK = JSON.parse(mk[1]);
+  for (const id in MARK) if (MARK[id].attack_right_end) {
+    TIP[id] = { x: MARK[id].attack_right_end[0], y: MARK[id].attack_right_end[1] };
+    const t = tables['fx_' + id + '_atk'], st = t && t.sprite && t.sprite.tip;
+    if (!st || st[0] !== TIP[id].x || st[1] !== TIP[id].y) fail('cast_img.js의 TIP과 표의 sprite.tip이 다르다: ' + id);
+  }
+}
 const ArtReal = L.loadArt(build);
 const measured = {};
 for (const s of ['0', '1', '2', '3', '4', '5', '6', '7', '8', '9', ',', '1,000', '9,999', '10,000', '12,345', '100,000', '1,234,567', '88,888']) measured['30px disp|' + s] = null;
@@ -262,9 +276,9 @@ function runCase(c) {
     DB: DB, Rules: Rules, createRun: Dungeon.createRun, COL: COL, save: save, wCss: c.screen[0], dpr: c.screen[1],
     Content: { bump: function () { return false; }, achAdd: function () {} },
     Fx: { reset: FxR.reset, tick: FxR.tick, theme: FxR.theme, startCut: function (q) { cutAt.push(frameNo); FxR.startCut(q); }, endCut: FxR.endCut, drawCutin: FxR.drawCutin,
-      sync: function () {}, clearAttacks: function () {}, attack: function () {}, enemyAttack: function () {}, playSkill: function () {}, releaseBattle: function () {},
-      atkCfg: function (id) { return tables['fx_' + id + '_atk'] || null; }, sceneTransform: function () {}, drawBack: function () {}, drawFront: function () {}, casting: function () { return false; } },
-    Art: { has: function () { return true; }, tipOf: function () { return null; }, boxOf: function () { return null; },
+      sync: FxR.sync, clearAttacks: FxR.clearAttacks, attack: FxR.attack, enemyAttack: FxR.enemyAttack, playSkill: function () {}, releaseBattle: FxR.releaseBattle,
+      atkCfg: FxR.atkCfg, sceneTransform: FxR.sceneTransform, drawBack: FxR.drawBack, drawFront: FxR.drawFront, casting: FxR.casting },
+    Art: { has: function () { return true; }, tipOf: function (id) { return TIP[id] || null; }, boxOf: function () { return null; },
       draw: function () { frameOut.push(['art'].concat([].slice.call(arguments, 1).map(S)).join('|')); return true; },
       light: ArtReal.light },
     $: function (id) {
@@ -474,6 +488,7 @@ const CASES = [
   { name: '연속 진행 3배속', seed: 17, screen: [352, 3], chars: 'hero:5,rian:5,fin:5,sena:5', deck: 'rian,hero,fin,sena', auto: 1, speed: 3, fspec: [17, 6000, 'even'], acts: [] },
   { name: '5-1 화산 (대신 그림)', seed: 51, screen: [352, 2], chars: 'hero:40,rian:40,fin:40,orvin:40,sena:40', deck: 'rian,hero,fin,orvin', cleared: 410, level: 60, speed: 3, fspec: [51, 4000, 'slow'], acts: [] },
   { name: '2-5 높은 등급 (컷인과 빛)', seed: 25, screen: [352, 2], chars: 'hero:20,kiki:20,mira:20,mora:20,aila:20', deck: 'kiki,mira,mora,aila', cleared: 204, level: 30, fspec: [25, 4800, 'even'], acts: [] },
+  { name: '2-3 다른 공격 (쇠스랑·도끼·창·방울)', seed: 26, screen: [352, 2.625], chars: 'hero:12,teo:12,dor:12,karl:12,hana:12', deck: 'teo,dor,karl,hana', cleared: 202, level: 24, speed: 2, fspec: [26, 3600, 'jitter'], acts: [] },
 ];
 
 (async function () {

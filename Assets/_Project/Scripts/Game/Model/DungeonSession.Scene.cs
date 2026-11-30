@@ -86,15 +86,9 @@ namespace PD.Game
             public bool Codex;
         }
 
-        sealed class AtkSpecInfo
-        {
-            public string Type;
-            public double Rate, AnimLen, Lead;
-        }
-
         SceneArtCfg _art;
         readonly Dictionary<string, MobSprite> _mobSprite = new Dictionary<string, MobSprite>(StringComparer.Ordinal);
-        readonly Dictionary<string, AtkSpecInfo> _atkSpec = new Dictionary<string, AtkSpecInfo>(StringComparer.Ordinal);
+        readonly Dictionary<string, FxAtk> _atkSpec = new Dictionary<string, FxAtk>(StringComparer.Ordinal);
         readonly Dictionary<HeroUnit, double[]> _walk = new Dictionary<HeroUnit, double[]>();
         double _sprKd = 2, _sprK = 1.4, _sprUnit = 1.43, _canvasW;
         bool _sprSmooth;
@@ -107,6 +101,18 @@ namespace PD.Game
         public readonly List<int> HeroDrawOrder = new List<int>(), MobDrawOrder = new List<int>();
         /// <summary>장면의 흔들림 (판 좌표, 이번 프레임). 스프라이트도 같이 옮긴다.</summary>
         public double ShakeX, ShakeY;
+        /// <summary>이펙트의 흔들림과 당겨 보기 (HTML Fx.sceneTransform: 흔들림 뒤에 옮기고 (W/2, FLOOR − 40)을 가운데로 SceneZoom배). 스프라이트도 같이.</summary>
+        public double SceneDx, SceneDy, SceneZoom = 1;
+        /// <summary>이펙트의 앞 층 (공격 이펙트, 섬광, 파편: 스프라이트 앞, 컷인의 띠 아래).</summary>
+        public const int FrontLayer = 3;
+
+        /// <summary>판 좌표의 점이 이번 프레임의 장면 변환(흔들림, 이펙트의 흔들림과 당겨 보기) 뒤에 오는 곳. 스프라이트를 놓을 때 쓴다.</summary>
+        public void ScenePoint(double x, double y, out double sx, out double sy)
+        {
+            double cx = DungeonFx.W / 2, cy = Floor - 40;
+            sx = ShakeX + SceneDx + cx + (x - cx) * SceneZoom;
+            sy = ShakeY + SceneDy + cy + (y - cy) * SceneZoom;
+        }
 
         /// <summary>
         /// 장면의 그림 설정. 있으면 HTML drawScene 전체를 그리고 자리도 HTML의 것(<see cref="HeroX"/> 등)을 쓴다.
@@ -393,10 +399,25 @@ namespace PD.Game
             return AtkSpecOf(id).Lead;
         }
 
-        AtkSpecInfo AtkSpecOf(string id)
+        /// <summary>HTML <c>atkSpec(id)</c> 전부 (기본 공격의 이펙트가 쓴다). 속성의 색 단은 <see cref="Effects"/>가 있을 때.</summary>
+        public FxAtk AtkSpec(string id)
         {
-            AtkSpecInfo a;
-            if (_atkSpec.TryGetValue(id, out a)) return a;
+            return AtkSpecOf(id);
+        }
+
+        /// <summary>
+        /// HTML <c>atkSpec(id)</c>: 갈래 base = fx.base || spr_char.fx_base || (원거리 'orb', 근접 'hit'), 이펙트를 붙이는 자리 from = 스프라이트의 TIP × HERO_SC
+        /// (TIP이 없으면 (fx.weapon_tip || fx.release_from || [tip_x || 24, tip_y || 56]) × TIP_K, y는 위로), sprite = TIP이 있는가, trailOff = sprite이고 fx.sprite.trail이 'sprite',
+        /// pre = (spr_char.pre_sec || 0.10) / rate, hit = 맞는 때 / rate, arc = 약병이면 50 아니면 46, aoe 거짓 (K-17). TIP은 표의 fx_{id}_atk.sprite.tip (= cast_img.js의 TIP).
+        /// </summary>
+        FxAtk AtkSpecOf(string id)
+        {
+            FxAtk a;
+            if (_atkSpec.TryGetValue(id, out a))
+            {
+                if (a.Th == null && Effects != null) a.Th = Effects.Theme(id, HeroColorRaw(id), a.Type == "ranged");
+                return a;
+            }
             CharRowView c = CharOf(id);
             AtkArt f;
             if (_art == null || !_art.AtkOf.TryGetValue(id, out f)) f = new AtkArt();
@@ -405,8 +426,19 @@ namespace PD.Game
             double len = Or(Or(fcAnim, f.AtkLenSec), 0.6);
             double hit = Or(Or(Or(ranged ? fcRel : fcHit, fcHit), f.AtkHitSec), 0.24);
             double rate = JsMath.Max(1, len / c.AtkIntervalSec);
+            string bas = (f.HasFx ? f.Base : null) is string b0 && b0.Length > 0 ? b0 : !string.IsNullOrEmpty(f.FxBase) ? f.FxBase : ranged ? "orb" : "hit";
             double tv = ranged ? (f.HasFx && !double.IsNaN(f.FxTravelSec) ? f.FxTravelSec : !double.IsNaN(f.TravelSec) ? f.TravelSec : 0.12) : 0;
-            a = new AtkSpecInfo { Type = ranged ? "ranged" : "melee", Rate = rate, AnimLen = len, Lead = JsMath.Min(hit / rate + tv, c.AtkIntervalSec * 0.95) };
+            double[] T = f.HasFx ? f.SpriteTip : null;
+            double[] tip = (f.HasFx ? f.WeaponTip ?? f.ReleaseFrom : null) ?? new[] { Or(f.TipX, 24), Or(f.TipY, 56) };
+            double tipK = (_art != null ? HeroMult : 1) / 1.4;
+            double[] from = T != null && T.Length >= 2 && _art != null ? new[] { T[0] * HeroSc, T[1] * HeroSc } : new[] { tip[0] * tipK, -tip[1] * tipK };
+            bool sprite = T != null && T.Length >= 2;
+            a = new FxAtk
+            {
+                Id = id, Sprite = sprite, TrailOff = sprite && f.SpriteTrail == "sprite", Type = ranged ? "ranged" : "melee", Base = bas,
+                Th = Effects != null ? Effects.Theme(id, HeroColorRaw(id), ranged) : null, From = from, Pre = Or(f.PreSec, 0.10) / rate, Hit = hit / rate, Tv = tv,
+                Arc = bas == "flask" ? 50 : 46, Aoe = false, Rate = rate, AnimLen = len, Lead = JsMath.Min(hit / rate + tv, c.AtkIntervalSec * 0.95),
+            };
             _atkSpec[id] = a;
             return a;
         }
@@ -427,7 +459,7 @@ namespace PD.Game
         /// <summary>HTML <c>atkSince(h)</c>: 공격 동작의 시간 (공격하지 않으면 -1). lead는 판에 준 것(h.Lead).</summary>
         double AtkSince(HeroUnit h)
         {
-            AtkSpecInfo A = AtkSpecOf(h.Def.Id);
+            FxAtk A = AtkSpecOf(h.Def.Id);
             if (!h.Alive || Run.Phase != DungeonPhase.Fight) return -1;
             if (h.Wound) return JsMath.Max(0, Run.Bt - h.WindB) * A.Rate;
             double v = (h.Lead + Run.Bt - h.ActB) * A.Rate;
@@ -490,6 +522,15 @@ namespace PD.Game
                 ShakeY = (_fxRand.Next() - 0.5) * 4;
                 c.Translate(ShakeX, ShakeY);
             }
+            SceneDx = SceneDy = 0;
+            SceneZoom = 1;
+            if (FxOn)
+            {
+                Effects.SceneTransform(c);                        // 스킬의 흔들림과 당겨 보기. 위쪽 정보는 움직이지 않는다
+                SceneDx = Effects.SceneDx;
+                SceneDy = Effects.SceneDy;
+                SceneZoom = Effects.SceneZoom;
+            }
             c.Layer(1);
             // 벽과 바닥
             c.FillStyle = "rgba(19,12,30,.35)";
@@ -551,11 +592,25 @@ namespace PD.Game
                 c.StrokeRect(13, top, DW - 26, bottom - top);
             }
             List<double> xs = MobXs();
-            // 등급의 빛 (Art.light: 전설부터. kit.js Kit.light)
+            // 그리는 순서 (등급별_연출_기준 6.1): 어둡게 하는 막과 바닥 이펙트 → 등급의 빛 → 캐릭터와 적 → 공격 이펙트 → 스킬 이펙트 → 파편 → 피해 숫자
+            bool casting = false;
+            if (FxOn)
+            {
+                var enemies = new List<FxEnemy>();
+                foreach (MobUnit m in Run.Mobs)
+                {
+                    Geo g = MobGeo(m.Type);
+                    enemies.Add(new FxEnemy { X = xs[m.Idx], W = g.W, H = g.H, Lift = MobUp(m), Alive = m.Alive, Ref = m, Shown = m.Alive || t - m.Died <= MobFade });   // 공격 이펙트가 맞을 적에 묶여 그 적과 함께 사라진다
+                }
+                Effects.Sync(_fxHeroes, enemies);
+                Effects.DrawBack(c);                              // 층 1: 스프라이트 뒤
+                casting = Effects.Casting();
+            }
+            // 등급의 빛 (Art.light: 전설부터. kit.js Kit.light). 스킬이 한창이면 0.35
             for (int i = Run.Heroes.Count - 1; i >= 0; i--)
             {
                 HeroUnit h = Run.Heroes[i];
-                if (h.Alive) DungeonFx.ArtLight(c, HeroX(i), HeroY(i), HeroSc, t, h.Def.Grade, HeroCol(h.Def.Id), 1);
+                if (h.Alive) DungeonFx.ArtLight(c, HeroX(i), HeroY(i), HeroSc, t, h.Def.Grade, HeroCol(h.Def.Id), casting ? 0.35 : 1);
             }
             // 뒤 줄을 먼저, 공격하고 있는 캐릭터를 나중에 (공격_동작 5장)
             var order = new List<HeroUnit>(Run.Heroes);
@@ -584,6 +639,11 @@ namespace PD.Game
             {
                 MobDrawOrder.Add(i);
                 DrawMob(Run.Mobs[i], xs[i], t);
+            }
+            if (FxOn)
+            {
+                c.Layer(FrontLayer);                              // 층 3: 스프라이트 앞 (공격 이펙트, 섬광, 파편)
+                Effects.DrawFront(c);
             }
             // 피해와 획득 글자
             c.Layer(0);

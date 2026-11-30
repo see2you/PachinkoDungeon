@@ -28,12 +28,21 @@ namespace PD.Data
     public sealed class AtkArt
     {
         // spr_char.rows
-        public double AtkLenSec = double.NaN, AtkHitSec = double.NaN, TravelSec = double.NaN;
+        public double AtkLenSec = double.NaN, AtkHitSec = double.NaN, TravelSec = double.NaN, PreSec = double.NaN, TipX = double.NaN, TipY = double.NaN;
         public string FxBase;
         // fx_{id}_atk (없으면 Has가 거짓)
         public bool HasFx;
         public double AnimSec = double.NaN, HitAtSec = double.NaN, ReleaseAtSec = double.NaN, FxTravelSec = double.NaN;
         public string Base;
+        /// <summary>fx_{id}_atk의 weapon_tip, release_from (없으면 null).</summary>
+        public double[] WeaponTip, ReleaseFrom;
+        /// <summary>
+        /// fx_{id}_atk.sprite.tip: Codex 스프라이트의 타격 칸 오른쪽 끝 (설계 단위). HTML은 같은 값을 js/art/cast_img.js의 <c>Cast[ID].TIP</c>(Art.tipOf)에서 읽는다
+        /// (기준 결과를 만들 때 둘이 같은지 본다: Tools/golden/make_u4d3b.js). 유니티는 cast_img.js가 없어 표의 것을 쓴다.
+        /// </summary>
+        public double[] SpriteTip;
+        /// <summary>fx_{id}_atk.sprite.trail ('sprite'면 스프라이트가 휘두른 자국을 그린다).</summary>
+        public string SpriteTrail;
     }
 
     /// <summary>
@@ -105,6 +114,9 @@ namespace PD.Data
                     a.AtkHitSec = DungeonJson.NumRaw(r, "atk_hit_sec");
                     a.TravelSec = DungeonJson.NumRaw(r, "travel_sec");
                     a.FxBase = Str(r, "fx_base");
+                    a.PreSec = DungeonJson.NumRaw(r, "pre_sec");
+                    a.TipX = DungeonJson.NumRaw(r, "tip_x");
+                    a.TipY = DungeonJson.NumRaw(r, "tip_y");
                 }
             }
             foreach (string name in tables.Names)
@@ -118,6 +130,14 @@ namespace PD.Data
                 a.ReleaseAtSec = DungeonJson.NumRaw(t, "release_at_sec");
                 a.FxTravelSec = DungeonJson.NumRaw(t, "travel_sec");
                 a.Base = Str(t, "base");
+                a.WeaponTip = Nums(t["weapon_tip"]);
+                a.ReleaseFrom = Nums(t["release_from"]);
+                JToken sp = t["sprite"];
+                if (sp != null && sp.Type == JTokenType.Object)
+                {
+                    a.SpriteTip = Nums(sp["tip"]);
+                    a.SpriteTrail = Str(sp, "trail");
+                }
             }
             if (tables.Has("spr_mon"))
                 foreach (JToken r in tables.Rows("spr_mon"))
@@ -187,6 +207,15 @@ namespace PD.Data
             JToken t = o[key];
             if (t == null || t.Type == JTokenType.Null || t.Type == JTokenType.Undefined) return null;
             return JsValue.ToJsString(t);
+        }
+
+        static double[] Nums(JToken t)
+        {
+            var a = t as JArray;
+            if (a == null) return null;
+            var o = new double[a.Count];
+            for (int i = 0; i < a.Count; i++) o[i] = DungeonJson.Num(a[i]);
+            return o;
         }
 
         static int[] Ints(JToken t)

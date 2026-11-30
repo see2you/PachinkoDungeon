@@ -16,10 +16,10 @@ namespace PD.Game
     /// 던전 장면의 바닥 층(1: 벽, 타일 판, 횃불, 기운, 테두리, 그림자, 등급 고리와 빛)과 장면 위 층(2: 컷인의 띠)을 스프라이트의 뒤·앞에 그리려고 둔다.
     /// 좌표는 판 좌표(캔버스의 설계 좌표), 색은 sRGB 0 ~ 1과 알파 (곱하지 않은 알파). 섞는 법(보통·lighter)과 그림이 같은 것끼리 이어 <see cref="Runs"/>로 낸다 (차례대로 그린다).
     /// <para>되는 것: save·restore, translate·scale·rotate, globalAlpha, globalCompositeOperation(source-over, lighter), fillStyle·strokeStyle(#rgb, #rrggbb, #rrggbbaa, rgb(), rgba(),
-    /// 그라데이션 grad:번호), 길(moveTo, lineTo, closePath, rect, arc, ellipse, quadraticCurveTo), fill, stroke, fillRect, strokeRect, clip(볼록한 길만),
-    /// 선형 그라데이션(멈춤 사이를 넷으로 더 나눠 sRGB의 섞기에 가깝게), 같은 가운데의 원형 그라데이션(고리 64조각), 그림(drawImage: 그림자, 빛 알갱이 glow:, 속성 문양 motif:),
-    /// 캐릭터 그림('art|…', <see cref="ArtOf"/>가 있으면).</para>
-    /// <para>근사: 칠하는 길은 볼록하다고 보고 부채꼴로 나눈다. 선의 이음은 뾰족(miter, 4배까지), 끝은 자른 끝(butt): HTML은 둥근 이음과 끝이다.
+    /// 그라데이션 grad:번호), 길(moveTo, lineTo, closePath, rect, arc, ellipse(기울기 포함), quadraticCurveTo, bezierCurveTo), fill, stroke, fillRect, strokeRect, clip(볼록한 길만),
+    /// 선형 그라데이션(멈춤 사이를 넷으로 더 나눠 sRGB의 섞기에 가깝게), 같은 가운데의 원형 그라데이션(고리 64조각), 그림(drawImage: 그림자, 빛 알갱이 glow:, 속성 문양 motif:,
+    /// U4-d3b의 파편 frag:, 불티 ember:, 빛기둥 pillar:, 돔 dome:), 캐릭터 그림('art|…', <see cref="ArtOf"/>가 있으면).</para>
+    /// <para>근사: 볼록한 길은 부채꼴로, 볼록하지 않은 길(초승달, 물방울, 붓, 별)은 귀 자르기로 나눈다 (꼬인 길은 0이 아닌 감김과 다를 수 있다). 선의 이음은 뾰족(miter, 4배까지), 끝은 lineCap이 'round'면 반원, 아니면 자른 끝(butt): HTML의 이음은 둥글다.
     /// 반투명한 선이 겹치는 곳은 두 번 칠해진다 (캔버스는 한 번). shadowBlur는 가우스 흐림의 진하기를 넓이가 다른 옅은 띠 다섯으로 맞춘다 (<see cref="DevicePerUnit"/>). 안티에일리어싱 없음.</para>
     /// </summary>
     public sealed class SceneMesh
@@ -83,7 +83,7 @@ namespace PD.Game
             public Col Fill, Stroke, ShadowColor;
             public int FillGrad, StrokeGrad;
             public double LineWidth, Alpha, ShadowBlur;
-            public bool Add;
+            public bool Add, RoundCap;
             public List<P> Clip;
         }
 
@@ -146,9 +146,10 @@ namespace PD.Game
                         _closed[_closed.Count - 1] = true;
                         NewSub(Tp(a[0], a[1]));
                         break;
-                    case "arc": Ellipse(a[0], a[1], a[2], a[2], a[3], a[4]); break;
-                    case "ellipse": Ellipse(a[0], a[1], a[2], a[3], a[5], a[6]); break;   // 회전(a[4])은 0만 쓴다
+                    case "arc": Ellipse(a[0], a[1], a[2], a[2], a[3], a[4], 0); break;
+                    case "ellipse": Ellipse(a[0], a[1], a[2], a[3], a[5], a[6], a[4]); break;
                     case "quadraticCurveTo": Quad(a[0], a[1], a[2], a[3]); break;
+                    case "bezierCurveTo": Cubic(a[0], a[1], a[2], a[3], a[4], a[5]); break;
                     case "clip": ClipPath(); break;
                     case "fill": if (on) FillPath(); break;
                     case "stroke": if (on) StrokePath(); break;
@@ -221,6 +222,7 @@ namespace PD.Game
                 case "globalAlpha": if (c.A != null && c.A[0] >= 0 && c.A[0] <= 1) _st.Alpha = c.A[0]; break;
                 case "shadowBlur": _st.ShadowBlur = c.A != null ? c.A[0] : 0; break;
                 case "shadowColor": _st.ShadowColor = ParseColor(c.V); break;
+                case "lineCap": _st.RoundCap = c.V == "round"; break;
                 case "globalCompositeOperation":
                     if (c.V == "lighter") _st.Add = true;
                     else if (c.V == "source-over") _st.Add = false;
@@ -290,18 +292,21 @@ namespace PD.Game
             get { return _path.Count > 0 ? _path[_path.Count - 1] : null; }
         }
 
-        void Ellipse(double cx, double cy, double rx, double ry, double a0, double a1)
+        /// <summary>캔버스의 arc·ellipse (시계 방향): 끝 − 처음이 2π 이상이면 온 둘레, 음수면 2π를 더한 만큼 (캔버스와 같다). rot는 타원의 기울기.</summary>
+        void Ellipse(double cx, double cy, double rx, double ry, double a0, double a1, double rot)
         {
             double span = a1 - a0;
             bool full = Math.Abs(span) >= Math.PI * 2 - 1e-9;
             if (full) span = Math.PI * 2;
+            else if (span < 0) span += Math.PI * 2;
+            double rc = Math.Cos(rot), rs = Math.Sin(rot);
             double rDev = Math.Max(Math.Abs(rx), Math.Abs(ry)) * Math.Max(LineScale, Math.Max(Math.Abs(_st.T.A) + Math.Abs(_st.T.C), Math.Abs(_st.T.B) + Math.Abs(_st.T.D)));
             int n = (int)Math.Max(8, Math.Min(96, Math.Ceiling(Math.Abs(span) / (Math.PI * 2) * Math.Max(16, rDev * 1.6))));
             for (int i = 0; i <= n; i++)
             {
                 if (full && i == n) break;
-                double ang = a0 + span * i / n;
-                P p = Tp(cx + Math.Cos(ang) * rx, cy + Math.Sin(ang) * ry);
+                double ang = a0 + span * i / n, ex = Math.Cos(ang) * rx, ey = Math.Sin(ang) * ry;
+                P p = Tp(cx + rc * ex - rs * ey, cy + rs * ex + rc * ey);
                 if (i == 0 && (Last == null || Last.Count == 0)) NewSub(p);
                 else LineTo(p);
             }
@@ -321,6 +326,22 @@ namespace PD.Game
             {
                 double t = i / 8.0, u = 1 - t;
                 l.Add(new P(u * u * s.X + 2 * u * t * c.X + t * t * e.X, u * u * s.Y + 2 * u * t * c.Y + t * t * e.Y));
+            }
+        }
+
+        void Cubic(double c1x, double c1y, double c2x, double c2y, double x, double y)
+        {
+            List<P> l = Last;
+            if (l == null || l.Count == 0)
+            {
+                NewSub(Tp(c1x, c1y));
+                l = Last;
+            }
+            P s = l[l.Count - 1], c1 = Tp(c1x, c1y), c2 = Tp(c2x, c2y), e = Tp(x, y);
+            for (int i = 1; i <= 16; i++)
+            {
+                double t = i / 16.0, u = 1 - t;
+                l.Add(new P(u * u * u * s.X + 3 * u * u * t * c1.X + 3 * u * t * t * c2.X + t * t * t * e.X, u * u * u * s.Y + 3 * u * u * t * c1.Y + 3 * u * t * t * c2.Y + t * t * t * e.Y));
             }
         }
 
@@ -379,6 +400,18 @@ namespace PD.Game
         }
 
         void FillPoly(List<P> poly)
+        {
+            if (poly.Count < 3) return;
+            if (!Convex(poly))
+            {
+                foreach (List<P> tri in Triangulate(poly)) FillConvex(tri);
+                return;
+            }
+            FillConvex(poly);
+        }
+
+        /// <summary>볼록한 길 하나를 칠한다 (자르기, 그라데이션, 단색).</summary>
+        void FillConvex(List<P> poly)
         {
             if (poly.Count < 3) return;
             if (_st.Clip != null) poly = ClipConvex(poly, _st.Clip);
@@ -540,6 +573,119 @@ namespace PD.Game
             }
         }
 
+        /// <summary>볼록하고 꼬이지 않은 길인가 (이웃한 변의 꺾임이 모두 같은 쪽, 한 바퀴만 돈다).</summary>
+        static bool Convex(List<P> p)
+        {
+            int n = p.Count, sign = 0;
+            if (n <= 3) return true;
+            double turn = 0;
+            for (int i = 0; i < n; i++)
+            {
+                P a = p[i], b = p[(i + 1) % n], c = p[(i + 2) % n];
+                double x1 = b.X - a.X, y1 = b.Y - a.Y, x2 = c.X - b.X, y2 = c.Y - b.Y, cr = x1 * y2 - y1 * x2;
+                if (Math.Abs(cr) > 1e-9 * (Math.Abs(x1) + Math.Abs(y1) + 1) * (Math.Abs(x2) + Math.Abs(y2) + 1))
+                {
+                    int sg = cr > 0 ? 1 : -1;
+                    if (sign == 0) sign = sg;
+                    else if (sg != sign) return false;
+                }
+                turn += Math.Atan2(cr, x1 * x2 + y1 * y2);
+            }
+            return Math.Abs(turn) < Math.PI * 2 + 0.5;
+        }
+
+        /// <summary>
+        /// 볼록하지 않은 길을 삼각형으로 (귀 자르기). 꼬인 길(물방울의 끝처럼 변이 서로 지나는 것)은 지나는 점에서 고리들로 나눠 하나씩 자른다:
+        /// 8자로 꼬인 길은 캔버스의 0이 아닌 감김과 같다 (두 번 감긴 곳은 두 번 칠해진다: 근사).
+        /// </summary>
+        static List<List<P>> Triangulate(List<P> poly)
+        {
+            var o = new List<List<P>>();
+            if (EarClip(poly, o, false)) return o;
+            o.Clear();
+            foreach (List<P> loop in SplitLoops(poly, 0)) EarClip(loop, o, true);
+            return o;
+        }
+
+        /// <summary>꼬인 길을 처음 만나는 두 변의 지나는 점에서 두 고리로 나눈다 (되풀이, 깊이 16까지).</summary>
+        static List<List<P>> SplitLoops(List<P> poly, int depth)
+        {
+            var o = new List<List<P>>();
+            int n = poly.Count;
+            if (n >= 4 && depth < 16)
+                for (int i = 0; i < n; i++)
+                    for (int j = i + 2; j < n; j++)
+                    {
+                        if (i == 0 && j == n - 1) continue;           // 이웃한 변 (닫는 변)
+                        P a = poly[i], b = poly[(i + 1) % n], c = poly[j], d = poly[(j + 1) % n];
+                        double d1 = (b.X - a.X) * (c.Y - a.Y) - (b.Y - a.Y) * (c.X - a.X), d2 = (b.X - a.X) * (d.Y - a.Y) - (b.Y - a.Y) * (d.X - a.X);
+                        double d3 = (d.X - c.X) * (a.Y - c.Y) - (d.Y - c.Y) * (a.X - c.X), d4 = (d.X - c.X) * (b.Y - c.Y) - (d.Y - c.Y) * (b.X - c.X);
+                        if (!((d1 > 0 && d2 < 0) || (d1 < 0 && d2 > 0)) || !((d3 > 0 && d4 < 0) || (d3 < 0 && d4 > 0))) continue;
+                        double t = d3 / (d3 - d4);
+                        var x = new P(a.X + (b.X - a.X) * t, a.Y + (b.Y - a.Y) * t);
+                        var l1 = new List<P>();
+                        for (int k = 0; k <= i; k++) l1.Add(poly[k]);
+                        l1.Add(x);
+                        for (int k = j + 1; k < n; k++) l1.Add(poly[k]);
+                        var l2 = new List<P> { x };
+                        for (int k = i + 1; k <= j; k++) l2.Add(poly[k]);
+                        o.AddRange(SplitLoops(l1, depth + 1));
+                        o.AddRange(SplitLoops(l2, depth + 1));
+                        return o;
+                    }
+            o.Add(poly);
+            return o;
+        }
+
+        /// <summary>귀 자르기. 다 잘랐으면 참. <paramref name="fanRest"/>면 못 자른 나머지를 부채꼴로.</summary>
+        static bool EarClip(List<P> poly, List<List<P>> o, bool fanRest)
+        {
+            if (poly.Count < 3) return true;
+            var idx = new List<int>();
+            for (int i = 0; i < poly.Count; i++) idx.Add(i);
+            double orient = Area(poly) >= 0 ? 1 : -1;
+            int guard = poly.Count * poly.Count + 10;
+            while (idx.Count > 3 && guard-- > 0)
+            {
+                int n = idx.Count;
+                bool cut = false;
+                for (int i = 0; i < n; i++)
+                {
+                    P a = poly[idx[(i + n - 1) % n]], b = poly[idx[i]], c = poly[idx[(i + 1) % n]];
+                    double cr = ((b.X - a.X) * (c.Y - a.Y) - (b.Y - a.Y) * (c.X - a.X)) * orient;
+                    if (Math.Abs(cr) < 1e-12)
+                    {
+                        idx.RemoveAt(i);                       // 한 줄 위의 점: 넓이가 없는 귀
+                        cut = true;
+                        break;
+                    }
+                    if (cr < 0) continue;                      // 오목한 꼭짓점
+                    bool inside = false;
+                    for (int j = 0; j < n && !inside; j++)
+                    {
+                        int v = idx[j];
+                        if (j == i || j == (i + n - 1) % n || j == (i + 1) % n) continue;
+                        P q = poly[v];
+                        if ((q.X == a.X && q.Y == a.Y) || (q.X == b.X && q.Y == b.Y) || (q.X == c.X && q.Y == c.Y)) continue;
+                        double d1 = ((b.X - a.X) * (q.Y - a.Y) - (b.Y - a.Y) * (q.X - a.X)) * orient;
+                        double d2 = ((c.X - b.X) * (q.Y - b.Y) - (c.Y - b.Y) * (q.X - b.X)) * orient;
+                        double d3 = ((a.X - c.X) * (q.Y - c.Y) - (a.Y - c.Y) * (q.X - c.X)) * orient;
+                        if (d1 >= 0 && d2 >= 0 && d3 >= 0) inside = true;
+                    }
+                    if (inside) continue;
+                    o.Add(new List<P> { a, b, c });
+                    idx.RemoveAt(i);
+                    cut = true;
+                    break;
+                }
+                if (!cut) break;
+            }
+            if (idx.Count > 3 && !fanRest) return false;
+            if (idx.Count >= 3)
+                for (int k = 1; k + 1 < idx.Count; k++) o.Add(new List<P> { poly[idx[0]], poly[idx[k]], poly[idx[k + 1]] });
+            return true;
+        }
+
         static double Area(List<P> p)
         {
             double a = 0;
@@ -618,7 +764,13 @@ namespace PD.Game
             var c = new Col { R = col.R, G = col.G, B = col.B, A = (float)(col.A * alpha) };
             if (c.A <= 0) return;
             List<Vtx> o = Out("");
-            foreach (List<P> quad in RibbonQuads(pts, closed, w))
+            var pieces = RibbonQuads(pts, closed, w);
+            if (_st.RoundCap && !closed && pts.Count >= 2)
+            {
+                pieces.Add(HalfDisc(pts[0], pts[1], w / 2));
+                pieces.Add(HalfDisc(pts[pts.Count - 1], pts[pts.Count - 2], w / 2));
+            }
+            foreach (List<P> quad in pieces)
             {
                 List<P> q = _st.Clip != null ? ClipConvex(quad, _st.Clip) : quad;
                 if (q.Count < 3) continue;
@@ -629,6 +781,21 @@ namespace PD.Game
                     Add(o, q[k + 1], c);
                 }
             }
+        }
+
+        /// <summary>둥근 끝 (lineCap 'round'): 끝점 <paramref name="end"/>에서 이웃 점의 반대쪽으로 반원 (12조각). 띠와 겹치지 않는다.</summary>
+        static List<P> HalfDisc(P end, P next, double r)
+        {
+            double dx = end.X - next.X, dy = end.Y - next.Y, len = Math.Sqrt(dx * dx + dy * dy);
+            var o = new List<P>();
+            if (len < 1e-12 || r <= 0) return o;
+            double a0 = Math.Atan2(dy, dx) - Math.PI / 2;
+            for (int i = 0; i <= 12; i++)
+            {
+                double a = a0 + Math.PI * i / 12;
+                o.Add(new P(end.X + Math.Cos(a) * r, end.Y + Math.Sin(a) * r));
+            }
+            return o;
         }
 
         /// <summary>선의 조각마다의 사각형 (뾰족한 이음).</summary>
@@ -697,7 +864,8 @@ namespace PD.Game
             double iw = 1, ih = 1;
             if (src == "img:shadow") { tex = "img:shadow"; iw = 28; ih = 10; }
             else if (src.StartsWith("up:img:shadow", StringComparison.Ordinal)) { tex = "img:shadow"; iw = 112; ih = 40; }
-            else if (src.StartsWith("glow:", StringComparison.Ordinal) || src.StartsWith("motif:", StringComparison.Ordinal)) tex = src;
+            else if (src.StartsWith("glow:", StringComparison.Ordinal) || src.StartsWith("motif:", StringComparison.Ordinal) || src.StartsWith("frag:", StringComparison.Ordinal)
+                || src.StartsWith("ember:", StringComparison.Ordinal) || src.StartsWith("pillar:", StringComparison.Ordinal) || src.StartsWith("dome:", StringComparison.Ordinal)) tex = src;
             else return;
             double sx, sy, sw, sh, dx, dy, dw, dh;
             if (a.Length >= 8) { sx = a[0]; sy = a[1]; sw = a[2]; sh = a[3]; dx = a[4]; dy = a[5]; dw = a[6]; dh = a[7]; }

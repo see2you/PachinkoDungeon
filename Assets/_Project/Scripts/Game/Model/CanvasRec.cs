@@ -156,6 +156,7 @@ namespace PD.Game
         public void MoveTo(double x, double y) { Op("moveTo", x, y); }
         public void LineTo(double x, double y) { Op("lineTo", x, y); }
         public void QuadraticCurveTo(double cpx, double cpy, double x, double y) { Op("quadraticCurveTo", cpx, cpy, x, y); }
+        public void BezierCurveTo(double c1x, double c1y, double c2x, double c2y, double x, double y) { Op("bezierCurveTo", c1x, c1y, c2x, c2y, x, y); }
         public void Arc(double x, double y, double r, double a0, double a1) { Op("arc", x, y, r, a0, a1); }
         public void Ellipse(double x, double y, double rx, double ry, double rot, double a0, double a1) { Op("ellipse", x, y, rx, ry, rot, a0, a1); }
         public void Rect(double x, double y, double w, double h) { Op("rect", x, y, w, h); }

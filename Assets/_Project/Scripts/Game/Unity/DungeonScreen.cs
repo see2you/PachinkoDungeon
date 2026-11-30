@@ -16,7 +16,8 @@ namespace PD.Game
     /// Dungeon 장면 (scn_dungeon): HTML 던전 화면의 틀 (재화 줄, 던전 캔버스 352 × 628, 일시 정지, 연속 진행, 소리·배속·구슬·기록)과 한 판의 흐름.
     /// 한 판은 <see cref="DungeonSession"/>(HTML의 sortie·startRun·hooks·frame·종료의 알림, 저장)이 돌리고, 위아래 정보와 덮개는 session이 적은 캔버스를
     /// <see cref="DungeonCanvasView"/>가 그린다. 캐릭터와 몬스터는 <see cref="CombatStage"/>의 스프라이트 (세계 좌표, 카메라가 UI 뒤에 그린다).
-    /// 장면의 바닥(벽, 타일 판, 횃불, 그림자, 등급 고리와 빛)은 <see cref="DungeonMeshLayer"/>(층 1)가 스프라이트 뒤에, 큰 스킬의 컷인 띠는 층 2가 스프라이트 위에 그린다 (U4-d2, U4-d3a).
+    /// 장면의 바닥(벽, 타일 판, 횃불, 그림자, 등급 고리와 빛)은 <see cref="DungeonMeshLayer"/>(층 1)가 스프라이트 뒤에, 기본 공격의 이펙트와 파편은 층 3이 스프라이트 앞에 (U4-d3b),
+    /// 큰 스킬의 컷인 띠는 층 2가 그 위에 그린다 (U4-d2, U4-d3a).
     /// 큰 스킬의 컷인(HTML Fx.drawCutin)은 <see cref="DungeonFx"/>가 적고 층 2의 메시(띠·얼굴)와 UI의 글(이름)로 그린다 (U4-d3a). 기본 공격·스킬의 이펙트는 U4-d3b.
     /// 도전 화면에서 오면(<see cref="GameSession.ContentRun"/>) 반복 던전·탑의 판이고, 결과에서 "닫기"를 누르면 로비 장면의 그 화면으로 돌아간다 (U5-c2).
     /// </summary>
@@ -32,7 +33,7 @@ namespace PD.Game
         GameSession _s;
         DungeonSession _d;
         CombatStage _stage;
-        DungeonMeshLayer _back, _front;
+        DungeonMeshLayer _back, _fx, _front;
         Camera _cam;
         DungeonCanvasView _canvas;
         VisualElement _frame, _pop, _popBody, _popBtns, _autoBtn, _note;
@@ -60,6 +61,8 @@ namespace PD.Game
             _stage.View = _s.View;
             _back = new GameObject("DungeonBack").AddComponent<DungeonMeshLayer>();
             _back.Init(1, -100, true);                             // 층 1: 장면의 바닥 (스프라이트 뒤)
+            _fx = new GameObject("DungeonFx").AddComponent<DungeonMeshLayer>();
+            _fx.Init(DungeonSession.FrontLayer, 100, false);       // 층 3: 공격 이펙트, 섬광, 파편 (스프라이트 앞, 컷인 아래)
             _front = new GameObject("DungeonFront").AddComponent<DungeonMeshLayer>();
             _front.Init(2, 200, false);                            // 층 2: 컷인의 띠 (스프라이트 앞, UI의 글 아래)
             _front.ArtSprite = id => _stage.CutinFrame(id);
@@ -223,6 +226,7 @@ namespace PD.Game
             {
                 _canvas.Show(_d.Canvas.Cmds);                  // 층 0: 위 정보, 체력 막대, 피해 글자, 덱 카드, 덮개
                 _back.Show(_d.Canvas.Cmds);                    // 층 1: 장면의 바닥 (스프라이트 뒤)
+                _fx.Show(_d.Canvas.Cmds);                      // 층 3: 공격 이펙트와 파편 (스프라이트 앞)
                 _front.Show(_d.Canvas.Cmds);                   // 층 2: 컷인 (스프라이트 앞)
             }
             bool done = _d.Run != null && _d.Run.Phase == DungeonPhase.Done;
@@ -277,7 +281,7 @@ namespace PD.Game
                 return new Vector3(c.x + (px - panelW / 2) * worldPerPanel, c.y + (panelH / 2 - py) * worldPerPanel, 0);
             };
             _stage.DesignToWorld = toWorld;
-            foreach (DungeonMeshLayer layer in new[] { _back, _front })
+            foreach (DungeonMeshLayer layer in new[] { _back, _fx, _front })
             {
                 if (layer == null) continue;
                 layer.DesignToWorld = toWorld;
