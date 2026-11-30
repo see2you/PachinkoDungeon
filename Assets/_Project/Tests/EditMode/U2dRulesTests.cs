@@ -466,7 +466,7 @@ namespace PD.Tests
                     {
                         EqMultiplier[] ems = { null, new EqMultiplier { Hp = 1.2, Atk = 1.5 }, new EqMultiplier { Hp = 0, Atk = 2.25 }, new EqMultiplier { Hp = 1.0329, Atk = 0 } };
                         double enh = N(a[2]), acc = N(a[3]);
-                        EqMultiplier em = ems[int.Parse(a[4])];
+                        EqMultiplier em = ems[(int)N(a[4])];
                         got = J(" ", new[] { "charStats", a[1], a[2], a[3], a[4], FStats(GameRules.CharStats(db, a[1], enh, acc, em)), S(GameRules.CharCp(db, a[1], enh, acc, em)) });
                         break;
                     }
