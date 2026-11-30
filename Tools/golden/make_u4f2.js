@@ -9,10 +9,10 @@
    만드는 것: Assets/_Project/Tests/Golden/u4f2_meta.json
      shapes  장비 아이콘의 모양 번호 (game.js eqShape를 표에 돌린 것)
      runs    판마다 { label, seed, start(켠 뒤 저장 글), steps: [{ a: 누른 것, ...인자, out: 누른 뒤 보이는 것 }], end(끝 저장 글) }
-             out: phase, main(큰 버튼 글), toast(누른 뒤 뜬 한 줄), pop(열린 팝업), save(저장 글에서 cc를 null로 둔 것의 sha256 앞 16자),
+             out: phase, main(큰 버튼 글), toast(누른 뒤 뜬 한 줄), pop(열린 팝업), save(저장 글에서 cc를 null로 둔 것의 sha256 앞 16자), cc(미션의 진행 cc.ms.prog와 화면의 버튼이 세는 업적의 수: 강화 단계, 뽑은 수, 장비 강화 단계),
                   deck | chars | detail (그 화면에 보이는 것. 아래 read*)
-   인트로와 로딩은 지운다 (누르지 않으므로 dailyCheck가 돌지 않는다). 지속 콘텐츠(cc)는 강화할 때 미션·업적의 수를 세는데(Content.bump, achAdd)
-   유니티는 U5에서 옮기므로 저장을 견줄 때 cc를 뺀다. */
+   인트로와 로딩은 지운다 (누르지 않으므로 dailyCheck가 돌지 않는다). 지속 콘텐츠(cc)는 강화할 때 미션·업적의 수를 센다(Content.bump, achAdd):
+   cc의 나머지(방치 시간, 마지막 본 때)는 화면이 켜져 있는 동안 시계를 따라 늘어 견주지 않는다. 그래서 save는 cc를 뺀 것, cc는 미션의 진행과 업적의 수다 (U5-a ContentRules). */
 'use strict';
 const fs = require('fs');
 const path = require('path');
@@ -159,7 +159,11 @@ function pageHelpers() {
       const out = { phase: ph, main: [T($('fireLabel')), T($('fireSub')), $('fire').className], toast: toast.hidden ? null : toast.textContent,
         pop: pop.hidden ? null : { title: T($('popTitle')), lines: Array.prototype.map.call($('popBody').children, function (p) { return p.textContent; }), ico: $('popBody').querySelectorAll('canvas.ico').length,
           btns: Array.prototype.map.call($('popBtns').children, function (b) { return [b.textContent, b.classList.contains('main'), b.disabled]; }) },
-        saveJson: JSON.stringify(s) };
+        saveJson: JSON.stringify(s), saveFull: JSON.stringify(P.save),
+        ccCount: (function () {   // 화면의 버튼이 세는 업적만 (ach_deck_cp, ach_gold_use 등은 1초마다의 ccTick이 센다: U5)
+          const a = P.save.cc ? P.save.cc.ach_cnt : undefined, pickA = a ? { enh: a.ach_char_enh_sum, gacha: a.ach_gacha, equip: a.ach_equip_enh_sum } : undefined;
+          return JSON.stringify({ prog: P.save.cc && P.save.cc.ms ? P.save.cc.ms.prog : undefined, ach: pickA });
+        })() };
       if (ph === 'deck') out.deck = readDeck(); else if (ph === 'chars') out.chars = readChars(); else if (ph === 'detail') out.detail = readDetail();
       return out;
     },
@@ -255,8 +259,9 @@ async function runOne(browser, run) {
     }
     await page.waitForTimeout(40);
     last = await page.evaluate(function () { return window.__u4f.read(); });
-    const sj = last.saveJson; delete last.saveJson;
+    const sj = last.saveJson, sf = last.saveFull, cn = last.ccCount; delete last.saveJson; delete last.saveFull; delete last.ccCount;
     last.save = sha256(sj).slice(0, 16);
+    last.cc = cn;
     step.out = last;
     steps.push(step);
     if (n === run.nSteps - 1) run.endJson = sj;

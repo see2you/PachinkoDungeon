@@ -140,7 +140,7 @@ namespace PD.Game
 
             // 메뉴 넷
             _charsBadge = Menu(f, "chars", "캐릭터", () => OpenMeta("chars"));
-            _gachaBadge = Menu(f, "gacha", "뽑기");
+            _gachaBadge = Menu(f, "gacha", "뽑기", () => OpenMeta("gacha"));
             _invBadge = Menu(f, "inv", "인벤토리");
             Menu(f, "codex", "도감");
 
@@ -340,7 +340,7 @@ namespace PD.Game
             Toast(LobbyActions.Soon().Toast);
         }
 
-        /// <summary>판 사이 화면 (U4-f: 덱 편성, 캐릭터)을 로비 위에 연다. 로비로 돌아오면 다시 그린다.</summary>
+        /// <summary>판 사이 화면 (U4-f: 덱 편성, 캐릭터, 뽑기)을 로비 위에 연다. 로비로 돌아오면 다시 그린다.</summary>
         void OpenMeta(string phase)
         {
             MetaScreen m = GetComponent<MetaScreen>();

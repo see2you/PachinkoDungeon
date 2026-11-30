@@ -16,7 +16,7 @@ namespace PD.Tests
     /// <summary>
     /// U4-f2: 덱 편성, 캐릭터 목록, 캐릭터 상세와 강화 (<see cref="MetaSession"/>, <see cref="DeckView"/>, <see cref="CharsView"/>, <see cref="DetailView"/>).
     /// 기준은 Tests/Golden/u4f2_meta.json (Tools/golden/make_u4f2.js가 HTML 빌드를 브라우저로 켜고 버튼을 씨앗 있는 난수로 누르며 읽은 것).
-    /// 누를 때마다 화면에 보이는 것(글, 켜짐·꺼짐, 카드의 표식), 한 줄 알림, 팝업, 저장 글(cc를 뺀 것)이 같아야 한다.
+    /// 누를 때마다 화면에 보이는 것(글, 켜짐·꺼짐, 카드의 표식), 한 줄 알림, 팝업, 저장 글(cc를 뺀 것), 미션의 진행과 업적의 수(cc)가 같아야 한다.
     /// </summary>
     public class U4f2MetaTests
     {
@@ -76,6 +76,27 @@ namespace PD.Tests
             JsNode n = JsJson.Parse(raw);
             if (n.Props.ContainsKey("cc")) n.Set("cc", JsNode.Null);
             return JsJson.Stringify(n);
+        }
+
+        /// <summary>JSON.stringify({ prog: cc.ms.prog, ach: { enh, gacha, equip } }): 강화·뽑기·장비 강화가 세는 미션의 진행과 업적의 수.</summary>
+        internal static string CcCount(GameSession s)
+        {
+            JsNode cc = s.Save.Cc, o = JsNode.NewObject();
+            JsNode ms = cc != null && cc.IsObjectLike ? cc.Get("ms") : JsNode.Undefined;
+            JsNode prog = ms.IsObjectLike ? ms.Get("prog") : JsNode.Undefined;
+            JsNode ach = cc != null && cc.IsObjectLike ? cc.Get("ach_cnt") : JsNode.Undefined;
+            if (!prog.IsUndefined) o.Set("prog", prog);
+            if (!ach.IsUndefined)
+            {
+                var pick = JsNode.NewObject();   // 화면의 버튼이 세는 업적만 (나머지는 1초마다의 ccTick: U5)
+                foreach (var kv in new[] { new[] { "enh", "ach_char_enh_sum" }, new[] { "gacha", "ach_gacha" }, new[] { "equip", "ach_equip_enh_sum" } })
+                {
+                    JsNode v = ach.IsObjectLike ? ach.Get(kv[1]) : JsNode.Undefined;
+                    if (!v.IsUndefined) pick.Set(kv[0], v);
+                }
+                o.Set("ach", pick);
+            }
+            return JsJson.Stringify(o);
         }
 
         static JToken S(string s)
@@ -184,7 +205,7 @@ namespace PD.Tests
             foreach (string l in p.Lines)
             {
                 if (l.Contains(MetaPop.GoldIcon)) ico++;
-                lines.Add(l.Replace(MetaPop.GoldIcon, ""));
+                lines.Add(l == MetaPop.TableMark ? p.TableText : l.Replace(MetaPop.GoldIcon, ""));
             }
             var btns = new JArray();
             foreach (MetaPopButton b in p.Buttons) btns.Add(new JArray(b.Label, b.Main, b.Disabled));
@@ -202,13 +223,44 @@ namespace PD.Tests
             return new JArray(t[0], t[1], "fire" + (t[0].Length > 3 ? " long" : ""));
         }
 
+        static JObject Draw(DrawControlsView d, bool barHidden)
+        {
+            return new JObject { ["oneDis"] = d.OneDisabled, ["manyDis"] = d.ManyDisabled, ["manyTxt"] = d.ManyText, ["manyCost"] = d.ManyCost, ["barHidden"] = barHidden };
+        }
+
+        static JObject Gacha(MetaSession ms)
+        {
+            GachaView v = GachaView.From(ms);
+            var pool = new JArray();
+            foreach (PoolRowView r in v.Pool)
+            {
+                var chars = new JArray();
+                foreach (PoolCharView c in r.Chars) chars.Add(new JObject { ["title"] = c.Name, ["notyet"] = c.NotYet, ["gc"] = Card(c.Card) });
+                pool.Add(new JObject { ["g"] = S(r.GradeColor), ["gtag"] = r.GradeName, ["chars"] = chars });
+            }
+            return new JObject { ["ticket"] = v.Ticket, ["xticket"] = v.Xticket, ["msg"] = v.Msg, ["draw"] = Draw(v.Draw, false), ["pool"] = pool };
+        }
+
+        static JObject Gres(MetaSession ms)
+        {
+            GresView v = GresView.From(ms);
+            var cards = new JArray();
+            int i = 0;
+            foreach (GresCardView c in v.Cards)
+                cards.Add(new JObject { ["cls"] = "gres " + c.Kind, ["g"] = S(c.GradeColor), ["i"] = (i++).ToString(CultureInfo.InvariantCulture), ["gc"] = Card(c.Card), ["gname"] = c.Name, ["gkind"] = c.Tag });
+            return new JObject { ["title"] = v.Title, ["g"] = v.TopColor ?? "", ["cards"] = cards, ["draw"] = Draw(v.Draw, false), ["deckHidden"] = false, ["againHidden"] = true, ["enhHidden"] = true };
+        }
+
         static JObject Read(MetaSession ms, MetaResult r)
         {
             var o = new JObject { ["phase"] = ms.Phase, ["main"] = Main(ms), ["toast"] = S(r.Toast), ["pop"] = Pop(ms.Pop) };
             if (ms.Phase == "deck") o["deck"] = Deck(ms);
             else if (ms.Phase == "chars") o["chars"] = Chars(ms);
             else if (ms.Phase == "detail") o["detail"] = Detail(ms);
+            else if (ms.Phase == "gacha") o["gacha"] = Gacha(ms);
+            else if (ms.Phase == "gres") o["gres"] = Gres(ms);
             o["save"] = Sha16(SaveNoCc(ms.Game));
+            o["cc"] = CcCount(ms.Game);
             return o;
         }
 
@@ -240,6 +292,14 @@ namespace PD.Tests
                 case "lobby": ms.SetPhase("lobby"); return new MetaResult();
                 case "popOk": return ms.PopChoose(true);
                 case "popCancel": return ms.PopChoose(false);
+                case "openGacha": ms.SetPhase("gacha"); return new MetaResult();
+                case "drawOne": return ms.DrawOne(new Lcg((uint)st["seed"]));
+                case "drawMany": return ms.DrawMany(new Lcg((uint)st["seed"]));
+                case "rates": return ms.ShowRates();
+                case "gachaBack": ms.SetPhase("lobby"); return new MetaResult();
+                case "navBack": return ms.Main();
+                case "gresDeck": ms.SetPhase("deck"); return new MetaResult();
+                case "goGacha": ms.SetPhase("gacha"); return new MetaResult();
                 case "none": return new MetaResult();
             }
             throw new Exception("모르는 누름: " + a);
@@ -278,9 +338,15 @@ namespace PD.Tests
         [Test]
         public void DeckCharsDetailSameAsHtml()
         {
+            RunGolden(G, 800);
+        }
+
+        /// <summary>기준 결과의 판마다 저장으로 켜고 같은 버튼을 눌러 누를 때마다 견준다.</summary>
+        internal static void RunGolden(JObject golden, int minSteps)
+        {
             int steps = 0, bad = 0, runs = 0;
             var acts = new SortedDictionary<string, int>(StringComparer.Ordinal);
-            foreach (JObject run in (JArray)G["runs"])
+            foreach (JObject run in (JArray)golden["runs"])
             {
                 runs++;
                 GameSession s = Boot((string)run["start"]);
@@ -305,12 +371,12 @@ namespace PD.Tests
                     }
                     break;   // 한 판에서 처음 어긋난 뒤로는 견주지 않는다
                 }
-                if (bad == 0) Assert.AreEqual(SaveNoCc((string)run["end"]), SaveNoCc(s), (string)run["label"] + ": 끝 저장");
+                if (bad == 0) Assert.AreEqual((string)run["end"], SaveNoCc(s), (string)run["label"] + ": 끝 저장");
             }
             var sb = new StringBuilder();
             foreach (var p in acts) sb.Append(p.Key).Append(' ').Append(p.Value).Append(", ");
             Console.WriteLine(runs + "판, 누름 " + steps + "번: " + sb);
-            Assert.That(steps, Is.GreaterThan(800));
+            Assert.That(steps, Is.GreaterThan(minSteps));
             Assert.That(bad, Is.EqualTo(0));
         }
     }

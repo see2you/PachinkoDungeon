@@ -77,11 +77,16 @@ namespace PD.Game
         }
 
         /// <summary>캐릭터 카드 (gcard). kind s: 64 × 64, m: 96 × 128.</summary>
-        public static VisualElement Card(VisualElement parent, GCardView c, ArtCatalog art, string name, string charColor)
+        public static VisualElement Card(VisualElement parent, GCardView c, ArtCatalog art, string name, string charColor, float width = 0f, float height = 0f)
         {
             bool m = c.Kind == "m";
-            float w = m ? 96f : 64f, h = m ? 128f : 64f;
+            float w = width > 0f ? width : m ? 96f : 64f, h = height > 0f ? height : m ? 128f : 64f;
             VisualElement gc = Box(parent, "", "pd-gc", m ? "m" : "s");
+            if (width > 0f)
+            {
+                gc.style.width = w;
+                gc.style.height = h;
+            }
             gc.pickingMode = PickingMode.Ignore;
             Color col = Paint.Hex(c.Color ?? "#9aa5b4");
             Border(gc, col);

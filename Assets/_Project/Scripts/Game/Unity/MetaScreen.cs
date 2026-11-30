@@ -6,7 +6,7 @@ using UnityEngine.UIElements;
 namespace PD.Game
 {
     /// <summary>
-    /// 판 사이 화면 (U4-f2): 덱 편성(scr_deck), 캐릭터 목록(scr_char_list), 캐릭터 상세와 강화(scr_char_detail).
+    /// 판 사이 화면: 덱 편성(scr_deck), 캐릭터 목록(scr_char_list), 캐릭터 상세와 강화(scr_char_detail) (U4-f2), 뽑기(scr_gacha), 뽑기 결과(scr_gacha_result), 확률 보기 (U4-f3).
     /// 로비 장면 안에서 로비 위를 덮는다 (HTML도 한 페이지에서 phase만 바꾼다). 로비로 돌아가면 덮개를 지우고 로비를 다시 그린다.
     /// 보이는 글과 버튼의 결과는 <see cref="MetaSession"/>, <see cref="DeckView"/>, <see cref="CharsView"/>, <see cref="DetailView"/>(HTML과 같은 결과, 테스트).
     /// 자리와 색은 <c>Art/UI/Styles/meta.uss</c> (HTML 빌드를 390 × 760으로 켜서 잰 값). 로비(LobbyScreen)가 메뉴를 누르면 붙인다.
@@ -141,14 +141,16 @@ namespace PD.Game
             string[] main = _ms.MainText();
             _fireLabel.text = main[0];
             _fireSub.text = main[1];
-            bool detail = _ms.Phase == "detail";
-            _fire.EnableInClassList("hidden", detail);
-            _dock.EnableInClassList("hidden", !detail);
+            bool detail = _ms.Phase == "detail", gacha = _ms.Phase == "gacha" || _ms.Phase == "gres";
+            _fire.EnableInClassList("hidden", detail || gacha);
+            _dock.EnableInClassList("hidden", !detail && !gacha);
             _view.Clear();
             _dock.Clear();
             if (_ms.Phase == "deck") RenderDeck();
             else if (_ms.Phase == "chars") RenderChars();
             else if (detail) RenderDetail();
+            else if (_ms.Phase == "gacha") RenderGacha();
+            else if (_ms.Phase == "gres") RenderGres();
             RenderPop();
         }
 
@@ -405,7 +407,7 @@ namespace PD.Game
             MetaUi.Text(el, v.Dupe, "pd-enh-dupe");
             MetaUi.Box(el, "", "pd-grow");
             if (v.Msg.Length > 0) MetaUi.Text(el, v.Msg, "pd-enh-msg");
-            if (v.GoGacha) MetaUi.Btn(el, "뽑기", () => Toast(LobbyActions.ToastSoon), "pd-enhgo");   // 뽑기 화면은 U4-f3
+            if (v.GoGacha) MetaUi.Btn(el, "뽑기", () => { _ms.SetPhase("gacha"); Refresh(); }, "pd-enhgo");
             if (!v.MaxHidden)
             {
                 VisualElement mx = MetaUi.Box(enh, "", "pd-enhmax");
@@ -436,6 +438,81 @@ namespace PD.Game
             }
         }
 
+        // 뽑기
+        void RenderGacha()
+        {
+            GachaView v = GachaView.From(_ms);
+            Title("뽑기");
+            VisualElement have = MetaUi.Box(_view, "", "pd-gacha-have");
+            VisualElement t = MetaUi.Box(have, "", "pd-have");
+            Paint.Icon(t, "ticket");
+            MetaUi.Text(t, "뽑기권", "pd-have-k");
+            MetaUi.Text(t, v.Ticket, "pd-have-v", "pd-disp");
+            VisualElement x = MetaUi.Box(have, "", "pd-have");
+            Paint.Icon(x, "ticket").AddToClassList("xticket");
+            MetaUi.Text(x, "교환 티켓", "pd-have-k");
+            MetaUi.Text(x, v.Xticket, "pd-have-v", "pd-disp");
+            MetaUi.Box(have, "", "pd-grow");
+            MetaUi.Btn(have, "확률 보기", () => Do(_ms.ShowRates()), "pd-meta-mini");
+            if (v.Msg.Length > 0) MetaUi.Text(_view, v.Msg, "pd-gacha-msg");
+            MetaUi.Text(_view, "나오는 캐릭터", "pd-meta-h3", "pd-disp");
+            foreach (PoolRowView r in v.Pool)
+            {
+                VisualElement row = MetaUi.Box(_view, "", "pd-poolrow");
+                Label tag = MetaUi.Text(row, r.GradeName, "pd-gtag", "pd-pool-tag");
+                tag.style.backgroundColor = Paint.Hex(r.GradeColor);
+                VisualElement faces = MetaUi.Box(row, "", "pd-poolfaces");
+                foreach (PoolCharView c in r.Chars)
+                {
+                    VisualElement slot = MetaUi.Box(faces, "", "pd-pslot", c.NotYet ? "notyet" : "have");
+                    MetaUi.Card(slot, c.Card, _art, c.Name, CharColor(_s, c.Id));
+                }
+            }
+            DrawBar(v.Draw);
+        }
+
+        void RenderGres()
+        {
+            GresView v = GresView.From(_ms);
+            Label title = Title(v.Title);
+            title.style.color = Paint.Hex(v.TopColor);
+            VisualElement grid = MetaUi.Box(_view, "", "pd-gres");
+            foreach (GresCardView c in v.Cards)
+            {
+                VisualElement li = MetaUi.Box(grid, "", "pd-gres-li", c.Kind);
+                MetaUi.Card(li, c.Card, _art, c.Name, CharColor(_s, c.Id), 59.6f, 79.5f);
+                MetaUi.Text(li, c.Name, "pd-gres-name");
+                MetaUi.Text(li, c.Tag, "pd-gres-kind", c.Kind);
+            }
+            MetaUi.Btn(_view, "덱 편성으로", () => { _ms.SetPhase("deck"); Refresh(); }, "pd-gres-deck", "pd-disp");
+            DrawBar(v.Draw);
+        }
+
+        /// <summary>뽑기와 결과의 아래 줄: ← 뒤로, ⌂ 로비, [한 번에 1회], [한 번에 N회 뽑기] (버튼 안에 드는 뽑기권).</summary>
+        void DrawBar(DrawControlsView d)
+        {
+            MetaUi.Btn(_dock, "← 뒤로", () => Do(_ms.Main()), "pd-dock-nav", "gback");
+            MetaUi.Btn(_dock, "⌂ 로비", () => { _ms.SetPhase("lobby"); Refresh(); }, "pd-dock-nav", "globby");
+            Button one = MetaUi.Btn(_dock, "", () => Do(_ms.DrawOne(_s.Rand)), "pd-draw", "one");
+            MetaUi.Text(one, "한 번에", "pd-draw-s");
+            MetaUi.Text(one, "1회", "pd-draw-b", "pd-disp");
+            DrawCost(one, "1");
+            one.SetEnabled(!d.OneDisabled);
+            Button many = MetaUi.Btn(_dock, "", () => Do(_ms.DrawMany(_s.Rand)), "pd-draw", "many");
+            MetaUi.Text(many, "한 번에", "pd-draw-s");
+            MetaUi.Text(many, d.ManyText, "pd-draw-b", "pd-disp");
+            DrawCost(many, d.ManyCost);
+            many.SetEnabled(!d.ManyDisabled);
+        }
+
+        static void DrawCost(VisualElement parent, string n)
+        {
+            VisualElement c = MetaUi.Box(parent, "", "pd-draw-cost");
+            c.pickingMode = PickingMode.Ignore;
+            Paint.Icon(c, "ticket").pickingMode = PickingMode.Ignore;
+            MetaUi.Text(c, n, "pd-draw-n");
+        }
+
         // 팝업
         void RenderPop()
         {
@@ -447,6 +524,21 @@ namespace PD.Game
             MetaUi.Text(box, p.Title, "pd-pop-title", "pd-disp");
             foreach (string line in p.Lines)
             {
+                if (line == MetaPop.TableMark)
+                {
+                    var table = new ScrollView();
+                    table.AddToClassList("pd-pop-table");
+                    box.Add(table);
+                    foreach (MetaPopRow r in p.Table)
+                    {
+                        VisualElement tr = MetaUi.Box(table, "", "pd-pop-tr", r.GradeRow ? "grade" : "char");
+                        Label th = MetaUi.Text(tr, r.Label, r.GradeRow ? "pd-gtag" : "pd-pop-th", r.Dim ? "dim" : "plain");
+                        if (r.GradeRow) th.style.backgroundColor = Paint.Hex(r.Color);
+                        MetaUi.Box(tr, "", "pd-grow");
+                        MetaUi.Text(tr, r.Value, "pd-pop-td");
+                    }
+                    continue;
+                }
                 VisualElement row = MetaUi.Box(box, "", "pd-pop-line");
                 int at = line.IndexOf(MetaPop.GoldIcon, StringComparison.Ordinal);
                 if (at < 0)

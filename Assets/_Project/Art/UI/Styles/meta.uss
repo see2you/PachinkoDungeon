@@ -248,3 +248,53 @@
     background-color: #22306a; color: #f6ecd6; font-size: 15px;
 }
 .pd-frame .pd-pop-btn.main { background-color: #e6c272; color: #0b1024; }
+
+/* 뽑기 (scr_gacha): 가진 것 줄 326 × 43.5 (바탕 --bg, 둥근 12px), 나오는 캐릭터의 줄(등급 표식 + 얼굴 64 × 64) */
+.pd-frame .pd-gacha-have { flex-direction: row; align-items: center; height: 43.5px; padding: 0 10px; margin-bottom: 7px; border-radius: 12px; background-color: #0b1024; }
+.pd-frame .pd-have { flex-direction: row; align-items: center; margin-right: 12px; }
+.pd-frame .pd-have .pd-ico { width: 20px; height: 20px; margin-right: 3px; }
+.pd-frame .pd-have-k { font-size: 13px; margin-right: 4px; }
+.pd-frame .pd-have-v { font-size: 17px; }
+.pd-frame .pd-gacha-msg { font-size: 12px; margin-bottom: 7px; white-space: normal; }
+.pd-frame .pd-poolrow { flex-direction: row; align-items: center; padding: 10px 8px 10px 12px; margin-bottom: 8px; border-radius: 10px; background-color: rgba(27, 18, 38, 0.45); }
+.pd-frame .pd-pool-tag { width: 44px; margin-right: 8px; }
+.pd-frame .pd-poolfaces { flex-direction: row; flex-wrap: wrap; flex-grow: 1; flex-shrink: 1; }
+.pd-frame .pd-pslot { width: 64px; height: 64px; margin: 6px 2px; }
+.pd-frame .pd-pslot.notyet { opacity: 0.35; }
+
+/* 뽑기 결과 (scr_gacha_result): 5열, 카드 59.6 × 79.5, 이름, 표시 */
+.pd-frame .pd-gres { flex-direction: row; flex-wrap: wrap; margin-bottom: 7px; }
+.pd-frame .pd-gres-li { width: 59.6px; height: 140px; margin: 16px 2px 6px 3.6px; align-items: center; }
+.pd-frame .pd-gres-name { font-size: 12px; margin-top: 2px; -unity-text-align: middle-center; white-space: nowrap; }
+.pd-frame .pd-gres-kind { font-size: 10px; color: #e6c272; -unity-text-align: middle-center; white-space: normal; }
+.pd-frame .pd-gres-kind.dupe { color: #9aa6cf; }
+.pd-frame .pd-gres-kind.max { color: #5fe3ff; }
+.pd-frame .pd-gres-deck {
+    height: 40px; margin: 0; border-width: 2px; border-color: #b88a3a; border-radius: 12px;
+    background-color: #e6c272; color: #0b1024; font-size: 15px;
+}
+
+/* 아래 줄: ← 뒤로 · ⌂ 로비 (50 × 44, 46 × 44), [한 번에 1회] 83.3 × 76, [한 번에 N회 뽑기] 120.8 × 76 */
+.pd-frame .pd-dock-nav.gback { left: 0; top: 10px; width: 50.3px; }
+.pd-frame .pd-dock-nav.globby { left: 54.3px; top: 10px; width: 46px; }
+.pd-frame .pd-draw {
+    position: absolute; top: -6px; height: 76px; margin: 0; padding: 0; align-items: center; justify-content: center;
+    border-width: 2px; border-radius: 11px;
+}
+.pd-frame .pd-draw.one { left: 122px; width: 83.3px; border-color: #5a6bb0; background-color: #2a3570; }
+.pd-frame .pd-draw.many { left: 211.3px; width: 120.8px; border-color: #fff1c0; background-color: #e6c272; }
+.pd-frame .pd-draw:disabled { opacity: 0.45; }
+.pd-frame .pd-draw-s { font-size: 11px; color: #cfd6ff; }
+.pd-frame .pd-draw.many .pd-draw-s { color: #3a2206; }
+.pd-frame .pd-draw-b { font-size: 19px; color: #f6ecd6; }
+.pd-frame .pd-draw.many .pd-draw-b { color: #3a2206; }
+.pd-frame .pd-draw-cost { flex-direction: row; align-items: center; margin-top: 2px; padding: 0 6px; border-radius: 8px; background-color: rgba(11, 16, 36, 0.6); }
+.pd-frame .pd-draw-cost .pd-ico { width: 14px; height: 14px; margin-right: 3px; }
+.pd-frame .pd-draw-n { font-size: 10px; color: #f6ecd6; }
+
+/* 확률 보기의 표 */
+.pd-frame .pd-pop-table { max-height: 330px; margin-bottom: 6px; }
+.pd-frame .pd-pop-tr { flex-direction: row; align-items: center; height: 22px; border-bottom-width: 1px; border-color: rgba(51, 66, 126, 0.6); }
+.pd-frame .pd-pop-th { font-size: 12px; }
+.pd-frame .pd-pop-th.dim { color: #9aa6cf; }
+.pd-frame .pd-pop-td { font-size: 12px; }
