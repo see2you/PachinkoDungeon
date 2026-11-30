@@ -4,7 +4,7 @@
 #                       Tools/dotnet/test_mono.sh --where "class == PD.Tests.U2aTableTests"
 # 왜: .NET 8(test.sh)과 Mono는 BCL이 다르다. 예를 들어 Mono의 double.Parse는 정확히 반올림하지 않아 유니티에서만 틀리는 일이 있었다
 #     (2026-11-30, 표의 소수 14개). 유니티 에디터의 Mono와 IL2CPP는 같은 BCL 코드를 쓴다.
-# 필요한 것: mono, mcs (우분투: apt-get install mono-runtime mono-mcs libmono-system-numerics4.0-cil), curl, unzip.
+# 필요한 것: mono, mcs (우분투: apt-get install mono-runtime mono-mcs libmono-system-numerics4.0-cil libmono-system-runtime-serialization4.0-cil), curl, unzip.
 #   NUnit 3.5와 Json.NET 13.0.2의 net45 판을 GitHub 릴리스에서 받아 .deps/net45/에 둔다 (test.sh와 같은 zip, 같은 SHA-256).
 set -euo pipefail
 here="$(cd "$(dirname "$0")" && pwd)"

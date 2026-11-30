@@ -54,6 +54,14 @@ namespace PD.Core.Dungeon
         public double Lead;            // 공격 동작을 미리 시작하는 시간 (겉모습. 계산을 바꾸지 않는다)
         public List<SkillDef> Skills = new List<SkillDef>();
         public CutinDef Cutin;         // 없으면 null
+
+        // 아래는 partyOf()가 같이 내는 것 (화면이 쓴다. 던전 규칙은 쓰지 않는다)
+        public string Name;
+        public string Role;
+        public double Enh;
+        public string AtkType = "";    // melee, ranged
+        public bool Aoe;               // 기본 공격이 모두를 치는가
+        public double HealPs;          // 초당 회복 (전투력의 재료)
     }
 
     /// <summary>스킬 하나 (HTML <c>skillsOf()</c>의 한 줄). <c>Kind</c> 1 스킬, 2 특성, 3 큰 스킬.</summary>
@@ -66,6 +74,11 @@ namespace PD.Core.Dungeon
         public double Prefill;
         public double PrefillGap;
         public List<SkillEffectDef> Effects = new List<SkillEffectDef>();
+
+        // 아래는 skillsOf()가 같이 내는 것 (화면이 쓴다)
+        public string Name = "";
+        public double Fx;
+        public string Desc = "";
     }
 
     public sealed class SkillEffectDef
@@ -75,6 +88,7 @@ namespace PD.Core.Dungeon
         public double Value;
         public string Unit = "";       // atk, maxhp, …
         public double Dur;             // 0이면 끝없이
+        public double No;              // 효과의 차례 (eff_no)
     }
 
     /// <summary>큰 스킬의 컷인 (HTML <c>cutinOf()</c>).</summary>
@@ -98,6 +112,29 @@ namespace PD.Core.Dungeon
         public double HpMult;          // 0이나 없으면 1
         public double AtkMult;         // 0이나 없으면 1
         public bool NoBalls;           // 반복 던전·탑: 구슬, 슬롯, 배수 방, 클리어 룰렛이 없다
+
+        // 아래는 stageDef(), contentStage(), towerStage()가 같이 내는 것 (화면과 보상이 쓴다. 던전 규칙은 쓰지 않는다)
+        public string Label = "";      // "1-1", "골드 던전 3단계", "탑 12층"
+        public double Chapter = double.NaN;
+        public double Stage = double.NaN;      // stageDef만
+        public string Kind;                    // stageDef만 (normal, boss …)
+        public string Template;                // stageDef만
+        public string ChapterName;             // stageDef만
+        public string Theme;
+        public string ThemeName;               // stageDef만
+        public double RewardMult = double.NaN;
+        public double RecCp = double.NaN;
+        public double UnlockId = double.NaN;   // stageDef만
+        public bool HasFirst;                  // stageDef만: 첫 클리어 보상
+        public double FirstGold = double.NaN;
+        public double FirstBox = double.NaN;
+        public double FirstTicket = double.NaN;
+        public string Dungeon;                 // contentStage만: gold, equip
+        public double Tier = double.NaN;       // contentStage만
+        public double RefStageId = double.NaN; // contentStage, towerStage
+        public bool Tower;                     // towerStage만
+        public double Floor = double.NaN;      // towerStage만
+        public bool Boss;                      // towerStage만
     }
 
     public sealed class RoomDef
@@ -115,5 +152,7 @@ namespace PD.Core.Dungeon
         public double Cd;
         public double Balls;
         public double Heavy;           // 강한 공격의 확률
+        public string Name;            // 보이는 이름 (챕터 표, 없으면 mon_slot)
+        public string Species = "";    // 종 ID (모르면 "")
     }
 }
