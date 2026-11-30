@@ -141,6 +141,8 @@ namespace UnityEngine
         public Color(float r, float g, float b) { this.r = r; this.g = g; this.b = b; this.a = 1; }
         public static Color white { get { return new Color(1, 1, 1, 1); } }
         public static Color clear { get { return new Color(0, 0, 0, 0); } }
+        public static Color Lerp(Color a, Color b, float t) { return a; }
+        public static implicit operator Color32(Color c) { return default(Color32); }
     }
 
     public struct Color32
@@ -154,6 +156,10 @@ namespace UnityEngine
         public float x, y;
         public Vector2(float x, float y) { this.x = x; this.y = y; }
         public static float Distance(Vector2 a, Vector2 b) { return 0; }
+        public static Vector2 zero { get { return default(Vector2); } }
+        public static Vector2 Lerp(Vector2 a, Vector2 b, float t) { return a; }
+        public static Vector2 operator *(float d, Vector2 a) { return a; }
+        public static Vector2 operator *(Vector2 a, float d) { return a; }
         public static Vector2 operator +(Vector2 a, Vector2 b) { return a; }
         public static Vector2 operator -(Vector2 a, Vector2 b) { return a; }
     }
@@ -383,6 +389,7 @@ namespace UnityEngine.UIElements
     public struct StyleLength
     {
         public static implicit operator StyleLength(float v) { return default(StyleLength); }
+        public static implicit operator StyleLength(Length v) { return default(StyleLength); }
     }
 
     public struct StyleFloat
@@ -535,6 +542,17 @@ namespace UnityEngine.UIElements
         StyleColor borderRightColor { get; set; }
     }
 
+    public enum LengthUnit
+    {
+        Pixel,
+        Percent,
+    }
+
+    public struct Length
+    {
+        public Length(float value, LengthUnit unit) { }
+    }
+
     public enum FillRule
     {
         NonZero,
@@ -553,9 +571,24 @@ namespace UnityEngine.UIElements
         public static Angle Degrees(float value) { return default(Angle); }
     }
 
+    public enum LineCap
+    {
+        Butt,
+        Round,
+    }
+
+    public enum LineJoin
+    {
+        Miter,
+        Bevel,
+        Round,
+    }
+
     public class Painter2D : IDisposable
     {
         public float lineWidth { get; set; }
+        public LineCap lineCap { get; set; }
+        public LineJoin lineJoin { get; set; }
         public Color strokeColor { get; set; }
         public Color fillColor { get; set; }
         public void BeginPath() { }
@@ -574,6 +607,48 @@ namespace UnityEngine.UIElements
     {
         public VisualElement visualElement { get { return null; } }
         public Painter2D painter2D { get { return null; } }
+        public MeshWriteData Allocate(int vertexCount, int indexCount, Texture texture = null) { return null; }
+    }
+
+    public struct Vertex
+    {
+        public const float nearZ = -1;
+        public Vector3 position;
+        public Color32 tint;
+        public Vector2 uv;
+    }
+
+    public class MeshWriteData
+    {
+        public Rect uvRegion { get { return default(Rect); } }
+        public void SetAllVertices(Vertex[] vertices) { }
+        public void SetAllIndices(ushort[] indices) { }
+    }
+
+    public delegate void EventCallback<in TEventType>(TEventType evt);
+
+    public abstract class EventBase
+    {
+    }
+
+    public abstract class PointerEventBase<T> : EventBase
+    {
+        public int pointerId { get { return 0; } }
+    }
+
+    public sealed class PointerDownEvent : PointerEventBase<PointerDownEvent> { }
+    public sealed class PointerUpEvent : PointerEventBase<PointerUpEvent> { }
+    public sealed class PointerCancelEvent : PointerEventBase<PointerCancelEvent> { }
+
+    public sealed class PointerCaptureOutEvent : EventBase
+    {
+        public int pointerId { get { return 0; } }
+    }
+
+    public static class PointerCaptureHelper
+    {
+        public static void CapturePointer(this VisualElement handler, int pointerId) { }
+        public static void ReleasePointer(this VisualElement handler, int pointerId) { }
     }
 
     public class Image : VisualElement
@@ -595,6 +670,7 @@ namespace UnityEngine.UIElements
         public PickingMode pickingMode { get; set; }
         public Rect contentRect { get { return default(Rect); } }
         public Action<MeshGenerationContext> generateVisualContent { get; set; }
+        public void RegisterCallback<TEventType>(EventCallback<TEventType> callback) where TEventType : EventBase { }
         public void MarkDirtyRepaint() { }
         public void Add(VisualElement child) { }
         public void Clear() { }

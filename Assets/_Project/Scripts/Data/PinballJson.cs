@@ -110,6 +110,8 @@ namespace PD.Data
             c.HoldLimit = DungeonJson.NumOr(v, "hold_limit", 30);
             c.BgFrames = DungeonJson.NumOr(v, "bg_frames", 0);        // game.js loadPinBg: CFG.bg_frames || 0
             c.BgFps = DungeonJson.NumOr(v, "bg_fps", 15);             // pinBgFrame: CFG.bg_fps || 15
+            JToken bgDim = v["bg_dim"];
+            c.BgDim = bgDim == null || bgDim.Type == JTokenType.Undefined ? 0.3 : DungeonJson.Num(bgDim);   // draw: CFG.bg_dim === undefined ? 0.3 : CFG.bg_dim
             var launch = v["launch"] as JObject;
             if (launch != null)
             {
@@ -120,6 +122,7 @@ namespace PD.Data
                     var p = rail != null && i < rail.Count ? rail[i] as JArray : null;
                     l.Rail[i] = new[] { p != null ? DungeonJson.Num(p[0]) : double.NaN, p != null && p.Count > 1 ? DungeonJson.Num(p[1]) : double.NaN };
                 }
+                l.Tube = R(launch, "tube");                             // 그리기만 쓴다 (관의 굵기)
                 l.TBend = R(launch, "t_bend");
                 l.TExit = R(launch, "t_exit");
                 l.THit = R(launch, "t_hit");

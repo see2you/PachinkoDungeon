@@ -52,6 +52,8 @@ namespace PD.Core.Pinball
         public double BgFrames;
         /// <summary>배경 컷의 1초 컷 수 (<c>bg_fps || 15</c>).</summary>
         public double BgFps = 15;
+        /// <summary>사제 배경 위의 어둡게 하기 (cfg_pinball.bg_dim, 없으면 0.3). 그리기만 쓴다.</summary>
+        public double BgDim = 0.3;
         /// <summary>
         /// 핀볼에서 번 것에 구슬의 값(보상 배율)을 곱하는가. HTML <c>db.rewardCfg</c> (<c>cfg_reward.value</c>, 없으면 gold 1, exp 0, box 0, ticket 0).
         /// 1이면 곱하고 반올림한다 (<c>Rules.scaleReward</c>).
@@ -106,6 +108,8 @@ namespace PD.Core.Pinball
     {
         /// <summary>관: 아래 → 꺾임 → 곡선의 조절점 → 출구 (판 좌표 넷).</summary>
         public double[][] Rail = new double[4][];
+        /// <summary>관의 굵기 (tube). 그리기만 쓴다.</summary>
+        public double Tube;
         public double TBend, TExit, THit;
         public DeflectorDef Deflector = new DeflectorDef();
         /// <summary>관의 벽. 없으면 <c>null</c>.</summary>

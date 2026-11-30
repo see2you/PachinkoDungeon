@@ -1,0 +1,114 @@
+/* 핀볼 화면 (scn_pinball). 자리는 HTML 빌드의 핀볼 화면을 390 × 760으로 켜서 잰 값 (모여라_용자들_샘플.html, 2026-12-01).
+   재화 줄, 틀(#lobby-main), 아래 줄(소리·배속·구슬·기록), 한 줄 알림은 lobby.uss와 같은 자리다. 판 안(아치, 핀, 칸, 구슬, 글)은 Canvas2DView가 그린다.
+   그라데이션·그림자·필터는 USS에 없어 가운데 색 하나로 둔다 (판 바탕 #viewBoard만 그림으로 만든다). */
+
+/* 전광판 .sign: (32, 64) 326 × 55.188, 바탕 --ink, 테 3px --gold-2, 둥근 16px (바깥의 ink 3px 고리는 뺌) */
+#pin-sign {
+    left: 32px; top: 64px; width: 326px; height: 55.188px;
+    border-width: 3px; border-color: #b88a3a; border-radius: 16px;
+    background-color: #0b1024;
+}
+/* .reel: 32 × 36, 바탕 #2f2142, 둥근 8px, Black Han Sans 23px. 7 --ember, ◆ --aqua, ▲ --rose, 나머지 --torch. 맞으면(.win) 바탕 --torch 글 --ink */
+.pd-reel {
+    top: 6.594px; width: 32px; height: 36px;
+    border-radius: 8px; background-color: #2f2142;
+    -unity-text-align: middle-center; font-size: 23px; color: #e6c272;
+    -unity-font-definition: url("/Assets/_Project/Art/UI/Fonts/BlackHanSans-Regular.ttf");
+    padding: 0; margin: 0;
+}
+#pin-reel0 { left: 10px; }
+#pin-reel1 { left: 47px; }
+#pin-reel2 { left: 84px; }
+.pd-reel.sym-7 { color: #ff5b45; }
+.pd-reel.sym-dia { color: #59e3d0; }
+.pd-reel.sym-tri { color: #ff6fb5; }
+#pin-sign.win .pd-reel { background-color: #e6c272; color: #0b1024; }
+/* .sign-msg: (163, 72) 14px --torch. 추첨 중 #b8f1ff, 피버 --ember */
+.pd-frame #pin-msg { position: absolute; left: 128px; top: 5px; width: 182px; height: 18.188px; margin: 0; padding: 0; font-size: 14px; color: #e6c272; -unity-text-align: middle-left; white-space: nowrap; }
+#pin-sign.spinning #pin-msg { color: #b8f1ff; }
+#pin-sign.fever #pin-msg { color: #ff5b45; }
+/* .pips: "대기"와 점 넷 (9 × 9, 테 1.5px --dim, 켜지면 --rose) */
+.pd-frame #pin-wait { position: absolute; left: 128px; top: 26.188px; height: 18px; margin: 0; padding: 0; font-size: 12px; color: #9aa6cf; -unity-text-align: middle-left; }
+.pd-pip { top: 30.688px; width: 9px; height: 9px; border-width: 1.5px; border-color: #9aa6cf; border-radius: 4.5px; }
+.pd-pip.on { background-color: #ff6fb5; border-color: #ff6fb5; }
+#pin-pip0 { left: 155.094px; }
+#pin-pip1 { left: 169.094px; }
+#pin-pip2 { left: 183.094px; }
+#pin-pip3 { left: 197.094px; }
+
+/* 판의 자리 #viewBoard (19, 130.188) 352 × 474.172: 바탕은 그림 (PinballScreen이 CSS 그라데이션으로 만든다) */
+#pin-view { left: 19px; top: 130.188px; width: 352px; height: 474.172px; }
+/* 판 머리의 배수 .machine-mult: (152, 132.188) 86 × 22, --ink → #1a2550, 테 1px --gold-2, 둥근 4px, Black Han Sans 20px --cream */
+.pd-frame #pin-mult {
+    left: 152px; top: 132.188px; width: 86px; height: 22px;
+    border-width: 1px; border-color: #b88a3a; border-radius: 4px; background-color: #121a3a;
+    font-size: 20px; color: #f6ecd6; -unity-text-align: middle-center; padding: 0;
+    -unity-font-definition: url("/Assets/_Project/Art/UI/Fonts/BlackHanSans-Regular.ttf");
+}
+.pd-frame #pin-mult.spinning { border-color: #66dbff; }
+.pd-frame #pin-mult.fever { border-color: #fff1b8; color: #e6c272; }
+/* #board: (19, 157.359) 352 × 447 */
+#pin-canvas { left: 19px; top: 157.359px; width: 352px; height: 447px; }
+.pd-frame .pd-dtext { position: absolute; margin: 0; padding: 0; white-space: nowrap; overflow: visible; }
+.pd-frame .pd-dtext.disp { -unity-font-definition: url("/Assets/_Project/Art/UI/Fonts/BlackHanSans-Regular.ttf"); }
+.pd-frame .pd-dtext.body { -unity-font-definition: url("/Assets/_Project/Art/UI/Fonts/NotoSansKR-Regular.otf"); }
+/* 피버 띠 .feverstrip.on: 가운데 아래 (124.8, 575.36) 약 140 × 29, #fff1b8 → #ff9b65, 테 2px --ink, 700 13px --ink */
+.pd-frame #pin-fever {
+    left: 95px; top: 575.359px; width: 200px; height: 29px;
+    align-items: center; justify-content: center;
+}
+.pd-frame #pin-fever.hidden { display: none; }
+.pd-frame #pin-fever-txt {
+    position: relative; margin: 0; padding: 3px 14px;
+    border-width: 2px; border-color: #0b1024; border-radius: 15px; background-color: #ffc68e;
+    font-size: 13px; -unity-font-style: bold; color: #0b1024; white-space: nowrap;
+}
+
+/* 발사부 .fire-row: 위에 금색 줄 1px (29 ~ 361, y 612.359) */
+#pin-rule { left: 29px; top: 612.359px; width: 332px; height: 1px; background-color: #e6c272; }
+/* 로비로 .knob-leave: (55, 624.359) 48 × 48 동그라미, #35c2a8, 테 3px --ink, Black Han Sans 13px --ink. 꺼지면(.off) 숨김 */
+.pd-frame #pin-leave {
+    left: 55px; top: 624.359px; width: 48px; height: 48px;
+    border-width: 3px; border-color: #0b1024; border-radius: 24px; background-color: #35c2a8;
+    font-size: 13px; color: #0b1024; -unity-text-align: middle-center; padding: 0;
+    -unity-font-definition: url("/Assets/_Project/Art/UI/Fonts/BlackHanSans-Regular.ttf");
+}
+.pd-frame #pin-leave.off { display: none; }
+/* 발사 .fire: (137, 616.359) 116 × 64, #ff5b45, 테 3px --ink, 둥근 19px. 글 Black Han Sans 24px 흰색, 아래 10 ~ 11px --ink.
+   기다림(.wait)은 흐리게, 잠금(.lock)은 #2f3a6a 바탕에 #c3cbea */
+.pd-frame #pin-fire {
+    left: 137px; top: 616.359px; width: 116px; height: 64px;
+    border-width: 3px; border-color: #0b1024; border-radius: 19px; background-color: #ff5b45;
+    align-items: center; justify-content: center; padding: 0;
+}
+.pd-frame #pin-fire.wait { background-color: #c26a5c; }
+.pd-frame #pin-fire.lock { background-color: #2f3a6a; }
+.pd-frame #pin-fire-label {
+    position: relative; margin: 0; padding: 0; font-size: 24px; color: #ffffff; -unity-text-align: middle-center;
+    -unity-font-definition: url("/Assets/_Project/Art/UI/Fonts/BlackHanSans-Regular.ttf");
+    -unity-text-outline-width: 0.4px; -unity-text-outline-color: #0b1024;
+}
+.pd-frame #pin-fire-sub {
+    position: relative; margin: 0; padding: 0; max-width: 88px; font-size: 11px; color: #0b1024; -unity-text-align: middle-center; white-space: normal;
+    -unity-font-definition: url("/Assets/_Project/Art/UI/Fonts/BlackHanSans-Regular.ttf");
+}
+.pd-frame #pin-fire.lock #pin-fire-label, .pd-frame #pin-fire.lock #pin-fire-sub { color: #c3cbea; }
+.pd-frame #pin-fire.lock #pin-fire-sub { font-size: 14px; }
+/* 잠금 고리의 몫 (HTML은 둘레의 원뿔 그라데이션): 버튼 아래의 가는 막대 */
+.pd-frame #pin-lockbar { left: 147px; top: 684px; width: 96px; height: 3px; background-color: rgba(255, 255, 255, 0.1); }
+.pd-frame #pin-lockbar.hidden { display: none; }
+.pd-frame #pin-lockfill { position: absolute; left: 0; top: 0; height: 3px; background-color: #5fe3ff; }
+/* 발사 배수 .burst-toggle.mult-cycle: 틀 (280.2, 619.86) 61.6 × 57 --ink, 테 1px #536399, 둥근 10px.
+   버튼 (283.2, 622.86) 55.6 × 51 금색(--metal-gold의 가운데), 테 1px --cream, 둥근 7px. 작은 글 700 10.5px .85, 큰 글 Black Han Sans 20px. 판이 돌면 .55 */
+#pin-burst { left: 280.203px; top: 619.859px; width: 61.594px; height: 57px; border-width: 1px; border-color: #536399; border-radius: 10px; background-color: #0b1024; }
+.pd-frame #pin-multcycle {
+    left: 283.203px; top: 622.859px; width: 55.594px; height: 51px;
+    border-width: 1px; border-color: #f6ecd6; border-radius: 7px; background-color: #d3a95a;
+    align-items: center; justify-content: center; padding: 0;
+}
+.pd-frame #pin-multcycle:disabled { opacity: 0.55; }
+.pd-frame #pin-mc-small { position: relative; margin: 0; padding: 0; font-size: 10.5px; -unity-font-style: bold; color: rgba(11, 16, 36, 0.85); }
+.pd-frame #pin-mc-txt {
+    position: relative; margin: 0; padding: 0; font-size: 20px; color: #0b1024;
+    -unity-font-definition: url("/Assets/_Project/Art/UI/Fonts/BlackHanSans-Regular.ttf");
+}

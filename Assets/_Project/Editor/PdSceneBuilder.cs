@@ -189,7 +189,7 @@ namespace PD.EditorTools
             }
             else if (name == SceneNames.Lobby) ui.AddComponent<LobbyScreen>().SetArt(art);
             else if (name == SceneNames.Dungeon) ui.AddComponent<DungeonScreen>();
-            else if (name == SceneNames.Pinball) ui.AddComponent<PinballScreen>();
+            else if (name == SceneNames.Pinball) ui.AddComponent<PinballScreen>().SetArt(art);   // 판의 사제 배경 (U4-e)
             else throw new InvalidOperationException("모르는 장면: " + name);
 
             if (!EditorSceneManager.SaveScene(scene, path)) throw new InvalidOperationException("장면을 저장하지 못했다: " + path);
