@@ -83,6 +83,17 @@ namespace PD.Data
             return db;
         }
 
+        /// <summary>파츠의 이름 equip.value.part_name (HTML <c>PART_NAME</c>). 없으면 null (부르는 쪽이 HTML의 기본값을 쓴다).</summary>
+        public static Dictionary<string, string> PartNames(TableSet t)
+        {
+            JToken eq = t.TryGet("equip");
+            var names = eq != null && eq["value"] != null ? eq["value"]["part_name"] as JObject : null;
+            if (names == null) return null;
+            var d = new Dictionary<string, string>(StringComparer.Ordinal);
+            foreach (var kv in names) d[kv.Key] = JsValue.ToJsString(kv.Value);
+            return d;
+        }
+
         static DailyCfg Daily(JObject v)
         {
             var d = new DailyCfg();

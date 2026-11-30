@@ -1,0 +1,127 @@
+/* 지속 콘텐츠의 팝업 (U5-b): 받은 보상, 방치 보상, 미션, 출석, 도감·업적. 값은 HTML 빌드 index.html의 .pop, .pop-card, .rwlist, .idlebar,
+   .mstabs, .mstier, .mslist, .atgrid, .achgroups, .achlist, .mini, .dot (.ui-polished의 색: --torch #e6c272, --ink #0b1024, --cream #f6ecd6,
+   --muted #9aa6cf, --ember #ff5b45, --ui-gold-2 #b88a3a, 판 #1a2550). 그라데이션·그림자는 가운데 색 하나로. 그리드는 flex로 같게. */
+
+/* .pop: 화면 전체 rgba(12,8,20,.72), 가운데, 안쪽 18px. .pop-card: 폭 min(100%, 400px) → 354, 높이 86%까지, 테 3px, 둥근 18px, 안쪽 14px, 사이 8px */
+#cc-pop {
+    left: 0; top: 0; width: 390px; height: 760px;
+    padding: 18px;
+    background-color: rgba(12, 8, 20, 0.72);
+    align-items: center; justify-content: center;
+}
+#cc-pop.hidden { display: none; }
+#cc-pop-box {
+    width: 354px; max-height: 654px;
+    padding: 14px;
+    border-width: 3px; border-color: #b88a3a; border-radius: 18px;
+    background-color: #1a2550;
+}
+.pd-frame .cc-pop-title { position: relative; margin: 0 0 8px 0; padding: 0; font-size: 20px; color: #e6c272; }
+#cc-pop-body { flex-shrink: 1; }
+#cc-pop.claim-list #cc-pop-body { padding: 4px 4px 0 4px; }
+#cc-pop-btns { flex-direction: row; justify-content: flex-end; margin-top: 8px; }
+#cc-pop.claim-list #cc-pop-btns { justify-content: space-between; }
+.pd-frame .cc-pop-btn {
+    position: relative; margin: 0 0 0 8px; min-height: 44px; padding: 0 14px;
+    border-width: 2px; border-color: #b88a3a; border-radius: 12px;
+    background-color: #22306a; color: #f6ecd6; font-size: 15px;
+}
+#cc-pop.claim-list .cc-pop-btn { margin: 0; min-width: 110px; }
+.pd-frame .cc-pop-btn.main { background-color: #e6c272; color: #0b1024; }
+.pd-frame .cc-pop-btn:disabled { opacity: 0.55; }
+
+/* 글 */
+.pd-frame .cc-popline { position: relative; margin: 0; padding: 0; font-size: 15px; color: #f6ecd6; -unity-text-align: middle-center; white-space: normal; }
+.pd-frame .cc-popline.cc-b { -unity-font-style: bold; }
+.cc-popline-row { flex-direction: row; justify-content: center; margin-bottom: 8px; }
+.pd-frame .cc-popnote { position: relative; margin: 0 0 8px 0; padding: 0; font-size: 12.5px; color: #9aa6cf; white-space: normal; }
+.pd-frame .cc-note { position: relative; margin: 8px 0; padding: 0; font-size: 13px; color: #9aa6cf; white-space: normal; }
+
+/* .rwlist: 사이 6px. li: 안쪽 6px 10px, 둥근 10px, rgba(27,18,38,.55), 15px. b: 오른쪽 끝, 20px --torch. 아이콘 22px */
+.cc-rwlist { margin-bottom: 8px; }
+.cc-rw {
+    flex-direction: row; align-items: center; margin-bottom: 6px; padding: 6px 10px;
+    border-radius: 10px; background-color: rgba(27, 18, 38, 0.55);
+}
+.cc-rw .pd-ico { width: 22px; height: 22px; margin-right: 8px; }
+.pd-frame .cc-rw-name { position: relative; margin: 0; padding: 0; font-size: 15px; color: #f6ecd6; flex-grow: 1; }
+.pd-frame .cc-rw-val { position: relative; margin: 0; padding: 0; font-size: 20px; color: #e6c272; }
+
+/* .idlebar: 높이 12px, 테 2px --ink, 둥금, 바탕 --ink. i: --torch */
+.cc-idlebar { height: 12px; margin-bottom: 8px; border-width: 2px; border-color: #0b1024; border-radius: 6px; background-color: #0b1024; overflow: hidden; }
+.cc-idlebar-fill { height: 100%; background-color: #e6c272; }
+
+/* .mstabs: 사이 4px, 아래 6px. button: 안쪽 6px, 테 2px --ui-gold-2, 둥근 10px, 바탕 --ink, 13px 굵게. on: --torch 바탕, --ink 글 */
+.cc-mstabs, .cc-achgroups { flex-direction: row; margin-bottom: 6px; }
+.cc-achgroups { margin-top: 6px; }
+.pd-frame .cc-tab {
+    position: relative; flex-grow: 1; flex-basis: 0; margin: 0 2px; padding: 6px;
+    border-width: 2px; border-color: #b88a3a; border-radius: 10px;
+    background-color: #0b1024; color: #f6ecd6; font-size: 13px; -unity-font-style: bold;
+}
+.pd-frame .cc-mstabs .cc-tab.on { background-color: #e6c272; color: #0b1024; }
+.pd-frame .cc-achgroups .cc-tab { padding: 5px 2px; border-color: #33427e; font-size: 12px; }
+.pd-frame .cc-achgroups .cc-tab.on { border-color: #e6c272; color: #e6c272; }
+
+/* .dot: 12px 동그라미, 테 2px --ink, --ember. 탭에서는 위 -4px 오른쪽 -4px */
+.cc-dot { position: absolute; top: -4px; right: -4px; width: 12px; height: 12px; border-width: 2px; border-color: #0b1024; border-radius: 6px; background-color: #ff5b45; }
+.cc-dot.cc-dot-icon { top: 0; right: 2px; }
+.cc-dot.hidden { display: none; }
+
+/* .mstier: 높이 54px, 바깥 2px 8px 8px. .bar: 위 34px, 높이 10px, 테 2px --ink, 바탕 --ink, i #6fe08f.
+   button: 위 0, 가운데를 left%에 (translateX(-50%)), 글 10px 굵게. .bx 28px(마지막 34px), 테 2px --ink, 둥근 8px, #5c4a2a. open: --torch, got: .4 */
+.cc-mstier { position: relative; height: 54px; margin: 2px 8px 8px 8px; }
+.cc-mstier-bar { position: absolute; left: 0; right: 0; top: 34px; height: 10px; border-width: 2px; border-color: #0b1024; border-radius: 5px; background-color: #0b1024; overflow: hidden; }
+.cc-mstier-fill { height: 100%; background-color: #6fe08f; }
+.cc-tier-at { position: absolute; top: 0; width: 0; height: 54px; align-items: center; overflow: visible; }
+.pd-frame .cc-tier {
+    position: relative; margin: 0; padding: 0; border-width: 0; background-color: rgba(0, 0, 0, 0);
+    align-items: center; flex-shrink: 0;
+}
+.cc-tier-bx { width: 28px; height: 28px; border-width: 2px; border-color: #0b1024; border-radius: 8px; background-color: #5c4a2a; align-items: center; justify-content: center; }
+.cc-tier.big .cc-tier-bx { width: 34px; height: 34px; }
+.cc-tier.open .cc-tier-bx { background-color: #e6c272; }
+.cc-tier.got .cc-tier-bx { opacity: 0.4; }
+.pd-frame .cc-tier-mark { position: relative; margin: 0; padding: 0; font-size: 14px; color: #f6ecd6; }
+.pd-frame .cc-tier-pt { position: relative; margin: 0; padding: 0; font-size: 10px; color: #f6ecd6; -unity-font-style: bold; }
+
+/* .mslist·.achlist li: 두 칸(글, 버튼), 사이 5px, 안쪽 6px 8px(업적 7px 9px), 둥근 10px, rgba(27,18,38,.55), 13px. small: --muted. 업적의 .bar: 6px, #0b1024, i #6fe08f */
+.cc-li {
+    flex-direction: row; align-items: center; margin-bottom: 5px; padding: 6px 8px;
+    border-radius: 10px; background-color: rgba(27, 18, 38, 0.55);
+}
+.cc-li-text { flex-grow: 1; flex-shrink: 1; margin-right: 6px; }
+.pd-frame .cc-li-name { position: relative; margin: 0; padding: 0; font-size: 13px; color: #f6ecd6; white-space: normal; }
+.pd-frame .cc-li-small { position: relative; margin: 0; padding: 0; font-size: 11.5px; color: #9aa6cf; white-space: normal; }
+.cc-li-bar { height: 6px; margin-top: 3px; border-radius: 3px; background-color: #0b1024; overflow: hidden; }
+.cc-li-fill { height: 100%; background-color: #6fe08f; }
+
+/* .mini: 안쪽 4px 9px, 13px, 테 2px --ui-gold-2, 둥금, 바탕 --ui-panel-2. done: --torch 바탕, --ink 글. 꺼짐 .4 */
+.pd-frame .cc-mini {
+    position: relative; margin: 0; padding: 4px 9px; flex-shrink: 0;
+    border-width: 2px; border-color: #b88a3a; border-radius: 14px;
+    background-color: #22306a; color: #f6ecd6; font-size: 13px; -unity-text-align: middle-center;
+}
+.pd-frame .cc-mini.done { background-color: #e6c272; color: #0b1024; }
+.pd-frame .cc-mini:disabled { opacity: 0.4; }
+.pd-frame .cc-mini.cc-step { opacity: 0.5; border-width: 0; background-color: rgba(0, 0, 0, 0); }
+
+/* .atgrid: 4칸, 사이 6px. 칸: 안쪽 6px 2px, 테 2px --ink, 둥근 10px, rgba(27,18,38,.55), 11px 가운데. d7: 두 칸. today: --torch 테. got: 위에 "받음"(--ember, 15px 굵게) */
+.cc-atgrid { flex-direction: row; flex-wrap: wrap; margin-bottom: 8px; }
+.cc-at {
+    position: relative; width: 74px; margin: 0 3px 6px 3px; padding: 6px 2px;
+    border-width: 2px; border-color: #0b1024; border-radius: 10px; background-color: rgba(27, 18, 38, 0.55);
+    align-items: center;
+}
+.cc-at.d7 { width: 154px; }
+.cc-at.today { border-color: #e6c272; }
+.pd-frame .cc-at-day { position: relative; margin: 0; padding: 0; font-size: 12px; color: #f6ecd6; -unity-font-style: bold; }
+.pd-frame .cc-at-rw { position: relative; margin: 2px 0 0 0; padding: 0; font-size: 11px; color: #f6ecd6; -unity-text-align: middle-center; white-space: normal; }
+.pd-frame .cc-at-got {
+    position: absolute; left: 0; top: 0; right: 0; bottom: 0; margin: 0; padding: 0;
+    border-radius: 8px; background-color: rgba(11, 16, 36, 0.6);
+    color: #ff5b45; font-size: 15px; -unity-font-style: bold; -unity-text-align: middle-center;
+}
+
+/* 로비의 방치 보상 아이콘: 가득 */
+.pd-cc.full .pd-cc-txt { color: #e6c272; }

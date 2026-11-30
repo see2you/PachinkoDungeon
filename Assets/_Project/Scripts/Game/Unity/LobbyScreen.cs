@@ -55,6 +55,7 @@ namespace PD.Game
             VisualElement frame = Ui.Frame(doc);
             Build(frame);
             Refresh();
+            LobbyContent.Attach(this, frame);   // 방치·미션·출석·도감(업적)의 팝업과 빨간 점 (U5-b)
         }
 
         void Update()
@@ -185,7 +186,7 @@ namespace PD.Game
 
         void Cc(VisualElement f, string id, string label)
         {
-            Button b = Btn(f, "cc-" + id, Soon, "pd-cc");
+            Button b = Btn(f, "cc-" + id, () => LobbyContent.Tap(id), "pd-cc");
             VisualElement box = new VisualElement();
             box.AddToClassList("pd-cc-box");
             box.pickingMode = PickingMode.Ignore;
