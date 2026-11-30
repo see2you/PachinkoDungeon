@@ -125,8 +125,8 @@ namespace PD.Game
             Cc(f, "mission", "미션");
             Cc(f, "attend", "출석");
 
-            // 덱 카드 (누르면 덱 편성: 아직 없다)
-            Btn(f, "deck-card", Soon);
+            // 덱 카드 (누르면 덱 편성)
+            Btn(f, "deck-card", () => OpenMeta("deck"));
             _stage = Paint.Canvas(f, "deck-stage", DrawStage, "pd-abs");
             _stage.pickingMode = PickingMode.Ignore;
             Txt(f, "deck-set", "덱 설정", "pd-abs", "pd-disp");
@@ -139,7 +139,7 @@ namespace PD.Game
             _band = Txt(cp, "cp-band", "");
 
             // 메뉴 넷
-            _charsBadge = Menu(f, "chars", "캐릭터");
+            _charsBadge = Menu(f, "chars", "캐릭터", () => OpenMeta("chars"));
             _gachaBadge = Menu(f, "gacha", "뽑기");
             _invBadge = Menu(f, "inv", "인벤토리");
             Menu(f, "codex", "도감");
@@ -195,9 +195,9 @@ namespace PD.Game
             Txt(b, "", label, "pd-cc-txt");
         }
 
-        Label Menu(VisualElement f, string id, string label)
+        Label Menu(VisualElement f, string id, string label, Action onClick = null)
         {
-            Button b = Btn(f, "menu-" + id, Soon, "pd-menu");
+            Button b = Btn(f, "menu-" + id, onClick ?? Soon, "pd-menu");
             Paint.Icon(b, id).pickingMode = PickingMode.Ignore;
             Txt(b, "", label, "pd-menu-txt", "pd-disp");
             return Txt(b, "", "", "pd-badge", "empty");
@@ -338,6 +338,14 @@ namespace PD.Game
         void Soon()
         {
             Toast(LobbyActions.Soon().Toast);
+        }
+
+        /// <summary>판 사이 화면 (U4-f: 덱 편성, 캐릭터)을 로비 위에 연다. 로비로 돌아오면 다시 그린다.</summary>
+        void OpenMeta(string phase)
+        {
+            MetaScreen m = GetComponent<MetaScreen>();
+            if (m == null) m = gameObject.AddComponent<MetaScreen>();
+            m.Open(_main.parent, _s, art, phase, Refresh);
         }
 
         void OnFire()

@@ -1,0 +1,287 @@
+#!/usr/bin/env node
+/* U4-f2(덱 편성, 캐릭터 목록, 캐릭터 상세와 강화)의 기준 결과 파일을 만든다.
+   HTML 빌드(모여라_용자들_샘플.html)를 Chromium(Playwright)으로 390 × 760에 켜고, 저장 글을 넣어 둔 채
+   로비 → 덱 편성 / 캐릭터 → 캐릭터 상세의 버튼을 씨앗 있는 난수로 골라 누르며, 누를 때마다 화면에 보이는 것을 읽는다.
+
+   쓰는 법 (저장소 맨 위에서. make_u3a.js를 먼저 돌려 u3a_save.json이 있어야 한다. node에서 require('playwright')가 되어야 한다):
+     node Tools/golden/make_u4f2.js "<HTML 빌드의 Build 폴더>"
+
+   만드는 것: Assets/_Project/Tests/Golden/u4f2_meta.json
+     shapes  장비 아이콘의 모양 번호 (game.js eqShape를 표에 돌린 것)
+     runs    판마다 { label, seed, start(켠 뒤 저장 글), steps: [{ a: 누른 것, ...인자, out: 누른 뒤 보이는 것 }], end(끝 저장 글) }
+             out: phase, main(큰 버튼 글), toast(누른 뒤 뜬 한 줄), pop(열린 팝업), save(저장 글에서 cc를 null로 둔 것의 sha256 앞 16자),
+                  deck | chars | detail (그 화면에 보이는 것. 아래 read*)
+   인트로와 로딩은 지운다 (누르지 않으므로 dailyCheck가 돌지 않는다). 지속 콘텐츠(cc)는 강화할 때 미션·업적의 수를 세는데(Content.bump, achAdd)
+   유니티는 U5에서 옮기므로 저장을 견줄 때 cc를 뺀다. */
+'use strict';
+const fs = require('fs');
+const path = require('path');
+const crypto = require('crypto');
+
+const build = path.resolve(process.argv[2] || '');
+const samplePath = path.join(build, '모여라_용자들_샘플.html');
+if (!process.argv[2] || !fs.existsSync(path.join(build, 'js', 'game.js')) || !fs.existsSync(samplePath)) {
+  console.error('HTML 빌드의 Build 폴더를 주어야 한다 (js/game.js와 모여라_용자들_샘플.html이 있는 곳).');
+  process.exit(1);
+}
+const { chromium } = require('playwright');
+const repo = path.join(__dirname, '..', '..');
+const outDir = path.join(repo, 'Assets', '_Project', 'Tests', 'Golden');
+const R = require(path.join(build, 'js', 'rules.js'));
+const makeRand = require(path.join(build, 'tools', 'sim_dungeon.js')).makeRand;
+const loadTables = require(path.join(build, 'tools', 'build_data.js')).loadTables;
+function sha256(buf) { return crypto.createHash('sha256').update(buf).digest('hex'); }
+function srcInfo(rel) { return { file: rel, sha256: sha256(fs.readFileSync(path.join(build, rel))) }; }
+
+/* 옮긴 줄 (game.js와 샘플 둘 다에 있어야 한다). 바뀌면 유니티 쪽(PD.Game Model의 Meta*)을 다시 본다 */
+const gameJs = fs.readFileSync(path.join(build, 'js', 'game.js'), 'utf8'), sample = fs.readFileSync(samplePath, 'utf8');
+const LINES = [
+  "function renderDeck() {",
+  "'<small class=\"pos\">' + (i + 1) + (i === 0 ? ' 맨 앞' : '') + '</small>'",
+  "$('deckSub').textContent = (save.deck_manual ? '손으로 놓은 순서입니다. ' : '추천 순서입니다. ') + '오른쪽 1번 자리가 맨 앞에서 먼저 맞습니다. 자리를 끌면 순서가 바뀝니다.';",
+  "return charCard(id, { pressed: inDeck, badge: inDeck ? '덱' : save.new_chars[id] ? '새로 얻음' : '' });",
+  "if (r.ok) deckChanged(330); else { if (r.reason === 'last') toast('한 명은 있어야 합니다.'); renderDeck(); }",
+  "if (!r.ok) { if (r.reason === 'full') toast('자리가 찼습니다. 먼저 한 명을 빼 주세요.'); return; }",
+  "if (r.changed) deckChanged(660); else { renderDeck(); toast('지금 덱이 추천 편성과 같습니다.'); }",
+  "'<span class=\"stat\"><span>전투력 ' + fmtS(Rules.ownedCp(DB, save, id) || Rules.charCp(DB, id, enh, Rules.accMult(DB, save))) + (opt.extra ? ' · ' + opt.extra : '') + '</span>'",
+  "grade: function (a, b) { return DB.charOf[b].grade - DB.charOf[a].grade || enhOf(b) - enhOf(a) || Rules.ownedCp(DB, save, b) - Rules.ownedCp(DB, save, a); },",
+  "new: function (a, b) { return (save.new_chars[b] ? 1 : 0) - (save.new_chars[a] ? 1 : 0) || CSORTS.grade(a, b); }",
+  "$('charCount').textContent = '가진 캐릭터 ' + ids.length + '종';",
+  "const unk = DB.chars.filter(function (c) { return c.use === 1 && c.hp > 0 && !save.chars[c.id] && pass(c.id); });",
+  "const num1 = function (v) { return v >= 1000 ? fmtS(v) : String(Math.round(v * 10) / 10); };",
+  "const eqx = function (v) { return v > 1 + 1e-9 ? '장비 +' + pctOf(v - 1) + '%' : ''; };",
+  "$('detailDupe').textContent = isMax ? '' : '가진 중복 ' + o.dupe + '개' + (full ? ' · 중복을 다 모았습니다' : '');",
+  "$('enhAll').innerHTML = '일괄 강화<small>' + (plan.steps >= 1 ? '+' + plan.to + ' · ' + icoHtml('gold') + ' ' + fmtS(plan.gold) : '되는 단계 없음') + '</small>';",
+  "if (!r.changed.length) { toast('이미 가장 좋은 장비예요'); return; }",
+  "toast(r.changed.map(function (p) { return PART_NAME[p]; }).join(' · ') + ' 바뀜');",
+  "toast('장비 ' + cells + '칸이 바뀌었어요 · 덱 전투력 ' + fmtS(cp0) + ' → ' + fmtS(Rules.deckCp(DB, save)));",
+  "else if (phase === 'detail') { label = '뒤로'; sub = detailBack === 'deck' ? '덱 편성' : '캐릭터'; }",
+  "else { label = '로비'; sub = '돌아가기'; }",
+];
+for (const line of LINES) {
+  if (gameJs.indexOf(line) < 0) { console.error('game.js에 이 줄이 없다 (HTML이 바뀌었다): ' + line); process.exit(1); }
+  if (sample.indexOf(line) < 0) { console.error('샘플 html에 이 줄이 없다 (샘플을 다시 만든다: python3 tools/build_single.py): ' + line); process.exit(1); }
+}
+
+/* 장비 아이콘의 모양 (game.js eqShape) */
+const tables = loadTables(), db = R.createDb(JSON.parse(JSON.stringify(tables)));
+const shapes = {};
+{ const k = {}; Object.keys(db.equipOf).forEach(function (eid) { const e = db.equipOf[eid]; k[e.part] = k[e.part] || 0; shapes[eid] = (e.icon_shape > 0 ? e.icon_shape - 1 : k[e.part]) % 4; k[e.part]++; }); }
+
+/* ───── 저장 글 ───── */
+const u3a = JSON.parse(fs.readFileSync(path.join(outDir, 'u3a_save.json'), 'utf8'));
+const runs = [];
+function base(i) { return JSON.parse(u3a.bases[i]); }
+function add(label, seed, steps, s) { runs.push({ label: label, seed: seed, nSteps: steps, raw: JSON.stringify(s) }); }
+add('바탕 4 (덱 넷)', 41, 90, base(4));
+add('바탕 0 (덱 둘)', 42, 90, base(0));
+add('바탕 1 (덱 하나, 18종)', 43, 90, base(1));
+add('바탕 2 (19종)', 44, 90, base(2));
+add('바탕 5, 강화 재료 넉넉', 45, 120, (function () { const s = base(5); s.cur.gold = 5e8; Object.keys(s.chars).forEach(function (id) { s.chars[id].dupe = 7; }); return s; })());
+add('바탕 3, 골드 모자람', 46, 90, (function () { const s = base(3); s.cur.gold = 1234; Object.keys(s.chars).forEach(function (id) { s.chars[id].dupe = 3; }); return s; })());
+add('바탕 0, 최대 강화와 다 모은 중복', 47, 90, (function () { const s = base(0); const ids = Object.keys(s.chars); s.chars[ids[0]].enh = db.enhMax; s.chars[ids[1]].enh = db.enhMax - 1; s.chars[ids[1]].dupe = 50; s.cur.gold = 1e12; s.chars[ids[2]].dupe = 99; return s; })());
+add('바탕 2, 손으로 놓은 덱과 새로 얻음', 48, 90, (function () { const s = base(2); s.deck_manual = true; s.new_chars = {}; Object.keys(s.chars).slice(0, 5).forEach(function (id) { s.new_chars[id] = 1; }); return s; })());
+add('바탕 6 (셋)', 49, 60, base(6));
+add('바탕 1, 큰 수', 50, 90, (function () { const s = base(1); s.cur.gold = 98765432101234; Object.keys(s.chars).forEach(function (id, i) { s.chars[id].dupe = 40 + i; s.chars[id].enh = Math.min(db.enhMax, 30 + i * 4); }); return s; })());
+
+/* ───── 화면 읽기 (페이지 안에서 돈다) ───── */
+function pageHelpers() {
+  const $ = function (id) { return document.getElementById(id); };
+  const T = function (el) { return el ? el.textContent : null; };
+  function cssVar(el, n) { return el ? el.style.getPropertyValue(n).trim() || null : null; }
+  function gc(el) {
+    if (!el) return null;
+    const cls = el.className.split(/\s+/), g = cls.filter(function (c) { return /^g\d+$/.test(c); })[0];
+    const orn = el.querySelectorAll('svg.orn'), crest = el.querySelector('svg.crest'), genh = el.querySelector('.genh'), role = el.querySelector('.grole');
+    return {
+      k: cls.indexOf('s') >= 0 ? 's' : cls.indexOf('m') >= 0 ? 'm' : '', g: g ? Number(g.slice(1)) : null, c: cssVar(el, '--c'),
+      gems: el.querySelectorAll('.gems i').length, rivet: el.querySelectorAll('.rivet').length, notch: el.querySelectorAll('.notch').length,
+      orn: orn.length, ornFill: orn.length ? orn[0].querySelector('path').getAttribute('fill') : null,
+      crest: crest ? crest.querySelector('path').getAttribute('fill') : null, wing: crest ? crest.querySelectorAll('path').length > 1 : false,
+      shine: el.querySelectorAll('.shine').length, role: role ? role.getAttribute('title') : null, roleSvg: role ? role.querySelectorAll('svg').length : 0,
+      enh: genh ? genh.textContent : null, max: genh ? genh.classList.contains('max') : false, q: el.querySelector('.gface') ? null : el.textContent
+    };
+  }
+  function cpLine(el) {
+    const b = el.querySelectorAll('.cp b'), band = el.querySelector('.band');
+    return { cp: b[0] ? b[0].textContent : null, rec: b[1] ? b[1].textContent : null, band: band ? band.className.replace('band', '').trim() : null, bandName: band ? band.textContent : null, n: el.children.length };
+  }
+  function readDeck() {
+    const slots = Array.prototype.map.call($('lineup').children, function (li) {
+      const b = li.firstElementChild;
+      if (b.classList.contains('filled')) return { i: Number(b.dataset.i), id: b.dataset.id, g: cssVar(b, '--g'), pos: T(b.querySelector('.pos')), gc: gc(b.querySelector('.gc')), nm: T(b.querySelector('.nm')), aria: b.getAttribute('aria-label'), sk: b.querySelectorAll('img.skico').length };
+      return { empty: true, pos: T(b.querySelector('.pos')), txt: T(b.querySelector('span')) };
+    });
+    const roster = Array.prototype.map.call($('roster').children, function (b) {
+      const badge = b.querySelector('.badge');
+      return { id: b.dataset.id, g: cssVar(b, '--g'), pressed: b.getAttribute('aria-pressed'), gc: gc(b.querySelector('.gc')), nm: T(b.querySelector('.who b')), enh: T(b.querySelector('.who small.enh')),
+        gtag: T(b.querySelector('.gtag')), trait: T(b.querySelector('.trait')), stat: T(b.querySelector('.stat > span')), badge: badge ? badge.textContent : null };
+    });
+    return { sub: T($('deckSub')), cp: cpLine($('deckCp')), slots: slots, eqDis: $('deckEq').disabled, ordDis: $('deckOrder').disabled, sort: $('deckSort').value, roster: roster };
+  }
+  function readChars() {
+    const cells = Array.prototype.map.call($('charList').children, function (b) {
+      return { id: b.dataset.id, gc: gc(b.querySelector('.gc')), tags: Array.prototype.map.call(b.querySelectorAll('.ctag'), function (t) { return t.className.replace('ctag', '').trim() + '|' + t.textContent; }), nm: T(b.querySelector('.nm')), rl: T(b.querySelector('.rl')) };
+    });
+    const unk = Array.prototype.map.call($('charUnk').children, function (s) { return s.className + '|' + s.textContent; });
+    const on = $('charFilter').querySelector('.fpill.on');
+    return { count: T($('charCount')), cells: cells, unkHidden: $('charUnkTitle').hidden, unk: unk, filter: on ? on.dataset.f : null, sort: $('charSort').value };
+  }
+  function readDetail() {
+    const tags = $('detailTags'), gt = tags.querySelector('.gtag'), dg = tags.querySelector('.dgems'), eb = tags.querySelector('b.enh');
+    const stats = Array.prototype.map.call($('detailStats').children, function (row) {
+      const dd = row.querySelector('dd'), i = dd.querySelector('i'), em = dd.querySelector('em');
+      return [T(row.querySelector('dt')), dd.firstChild ? dd.firstChild.textContent : null, i ? i.textContent : null, em ? em.textContent : null, em ? em.className : null, dd.childNodes.length];
+    });
+    const skills = Array.prototype.map.call($('detailSkills').children, function (li) {
+      const d = li.querySelector('div'), sm = d.querySelector('small'), sp = d.querySelector('span');
+      return { cls: li.className, b: T(d.querySelector('b')), txt: d.textContent, small: sm ? sm.textContent : null, span: sp ? sp.textContent : null, ico: li.querySelectorAll('img.skico').length };
+    });
+    const eq = Array.prototype.map.call($('detailEq').children, function (b) {
+      const ei = b.querySelector('.eqi'), en = b.querySelector('.eenh');
+      return { part: b.dataset.part, empty: b.classList.contains('empty'), none: ei.classList.contains('none'), g: cssVar(ei, '--g'), gems: ei.querySelectorAll('.egem i').length, enh: en ? en.textContent : null,
+        better: !!b.querySelector('.better'), lbl: T(b.querySelector('small')), aria: b.getAttribute('aria-label') };
+    });
+    const msg = $('detailMsg');
+    return {
+      name: T($('detailName')), prevHidden: $('detPrev').hidden, nextHidden: $('detNext').hidden,
+      tags: { txt: tags.textContent, gname: T(gt), gcol: cssVar(gt, '--g'), gems: dg ? dg.querySelectorAll('i').length : null, dcol: cssVar(dg, '--c'), enh: T(eb), max: eb ? eb.classList.contains('max') : null },
+      g: $('viewDetail').style.getPropertyValue('--g').trim(), stats: stats, skills: skills, eq: eq,
+      dupe: T($('detailDupe')), cost: $('detailCost').innerHTML, msg: msg.textContent, goGacha: !!msg.querySelector('#enhGoGacha'),
+      oneHidden: $('enhOne').hidden, allHidden: $('enhAll').hidden, maxHidden: $('enhMax').hidden, oneDis: $('enhOne').disabled, allDis: $('enhAll').disabled,
+      one: T($('enhOne')), oneIco: $('enhOne').querySelectorAll('canvas.ico').length, all: T($('enhAll')), allIco: $('enhAll').querySelectorAll('canvas.ico').length
+    };
+  }
+  window.__u4f = {
+    read: function () {
+      const P = window.PD_test.peek(), ph = P.phase, toast = $('toast'), pop = $('pop');
+      const s = JSON.parse(JSON.stringify(P.save)); if ('cc' in s) s.cc = null;
+      const out = { phase: ph, main: [T($('fireLabel')), T($('fireSub')), $('fire').className], toast: toast.hidden ? null : toast.textContent,
+        pop: pop.hidden ? null : { title: T($('popTitle')), lines: Array.prototype.map.call($('popBody').children, function (p) { return p.textContent; }), ico: $('popBody').querySelectorAll('canvas.ico').length,
+          btns: Array.prototype.map.call($('popBtns').children, function (b) { return [b.textContent, b.classList.contains('main'), b.disabled]; }) },
+        saveJson: JSON.stringify(s) };
+      if (ph === 'deck') out.deck = readDeck(); else if (ph === 'chars') out.chars = readChars(); else if (ph === 'detail') out.detail = readDetail();
+      return out;
+    },
+    clearToast: function () { const t = $('toast'); t.hidden = true; t.textContent = ''; },
+    ids: function (sel) { return Array.prototype.map.call(document.querySelectorAll(sel), function (b) { return b.dataset.id; }); },
+    filledSlots: function () { return Array.prototype.map.call(document.querySelectorAll('#lineup .slotbtn.filled'), function (b) { return Number(b.dataset.i); }); },
+    click: function (sel) { const el = document.querySelector(sel); if (!el) return false; el.click(); return true; },
+    select: function (id, v) { const el = $(id); el.value = v; el.dispatchEvent(new Event('change', { bubbles: true })); },
+    rect: function (sel, li) { let el = document.querySelector(sel); if (!el) return null; if (li) el = el.parentElement; el.scrollIntoView({ block: 'center' }); const r = el.getBoundingClientRect(); return { x: r.left + r.width / 2, y: r.top + r.height / 2 }; },
+    saveRaw: function () { return JSON.stringify(window.PD_test.peek().save); }
+  };
+}
+
+async function runOne(browser, run) {
+  const ctx = await browser.newContext({ viewport: { width: 390, height: 760 }, deviceScaleFactor: 1, reducedMotion: 'reduce' });
+  await ctx.addInitScript(function (r) { try { localStorage.clear(); localStorage.setItem('pd.save', r); } catch (e) { } }, run.raw);
+  const page = await ctx.newPage();
+  const errors = [];
+  page.on('pageerror', function (e) { errors.push(e.message); });
+  await page.goto('file://' + samplePath);
+  await page.waitForFunction(function () { return window.PD_test && window.PD_test.peek().phase === 'lobby' && document.getElementById('wGold').textContent !== ''; }, null, { timeout: 30000 });
+  await page.waitForTimeout(300);
+  await page.evaluate(function () { ['intro', 'loading', 'boot'].forEach(function (id) { const e = document.getElementById(id); if (e) e.remove(); }); });
+  await page.evaluate(pageHelpers);
+  const rand = makeRand(run.seed);
+  const pick = function (a) { return a[Math.floor(rand() * a.length)]; };
+  const weighted = function (list) { let t = 0; list.forEach(function (x) { t += x[0]; }); let r = rand() * t; for (const x of list) { r -= x[0]; if (r < 0) return x[1]; } return list[list.length - 1][1]; };
+  const start = await page.evaluate(function () { return window.__u4f.saveRaw(); });
+  const steps = [];
+  let last = await page.evaluate(function () { return window.__u4f.read(); });
+  for (let n = 0; n < run.nSteps; n++) {
+    const ph = last.phase;
+    let step = null;
+    // 강화·장비의 연출(#fxui)이 화면을 덮는 동안은 누르지 않는다 (연출이 끝나기를 기다린 사람처럼)
+    await page.waitForFunction(function () { const f = document.getElementById('fxui'); return !f || f.hidden; }, null, { timeout: 15000 });
+    await page.evaluate(function () { window.__u4f.clearToast(); });
+    if (last.pop) {
+      const ok = rand() < 0.7;
+      step = { a: ok ? 'popOk' : 'popCancel' };
+      await page.evaluate(function (ok) { const bs = document.querySelectorAll('#popBtns button'); for (const b of bs) if (b.classList.contains('main') === ok) { b.click(); return; } }, ok);
+    } else if (ph === 'lobby') {
+      const go = pick(['deck', 'deck', 'chars']);
+      step = { a: go === 'deck' ? 'openDeck' : 'openChars' };
+      await page.evaluate(function (go) { if (go === 'deck') document.getElementById('lobbyDeck').click(); else document.querySelector('[data-go="chars"]').click(); }, go);
+    } else if (ph === 'deck') {
+      const kind = weighted([[5, 'roster'], [2, 'slot'], [1, 'auto'], [1, 'order'], [1, 'sort'], [1.2, 'drag'], [1, 'deckEq'], [0.8, 'press'], [0.5, 'back']]);
+      const ids = await page.evaluate(function () { return window.__u4f.ids('#roster .hero'); });
+      const filled = await page.evaluate(function () { return window.__u4f.filledSlots(); });
+      if (kind === 'roster') {   // 손가락으로 누른 것처럼 (pointerdown이 길게 누름의 표시 pressFired를 지운다)
+        const id = pick(ids); step = { a: 'roster', id: id };
+        const p = await page.evaluate(function (id) { return window.__u4f.rect('#roster .hero[data-id="' + id + '"]', false); }, id);
+        await page.mouse.click(p.x, p.y);
+      }
+      else if (kind === 'slot') { const i = pick(filled); step = { a: 'slot', i: i }; await page.evaluate(function (i) { document.querySelector('#lineup .slotbtn.filled[data-i="' + i + '"]').click(); }, i); }
+      else if (kind === 'auto') { step = { a: 'auto' }; await page.evaluate(function () { document.getElementById('deckAuto').click(); }); }
+      else if (kind === 'order') { step = { a: 'order' }; await page.evaluate(function () { document.getElementById('deckOrder').click(); }); }
+      else if (kind === 'sort') { const v = pick(['cp', 'grade', 'role']); step = { a: 'sort', v: v }; await page.evaluate(function (v) { window.__u4f.select('deckSort', v); }, v); }
+      else if (kind === 'deckEq') { step = { a: 'deckEq' }; await page.evaluate(function () { document.getElementById('deckEq').click(); }); }
+      else if (kind === 'back') { step = { a: 'fire' }; await page.evaluate(function () { document.getElementById('fire').click(); }); }
+      else if (kind === 'drag' && filled.length >= 2) {
+        const from = pick(filled); let to = pick(filled); if (to === from) to = filled[(filled.indexOf(from) + 1) % filled.length];
+        step = { a: 'drag', from: from, to: to };
+        await page.waitForTimeout(300);   // 사람은 앞의 누름 바로 뒤에 끌지 못한다 (막 다시 그린 자리가 자리를 잡을 때까지)
+        await page.evaluate(function () { document.getElementById('viewDeck').scrollTop = 0; });
+        const p0 = await page.evaluate(function (i) { return window.__u4f.rect('#lineup .slotbtn.filled[data-i="' + i + '"]', false); }, from);
+        const p1 = await page.evaluate(function (i) { return window.__u4f.rect('#lineup .slotbtn.filled[data-i="' + i + '"]', true); }, to);
+        await page.mouse.move(p0.x, p0.y); await page.mouse.down();
+        for (let k = 1; k <= 6; k++) await page.mouse.move(p0.x + (p1.x - p0.x) * k / 6, p0.y + (p1.y - p0.y) * k / 6);
+        await page.mouse.up();
+      } else if (kind === 'press' || kind === 'drag') {
+        const id = pick(ids); step = { a: 'press', id: id };
+        await page.waitForTimeout(300);
+        const p = await page.evaluate(function (id) { return window.__u4f.rect('#roster .hero[data-id="' + id + '"]', false); }, id);
+        await page.mouse.move(p.x, p.y); await page.mouse.down(); await page.waitForTimeout(650); await page.mouse.up();
+      }
+    } else if (ph === 'chars') {
+      const kind = weighted([[1, 'filter'], [1, 'csort'], [3, 'cell'], [0.5, 'back']]);
+      const ids = await page.evaluate(function () { return window.__u4f.ids('#charList .ccell'); });
+      if (kind === 'filter' || (kind === 'cell' && !ids.length)) { const f = pick(['', 'guard', 'attack', 'support']); step = { a: 'filter', f: f }; await page.evaluate(function (f) { document.querySelector('#charFilter [data-f="' + f + '"]').click(); }, f); }
+      else if (kind === 'csort') { const v = pick(['grade', 'enh', 'cp', 'new']); step = { a: 'csort', v: v }; await page.evaluate(function (v) { window.__u4f.select('charSort', v); }, v); }
+      else if (kind === 'cell') { const id = pick(ids); step = { a: 'cell', id: id }; await page.evaluate(function (id) { document.querySelector('#charList .ccell[data-id="' + id + '"]').click(); }, id); }
+      else { step = { a: 'fire' }; await page.evaluate(function () { document.getElementById('fire').click(); }); }
+    } else if (ph === 'detail') {
+      const kind = weighted([[2.5, 'enhOne'], [2, 'enhAll'], [1.2, 'next'], [1.2, 'prev'], [0.8, 'eqRec'], [0.8, 'back'], [0.3, 'lobby']]);
+      const sel = { enhOne: '#enhOne', enhAll: '#enhAll', next: '#detNext', prev: '#detPrev', eqRec: '#eqRec', back: '#detailBackBtn', lobby: '#navDock [data-go="lobby"]' }[kind];
+      step = { a: kind };
+      // 숨은 버튼과 꺼진 버튼은 누르지 못한다 (사람이 누를 수 없으므로 누른 것으로 치지 않는다)
+      const can = await page.evaluate(function (sel) { const el = document.querySelector(sel); return !!el && !el.hidden && !el.disabled; }, sel);
+      if (!can) step = { a: 'none' };
+      else await page.evaluate(function (sel) { document.querySelector(sel).click(); }, sel);
+    } else {
+      step = { a: 'none' };
+    }
+    await page.waitForTimeout(40);
+    last = await page.evaluate(function () { return window.__u4f.read(); });
+    const sj = last.saveJson; delete last.saveJson;
+    last.save = sha256(sj).slice(0, 16);
+    step.out = last;
+    steps.push(step);
+    if (n === run.nSteps - 1) run.endJson = sj;
+  }
+  await ctx.close();
+  if (errors.length) throw new Error('페이지 오류: ' + errors.join(' / '));
+  return { label: run.label, seed: run.seed, start: start, steps: steps, end: run.endJson };
+}
+
+(async function () {
+  const browser = await chromium.launch();
+  const golden = {
+    note: 'Tools/golden/make_u4f2.js가 HTML 빌드(모여라_용자들_샘플.html)를 Chromium으로 켜고 덱 편성·캐릭터·캐릭터 상세의 버튼을 누르며 읽은 기준 결과. 손으로 고치지 않는다.',
+    node: process.version, chromium: browser.version(),
+    src: [srcInfo('js/game.js'), srcInfo('js/rules.js'), srcInfo('index.html'), srcInfo('모여라_용자들_샘플.html')],
+    shapes: shapes, runs: []
+  };
+  for (const run of runs) {
+    golden.runs.push(await runOne(browser, run));
+    process.stdout.write('.');
+  }
+  await browser.close();
+  const file = path.join(outDir, 'u4f2_meta.json');
+  fs.writeFileSync(file, JSON.stringify(golden) + '\n');
+  let n = 0; const acts = {};
+  golden.runs.forEach(function (r) { r.steps.forEach(function (s) { n++; acts[s.a] = (acts[s.a] || 0) + 1; }); });
+  console.log('\n' + path.relative(repo, file) + ': ' + golden.runs.length + '판, 누름 ' + n + '번 ' + JSON.stringify(acts) + ', ' + fs.statSync(file).size + '바이트');
+})().catch(function (e) { console.error(e); process.exit(1); });

@@ -1,0 +1,250 @@
+/* 판 사이 화면 (U4-f2: 덱 편성 scr_deck, 캐릭터 목록 scr_char_list, 캐릭터 상세 scr_char_detail).
+   자리와 크기는 HTML 빌드(모여라_용자들_샘플.html)를 390 × 760으로 켜서 잰 값 (2026-12-01). 색은 index.html과 ui.css.
+   재화 줄, 바깥 틀(#lobby-main), 나눔선, 큰 버튼(#fire), 소리·배속·구슬, 한 줄 알림은 lobby.uss의 같은 이름을 쓴다.
+   그라데이션·그림자는 USS에 없어 가운데 색 하나로 둔다. */
+
+.pd-frame .pd-meta {
+    left: 0; top: 0; width: 390px; height: 760px;
+    background-color: #0b1024;
+}
+.pd-frame .pd-meta.hidden { display: none; }
+
+/* 보이는 곳 (.view.scroll): 29, 61, 332 × 542.4 */
+.pd-frame #meta-view { left: 29px; top: 61px; width: 332px; height: 542.4px; }
+.pd-frame #meta-view .unity-scroll-view__content-container { padding: 2px 3px 12px 3px; }
+
+/* 큰 버튼: 판 사이에서는 "로비 / 돌아가기" (빨강, 위가 큰 글) */
+.pd-frame .pd-meta #fire { background-color: #e5533d; border-color: #0b1024; }
+.pd-frame .pd-meta #fire:active { background-color: #b8402f; }
+.pd-frame .pd-meta #fire.hidden { display: none; }
+.pd-frame .pd-meta #fire-label { top: 10px; font-size: 21px; color: #ffffff; }
+.pd-frame .pd-meta #fire-sub { top: 35px; font-size: 13.5px; color: #0b1024; }
+
+.pd-frame .pd-meta-title { font-size: 20px; color: #e6c272; height: 24px; margin-bottom: 7px; }
+.pd-frame .pd-meta-sub { font-size: 13px; margin-bottom: 7px; white-space: normal; }
+.pd-frame .pd-meta-h3 { font-size: 15px; color: #e6c272; margin-top: 10px; margin-bottom: 8px; }
+.pd-frame .pd-grow { flex-grow: 1; }
+
+/* 덱 전투력 줄 (cpline) */
+.pd-frame .pd-meta-cp { flex-direction: row; align-items: center; height: 22.5px; margin-bottom: 7px; }
+.pd-frame .pd-meta-cp .pd-cp-k { font-size: 12.5px; margin-right: 4px; }
+.pd-frame .pd-meta-cp .pd-cp-v { font-size: 15px; margin-right: 10px; }
+.pd-frame .pd-meta-band {
+    padding: 0 8px; height: 20px; border-radius: 10px; border-width: 2px; border-color: #0b1024;
+    font-size: 11.5px; color: #0b1024; background-color: #e6c272; -unity-text-align: middle-center;
+}
+.pd-frame .pd-meta-band.low { background-color: #ff5b45; color: #ffffff; }
+.pd-frame .pd-meta-band.high { background-color: #7be0a5; }
+
+/* 덱의 자리 넷: 오른쪽이 1번(맨 앞). 77 × 155.4, 테 2px 등급 색, 둥근 12px */
+.pd-frame .pd-lineup { flex-direction: row-reverse; justify-content: space-between; height: 155.4px; margin-bottom: 7px; }
+.pd-frame .pd-slot {
+    width: 77px; height: 155.4px; border-radius: 12px; border-width: 2px; border-color: #33427e;
+    background-color: #0b1024; align-items: center;
+}
+.pd-frame .pd-slot.empty { border-color: #536399; background-color: rgba(11, 16, 36, 0.4); justify-content: center; }
+.pd-frame .pd-slot.dragging { opacity: 0.6; }
+.pd-frame .pd-slot.chg { border-color: #5fe3ff; }
+.pd-frame .pd-slot-pos { position: absolute; left: 6px; top: 1px; font-size: 10.5px; color: #9aa6cf; }
+.pd-frame .pd-slot-empty { font-size: 12px; color: #9aa6cf; }
+.pd-frame .pd-slot .pd-gc { margin-top: 16px; }
+.pd-frame .pd-slot-nm { font-size: 12px; margin-top: 2px; height: 14.4px; -unity-text-align: middle-center; white-space: nowrap; }
+.pd-frame .pd-slot .pd-skico { margin-top: 3px; }
+.pd-frame .pd-chg-tag {
+    position: absolute; right: 3px; top: 1px; padding: 0 5px; border-radius: 8px; background-color: #5fe3ff;
+    color: #0b1024; font-size: 10px;
+}
+
+/* 버튼 줄과 정렬 */
+.pd-frame .pd-rowbtns { flex-direction: row; height: 31.5px; margin-bottom: 6px; }
+.pd-frame .pd-meta-mini {
+    height: 31.5px; padding: 0 10px; margin: 0 6px 0 0; border-width: 2px; border-color: #b88a3a; border-radius: 16px;
+    background-color: #22306a; color: #f6ecd6; font-size: 13px; -unity-text-align: middle-center;
+}
+.pd-frame .pd-meta-mini:disabled { opacity: 0.45; }
+.pd-frame .pd-sortrow { flex-direction: row; justify-content: flex-end; align-items: center; height: 27px; margin-bottom: 7px; }
+.pd-frame .pd-sortlbl { font-size: 12.5px; color: #9aa6cf; margin-right: 6px; }
+.pd-frame .pd-sortsel {
+    height: 27px; padding: 0 8px; margin: 0; border-width: 2px; border-color: #0b1024; border-radius: 8px;
+    background-color: #0b1024; color: #f6ecd6; font-size: 13px; -unity-text-align: middle-center;
+}
+
+/* 가진 캐릭터 (.hero.gcard): 326 × 88, 테 2px 등급 색, 둥근 12px */
+.pd-frame .pd-hero {
+    flex-direction: row; align-items: center; height: 88px; padding: 0 12px; margin-bottom: 8px;
+    border-width: 2px; border-radius: 12px; background-color: #121a3a;
+}
+.pd-frame .pd-hero.on { background-color: #1d2a5c; }
+.pd-frame .pd-who { flex-grow: 1; margin-left: 12px; height: 64px; justify-content: space-between; padding: 5px 0; }
+.pd-frame .pd-who-line { flex-direction: row; align-items: center; }
+.pd-frame .pd-who-nm { font-size: 15px; margin-right: 4px; }
+.pd-frame .pd-who-enh { font-size: 11.5px; color: #9aa6cf; }
+.pd-frame .pd-gtag {
+    height: 16.5px; padding: 0 6px; border-radius: 8px; color: #0b1024; font-size: 11px; -unity-text-align: middle-center; margin-right: 4px;
+}
+.pd-frame .pd-who-role { font-size: 12px; }
+.pd-frame .pd-who-stat { font-size: 11px; color: #9aa6cf; }
+.pd-frame .pd-badge2 {
+    height: 16.3px; padding: 0 7px; border-radius: 8px; font-size: 10.5px; color: #ffffff; background-color: #ff5b45; -unity-text-align: middle-center;
+}
+
+/* 캐릭터 카드 (gcard): s 64 × 64, m 96 × 128. 등급 색의 틀 3px, 둥근 10px */
+.pd-frame .pd-gc { border-width: 3px; border-radius: 10px; background-color: #0b1024; }
+.pd-frame .pd-gc.s { width: 64px; height: 64px; }
+.pd-frame .pd-gc.m { width: 96px; height: 128px; }
+.pd-frame .pd-gc.unk { border-color: #33427e; justify-content: center; align-items: center; }
+.pd-frame .pd-gface { position: absolute; left: 0; top: 0; right: 0; bottom: 0; border-radius: 7px; overflow: hidden; justify-content: center; align-items: center; }
+.pd-frame .pd-gface-glyph { color: #0b1024; -unity-text-align: middle-center; font-size: 28px; }
+.pd-frame .pd-gc.unk .pd-gface-glyph { color: #9aa6cf; }
+.pd-frame .pd-gems {
+    position: absolute; top: -7px; align-self: center; flex-direction: row; height: 10px; padding: 0 2px;
+    border-width: 1px; border-radius: 8px; background-color: #0b1024; align-items: center;
+}
+.pd-frame .pd-gc.m .pd-gems { height: 16px; top: -10px; }
+.pd-frame .pd-gem { width: 5px; height: 5px; margin: 0 1px; rotate: 45deg; border-width: 1px; border-color: rgba(255, 255, 255, 0.53); }
+.pd-frame .pd-gc.m .pd-gem { width: 8px; height: 8px; margin: 0 2px; }
+.pd-frame .pd-rivet { position: absolute; top: 45%; width: 5px; height: 5px; border-radius: 3px; background-color: #ffffff; border-width: 1px; border-color: #0b1024; }
+.pd-frame .pd-rivet.l { left: -4px; }
+.pd-frame .pd-rivet.r { right: -4px; }
+.pd-frame .pd-notch { position: absolute; bottom: -7px; align-self: center; width: 9px; height: 9px; rotate: 45deg; border-width: 1px; border-color: #0b1024; }
+.pd-frame .pd-orn { position: absolute; width: 8px; height: 8px; border-width: 1.5px; border-color: #0b1024; }
+.pd-frame .pd-orn.tl { left: -4px; top: -4px; }
+.pd-frame .pd-orn.tr { right: -4px; top: -4px; }
+.pd-frame .pd-orn.bl { left: -4px; bottom: -4px; }
+.pd-frame .pd-orn.br { right: -4px; bottom: -4px; }
+.pd-frame .pd-crest { position: absolute; top: -17px; align-self: center; font-size: 12px; -unity-text-align: middle-center; }
+.pd-frame .pd-crest.gold { color: #ffd36a; }
+.pd-frame .pd-crest.rainbow { color: #ff7a9a; }
+.pd-frame .pd-shine { position: absolute; left: 0; top: 0; right: 0; bottom: 0; border-radius: 7px; background-color: rgba(255, 255, 255, 0.06); }
+.pd-frame .pd-grole {
+    position: absolute; left: 1px; top: 1px; width: 16px; height: 16px; border-radius: 8px; border-width: 1px; border-color: #cfd6ff;
+    background-color: rgba(11, 16, 36, 0.8); color: #cfd6ff; font-size: 9px; -unity-text-align: middle-center;
+}
+.pd-frame .pd-gc.m .pd-grole { width: 20px; height: 20px; border-radius: 10px; font-size: 11px; left: 4px; top: 6px; }
+.pd-frame .pd-genh { position: absolute; right: 3px; bottom: 1px; font-size: 13px; color: #ffffff; -unity-text-outline-width: 1px; -unity-text-outline-color: #0b1024; }
+.pd-frame .pd-genh.max { color: #ffd36a; }
+
+/* 캐릭터 목록: 걸러 보기 알약, 칸 96 × 205 (세 줄) */
+.pd-frame .pd-charbar { flex-direction: row; align-items: center; height: 31px; margin-bottom: 7px; }
+.pd-frame .pd-fpill {
+    height: 31px; padding: 0 9px; margin: 0 4px 0 0; border-width: 2px; border-color: #b88a3a; border-radius: 16px;
+    background-color: #22306a; color: #f6ecd6; font-size: 13px;
+}
+.pd-frame .pd-fpill.on { background-color: #e6c272; color: #0b1024; }
+.pd-frame .pd-cgrid { flex-direction: row; flex-wrap: wrap; justify-content: space-between; padding: 0 2px; }
+.pd-frame .pd-ccell {
+    width: 96px; height: 200px; margin: 0 0 8px 0; padding: 18px 0 0 0; border-width: 0; background-color: rgba(0, 0, 0, 0);
+    align-items: center; justify-content: flex-start;
+}
+.pd-frame .pd-ccell.unk { height: 186px; }
+.pd-frame .pd-ctags { position: absolute; left: 0; top: 0; right: 0; flex-direction: row; }
+.pd-frame .pd-ctag {
+    height: 20px; padding: 0 6px; margin-right: 2px; border-width: 2px; border-color: #0b1024; border-radius: 10px;
+    font-size: 11px; color: #0b1024; background-color: #e6c272; -unity-text-align: middle-center;
+}
+.pd-frame .pd-ctag.up { background-color: #6fe08f; }
+.pd-frame .pd-ctag.deck { background-color: #0b1024; color: #f6ecd6; border-color: #f6ecd6; }
+.pd-frame .pd-ccell-nm { font-size: 13px; margin-top: 2px; -unity-text-align: middle-center; white-space: nowrap; }
+.pd-frame .pd-ccell-rl { font-size: 11px; color: #9aa6cf; -unity-text-align: middle-center; }
+
+/* 캐릭터 상세: 위 칸 328 × 232.4 (테 3px 등급 색, 둥근 16px), 큰 그림 322 × 184 */
+.pd-frame .pd-detail-top { height: 232.4px; margin: 0 -1px 5px -1px; border-width: 3px; border-radius: 16px; background-color: #121a3a; overflow: hidden; }
+.pd-frame .pd-detail-spr { position: absolute; left: 0; top: 42px; right: 0; bottom: 0; }
+.pd-frame .pd-detail-ph { position: absolute; left: 111px; top: 60px; width: 100px; height: 100px; border-radius: 50px; justify-content: center; align-items: center; }
+.pd-frame .pd-detail-id { position: absolute; left: 9px; top: 2px; }
+.pd-frame .pd-detail-name { font-size: 15px; color: #e6c272; }
+.pd-frame .pd-dgems { flex-direction: row; margin-right: 4px; }
+.pd-frame .pd-detail-trait { font-size: 11px; }
+.pd-frame .pd-detail-enh { font-size: 12px; color: #f6ecd6; }
+.pd-frame .pd-detail-enh.max { color: #ffd36a; }
+.pd-frame .pd-detnav {
+    position: absolute; bottom: 6px; width: 44px; height: 44px; margin: 0; padding: 0; border-width: 2px; border-color: #b88a3a; border-radius: 12px;
+    background-color: rgba(11, 16, 36, 0.78); color: #f6ecd6; font-size: 18px;
+}
+.pd-frame .pd-detnav.prev { left: 6px; }
+.pd-frame .pd-detnav.next { right: 6px; }
+
+.pd-frame .pd-stats { flex-direction: row; flex-wrap: wrap; justify-content: space-between; margin: 0 -1px 5px -1px; }
+.pd-frame .pd-srow { width: 106.7px; min-height: 36px; padding: 3px 5px; margin-bottom: 4px; border-radius: 10px; background-color: #0b1024; }
+.pd-frame .pd-srow-dt { font-size: 10px; color: #9aa6cf; }
+.pd-frame .pd-srow-dd { flex-direction: row; align-items: flex-end; flex-wrap: wrap; }
+.pd-frame .pd-srow-now { font-size: 13px; margin-right: 3px; }
+.pd-frame .pd-srow-next { font-size: 10px; color: #7be0a5; }
+.pd-frame .pd-srow-eq { font-size: 10px; color: #6fdc8c; }
+
+/* 장비 칸 넷: 79 × 59.5, 아이콘 42 × 42 (테 3px 등급 색, 둥근 12px) */
+.pd-frame .pd-eqrow { flex-direction: row; justify-content: space-between; height: 60px; margin: 0 -1px 4px -1px; }
+.pd-frame .pd-eqcell { width: 79px; height: 59.5px; margin: 0; padding: 0; border-width: 0; background-color: rgba(0, 0, 0, 0); align-items: center; }
+.pd-frame .pd-eqcell.chg .pd-eqi { border-color: #5fe3ff; }
+.pd-frame .pd-eqi { width: 42px; height: 42px; border-width: 3px; border-radius: 12px; background-color: #121a3a; justify-content: center; align-items: center; }
+.pd-frame .pd-eqi.none { border-color: #33427e; background-color: rgba(11, 16, 36, 0.5); }
+.pd-frame .pd-egem { position: absolute; top: -6px; align-self: center; flex-direction: row; }
+.pd-frame .pd-eqglyph { font-size: 15px; color: #cfdcff; }
+.pd-frame .pd-eqi.none .pd-eqglyph { color: #536399; }
+.pd-frame .pd-eenh { position: absolute; right: 1px; bottom: 0; font-size: 11px; color: #ffffff; -unity-text-outline-width: 1px; -unity-text-outline-color: #0b1024; }
+.pd-frame .pd-better {
+    position: absolute; left: 60px; top: 0; width: 17px; height: 17px; border-radius: 9px; border-width: 1px; border-color: #0b1024;
+    background-color: #3fbf6a; color: #0b1024; font-size: 10px; -unity-text-align: middle-center;
+}
+.pd-frame .pd-eqcell-lbl { font-size: 11px; color: #9aa6cf; margin-top: 1px; }
+
+/* 스킬: 줄 328 × 38, 아이콘 27 */
+.pd-frame .pd-skills { margin: 0 -1px 5px -1px; }
+.pd-frame .pd-skill { flex-direction: row; align-items: center; min-height: 38px; padding: 4px 5px; margin-bottom: 3px; border-radius: 10px; background-color: rgba(27, 18, 38, 0.5); }
+.pd-frame .pd-skico { border-radius: 8px; border-width: 1px; border-color: #b88a3a; background-color: #22306a; justify-content: center; align-items: center; }
+.pd-frame .pd-skico-glyph { color: #e6c272; -unity-text-align: middle-center; }
+.pd-frame .pd-skill-body { flex-grow: 1; flex-shrink: 1; margin-left: 6px; }
+.pd-frame .pd-skill-kind { font-size: 11px; color: #e6c272; margin-right: 4px; }
+.pd-frame .pd-skill-name { font-size: 11px; margin-right: 4px; }
+.pd-frame .pd-skill-small { font-size: 9px; color: #9aa6cf; }
+.pd-frame .pd-skill-desc { font-size: 11px; color: #9aa6cf; white-space: normal; }
+
+/* 강화 칸 */
+.pd-frame .pd-enhbox { padding: 4px 8px; margin: 0 -1px; border-width: 1px; border-color: #b88a3a; border-radius: 8px; }
+.pd-frame .pd-enh-dupe { font-size: 11px; }
+.pd-frame .pd-enh-msg { font-size: 11px; margin-right: 4px; }
+.pd-frame .pd-enhgo {
+    height: 21px; padding: 0 7px; margin: 0; border-width: 2px; border-color: #b88a3a; border-radius: 11px;
+    background-color: #22306a; color: #f6ecd6; font-size: 10px;
+}
+.pd-frame .pd-enhmax { flex-direction: row; align-items: center; margin-top: 3px; }
+.pd-frame .pd-enhmax-b { color: #ffd36a; font-size: 13px; margin-right: 6px; }
+.pd-frame .pd-enhmax-s { font-size: 11px; color: #9aa6cf; }
+
+/* 상세의 아래 고정 줄 (#navDock): ← 뒤로 · ⌂ 로비 (54 × 44), 일괄 장착 · 일괄 강화 · 강화 (68.7 × 56) */
+.pd-frame #meta-dock { left: 29px; top: 611.4px; width: 332px; height: 72px; }
+.pd-frame #meta-dock.hidden { display: none; }
+.pd-frame .pd-dock-nav {
+    position: absolute; top: 14.5px; width: 54px; height: 44px; margin: 0; padding: 0;
+    border-width: 2px; border-color: #b88a3a; border-radius: 10px; background-color: #22306a; color: #f6ecd6; font-size: 11px;
+}
+.pd-frame .pd-dock-nav.back { left: 0; }
+.pd-frame .pd-dock-nav.lobby { left: 58px; }
+.pd-frame .pd-dock-act {
+    position: absolute; top: 8.5px; width: 68.7px; height: 56px; margin: 0; padding: 0; align-items: center; justify-content: center;
+    border-width: 2px; border-color: #b88a3a; border-radius: 10px; background-color: #22306a; color: #f6ecd6; font-size: 11px;
+}
+.pd-frame .pd-dock-act:disabled { opacity: 0.45; }
+.pd-frame .pd-dock-act.eqrec { left: 118px; }
+.pd-frame .pd-dock-act.enhall { left: 190.7px; }
+.pd-frame .pd-dock-act.enhone { left: 263.3px; background-color: #e6c272; }
+.pd-frame .pd-dock-act.enhone .pd-dock-b, .pd-frame .pd-dock-act.enhone .pd-dock-s { color: #0b1024; }
+.pd-frame .pd-dock-b { font-size: 14px; -unity-text-align: middle-center; }
+.pd-frame .pd-dock-s { font-size: 9px; -unity-text-align: middle-center; white-space: normal; }
+.pd-frame .pd-dock-cost { flex-direction: row; align-items: center; justify-content: center; }
+.pd-frame .pd-dock-cost .pd-ico { width: 12px; height: 12px; margin-right: 2px; }
+
+/* 팝업 (#pop): 어두운 바탕 위 가운데 판 */
+.pd-frame #meta-pop { left: 0; top: 0; width: 390px; height: 760px; background-color: rgba(5, 8, 22, 0.72); justify-content: center; align-items: center; }
+.pd-frame #meta-pop.hidden { display: none; }
+.pd-frame .pd-pop { width: 316px; padding: 16px; border-width: 2px; border-color: #b88a3a; border-radius: 16px; background-color: #1a2550; }
+.pd-frame .pd-pop-title { font-size: 18px; color: #e6c272; margin-bottom: 10px; -unity-text-align: middle-center; }
+.pd-frame .pd-pop-line { flex-direction: row; justify-content: center; align-items: center; margin-bottom: 6px; }
+.pd-frame .pd-pop-line .pd-ico { width: 16px; height: 16px; }
+.pd-frame .pd-pop-txt { font-size: 13px; -unity-text-align: middle-center; }
+.pd-frame .pd-pop-btns { flex-direction: row; justify-content: center; margin-top: 8px; }
+.pd-frame .pd-pop-btn {
+    min-width: 96px; height: 40px; margin: 0 4px; border-width: 2px; border-color: #b88a3a; border-radius: 10px;
+    background-color: #22306a; color: #f6ecd6; font-size: 15px;
+}
+.pd-frame .pd-pop-btn.main { background-color: #e6c272; color: #0b1024; }
