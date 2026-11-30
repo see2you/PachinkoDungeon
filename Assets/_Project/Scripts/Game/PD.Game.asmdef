@@ -1,0 +1,1 @@
+{ "name": "PD.Game", "rootNamespace": "PD.Game", "references": ["PD.Core", "PD.Data", "PD.Save"] }
