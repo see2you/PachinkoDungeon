@@ -14,15 +14,15 @@
 /* main: 테두리 3px var(--gold-2), 둥근 28px */
 #lobby-main {
     left: 16px; top: 12px; width: 358px; height: 724px;
-    border-width: 3px; border-color: var(--gold-2); border-radius: 28px;
-    background-color: var(--navy);
+    border-width: 3px; border-color: #b88a3a; border-radius: 28px;
+    background-color: #121a3a;
 }
 
 /* 재화 줄: 알약 (바탕 --bg, 안쪽 흰 테 8%). 경험치 칸은 11-30 결정으로 뺐고 셋이 줄을 나눠 쓴다 */
 .pd-chip {
     top: 25px; width: 106.7px; height: 28px;
     border-radius: 14px; border-width: 2px; border-color: rgba(255, 255, 255, 0.08);
-    background-color: var(--bg);
+    background-color: #0b1024;
     flex-direction: row; align-items: center;
 }
 #chip-gold { left: 29px; }
@@ -40,18 +40,18 @@
 /* 계정 레벨 (.acct): 알약, 바탕 --panel-2 → --navy, 테 1px --line */
 #acct {
     left: 31px; top: 67px; width: 328px; height: 35.5px;
-    border-radius: 18px; border-width: 1px; border-color: var(--line);
-    background-color: var(--panel);
+    border-radius: 18px; border-width: 1px; border-color: #33427e;
+    background-color: #1a2550;
 }
 .pd-frame #acct-lv-tag { left: 11px; top: 8px; font-size: 13px; color: #59e3d0; }
 .pd-frame #acct-lv { left: 28px; top: 7px; font-size: 17px; color: #59e3d0; }
-#acct-track { left: 46px; top: 12.8px; width: 210px; height: 10px; border-radius: 5px; background-color: var(--bg); overflow: hidden; }
+#acct-track { left: 46px; top: 12.8px; width: 210px; height: 10px; border-radius: 5px; background-color: #0b1024; overflow: hidden; }
 #acct-bar { left: 0; top: 0; height: 10px; border-radius: 5px; background-color: #59e3d0; }
-.pd-frame #acct-txt { right: 11px; top: 8.8px; font-size: 12px; color: var(--dim); -unity-text-align: middle-right; }
+.pd-frame #acct-txt { right: 11px; top: 8.8px; font-size: 12px; color: #9aa6cf; -unity-text-align: middle-right; }
 
 /* 로고 줄: 방패와 글자 (HTML은 SVG 로고 lg_wide. 임시로 글자) */
 #brand-shield { left: 40px; top: 143px; width: 32px; height: 34px; }
-.pd-frame #brand-title { left: 80px; top: 145px; font-size: 22px; color: var(--gold); }
+.pd-frame #brand-title { left: 80px; top: 145px; font-size: 22px; color: #e6c272; }
 
 /* 지속 콘텐츠 아이콘 셋 (방치 보상, 미션, 출석): 44 × 44, 테 2px --gold-2, 둥근 12px */
 .pd-frame .pd-cc {
@@ -63,7 +63,7 @@
 .pd-frame #cc-attend { left: 315px; }
 .pd-cc .pd-cc-box {
     width: 44px; height: 44px; margin-top: 2px;
-    border-width: 2px; border-color: var(--gold-2); border-radius: 12px; background-color: var(--panel);
+    border-width: 2px; border-color: #b88a3a; border-radius: 12px; background-color: #1a2550;
 }
 .pd-cc-box .pd-ico { position: absolute; left: 4px; top: 4px; width: 32px; height: 32px; }
 .pd-frame .pd-cc .pd-cc-txt { font-size: 11px; margin-top: 1px; -unity-text-align: middle-center; }
@@ -72,31 +72,31 @@
 .pd-frame #deck-card {
     padding: 0;
     left: 31px; top: 199.3px; width: 328px; height: 293.1px;
-    border-width: 2px; border-color: var(--gold-2); border-radius: 16px;
-    background-color: var(--panel);
+    border-width: 2px; border-color: #b88a3a; border-radius: 16px;
+    background-color: #1a2550;
 }
 #deck-stage { left: 39px; top: 232.3px; width: 312px; height: 221.1px; overflow: hidden; }
 .pd-frame #deck-set {
     left: 38px; top: 454.4px; width: 62.6px; height: 34px;
-    border-width: 1px; border-color: var(--gold-2); border-radius: 17px;
-    background-color: var(--gold); color: var(--bg); font-size: 16px; -unity-text-align: middle-center;
+    border-width: 1px; border-color: #b88a3a; border-radius: 17px;
+    background-color: #e6c272; color: #0b1024; font-size: 16px; -unity-text-align: middle-center;
     padding: 0; margin: 0;
 }
 #cp-line {
     left: 164.9px; top: 455.1px; width: 187.1px; height: 32.5px;
-    border-width: 1px; border-color: var(--gold-2); border-radius: 16px;
-    background-color: var(--navy);
+    border-width: 1px; border-color: #b88a3a; border-radius: 16px;
+    background-color: #121a3a;
     flex-direction: row; align-items: center; justify-content: flex-end; padding-right: 6px;
 }
 .pd-frame #cp-line .pd-cp-k { font-size: 11px; margin-left: 4px; }
 .pd-frame #cp-line .pd-cp-v { font-size: 15px; margin-left: 3px; }
 .pd-frame #cp-band {
     margin-left: 6px; padding: 0 8px; height: 21px;
-    border-width: 2px; border-color: var(--bg); border-radius: 11px;
-    font-size: 11.5px; color: var(--bg); background-color: var(--gold); -unity-text-align: middle-center;
+    border-width: 2px; border-color: #0b1024; border-radius: 11px;
+    font-size: 11.5px; color: #0b1024; background-color: #e6c272; -unity-text-align: middle-center;
 }
 .pd-frame #cp-band.low { background-color: #ff5b45; color: #ffffff; }
-.pd-frame #cp-band.similar { background-color: var(--gold); }
+.pd-frame #cp-band.similar { background-color: #e6c272; }
 .pd-frame #cp-band.high { background-color: #7be0a5; }
 
 /* 덱 무대의 이름표 (그림이 없을 때) */
@@ -106,13 +106,13 @@
 .pd-frame .pd-menu {
     top: 501.4px; width: 79px; height: 52px;
     border-width: 1px; border-color: #536399; border-radius: 10px; border-top-color: #536399;
-    background-color: var(--panel);
+    background-color: #1a2550;
     padding: 0; margin: 0; align-items: center;
 }
-.pd-frame .pd-menu:hover { background-color: var(--panel); border-color: #536399; }
-.pd-frame .pd-menu:active { background-color: var(--navy); }
+.pd-frame .pd-menu:hover { background-color: #1a2550; border-color: #536399; }
+.pd-frame .pd-menu:active { background-color: #121a3a; }
 .pd-frame #menu-chars { left: 31px; }
-.pd-frame #menu-gacha { left: 114px; border-color: var(--gold-2); }
+.pd-frame #menu-gacha { left: 114px; border-color: #b88a3a; }
 .pd-frame #menu-inv { left: 197px; }
 .pd-frame #menu-codex { left: 280px; }
 .pd-menu .pd-ico { position: absolute; left: 29.5px; top: 6.7px; width: 20px; height: 20px; }
@@ -122,8 +122,8 @@
 }
 .pd-frame .pd-badge {
     position: absolute; right: 2px; top: 1px; height: 17px; min-width: 19px; padding: 0 5px;
-    border-width: 1px; border-color: var(--bg); border-radius: 8px;
-    font-size: 10px; -unity-font-style: bold; color: var(--gold); -unity-text-align: middle-center;
+    border-width: 1px; border-color: #0b1024; border-radius: 8px;
+    font-size: 10px; -unity-font-style: bold; color: #e6c272; -unity-text-align: middle-center;
 }
 .pd-frame .pd-badge.dot { background-color: #89314f; color: #ffffff; }
 .pd-frame .pd-badge.empty { display: none; }
@@ -156,26 +156,26 @@
     background-color: #8fd6f2; padding: 0; margin: 0;
 }
 .pd-frame #side-btn.dim { opacity: 0.55; background-color: #9aa5b4; }
-.pd-frame #side-small { position: absolute; left: 0; top: 8px; width: 44px; font-size: 11px; color: var(--bg); -unity-text-align: middle-center; }
-.pd-frame #side-txt { position: absolute; left: 0; top: 20px; width: 44px; font-size: 14px; color: var(--bg); -unity-text-align: middle-center; }
+.pd-frame #side-small { position: absolute; left: 0; top: 8px; width: 44px; font-size: 11px; color: #0b1024; -unity-text-align: middle-center; }
+.pd-frame #side-txt { position: absolute; left: 0; top: 20px; width: 44px; font-size: 14px; color: #0b1024; -unity-text-align: middle-center; }
 
 /* 출격 (.fire): 153.9 × 66, 테 3px #84602a, 둥근 17px, 바탕 금색. 연속 진행이면 청록 테, 모두 깼으면 흐리다 */
 .pd-frame #fire {
     left: 118px; top: 617.4px; width: 153.9px; height: 66px;
     border-width: 3px; border-color: #84602a; border-radius: 17px;
-    background-color: var(--gold); padding: 0; margin: 0;
+    background-color: #e6c272; padding: 0; margin: 0;
 }
-.pd-frame #fire:active { background-color: var(--gold-2); }
+.pd-frame #fire:active { background-color: #b88a3a; }
 .pd-frame #fire.auto { border-color: #5fe3ff; }
 .pd-frame #fire.wait { background-color: #b8a882; }
-.pd-frame #fire-sub { position: absolute; left: 0; top: 8px; width: 148px; font-size: 13px; color: var(--bg); -unity-text-align: middle-center; }
-.pd-frame #fire-label { position: absolute; left: 0; top: 22px; width: 148px; font-size: 28px; color: var(--bg); -unity-text-align: middle-center; }
+.pd-frame #fire-sub { position: absolute; left: 0; top: 8px; width: 148px; font-size: 13px; color: #0b1024; -unity-text-align: middle-center; }
+.pd-frame #fire-label { position: absolute; left: 0; top: 22px; width: 148px; font-size: 28px; color: #0b1024; -unity-text-align: middle-center; }
 .pd-frame #fire.long #fire-label { font-size: 22px; top: 26px; }
 
 /* 도전 (.knob): 50 × 50, 테 3px --gold-2, 둥근 16px */
 .pd-frame #challenge-btn {
     left: 294.4px; top: 625.3px; width: 50.1px; height: 50.1px;
-    border-width: 3px; border-color: var(--gold-2); border-radius: 16px;
+    border-width: 3px; border-color: #b88a3a; border-radius: 16px;
     background-color: #263166; padding: 0; margin: 0;
 }
 #challenge-btn .pd-ico { position: absolute; left: 12px; top: 4px; width: 20px; height: 20px; }
@@ -184,20 +184,20 @@
 /* 작은 버튼 줄 (.mini): 높이 31.5, 테 2px --gold-2, 알약 */
 .pd-frame .pd-mini {
     top: 689.4px; height: 31.5px;
-    border-width: 2px; border-color: var(--gold-2); border-radius: 16px;
-    background-color: var(--panel-2); font-size: 13px; padding: 0; margin: 0; -unity-text-align: middle-center;
+    border-width: 2px; border-color: #b88a3a; border-radius: 16px;
+    background-color: #22306a; font-size: 13px; padding: 0; margin: 0; -unity-text-align: middle-center;
 }
 .pd-frame #sound-btn { left: 29px; width: 45.9px; }
 .pd-frame #speed-btn { left: 80.9px; width: 53.2px; }
 .pd-frame #bench-btn { left: 309.1px; width: 51.9px; }
-#ball-pill { left: 159.7px; top: 689.4px; width: 70.7px; height: 31.6px; border-radius: 16px; background-color: var(--bg); flex-direction: row; align-items: center; }
+#ball-pill { left: 159.7px; top: 689.4px; width: 70.7px; height: 31.6px; border-radius: 16px; background-color: #0b1024; flex-direction: row; align-items: center; }
 #ball-pill .pd-ico { width: 18px; height: 18px; margin-left: 8px; }
 .pd-frame #ball-txt { flex-grow: 1; font-size: 19px; margin-right: 8px; -unity-text-align: middle-right; }
 
 /* 한 줄 알림 (.toast): 아래 22%, 크림색 바탕 */
 .pd-frame #toast {
     left: 45px; width: 300px; bottom: 167px;
-    padding: 8px 14px; border-width: 2px; border-color: var(--bg); border-radius: 12px;
-    background-color: var(--cream); color: var(--bg); font-size: 13.5px; -unity-text-align: middle-center;
+    padding: 8px 14px; border-width: 2px; border-color: #0b1024; border-radius: 12px;
+    background-color: #f6ecd6; color: #0b1024; font-size: 13.5px; -unity-text-align: middle-center;
 }
 .pd-frame #toast.hidden { display: none; }
