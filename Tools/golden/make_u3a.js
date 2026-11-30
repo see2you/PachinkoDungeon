@@ -144,7 +144,7 @@ function playSave(db, seed, steps) {
 function sampleCc(r) {
   return {
     last_seen_ts: 1764500000000 + Math.floor(r() * 1e9), ms: { day_key: 20, list_d: ['msd_run', 'msd_gacha'], prog: { msd_run: 3, '10': 1, '2': 2 } },
-    ach_cnt: { run: 12, '7': 0.1 + 0.2, big: 1e21, tiny: 5e-7, neg: -0, x: 'é"\\\n\t\u0001 ' }, rd: { left: { gold: 2 }, best: {}, part: 'helm' }, arr: [1, [2, [3, null]], {}, '']
+    ach_cnt: { run: 12, '7': 0.1 + 0.2, big: 1e21, tiny: 5e-7, neg: -0, x: 'é"\\\n\t\u0001\u2028' }, rd: { left: { gold: 2 }, best: {}, part: 'helm' }, arr: [1, [2, [3, null]], {}, '']
   };
 }
 
@@ -379,7 +379,7 @@ Math.random = saveRandom;
 // JSON만 따로: 수, 글, 열쇠의 차례
 const extraJson = ['0', '-0', '1e400', '-1e400', '5e-324', '2e-324', '1.7976931348623157e308', '0.1', '100', '1e21', '1e-7', '123e-20', '-1.5e+300', '"\\u00e9\\uD834\\uDD1E\\uDFFF\\u001f\\u007f"', '"é€"',
   '[1,2,[3,{"b":1,"a":2,"1":3,"0":4}]]', '{"z":1,"y":{"9":0,"8":[]},"":null}', '{"__x":1,"a b":2}', '[]', '{}', '[,]', '[1 2]', '{"a"}', '{"a":}', '{1:2}', '"\\u00"', '"a', 'nan', '-', '--1', '1.e1', '.1', '1e+', '0x10', '00', '-01', '1_0',
-  '"\\ud800\\u0041"', '"\\udc00\\ud800"', '  [ 1 , { "a" : [ ] } ]  ', ' []', '[] ', '"  "'];
+  '"\\ud800\\u0041"', '"\\udc00\\ud800"', '  [ 1 , { "a" : [ ] } ]  ', ' []', '[] ', '"\u2028\u2029"'];
 for (const text of extraJson) { let rt = null; try { rt = JSON.stringify(JSON.parse(text)); } catch (e) { rt = null; } golden.json.push(rt === text ? { text: text, same: 1 } : { text: text, out: rt }); }
 
 const file = path.join(outDir, 'u3a_save.json');

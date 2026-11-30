@@ -1,0 +1,5 @@
+{
+  "note": "원격 표의 설정 (PD.Data.RemoteTableConfig). base_url이 비어 있으면 원격 표를 쓰지 않는다. 서버가 정해지면 주소를 넣는다 (Direction/08 1장, 로드맵 결정 12).",
+  "base_url": "",
+  "timeout_sec": 10
+}
