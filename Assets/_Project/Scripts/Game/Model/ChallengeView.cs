@@ -38,6 +38,8 @@ namespace PD.Game
         public string Dungeon;
         public double Tier = double.NaN;
         public string Part;
+        /// <summary>탑을 이어 오를 때 캐릭터마다 이미 쓴 컷인 수 (HTML <c>cx.cutins</c>, TW-7). 처음 도전이면 null.</summary>
+        public List<double> Cutins;
     }
 
     /// <summary>
@@ -57,7 +59,7 @@ namespace PD.Game
         public Action<string[]> Dom;
         /// <summary>화면이 바뀜: challenge, rd, tower, lobby.</summary>
         public Action<string> OnPhase;
-        /// <summary>반복 던전·탑에 들어간다 (U5-c2에서 던전이 받는다).</summary>
+        /// <summary>반복 던전·탑에 들어간다 (던전 장면의 <see cref="DungeonSession.StartContent"/>가 받는다, U5-c2).</summary>
         public Action<ContentRunReq> OnStart;
 
         public string Phase = "challenge";

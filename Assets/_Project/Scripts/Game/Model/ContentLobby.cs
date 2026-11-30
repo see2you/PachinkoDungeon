@@ -179,21 +179,22 @@ namespace PD.Game
 
         // ───── 보상 줄 ─────
 
-        /// <summary>HTML <c>gotRows</c>: 받은 것 (구슬·골드·경험치·뽑기권, 상자 넷).</summary>
-        public void GotRows(JsDict<double> got, ContentPop p, StringBuilder html)
+        /// <summary>HTML <c>gotRows</c>: 받은 것 (구슬·골드·경험치·뽑기권, 상자 넷). ico: 아이콘의 글 (HTML <c>icoHtml</c>. null이면 로비의 캔버스 글).</summary>
+        public void GotRows(JsDict<double> got, ContentPop p, StringBuilder html, Func<string, string> ico = null)
         {
+            Func<string, string> icon = ico ?? Ico;
             var rows = new List<string>();
             foreach (string k in new[] { "ball", "gold", "exp", "ticket" })
             {
                 if (!(got.Get(k, double.NaN) > 0)) continue;
-                rows.Add("<li>" + Ico(k) + " " + CurName[k] + "<b>" + Fmt(got[k]) + "</b></li>");
+                rows.Add("<li>" + icon(k) + " " + CurName[k] + "<b>" + Fmt(got[k]) + "</b></li>");
                 p.Rows.Add(new PopRewardRow { Ico = k, Name = CurName[k], Value = Fmt(got[k]) });
             }
             foreach (string b in RulesDb.BoxIds)
             {
                 if (!(got.Get(b, double.NaN) > 0)) continue;
                 string name = PartName(b.Substring(4)) + " 상자";
-                rows.Add("<li>" + Ico(b) + " " + name + "<b>" + Fmt(got[b]) + "</b></li>");
+                rows.Add("<li>" + icon(b) + " " + name + "<b>" + Fmt(got[b]) + "</b></li>");
                 p.Rows.Add(new PopRewardRow { Ico = b, Name = name, Value = Fmt(got[b]) });
             }
             if (rows.Count > 0) html.Append("<ul class=\"rwlist\">").Append(string.Join("", rows)).Append("</ul>");

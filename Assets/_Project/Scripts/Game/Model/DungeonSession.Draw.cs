@@ -29,8 +29,12 @@ namespace PD.Game
             c.Save();
             c.Layer(0);
             DrawRoomStrip();
-            DrawBallPanel(t);
-            DrawGauge(t);
+            if (StageNow.NoBalls) DrawContentHead();         // 반복 던전·탑 (U5-c2)
+            else
+            {
+                DrawBallPanel(t);
+                DrawGauge(t);
+            }
             if (SceneArt) DrawScene(t);
             else DrawScenePopups(t);
             DrawParty();

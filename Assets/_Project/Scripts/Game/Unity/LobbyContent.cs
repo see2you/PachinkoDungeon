@@ -52,7 +52,11 @@ namespace PD.Game
             _ch = new ChallengeScreen(frame, _chv);                             // 도전 화면 (U5-c1). 팝업은 그 위에
             _chv.Dom = delegate { _chDirty = true; };
             _chv.OnPhase = delegate (string p) { _ch.OnPhase(p); _chDirty = true; _m.Phase = p; if (p == "lobby") _m.RefreshCc(); };
-            _chv.OnStart = delegate { Toast(LobbyActions.Soon().Toast); };   // 반복 던전·탑의 판은 U5-c2
+            _chv.OnStart = delegate (ContentRunReq req)                         // 반복 던전·탑의 판: 던전 장면에서 (U5-c2)
+            {
+                _s.ContentRun = req;
+                SceneManager.LoadScene(SceneNames.Dungeon);
+            };
             _jp = new JackpotViews(frame, _m, true);                            // 잭팟 띠와 시작 연출 (U5-d2)
             _view = new ContentPopView(frame, _m);                              // 팝업이 도전 화면과 띠 위에
             _m.OnPop = _view.Show;
@@ -69,6 +73,17 @@ namespace PD.Game
             Current = this;
             _m.ForceBand();
             _m.RefreshCc();
+            if (_s.ContentBack != null)                                         // 반복 던전·탑의 결과에서 "닫기" (HTML setPhase('rd'·'tower'))
+            {
+                string p = _s.ContentBack;
+                _s.ContentBack = null;
+                if (p == "rd")
+                {
+                    _chv.RdDungeon = _s.ContentBackDungeon ?? "gold";
+                    _chv.RdTier = _s.ContentBackTier;
+                }
+                _chv.SetPhase(p);
+            }
         }
 
         void OnDestroy()

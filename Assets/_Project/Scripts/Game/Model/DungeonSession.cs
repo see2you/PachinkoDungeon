@@ -30,7 +30,7 @@ namespace PD.Game
     /// <c>setAuto</c>, <c>openPause</c>, <c>frame()</c>의 던전 갈래). 규칙은 <see cref="DungeonRun"/>과 <see cref="GameRules"/>(stageClear, stageFail, ballGain)가 맡고,
     /// 이것은 HTML과 같은 차례로 부르고 저장을 쓸 때를 알린다. 화면(DungeonScreen)은 이것이 정한 것을 그린다 (그리는 것은 DungeonSession.Draw.cs).
     /// 확인: Tests/Golden/u4d_dungeon.json (game.js의 같은 함수를 node로 돌린 것).
-    /// 지속 콘텐츠(Content.bump·achAdd: 미션과 업적의 수, 반복 던전·탑)는 U5에서 붙인다 (지금은 HTML의 bump가 false인 것과 같다).
+    /// 지속 콘텐츠(미션과 업적의 수, 반복 던전·탑의 판)는 <see cref="Content"/>가 있을 때 (U5-c2, DungeonSession.Content.cs). 없으면 HTML의 bump가 false인 것과 같다.
     /// </summary>
     public sealed partial class DungeonSession
     {
@@ -58,6 +58,9 @@ namespace PD.Game
             public bool FirstShown;
             public string BossName;          // 멈춘 방의 보스 (없으면 null)
             public double BossLeft;
+            public ContentRunReq Content;    // 반복 던전·탑의 판 (HTML lastRun.content, 본 진행이면 null)
+            public JsDict<double> RdGot;     // 이겨서 받은 것 (HTML lastRun.rdGot)
+            public List<double> Cutins;      // 끝날 때 캐릭터마다 쓴 컷인 수 (HTML lastRun.cutins: 탑의 다음 층에 넘긴다)
         }
 
         public sealed class ChainInfo
@@ -224,8 +227,8 @@ namespace PD.Game
             StartRun();
         }
 
-        /// <summary>HTML <c>startRun()</c> (반복 던전과 탑의 cx는 U5).</summary>
-        void StartRun()
+        /// <summary>HTML <c>startRun(cx)</c>. cx: 반복 던전·탑의 판 (본 진행이면 null).</summary>
+        void StartRun(ContentRunReq cx = null)
         {
             if (Chain == null) Chain = new ChainInfo();
             Chain.Runs++;
@@ -239,8 +242,16 @@ namespace PD.Game
             Fx.Shown = 0;
             RunExtra = 0;
             WallScroll = 0;
-            StageNowId = GameRules.NextStageId(_db, _save);
-            StageNow = GameRules.StageDef(_db, StageNowId);
+            if (cx != null)
+            {
+                StageNowId = double.NaN;                      // HTML stageNow.id는 글 (rd_…, tower_…). 반복 던전·탑의 끝은 쓰지 않는다
+                StageNow = cx.Tower ? GameRules.TowerStage(_db, cx.Floor) : GameRules.ContentStage(_db, cx.Dungeon, cx.Tier);   // 10 RD-7
+            }
+            else
+            {
+                StageNowId = GameRules.NextStageId(_db, _save);
+                StageNow = GameRules.StageDef(_db, StageNowId);
+            }
             ClearInfo = null;
             ResolveMobArt(StageNow);
             _walk.Clear();
@@ -250,10 +261,12 @@ namespace PD.Game
             LastRun = new LastRunInfo
             {
                 Stage = StageNow.Label, StageId = StageNowId, Deck = new List<string>(_save.Deck), Credited = false, Earned = 0, Clear = null, Ended = null,
-                Popped = false, Rooms = StageNow.Rooms.Count, Cleared = 0,
+                Popped = false, Rooms = StageNow.Rooms.Count, Cleared = 0, Content = cx,
             };
             Run = DungeonRun.Create(_dcfg, party, StageNow, _rand, new Hooks(this));
             SetPhase("dungeon");
+            AutoHidden = false;                              // HTML setPhase('dungeon'): 토글이 보인다
+            if (cx != null) ContentRunStarted(cx);           // 연속 진행 토글을 감추고, 탑을 이어 오르면 컷인 수를 넘긴다
             RunStarted?.Invoke(Run);
         }
 
@@ -384,7 +397,7 @@ namespace PD.Game
         /// <summary>HTML <c>tryAutoNote()</c>: 연속 진행이 켜져 있고 깼으면 다음 스테이지를 잠깐 알린다.</summary>
         bool TryAutoNote()
         {
-            if (AutoNote != null || LastRun == null || LastRun.Popped || LastRun.Ended != "clear" || !Truthy(_save.Set.AutoAdvance)) return false;
+            if (AutoNote != null || LastRun == null || LastRun.Popped || LastRun.Content != null || LastRun.Ended != "clear" || !Truthy(_save.Set.AutoAdvance)) return false;
             SortieResult nx = GameRules.AutoNext(_db, _save);
             if (!nx.Ok)
             {
@@ -498,6 +511,12 @@ namespace PD.Game
         {
             if (LastRun == null || LastRun.Popped) return;
             LastRun.Popped = true;
+            if (LastRun.Content != null)
+            {
+                if (LastRun.Content.Tower) OpenTowerEnd();
+                else OpenRdEnd();
+                return;
+            }
             bool multi = Chain != null && Chain.Runs > 1;
             double have = _save.Cur.Ball;
             int n = Chain != null ? Chain.Cleared.Count : 0;
@@ -602,6 +621,7 @@ namespace PD.Game
 
             public override void OnKill(DungeonUnit target, double gain, double baseBalls, double mult)
             {
+                s.ContentAch("ach_mon_kill", 1);
                 var m = (MobUnit)target;
                 double x = s.GeoMobX(m), y = s.GeoMobTopY(m) + 10;
                 s.Pop(x, y - 22, "+" + N(gain), mult > 1 ? Torch : Cream, mult > 1 ? 20 : 16);
@@ -690,8 +710,15 @@ namespace PD.Game
             /// <summary>마지막 방의 마지막 적을 잡은 순간: 클리어를 적고 룰렛의 값까지 들어간 구슬을 더하고 저장한다. 룰렛은 그 뒤에 보여 준다.</summary>
             public override void OnClear(RouletteResult rl)
             {
+                if (s.LastRun.Content != null)            // 반복 던전: 이긴 판만 횟수를 쓴다 (RD-4). 탑: 층을 처음 깨면 그 층의 보상 (TW-3)
+                {
+                    s.ContentWin();
+                    P?.OnClear(rl);
+                    return;
+                }
                 s.ClearInfo = GameRules.StageClear(s._db, s._save, s.StageNowId, s._rand);
                 s.LastRun.Clear = s.ClearInfo;
+                if (rl != null && rl.Mult >= s.RouletteMax()) s.ContentAch("ach_roulette_max", 1);   // 룰렛의 가장 큰 칸
                 s.Chain.Cleared.Add(s.StageNow.Label);
                 if (s.ClearInfo.First)
                 {
@@ -718,6 +745,14 @@ namespace PD.Game
             public override void OnEnd(string kind)
             {
                 DungeonRun run = s.Run;
+                if (s.LastRun.Content != null)            // 진 판과 끝내기는 횟수를 쓰지 않는다 (RD-4)
+                {
+                    s.ContentEnd(kind);
+                    P?.OnEnd(kind);
+                    return;
+                }
+                if (s.ContentBump("dungeon_run", 1)) s.TouchSave?.Invoke();   // 미션: 본 진행의 던전 한 판 (MS-3 dungeon_run. 클리어, 전멸, 끝내기 모두)
+                s.ContentAch("ach_dungeon_run", 1);
                 if (kind != "clear")
                 {
                     GameRules.StageFail(s._db, s._save);

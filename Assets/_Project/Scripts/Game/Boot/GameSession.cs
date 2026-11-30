@@ -44,6 +44,14 @@ namespace PD.Game
         public DungeonSession.LastRunInfo LastRun;
         public DungeonSession.ChainInfo Chain;
 
+        /// <summary>던전 장면이 켜지면 들어갈 반복 던전·탑의 판 (도전 화면의 출격·도전, U5-c2). null이면 본 진행의 출격. 던전 장면이 받으면 비운다.</summary>
+        public ContentRunReq ContentRun;
+        /// <summary>반복 던전·탑의 결과에서 "닫기": 로비 장면이 켜지면 열 도전 화면 (rd 또는 tower, HTML setPhase). 로비가 받으면 비운다.</summary>
+        public string ContentBack;
+        /// <summary>rd로 돌아갈 때의 던전과 단계 (HTML <c>rdNow</c>).</summary>
+        public string ContentBackDungeon;
+        public double ContentBackTier;
+
         /// <summary>바뀐 것이 있다 (1초 안에 쓴다).</summary>
         public void Touch()
         {

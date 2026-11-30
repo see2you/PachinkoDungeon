@@ -18,6 +18,7 @@ namespace PD.Game
     /// <see cref="DungeonCanvasView"/>가 그린다. 캐릭터와 몬스터는 <see cref="CombatStage"/>의 스프라이트 (세계 좌표, 카메라가 UI 뒤에 그린다).
     /// 장면의 바닥(벽, 타일 판, 횃불, 그림자, 등급 고리와 빛)은 <see cref="DungeonMeshLayer"/>(층 1)가 스프라이트 뒤에, 큰 스킬의 컷인 띠는 층 2가 스프라이트 위에 그린다 (U4-d2, U4-d3a).
     /// 큰 스킬의 컷인(HTML Fx.drawCutin)은 <see cref="DungeonFx"/>가 적고 층 2의 메시(띠·얼굴)와 UI의 글(이름)로 그린다 (U4-d3a). 기본 공격·스킬의 이펙트는 U4-d3b.
+    /// 도전 화면에서 오면(<see cref="GameSession.ContentRun"/>) 반복 던전·탑의 판이고, 결과에서 "닫기"를 누르면 로비 장면의 그 화면으로 돌아간다 (U5-c2).
     /// </summary>
     [RequireComponent(typeof(UIDocument))]
     [DisallowMultipleComponent]
@@ -71,6 +72,8 @@ namespace PD.Game
             _d.Presentation = _stage.Hooks;
             _d.RunStarted += run => _stage.Attach(run);
             _d.Flush += () => _s.SaveNow(GameApp.NowMs);
+            _d.Content = ContentGame.Of(_s);                     // 지속 콘텐츠: 미션·업적 세기, 반복 던전·탑의 판 (U5-c2)
+            _d.TouchSave += () => _s.Touch();
             _d.Toast += Toast;
             _d.PhaseChanged += OnPhase;
             _d.PopOpened += OnPop;
@@ -93,7 +96,10 @@ namespace PD.Game
                 Debug.LogException(e);
             }
             if (this == null) return;
-            _d.Sortie();                                   // HTML sortie(): 다음에 깰 스테이지로
+            ContentRunReq cx = _s.ContentRun;
+            _s.ContentRun = null;
+            if (cx != null && _d.Content != null) _d.StartContent(cx);   // 도전 화면의 출격·도전 (HTML rdStart·towerStart)
+            else _d.Sortie();                              // HTML sortie(): 다음에 깰 스테이지로
             _started = true;
             if (_d.Phase != "dungeon") SceneManager.LoadScene(SceneNames.Lobby);   // 모두 깼거나 안 열렸으면 (로비가 먼저 막는다)
         }
@@ -215,6 +221,7 @@ namespace PD.Game
             }
             bool done = _d.Run != null && _d.Run.Phase == DungeonPhase.Done;
             _pause.EnableInClassList("hidden", done || _d.PopOpen);      // #viewDungeon.is-done #pauseBtn: 끝나면 숨긴다
+            _autoBtn.EnableInClassList("hidden", _d.AutoHidden);          // 반복 던전·탑에는 연속 진행 토글이 없다 (CC-10)
             _note.EnableInClassList("hidden", !_d.AutoNoteShown);
             _noteA.text = _d.AutoNoteA;
             _noteB.text = _d.AutoNoteB;
@@ -282,6 +289,14 @@ namespace PD.Game
             _s.Chain = _d.Chain;
             if (p == "lobby") SceneManager.LoadScene(SceneNames.Lobby);
             else if (p == "pinball") SceneManager.LoadScene(SceneNames.Pinball);
+            else if (p == "rd" || p == "tower")
+            {
+                // 반복 던전·탑의 결과에서 "닫기": 로비 장면의 도전 화면으로 (HTML setPhase('rd'·'tower'), U5-c2)
+                _s.ContentBack = p;
+                _s.ContentBackDungeon = _d.RdNowDungeon;
+                _s.ContentBackTier = _d.RdNowTier;
+                SceneManager.LoadScene(SceneNames.Lobby);
+            }
             else
             {
                 // 덱을 키워 보자 (뽑기, 강화, 장비): 그 화면은 U4-f. 지금은 로비로
@@ -324,6 +339,24 @@ namespace PD.Game
 
         void AddBlock(PopBlock b)
         {
+            if (b.Kind == "rwlist")
+            {
+                // 반복 던전·탑의 결과: 받은 것의 목록 (HTML gotRows의 .rwlist, content.uss의 cc-rw와 같은 모양, U5-c2)
+                VisualElement list = new VisualElement();
+                list.AddToClassList("cc-rwlist");
+                for (int i = 0; i + 2 < b.Cells.Count; i += 3)
+                {
+                    VisualElement li = new VisualElement();
+                    li.AddToClassList("cc-rw");
+                    string ico = b.Cells[i].StartsWith("box_", StringComparison.Ordinal) ? "box" : b.Cells[i];
+                    Paint.Icon(li, ico).pickingMode = PickingMode.Ignore;
+                    Txt(li, null, b.Cells[i + 1], "cc-rw-name");
+                    Txt(li, null, b.Cells[i + 2], "cc-rw-val", "pd-disp");
+                    list.Add(li);
+                }
+                _popBody.Add(list);
+                return;
+            }
             if (b.Kind == "endballs")
             {
                 VisualElement row = new VisualElement();
