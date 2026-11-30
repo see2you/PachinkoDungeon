@@ -1,0 +1,10 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- 유니티 API의 빈 껍데기 (UnityStubs.cs). 컴파일 확인에만 쓴다 -->
+  <PropertyGroup>
+    <TargetFramework>netstandard2.1</TargetFramework>
+    <AssemblyName>UnityStubs</AssemblyName>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="UnityStubs.cs" />
+  </ItemGroup>
+</Project>

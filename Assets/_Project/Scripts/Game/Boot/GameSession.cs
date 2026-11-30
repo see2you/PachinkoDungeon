@@ -1,0 +1,53 @@
+using PD.Core;
+using PD.Core.Dungeon;
+using PD.Core.Pinball;
+using PD.Core.Rules;
+using PD.Data;
+using PD.Save;
+
+namespace PD.Game
+{
+    /// <summary>
+    /// 켠 동안의 게임 하나 (HTML game.js의 <c>DB</c>, <c>CFG</c>, <c>DCFG</c>, <c>save</c>와 저장 쓰기).
+    /// <see cref="GameBoot.Start"/>가 만든다. 화면(장면)은 이것을 읽고 규칙(<see cref="GameRules"/> 등)을 부른다. UnityEngine을 쓰지 않는다.
+    /// </summary>
+    public sealed class GameSession
+    {
+        /// <summary>앱에 든 표 (원격 표를 받을 때 견준다).</summary>
+        public TableBundle App;
+        /// <summary>받아 둔 표 (폴더가 없으면 null).</summary>
+        public TableCache Cache;
+        /// <summary>앱의 판 (<c>Application.version</c>).</summary>
+        public string AppVersion;
+        /// <summary>지금 쓰는 표 묶음 (앱의 표 또는 받아 둔 표).</summary>
+        public TableChoice Tables;
+        /// <summary>규칙의 표 (HTML <c>DB = Rules.createDb(PD_DATA)</c>).</summary>
+        public RulesDb Db;
+        /// <summary>던전의 설정 (HTML <c>DCFG = DB.dungeon</c>).</summary>
+        public DungeonCfg Dungeon;
+        /// <summary>핀볼의 설정 (HTML <c>CFG = DB.pinball</c>).</summary>
+        public PinballCfg Pinball;
+        /// <summary>저장되는 것 전부 (HTML <c>save</c>).</summary>
+        public SaveState Save;
+        /// <summary>저장 파일.</summary>
+        public SaveStore Store;
+        /// <summary>켤 때 저장을 어디서 가져왔는가.</summary>
+        public SaveLoadResult Loaded;
+        /// <summary>저장을 쓰는 때.</summary>
+        public SaveClock Saver;
+        /// <summary>규칙에 넘기는 난수 (HTML <c>Math.random</c>).</summary>
+        public IRandom Rand;
+
+        /// <summary>바뀐 것이 있다 (1초 안에 쓴다).</summary>
+        public void Touch()
+        {
+            Saver.Touch();
+        }
+
+        /// <summary>지금 쓴다.</summary>
+        public void SaveNow(double nowMs)
+        {
+            Saver.Flush(nowMs);
+        }
+    }
+}

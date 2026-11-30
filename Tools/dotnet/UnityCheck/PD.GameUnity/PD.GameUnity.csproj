@@ -1,0 +1,19 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- asmdef PD.Game 전체(Scripts/Game/: Boot/와 UnityEngine을 쓰는 Unity/)를 asmdef와 같은 참조(PD.Core, PD.Data, PD.Save, UnityEngine)로 컴파일만 한다.
+       UnityEngine은 UnityStubs(빈 껍데기)라 동작은 보지 못한다. Json.NET은 asmdef처럼 넣지 않는다 (PD.Game이 쓰면 여기서 틀린다) -->
+  <PropertyGroup>
+    <TargetFramework>netstandard2.1</TargetFramework>
+    <AssemblyName>PD.Game</AssemblyName>
+    <RootNamespace>PD.Game</RootNamespace>
+    <DisableTransitiveProjectReferences>true</DisableTransitiveProjectReferences>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="$(ProjRoot)Assets\_Project\Scripts\Game\**\*.cs" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\..\PD.Core\PD.Core.csproj" />
+    <ProjectReference Include="..\..\PD.Data\PD.Data.csproj" />
+    <ProjectReference Include="..\..\PD.Save\PD.Save.csproj" />
+    <ProjectReference Include="..\UnityStubs\UnityStubs.csproj" />
+  </ItemGroup>
+</Project>

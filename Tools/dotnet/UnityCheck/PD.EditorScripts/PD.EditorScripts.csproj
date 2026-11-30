@@ -1,0 +1,18 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- 에디터 메뉴(Assets/_Project/Editor/, 유니티에서는 Assembly-CSharp-Editor)를 컴파일만 한다. UnityEngine과 UnityEditor는 UnityStubs -->
+  <PropertyGroup>
+    <TargetFramework>netstandard2.1</TargetFramework>
+    <AssemblyName>Assembly-CSharp-Editor</AssemblyName>
+    <DisableTransitiveProjectReferences>true</DisableTransitiveProjectReferences>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="$(ProjRoot)Assets\_Project\Editor\**\*.cs" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\..\PD.Core\PD.Core.csproj" />
+    <ProjectReference Include="..\..\PD.Data\PD.Data.csproj" />
+    <ProjectReference Include="..\..\PD.Save\PD.Save.csproj" />
+    <ProjectReference Include="..\PD.GameUnity\PD.GameUnity.csproj" />
+    <ProjectReference Include="..\UnityStubs\UnityStubs.csproj" />
+  </ItemGroup>
+</Project>

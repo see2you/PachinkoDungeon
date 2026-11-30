@@ -12,6 +12,7 @@
     <ProjectReference Include="..\PD.Core\PD.Core.csproj" />
     <ProjectReference Include="..\PD.Data\PD.Data.csproj" />
     <ProjectReference Include="..\PD.Save\PD.Save.csproj" />
+    <ProjectReference Include="..\PD.Game\PD.Game.csproj" />
     <Reference Include="nunit.framework"><HintPath>$(DepsDir)nunit.framework.dll</HintPath></Reference>
     <Reference Include="Newtonsoft.Json"><HintPath>$(DepsDir)Newtonsoft.Json.dll</HintPath></Reference>
   </ItemGroup>
