@@ -6,7 +6,7 @@ namespace PD.Core
     /// JS의 <c>Math</c> 가운데 C#과 결과가 다른 것. 규칙을 옮길 때 JS의 <c>Math.round</c>는 반드시 이것으로 쓴다
     /// (C#의 <c>Math.Round</c>는 반을 짝수 쪽으로 보내 2.5가 2가 된다. JS는 3이다).
     /// </summary>
-    public static class JsMath
+    public static partial class JsMath
     {
         /// <summary>
         /// JS <c>Math.round</c>: 가장 가까운 정수, 반은 +무한 쪽 (2.5 → 3, -2.5 → -2). -0.5 이상 0 미만은 -0.
