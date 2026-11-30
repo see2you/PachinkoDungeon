@@ -13,6 +13,7 @@ namespace PD.Game
     /// <item>U4-d3b 'pillar:r,g,b' (pillarSpr): 32 × 128, 가로 그라데이션(가장자리 0, 가운데 1)에 세로 그라데이션(위 0, 0.45에 0.55, 아래 1)을 곱한 알파.</item>
     /// <item>'frag:kind:deep;mid;hot;core' (fragmentSprite): 64 × 64, (32, 32)로 옮기고 1.8배, fragmentInk의 길을 면(알파 0.96, 0이 아닌 감김)과 선(알파 0.92, 둥근 이음과 끝)으로.</item>
     /// <item>'ember:mid;core' (drawEmber의 그림): 48 × 48에 lighter로 glowSpr(mid)를 0.85로 전체에, glowSpr(core)를 (15, 15, 18, 18)에.</item>
+    /// <item>U4-d3b2 'seal:count:deep;mid;hot;core'(sealInk의 문양 고리), 'plate:deep;mid;hot;core'(shieldPlate의 방패 판), U4-d3b2b 'lance:…'(lanceInk의 창 줄기 192 × 64), 'star:…'(starInk의 별 96 × 96), 'lens:…'(guardLens의 방패 막 448 × 256): HTML과 같은 그리는 코드로 (<see cref="DungeonFx.SpriteBitmap"/>).</item>
     /// <item>'dome:mid;hot;core' (dome의 그림): 256 × 128, (128, 128)에서 반지름 38.4 ~ 128의 원형 그라데이션 (mid 0.05, 0.72에 mid 0.2, 0.93에 hot 0.75, 1에 core 0).</item>
     /// </list>
     /// </summary>
@@ -42,6 +43,8 @@ namespace PD.Game
                 w = h = 96;
                 return Motif(path, Ints(cols[0]), Ints(cols[1]), Ints(cols[2]), Ints(cols[3]));
             }
+            if (name.StartsWith("seal:", StringComparison.Ordinal) || name.StartsWith("plate:", StringComparison.Ordinal) || name.StartsWith("lance:", StringComparison.Ordinal)
+                || name.StartsWith("star:", StringComparison.Ordinal) || name.StartsWith("lens:", StringComparison.Ordinal)) return DungeonFx.SpriteBitmap(name, out w, out h);
             if (name.StartsWith("pillar:", StringComparison.Ordinal))
             {
                 int[] c = Ints(name.Substring(7));

@@ -218,9 +218,9 @@ namespace PD.Game
 
         // ───── 파편 (HTML emit, stepParts, drawParts) ─────
 
-        void Emit(double n, EmitOpt o)
+        void Emit(double n, EmitOpt o, IRandom own = null)
         {
-            IRandom random = Rand;
+            IRandom random = own ?? Rand;
             for (int k = 0; k < n; k++)
             {
                 if (_parts.Count >= _cfg.LimitParts) _parts.RemoveAt(0);
@@ -475,6 +475,13 @@ namespace PD.Game
                         Ring(o.X, o.Y, rx, ry, lw * 0.6, th.Core, 1 - p);
                         break;
                     }
+                    case "guard":
+                    {
+                        // 아군 방패 막 (스킬 아트 16차 4번). Hh = HTML의 o.hgt
+                        double open = EaseOut(JsMath.Min(1, t / 0.12)), a = t < 0.3 ? 1 : JsMath.Max(0, 1 - (t - 0.3) / 0.2);
+                        GuardShell(o.X, Floor + PartyFy(), o.Hh, th, a, open, o.W);
+                        break;
+                    }
                     case "supportPillar":
                     {
                         double h = o.Hh * EaseOut(JsMath.Min(1, t / .10));
@@ -510,7 +517,6 @@ namespace PD.Game
                         Glow(o.X, Floor + 3, o.R, th.Mid, 0.55 * (1 - p), 0.22);
                         Glow(o.X, Floor + 3, o.R * 0.5, th.Hot, 0.5 * (1 - p), 0.22);
                         break;
-                        // 'guard'(아군 방패 막, guardShell)는 스킬만 만든다: U4-d3b2
                 }
             }
         }
@@ -1159,8 +1165,13 @@ namespace PD.Game
         /// <summary>HTML <c>brush(...)</c>: 굵기가 달라지는 곡선 한 획. 베지어 중심선을 따라 외곽·주색·심을 채운다.</summary>
         void Brush(double ax, double ay, double bx, double by, double cx, double cy, double width, FxTheme th, double alpha)
         {
+            BrushOn(_ctx, ax, ay, bx, by, cx, cy, width, th, alpha);
+        }
+
+        /// <summary>HTML <c>brush(..., ink)</c>: 다른 캔버스(미리 그려 두는 그림)에 그린다.</summary>
+        static void BrushOn(CanvasRec c, double ax, double ay, double bx, double by, double cx, double cy, double width, FxTheme th, double alpha)
+        {
             if (alpha <= .01 || width <= 0) return;
-            CanvasRec c = _ctx;
             var edges = new List<double[]>();
             for (int i = 0; i <= 9; i++)
             {

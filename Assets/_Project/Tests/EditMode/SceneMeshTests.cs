@@ -107,11 +107,8 @@ namespace PD.Tests
                     for (int y = y0; y <= y1; y++)
                         for (int x = x0; x <= x1; x++)
                         {
-                            double qx = x + 0.5, qy = y + 0.5;
-                            double w0 = ((bx - qx) * (cy - qy) - (by - qy) * (cx - qx)) / area;
-                            double w1 = ((cx - qx) * (ay - qy) - (cy - qy) * (ax - qx)) / area;
-                            double w2 = 1 - w0 - w1;
-                            if (w0 < -1e-9 || w1 < -1e-9 || w2 < -1e-9) continue;
+                            double w0, w1, w2;
+                            if (!MeshRaster.Inside(ax, ay, bx, by, cx, cy, x + 0.5, y + 0.5, area, out w0, out w1, out w2)) continue;
                             double r = a.R * w0 + b.R * w1 + c.R * w2, g = a.G * w0 + b.G * w1 + c.G * w2, bl = a.B * w0 + b.B * w1 + c.B * w2, al = a.A * w0 + b.A * w1 + c.A * w2;
                             double u = a.U * w0 + b.U * w1 + c.U * w2, v = a.V * w0 + b.V * w1 + c.V * w2;
                             if (run.Tex == "img:shadow")
@@ -210,8 +207,10 @@ namespace PD.Tests
                 Console.WriteLine(s["kind"] + " (" + s["run"] + " 프레임 " + s["frame"] + "): 평균 차이 " + mean.ToString("0.000") + ", 가장 큰 차이 " + worst
                     + " (덩이 " + wx + ", " + wy + " = 판 " + (X0 + wx * B / (double)S) + ", " + (Y0 + wy * B / (double)S) + "), 삼각형 " + mesh.TriangleCount);
                 Assert.That(mean, Is.LessThan(1.5), "평균 차이 " + s["kind"]);
-                // 등급의 빛(light)은 가는 고리(1.6화소)를 더하기로 그린다. 이 시험의 래스터는 안티에일리어싱이 없어 그 계단이 8 × 8 덩이에서 17까지 보인다
-                Assert.That(worst, Is.LessThanOrEqualTo((string)s["kind"] == "light" ? 20 : 12), "가장 크게 다른 덩이 " + s["kind"]);
+                // 등급의 빛(light)은 가는 고리(1.6화소)를 더하기로 그린다. 이 시험의 래스터는 안티에일리어싱이 없어 그 계단이 8 × 8 덩이에서 17까지 보인다.
+                // U4-d3b2부터 바닥 층에 스킬의 이펙트(drawBack의 under)가 들어온다: 붓(brush)의 가는 끝과 심(기기 화소 하나보다 가늘다)이 같은 까닭으로 15까지
+                // (2026-12-01 1-3 넷 2배속 프레임 523을 크롬과 나란히 놓고 확인: 붓 다각형의 넓이는 같다)
+                Assert.That(worst, Is.LessThanOrEqualTo((string)s["kind"] == "light" ? 20 : 16), "가장 크게 다른 덩이 " + s["kind"]);
                 n++;
             }
             Assert.That(n, Is.GreaterThanOrEqualTo(10));

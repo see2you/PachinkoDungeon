@@ -5,7 +5,8 @@
      drawMotif()의 drawImage(motifSprite(id, th), …) → drawImage(__spr('motif:id:deep;mid;hot;core'), …)
      U4-d3b: drawParts()의 연기 drawImage(glowSpr(p.col || th.mid), …) → __spr('glow:r,g,b'), drawFragment()의 drawImage(fragmentSprite(kind, th), …) → __spr('frag:kind:deep;mid;hot;core'),
        drawEmber()의 emberSprites 캔버스 → __spr('ember:mid;core'), pillar()의 pillarSpr(c) 셋 → __spr('pillar:r,g,b'),
-       dome()의 domeSprites 캔버스 → __spr('dome:mid;hot;core')
+       dome()의 domeSprites 캔버스 → __spr('dome:mid;hot;core'), U4-d3b2: sealInk()의 캔버스 → __spr('seal:count:deep;mid;hot;core'), shield()의 shieldPlate(th) → __spr('plate:…'),
+       U4-d3b2b: lanceInk()의 캔버스 → __spr('lance:…'), starInk()의 캔버스 → __spr('star:…'), guardShell()의 guardLens(th) → __spr('lens:…')
    (미리 그려 두는 그림을 이름으로 적으려고. 그림 자체는 spriteSource()의 함수로 Chromium에서 다시 만든다) */
 'use strict';
 const fs = require('fs');
@@ -24,6 +25,12 @@ function fxSource(build) {
   src = replaceOnce(src, 'ctx.drawImage(fragmentSprite(p.kind,p.th),', "ctx.drawImage(__spr('frag:' + p.kind + ':' + " + J('p.th.deep') + " + ';' + " + J('p.th.mid') + " + ';' + " + J('p.th.hot') + " + ';' + " + J('p.th.core') + '),');
   src = replaceOnce(src, 'let canvas=emberSprites.get(th);', "let canvas=__spr('ember:' + " + J('th.mid') + " + ';' + " + J('th.core') + ');');
   src = replaceOnce(src, 'let canvas=domeSprites.get(th);', "let canvas=__spr('dome:' + " + J('th.mid') + " + ';' + " + J('th.hot') + " + ';' + " + J('th.core') + ');');
+  const TH4 = function (v) { return J(v + '.deep') + " + ';' + " + J(v + '.mid') + " + ';' + " + J(v + '.hot') + " + ';' + " + J(v + '.core'); };
+  src = replaceOnce(src, 'let canvas=sprites.get(count);', "let canvas=__spr('seal:' + count + ':' + " + TH4('th') + ');');   // U4-d3b2: 문양 고리
+  src = replaceOnce(src, 'ctx.drawImage(shieldPlate(th),', "ctx.drawImage(__spr('plate:' + " + TH4('th') + '),');                // U4-d3b2: 방패 판
+  src = replaceOnce(src, 'let canvas=lanceSprites.get(th);', "let canvas=__spr('lance:' + " + TH4('th') + ');');                 // U4-d3b2b: 창 줄기
+  src = replaceOnce(src, 'let sprite=celestialStars.get(th);', "let sprite=__spr('star:' + " + TH4('th') + ');');                // U4-d3b2b: 별
+  src = replaceOnce(src, 'ctx.drawImage(guardLens(th), ', "ctx.drawImage(__spr('lens:' + " + TH4('th') + '), ');                 // U4-d3b2b: 아군 방패 막
   const nPil = src.split('ctx.drawImage(pillarSpr(').length - 1;
   if (nPil !== 3) fail('fx.js에서 pillarSpr를 찍는 곳이 ' + nPil + '개');
   src = src.replace(/ctx\.drawImage\(pillarSpr\((th\.[a-z]+)\), /g, "ctx.drawImage(__spr('pillar:' + $1.join(',')), ");
@@ -93,4 +100,35 @@ function spriteSource2(build) {
     '    return canvas;\n  }\n';
 }
 
-module.exports = { loadFx: loadFx, loadArt: loadArt, spriteSource: spriteSource, spriteSource2: spriteSource2, fxSource: fxSource };
+/* U4-d3b2: Chromium에서 문양 고리(sealInk 안의 그리는 줄)와 방패 판(shieldPlate)을 다시 만들 글 (brush 그대로) */
+function spriteSource3(build) {
+  const src = fs.readFileSync(path.join(build, 'js', 'fx.js'), 'utf8');
+  function cut(head) {
+    const a = src.indexOf(head); if (a < 0) fail('fx.js에 없다: ' + head);
+    let i = src.indexOf('{', a), depth = 0;
+    for (; i < src.length; i++) { const ch = src[i]; if (ch === '{') depth++; else if (ch === '}') { depth--; if (depth === 0) break; } }
+    let end = i + 1; if (src[end] === ';') end++;
+    return src.slice(a, end) + '\n';
+  }
+  function between(from, to) { const a = src.indexOf(from); if (a < 0) fail('fx.js에 없다: ' + from); const b = src.indexOf(to, a); if (b < 0) fail('fx.js에 없다: ' + to); return src.slice(a, b); }
+  return '  const ctx = null, TAU = Math.PI * 2;\n' + cut('  function brush(ax,ay,bx,by,cx,cy,width,th,alpha,ink = ctx)') + '  const shieldPlates = new Map();\n' + cut('  function shieldPlate(th)') +
+    '  function sealSprite(th, count) {\n    let canvas;\n' + between("      canvas=document.createElement('canvas');\n      canvas.width=canvas.height=256;", '      sprites.set(count,canvas);') + '    return canvas;\n  }\n';
+}
+
+/* U4-d3b2b: Chromium에서 창 줄기(lanceInk 안의 그리는 줄), 별(starInk 안의 그리는 줄), 방패 막(guardLens)을 다시 만들 글 (spriteSource3 다음에 붙인다: brush, TAU) */
+function spriteSource4(build) {
+  const src = fs.readFileSync(path.join(build, 'js', 'fx.js'), 'utf8');
+  function cut(head) {
+    const a = src.indexOf(head); if (a < 0) fail('fx.js에 없다: ' + head);
+    let i = src.indexOf('{', a), depth = 0;
+    for (; i < src.length; i++) { const ch = src[i]; if (ch === '{') depth++; else if (ch === '}') { depth--; if (depth === 0) break; } }
+    let end = i + 1; if (src[end] === ';') end++;
+    return src.slice(a, end) + '\n';
+  }
+  function between(from, to) { const a = src.indexOf(from); if (a < 0) fail('fx.js에 없다: ' + from); const b = src.indexOf(to, a); if (b < 0) fail('fx.js에 없다: ' + to); return src.slice(a, b); }
+  return '  function lanceSprite(th) {\n    let canvas;\n' + between("      canvas=document.createElement('canvas');\n      canvas.width=192; canvas.height=64;", '      lanceSprites.set(th,canvas);') + '    return canvas;\n  }\n' +
+    '  function starSprite(th) {\n    let sprite;\n' + between("    sprite=document.createElement('canvas');sprite.width=sprite.height=96;", '    celestialStars.set(th,sprite);') + '    return sprite;\n  }\n' +
+    '  const guardLenses = new Map();\n' + cut('function guardLens(th)');
+}
+
+module.exports = { loadFx: loadFx, loadArt: loadArt, spriteSource: spriteSource, spriteSource2: spriteSource2, spriteSource3: spriteSource3, spriteSource4: spriteSource4, fxSource: fxSource };

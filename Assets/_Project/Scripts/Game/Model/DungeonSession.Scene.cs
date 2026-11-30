@@ -151,6 +151,15 @@ namespace PD.Game
             Effects.StartCut(q, _fxRand);
         }
 
+        /// <summary>HTML onSkill의 <c>q = meta(h); q.big = sk.kind === 3; Fx.playSkill(q)</c>.</summary>
+        void PlaySkill(HeroUnit h, bool big)
+        {
+            string id = h.Def.Id;
+            PD.Core.Rules.CharRow cr;
+            _db.CharOf.TryGetValue(id, out cr);
+            Effects.PlaySkill(new FxSkillQ { I = h.Idx, Grade = h.Def.Grade, Id = id, Role = h.Def.Role ?? "", Color = HeroColorRaw(id), Ranged = cr != null && cr.AtkType == "ranged", Big = big });
+        }
+
         /// <summary>HTML <c>DB.charOf[id].color</c> (없으면 undefined: themeFromColor가 기본 색을 쓴다).</summary>
         string HeroColorRaw(string id)
         {

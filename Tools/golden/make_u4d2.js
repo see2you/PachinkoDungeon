@@ -11,9 +11,9 @@
      zinfo, zk, blit, blitSpr, atkSpec, atkSince, drawHero, drawDunTiles, drawMobCodex, drawMob, drawScene. 상수 줄(TILE_D, HERO_H, HERO_SC, WALK_PX, SPR_WANT,
      C16, MOB_SLOT, MOB_STAGGER, SCENE, MOB_FADE 등)과 resize()의 스프라이트 배율 줄도 글 그대로인지 본다.
    이펙트(js/fx.js)는 진짜 (fx_loader.js): reset, tick, theme, startCut, endCut, drawCutin (U4-d3a: 큰 스킬의 컷인), attack, enemyAttack, sync, clearAttacks, releaseBattle,
-     sceneTransform, drawBack, drawFront, casting, atkCfg (U4-d3b1: 기본 공격과 적의 공격의 이펙트, 파편). 등급의 빛 Art.light도 진짜 (art.js + kit.js).
+     sceneTransform, drawBack, drawFront, casting, atkCfg (U4-d3b1: 기본 공격과 적의 공격의 이펙트, 파편), playSkill (U4-d3b2: 스킬과 큰 스킬의 이펙트). 등급의 빛 Art.light도 진짜 (art.js + kit.js).
      Art.tipOf(id)는 js/art/cast_img.js의 MARK.attack_right_end (Cast[ID].TIP: 공격 이펙트를 붙이는 자리).
-   가짜로 두는 것: 화면(DOM), 소리, 스킬의 이펙트(Fx.playSkill은 아무것도 안 함: U4-d3b2), 캐릭터 그림(Art.draw는 부른 인자를 'art|…'로 적는다: 유니티는 스프라이트로 그린다),
+   가짜로 두는 것: 화면(DOM), 소리, 캐릭터 그림(Art.draw는 부른 인자를 'art|…'로 적는다: 유니티는 스프라이트로 그린다),
      스킬 아트의 상태 표시(window.FxStatus 없음: U4-d3b),
      그림(몬스터 Codex 시트는 'codex:종', 그림자 'img:shadow'. 빛깔을 입히는 작은 캔버스 c16Cv와 키우는 캔버스 upCv는 그 위에 한 일을 이름에 붙인다),
      Codex 시트는 모두 불러와 있다 (유니티는 넷 모두 그림이 있다). 지속 콘텐츠(Content: U5).
@@ -276,7 +276,7 @@ function runCase(c) {
     DB: DB, Rules: Rules, createRun: Dungeon.createRun, COL: COL, save: save, wCss: c.screen[0], dpr: c.screen[1],
     Content: { bump: function () { return false; }, achAdd: function () {} },
     Fx: { reset: FxR.reset, tick: FxR.tick, theme: FxR.theme, startCut: function (q) { cutAt.push(frameNo); FxR.startCut(q); }, endCut: FxR.endCut, drawCutin: FxR.drawCutin,
-      sync: FxR.sync, clearAttacks: FxR.clearAttacks, attack: FxR.attack, enemyAttack: FxR.enemyAttack, playSkill: function () {}, releaseBattle: FxR.releaseBattle,
+      sync: FxR.sync, clearAttacks: FxR.clearAttacks, attack: FxR.attack, enemyAttack: FxR.enemyAttack, playSkill: FxR.playSkill, releaseBattle: FxR.releaseBattle,
       atkCfg: FxR.atkCfg, sceneTransform: FxR.sceneTransform, drawBack: FxR.drawBack, drawFront: FxR.drawFront, casting: FxR.casting },
     Art: { has: function () { return true; }, tipOf: function (id) { return TIP[id] || null; }, boxOf: function () { return null; },
       draw: function () { frameOut.push(['art'].concat([].slice.call(arguments, 1).map(S)).join('|')); return true; },
@@ -378,19 +378,36 @@ async function renderPix() {
   const page = await browser.newPage();
   await page.setContent('<html><body></body></html>');
   const png = 'data:image/png;base64,' + fs.readFileSync(path.join(build, 'sprites', 'shadow.png')).toString('base64');
-  const out = await page.evaluate(async function (args) {
+  // U4-d3b2: 바닥 층에 스킬의 이펙트(drawBack의 under, 어둡게)가 들어온다: 미리 그려 두는 그림 모두(fx_loader.js의 spriteSource 1 ~ 4), 베지어, transform, Path2D도 그린다
+  const out = await page.evaluate(new Function('args', 'return (async function () {\n' + L.spriteSource(build) + L.spriteSource2(build) + L.spriteSource3(build) + L.spriteSource4(build) + `
     const img = new Image(); img.src = args.png; await img.decode();
     const up = document.createElement('canvas'); up.width = 112; up.height = 40;
     const uc = up.getContext('2d'); uc.imageSmoothingEnabled = false; uc.drawImage(img, 0, 0, 28, 10, 0, 0, 112, 40);
+    const cols = function (s) { return s.split(';').map(function (x) { return x.split(',').map(Number); }); };
+    const th4 = function (s) { const c = cols(s); return { deep: c[0], mid: c[1], hot: c[2], core: c[3] }; };
+    const sprite = function (name) {
+      if (name.slice(0, 5) === 'glow:') return glowSpr(name.slice(5).split(',').map(Number));
+      if (name.slice(0, 6) === 'motif:') { const r = name.slice(6), i = r.indexOf(':'); return motifSprite(r.slice(0, i), th4(r.slice(i + 1))); }
+      if (name.slice(0, 5) === 'frag:') { const r = name.slice(5), i = r.indexOf(':'); return fragmentSprite(r.slice(0, i), th4(r.slice(i + 1))); }
+      if (name.slice(0, 6) === 'ember:') { const c = cols(name.slice(6)); return emberSprite({ mid: c[0], core: c[1] }); }
+      if (name.slice(0, 5) === 'dome:') { const c = cols(name.slice(5)); return domeSprite({ mid: c[0], hot: c[1], core: c[2] }); }
+      if (name.slice(0, 7) === 'pillar:') return pillarSpr(name.slice(7).split(',').map(Number));
+      if (name.slice(0, 5) === 'seal:') { const r = name.slice(5), i = r.indexOf(':'); return sealSprite(th4(r.slice(i + 1)), Number(r.slice(0, i))); }
+      if (name.slice(0, 6) === 'plate:') return shieldPlate(th4(name.slice(6)));
+      if (name.slice(0, 6) === 'lance:') return lanceSprite(th4(name.slice(6)));
+      if (name.slice(0, 5) === 'star:') return starSprite(th4(name.slice(5)));
+      if (name.slice(0, 5) === 'lens:') return guardLens(th4(name.slice(5)));
+      return null;                                         // 몬스터 그림(codex:, c16:)과 얼굴은 바닥 층에 없다
+    };
     const S = 2, X0 = 3, Y0 = 196, W = 426 * S, H = 336 * S, B = 8, res = [];   // 장면(13, 206, 406 × 316)과 둘레 10 (잘라 내기가 맞는지도 본다)
     for (const sm of args.samples) {
       const cv = document.createElement('canvas'); cv.width = W; cv.height = H;
       const c = cv.getContext('2d');
       c.fillStyle = '#000'; c.fillRect(0, 0, W, H);
       c.setTransform(S, 0, 0, S, -X0 * S, -Y0 * S);
-      c.lineJoin = 'round'; c.lineCap = 'round'; c.textAlign = 'center';
+      c.textAlign = 'center';
       const grads = {}; let gn = 0, layer = 0;
-      for (const ln of sm.split('\n')) {
+      for (const ln of sm.split('\\n')) {
         const p = ln.split('|'), op = p[0], n = p.slice(1).map(Number), on = layer === 1;
         if (op === 'layer') layer = n[0];
         else if (op === 'set') {
@@ -404,13 +421,14 @@ async function renderPix() {
         else if (op === 'createRadialGradient') grads[++gn] = c.createRadialGradient(n[0], n[1], n[2], n[3], n[4], n[5]);
         else if (op === 'addColorStop') grads[p[1]].addColorStop(Number(p[2]), p.slice(3).join('|'));
         else if (['save', 'restore', 'beginPath', 'closePath', 'clip'].indexOf(op) >= 0) c[op]();
-        else if (['moveTo', 'lineTo', 'rect', 'arc', 'ellipse', 'quadraticCurveTo', 'translate', 'scale', 'rotate'].indexOf(op) >= 0) c[op].apply(c, n);
-        else if (['fill', 'stroke'].indexOf(op) >= 0) { if (on) c[op](); }
+        else if (['moveTo', 'lineTo', 'rect', 'arc', 'ellipse', 'quadraticCurveTo', 'bezierCurveTo', 'translate', 'scale', 'rotate', 'transform'].indexOf(op) >= 0) c[op].apply(c, n);
+        else if (['fill', 'stroke'].indexOf(op) >= 0) { if (on) { if (p.length > 1) c[op](new Path2D(p.slice(1).join('|').slice(7))); else c[op](); } }
         else if (['fillRect', 'strokeRect'].indexOf(op) >= 0) { if (on) c[op](n[0], n[1], n[2], n[3]); }
         else if (op === 'drawImage' && on) {
           const a = p.slice(2).map(Number);
           if (p[1] === 'img:shadow') c.drawImage(img, a[0], a[1], a[2], a[3], a[4], a[5], a[6], a[7]);
           else if (p[1].slice(0, 13) === 'up:img:shadow') c.drawImage(up, a[0], a[1], a[2], a[3], a[4], a[5], a[6], a[7]);
+          else { const spr = sprite(p[1]); if (spr) c.drawImage.apply(c, [spr].concat(a)); }
         }
       }
       const d = c.getImageData(0, 0, W, H).data, bw = Math.ceil(W / B), bh = Math.ceil(H / B), o = new Uint8Array(bw * bh * 3);
@@ -423,7 +441,7 @@ async function renderPix() {
       res.push({ bw: bw, bh: bh, x0: X0, y0: Y0, w: W / S, h: H / S, rgb: btoa(s) });
     }
     return res;
-  }, { png: png, samples: PIX.map(function (x) { return x.log; }) });
+  })();`), { png: png, samples: PIX.map(function (x) { return x.log; }) });
   await browser.close();
   for (let i = 0; i < PIX.length; i++) Object.assign(PIX[i], out[i], { scale: 2, block: 8 });
 }

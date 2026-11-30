@@ -170,6 +170,14 @@ namespace PD.Game
         public void Translate(double x, double y) { Op("translate", x, y); }
         public void Scale(double x, double y) { Op("scale", x, y); }
         public void Rotate(double a) { Op("rotate", a); }
+        /// <summary><c>ctx.transform(a, b, c, d, e, f)</c>: 지금 변환에 곱한다.</summary>
+        public void Transform(double a, double b, double c, double d, double e, double f) { Op("transform", a, b, c, d, e, f); }
+
+        /// <summary><c>ctx.fill(new Path2D(svg))</c>: 'fill|path2d:svg' (지금 길은 그대로 둔다).</summary>
+        public void FillPath2D(string svg) { Cmds.Add(new CanvasCmd { Op = "fill", S = "path2d:" + svg }); }
+
+        /// <summary><c>ctx.stroke(new Path2D(svg))</c>: 'stroke|path2d:svg'.</summary>
+        public void StrokePath2D(string svg) { Cmds.Add(new CanvasCmd { Op = "stroke", S = "path2d:" + svg }); }
 
         // ───── 글과 그림 ─────
 

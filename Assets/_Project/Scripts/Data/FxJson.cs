@@ -10,7 +10,7 @@ namespace PD.Data
     }
 
     /// <summary>
-    /// 이펙트의 표 (HTML fx.js <c>init(tables)</c>가 읽는 것): fxgrade(한도, 큰 스킬 배율, 컷인의 가운데와 기울기, 등급마다의 s3와 띠 높이),
+    /// 이펙트의 표 (HTML fx.js <c>init(tables)</c>가 읽는 것): fxgrade(한도, 큰 스킬 배율, 컷인의 가운데와 기울기, 등급마다의 s1·s3와 띠 높이),
     /// fx_theme(캐릭터 → 속성 이름과 큰 스킬 이름). 없으면 HTML의 기본값 (LIMIT 420 · 4, BIG_MULT 1.1, CUT 322 · 14).
     /// </summary>
     public sealed class FxCfg
@@ -18,6 +18,8 @@ namespace PD.Data
         public double LimitParts = 420, LimitSkillFx = 4, BigMult = 1.1, CutCy = 322, CutSlope = 14;
         /// <summary>등급(1 ~ 6) → s3 값. 없는 등급은 null (HTML: <c>G3[g] || G3[1]</c>).</summary>
         public readonly Dictionary<int, FxGrade3> G3 = new Dictionary<int, FxGrade3>();
+        /// <summary>등급(1 ~ 6) → s1 값 (작은 스킬: HTML <c>G1[g]</c>. Cut과 Band는 없다).</summary>
+        public readonly Dictionary<int, FxGrade3> G1 = new Dictionary<int, FxGrade3>();
         public readonly Dictionary<string, string> ThemeOf = new Dictionary<string, string>(System.StringComparer.Ordinal);
         public readonly Dictionary<string, string> S3Of = new Dictionary<string, string>(System.StringComparer.Ordinal);
     }
@@ -40,8 +42,13 @@ namespace PD.Data
                 if (fg["grades"] is JObject gs)
                     foreach (var kv in gs)
                     {
-                        JToken g = kv.Value, b = g["s3"], cut = g["cutin"];
+                        JToken g = kv.Value, b = g["s3"], cut = g["cutin"], a = g["s1"];
                         int grade = (int)DungeonJson.Num(g["grade"]);
+                        c.G1[grade] = new FxGrade3
+                        {
+                            Dur = DungeonJson.NumRaw(a, "dur_sec"), Sc = DungeonJson.NumRaw(a, "scale"), Parts = DungeonJson.NumRaw(a, "particles"), L = DungeonJson.NumRaw(a, "layers"),
+                            ShakePx = DungeonJson.NumRaw(a, "shake_px"), ShakeSec = DungeonJson.NumRaw(a, "shake_sec"), Tint = DungeonJson.NumRaw(a, "tint"), Dim = DungeonJson.NumRaw(a, "dim"),
+                        };
                         c.G3[grade] = new FxGrade3
                         {
                             Cut = DungeonJson.NumRaw(b, "cutin_sec"), Dur = DungeonJson.NumRaw(b, "dur_sec"), Sc = DungeonJson.NumRaw(b, "scale"), Parts = DungeonJson.NumRaw(b, "particles"),

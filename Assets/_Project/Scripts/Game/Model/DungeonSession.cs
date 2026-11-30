@@ -717,6 +717,7 @@ namespace PD.Game
 
             public override void OnSkill(HeroUnit hero, SkillDef skill)
             {
+                if (s.FxOn && skill.Kind != 2) s.PlaySkill(hero, skill.Kind == 3);       // HTML: 특성(kind 2)은 이펙트가 없다
                 P?.OnSkill(hero, skill);
             }
 

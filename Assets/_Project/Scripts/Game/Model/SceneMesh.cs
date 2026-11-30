@@ -83,7 +83,7 @@ namespace PD.Game
             public Col Fill, Stroke, ShadowColor;
             public int FillGrad, StrokeGrad;
             public double LineWidth, Alpha, ShadowBlur;
-            public bool Add, RoundCap;
+            public bool Add, RoundCap, RoundJoin;
             public List<P> Clip;
         }
 
@@ -125,6 +125,7 @@ namespace PD.Game
                     case "translate": Translate(a[0], a[1]); break;
                     case "scale": ScaleT(a[0], a[1]); break;
                     case "rotate": Rotate(a[0]); break;
+                    case "transform": TransformT(a[0], a[1], a[2], a[3], a[4], a[5]); break;
                     case "set": SetProp(c); break;
                     case "createLinearGradient": _grads[++grads] = new Grad { X0 = a[0], Y0 = a[1], X1 = a[2], Y1 = a[3] }; break;
                     case "createRadialGradient": _grads[++grads] = new Grad { Radial = true, X0 = a[0], Y0 = a[1], R0 = a[2], X1 = a[3], Y1 = a[4], R1 = a[5] }; break;
@@ -151,8 +152,8 @@ namespace PD.Game
                     case "quadraticCurveTo": Quad(a[0], a[1], a[2], a[3]); break;
                     case "bezierCurveTo": Cubic(a[0], a[1], a[2], a[3], a[4], a[5]); break;
                     case "clip": ClipPath(); break;
-                    case "fill": if (on) FillPath(); break;
-                    case "stroke": if (on) StrokePath(); break;
+                    case "fill": if (on) { if (c.S != null) Path2D(c.S, true); else FillPath(); } break;
+                    case "stroke": if (on) { if (c.S != null) Path2D(c.S, false); else StrokePath(); } break;
                     case "fillRect": if (on) FillPoly(RectPoly(a[0], a[1], a[2], a[3])); break;
                     case "strokeRect": if (on) StrokePoly(RectPoly(a[0], a[1], a[2], a[3]), true); break;
                     case "drawImage": if (on) Image(c.S, a); break;
@@ -189,6 +190,42 @@ namespace PD.Game
             _st.T.D = -t.B * sn + t.D * cs;
         }
 
+        void TransformT(double a, double b, double c, double d, double e, double f)
+        {
+            M t = _st.T;
+            _st.T.A = t.A * a + t.C * b;
+            _st.T.B = t.B * a + t.D * b;
+            _st.T.C = t.A * c + t.C * d;
+            _st.T.D = t.B * c + t.D * d;
+            _st.T.E = t.A * e + t.C * f + t.E;
+            _st.T.F = t.B * e + t.D * f + t.F;
+        }
+
+        /// <summary>
+        /// <c>ctx.fill(path)</c>, <c>ctx.stroke(path)</c>: 'path2d:SVG 길'(<see cref="CanvasRec.FillPath2D"/>)을 지금 변환으로 칠한다. 지금 길(beginPath부터 쌓은 것)은 그대로 둔다.
+        /// </summary>
+        void Path2D(string src, bool fill)
+        {
+            if (!src.StartsWith("path2d:", StringComparison.Ordinal)) return;
+            var keep = new List<List<P>>(_path);
+            var keepClosed = new List<bool>(_closed);
+            _path.Clear();
+            _closed.Clear();
+            foreach (FxSprites.SubPath sp in FxSprites.SubPaths(src.Substring(7), 0, 0, 1))
+            {
+                if (sp.Pts.Count == 0) continue;
+                NewSub(Tp(sp.Pts[0][0], sp.Pts[0][1]));
+                for (int i = 1; i < sp.Pts.Count; i++) LineTo(Tp(sp.Pts[i][0], sp.Pts[i][1]));
+                if (sp.Closed) _closed[_closed.Count - 1] = true;
+            }
+            if (fill) FillPath();
+            else StrokePath();
+            _path.Clear();
+            _closed.Clear();
+            _path.AddRange(keep);
+            _closed.AddRange(keepClosed);
+        }
+
         P Tp(double x, double y)
         {
             M t = _st.T;
@@ -223,6 +260,7 @@ namespace PD.Game
                 case "shadowBlur": _st.ShadowBlur = c.A != null ? c.A[0] : 0; break;
                 case "shadowColor": _st.ShadowColor = ParseColor(c.V); break;
                 case "lineCap": _st.RoundCap = c.V == "round"; break;
+                case "lineJoin": _st.RoundJoin = c.V == "round"; break;
                 case "globalCompositeOperation":
                     if (c.V == "lighter") _st.Add = true;
                     else if (c.V == "source-over") _st.Add = false;
@@ -764,7 +802,7 @@ namespace PD.Game
             var c = new Col { R = col.R, G = col.G, B = col.B, A = (float)(col.A * alpha) };
             if (c.A <= 0) return;
             List<Vtx> o = Out("");
-            var pieces = RibbonQuads(pts, closed, w);
+            var pieces = RibbonQuads(pts, closed, w, _st.RoundJoin);
             if (_st.RoundCap && !closed && pts.Count >= 2)
             {
                 pieces.Add(HalfDisc(pts[0], pts[1], w / 2));
@@ -798,15 +836,20 @@ namespace PD.Game
             return o;
         }
 
-        /// <summary>선의 조각마다의 사각형 (뾰족한 이음).</summary>
-        static List<List<P>> RibbonQuads(List<P> pts, bool closed, double w)
+        /// <summary>
+        /// 선의 조각마다의 사각형. 이음은 뾰족하게 (miter: 두 옆을 이어 4배까지) 또는 둥글게 (<paramref name="roundJoin"/>, lineJoin 'round': 꺾이는 안쪽은 뾰족하게 잇고
+        /// 바깥쪽은 꼭짓점을 가운데로 한 부채꼴을 채운다). 조각들은 겹치지 않는다 (반투명 선이 겹친 곳만 진해지지 않게).
+        /// </summary>
+        static List<List<P>> RibbonQuads(List<P> pts, bool closed, double w, bool roundJoin = false)
         {
             var outp = new List<List<P>>();
             int n = pts.Count;
             if (n < 2) return outp;
             int segs = closed ? n : n - 1;
-            var left = new P[n];
-            var right = new P[n];
+            var startL = new P[n];
+            var startR = new P[n];
+            var endL = new P[n];
+            var endR = new P[n];
             double hw = w / 2;
             for (int i = 0; i < n; i++)
             {
@@ -832,13 +875,37 @@ namespace PD.Game
                 }
                 else if (hasPrev) { nx = px; ny = py; }
                 else { nx = qx; ny = qy; }
-                left[i] = new P(cur.X + nx * hw, cur.Y + ny * hw);
-                right[i] = new P(cur.X - nx * hw, cur.Y - ny * hw);
+                P l = new P(cur.X + nx * hw, cur.Y + ny * hw), r = new P(cur.X - nx * hw, cur.Y - ny * hw);
+                startL[i] = endL[i] = l;
+                startR[i] = endR[i] = r;
+                if (!roundJoin || !hasPrev || !hasNext) continue;
+                // 앞 조각의 방향 (−py, px)과 다음 조각의 방향 (−qy, qx)의 바깥곱: 양이면 +법선 쪽(L)으로 꺾인다 = L이 안쪽
+                double cross = (-py) * qx - px * (-qy), dot = px * qx + py * qy;
+                if (Math.Abs(cross) < 0.035 && dot > 0) continue;            // 거의 곧다 (2도 아래): 뾰족한 이음과 같다
+                double side = cross > 0 ? -1 : 1;                            // 바깥쪽 법선의 부호
+                P outPrev = new P(cur.X + side * px * hw, cur.Y + side * py * hw), outNext = new P(cur.X + side * qx * hw, cur.Y + side * qy * hw);
+                P inner = side > 0 ? r : l;
+                if (side > 0) { endL[i] = outPrev; startL[i] = outNext; }
+                else { endR[i] = outPrev; startR[i] = outNext; }
+                outp.Add(new List<P> { cur, inner, outPrev });
+                outp.Add(new List<P> { cur, outNext, inner });
+                double a0 = Math.Atan2(outPrev.Y - cur.Y, outPrev.X - cur.X), a1 = Math.Atan2(outNext.Y - cur.Y, outNext.X - cur.X), da = a1 - a0;
+                while (da > Math.PI) da -= 2 * Math.PI;
+                while (da < -Math.PI) da += 2 * Math.PI;
+                int steps = Math.Max(1, (int)Math.Ceiling(Math.Abs(da) / (Math.PI / 12)));
+                P prev = outPrev;
+                for (int k = 1; k <= steps; k++)
+                {
+                    double an = a0 + da * k / steps;
+                    P q = k == steps ? outNext : new P(cur.X + Math.Cos(an) * hw, cur.Y + Math.Sin(an) * hw);
+                    outp.Add(new List<P> { cur, prev, q });
+                    prev = q;
+                }
             }
             for (int s = 0; s < segs; s++)
             {
                 int i = s, j = (s + 1) % n;
-                outp.Add(new List<P> { left[i], left[j], right[j], right[i] });
+                outp.Add(new List<P> { startL[i], endL[j], endR[j], startR[i] });
             }
             return outp;
         }
@@ -865,7 +932,9 @@ namespace PD.Game
             if (src == "img:shadow") { tex = "img:shadow"; iw = 28; ih = 10; }
             else if (src.StartsWith("up:img:shadow", StringComparison.Ordinal)) { tex = "img:shadow"; iw = 112; ih = 40; }
             else if (src.StartsWith("glow:", StringComparison.Ordinal) || src.StartsWith("motif:", StringComparison.Ordinal) || src.StartsWith("frag:", StringComparison.Ordinal)
-                || src.StartsWith("ember:", StringComparison.Ordinal) || src.StartsWith("pillar:", StringComparison.Ordinal) || src.StartsWith("dome:", StringComparison.Ordinal)) tex = src;
+                || src.StartsWith("ember:", StringComparison.Ordinal) || src.StartsWith("pillar:", StringComparison.Ordinal) || src.StartsWith("dome:", StringComparison.Ordinal)
+                || src.StartsWith("seal:", StringComparison.Ordinal) || src.StartsWith("plate:", StringComparison.Ordinal) || src.StartsWith("lance:", StringComparison.Ordinal)
+                || src.StartsWith("star:", StringComparison.Ordinal) || src.StartsWith("lens:", StringComparison.Ordinal)) tex = src;
             else return;
             double sx, sy, sw, sh, dx, dy, dw, dh;
             if (a.Length >= 8) { sx = a[0]; sy = a[1]; sw = a[2]; sh = a[3]; dx = a[4]; dy = a[5]; dw = a[6]; dh = a[7]; }
