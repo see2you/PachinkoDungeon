@@ -95,4 +95,18 @@ namespace PD.Game
         public string Cls;          // "d7 " + got / today / ""
         public string Reward;
     }
+
+    /// <summary>잭팟 띠 (로비의 #jpBand: 숨김, on, #jpTxt, #jpSub / 핀볼의 #jpStrip: 숨김, 글).</summary>
+    public sealed class JpBandView
+    {
+        public bool Hidden;
+        public bool On;
+        public string Txt;
+        public string Sub;
+        /// <summary>#jpSub의 HTML (남은 시간 + 선물 받기).</summary>
+        public string SubHtml;
+        public bool Gift;
+        public bool StripHidden;
+        public string StripText;
+    }
 }

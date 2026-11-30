@@ -120,7 +120,16 @@ namespace PD.Tests
             lobby.OnFlush = () => entries.Add("flush");
             lobby.OnTouchSave = () => entries.Add("touch");
             lobby.OnGo = g => entries.Add("go|" + g);
-            lobby.OnJackpot = () => entries.Add("jp");
+            lobby.OnBand = v =>
+            {
+                entries.Add("hidden|jpBand|" + (v.Hidden ? 1 : 0));
+                entries.Add("cls|jpBand|on|" + (v.On ? 1 : 0));
+                entries.Add("text|jpTxt|" + v.Txt);
+                entries.Add("html|jpSub|" + v.SubHtml);
+                entries.Add("hidden|jpStrip|" + (v.StripHidden ? 1 : 0));
+                entries.Add("text|jpStrip|" + v.StripText);
+            };
+            lobby.OnJackpotFx = (mode, done) => { entries.Add("fx|" + mode); done(); };
             lobby.OnIcons = ic =>
             {
                 entries.Add("text|ccIdleTxt|" + ic.IdleText);
@@ -189,19 +198,22 @@ namespace PD.Tests
                     case "tick":
                     {
                         string ph = (string)a[2];
+                        lobby.Phase = ph;
                         if (lobby.CcTick(N(a[1]), Array.IndexOf(ContentLobby.NoBattle, ph) >= 0))
                         {
                             if (ph == "lobby")
                             {
                                 lobby.RefreshCc();
                                 lobby.DailyCheck(true);
-                                entries.Add("jp");
+                                lobby.JackpotFxCheck();
                             }
-                            if (ph == "pinball" || ph == "lobby") entries.Add("jp");
-                            if (ph == "pinball") entries.Add("jp");
+                            if (ph == "pinball" || ph == "lobby") lobby.RenderJackpot(now);
+                            if (ph == "pinball") lobby.JackpotFxCheck();
                         }
+                        lobby.Phase = "lobby";
                         break;
                     }
+                    case "band": lobby.BandTap(); break;
                     case "setClear": save.Stage.ClearId = N(a[1]); break;
                     case "give":
                     {

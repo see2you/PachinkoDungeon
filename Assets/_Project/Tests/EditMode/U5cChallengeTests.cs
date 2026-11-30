@@ -125,7 +125,16 @@ namespace PD.Tests
             lobby.OnClose = () => entries.Add("close");
             lobby.OnToast = t => entries.Add("toast|" + t);
             lobby.OnFlush = () => entries.Add("flush");
-            lobby.OnJackpot = () => entries.Add("jp");
+            lobby.OnBand = v =>
+            {
+                entries.Add("hidden|jpBand|" + (v.Hidden ? 1 : 0));
+                entries.Add("cls|jpBand|on|" + (v.On ? 1 : 0));
+                entries.Add("text|jpTxt|" + v.Txt);
+                entries.Add("html|jpSub|" + v.SubHtml);
+                entries.Add("hidden|jpStrip|" + (v.StripHidden ? 1 : 0));
+                entries.Add("text|jpStrip|" + v.StripText);
+            };
+            lobby.OnJackpotFx = (mode, done) => { entries.Add("fx|" + mode); done(); };
             lobby.OnIcons = ic =>
             {
                 entries.Add("text|ccIdleTxt|" + ic.IdleText);

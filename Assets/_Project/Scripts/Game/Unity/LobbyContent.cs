@@ -21,6 +21,7 @@ namespace PD.Game
         ContentPopView _view;
         ChallengeView _chv;
         ChallengeScreen _ch;
+        JackpotViews _jp;
         bool _chDirty;
         VisualElement _frame;
         Label _toast;
@@ -50,9 +51,10 @@ namespace PD.Game
             _chv = new ChallengeView(_m, _s.Rand);
             _ch = new ChallengeScreen(frame, _chv);                             // 도전 화면 (U5-c1). 팝업은 그 위에
             _chv.Dom = delegate { _chDirty = true; };
-            _chv.OnPhase = delegate (string p) { _ch.OnPhase(p); _chDirty = true; if (p == "lobby") _m.RefreshCc(); };
+            _chv.OnPhase = delegate (string p) { _ch.OnPhase(p); _chDirty = true; _m.Phase = p; if (p == "lobby") _m.RefreshCc(); };
             _chv.OnStart = delegate { Toast(LobbyActions.Soon().Toast); };   // 반복 던전·탑의 판은 U5-c2
-            _view = new ContentPopView(frame, _m);
+            _jp = new JackpotViews(frame, _m, true);                            // 잭팟 띠와 시작 연출 (U5-d2)
+            _view = new ContentPopView(frame, _m);                              // 팝업이 도전 화면과 띠 위에
             _m.OnPop = _view.Show;
             _m.OnClose = _view.Hide;
             _m.OnToast = Toast;
@@ -60,9 +62,12 @@ namespace PD.Game
             _m.OnTouchSave = delegate { _s.Touch(); };
             _m.OnIcons = Icons;
             _m.OnGo = Go;
-            _m.OnJackpot = null;   // 잭팟 타임의 띠는 U5-d
+            _m.OnBand = _jp.Band;
+            _m.OnJackpotFx = _jp.Fx;
+            _m.Phase = "lobby";
             _m.PopOpen = false;
             Current = this;
+            _m.ForceBand();
             _m.RefreshCc();
         }
 
@@ -75,6 +80,9 @@ namespace PD.Game
             _m.OnToast = null;
             _m.OnIcons = null;
             _m.OnGo = null;
+            _m.OnBand = null;
+            _m.OnJackpotFx = null;
+            _m.Phase = "other";
             _m.OnFlush = delegate { if (_s != null) _s.SaveNow(GameApp.NowMs); };
             _m.OnTouchSave = delegate { if (_s != null) _s.Touch(); };
             _m.PopOpen = false;
@@ -87,6 +95,7 @@ namespace PD.Game
                 _chDirty = false;
                 _ch.Redraw();
             }
+            if (_jp != null) _jp.Update();
             if (_toast != null && _toastUntil >= 0 && GameApp.NowMs > _toastUntil)
             {
                 _toast.EnableInClassList("hidden", true);
@@ -110,9 +119,12 @@ namespace PD.Game
         /// <summary>1초마다 (<see cref="ContentClock"/>): 아이콘을 고치고 날이 바뀌었는지 본다 (HTML ccTick의 로비 갈래).</summary>
         public void LobbyTick()
         {
-            if (_m == null) return;
+            if (_m == null || (_ch != null && _ch.Visible)) return;   // 도전 화면에서는 로비로 돌아와서 (HTML phase === 'lobby')
+            _m.Phase = "lobby";
             _m.RefreshCc();
-            _m.DailyCheck(_ch == null || !_ch.Visible);   // 도전 화면에 있으면 날이 바뀐 것은 로비로 돌아와서 본다 (HTML phase === 'lobby')
+            _m.DailyCheck(true);
+            _m.JackpotFxCheck();
+            _m.RenderJackpot();
         }
 
         void Toast(string text)
@@ -209,6 +221,7 @@ namespace PD.Game
             LobbyContent lobby = LobbyContent.Current;
             if (!m.CcTick(GameApp.NowMs, lobby != null)) return;
             if (lobby != null) lobby.LobbyTick();
+            if (PinballContent.Current != null) PinballContent.Current.PinballTick();
         }
     }
 }

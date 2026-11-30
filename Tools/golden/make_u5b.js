@@ -9,10 +9,11 @@
      scenarios  판마다: tz, seed(Math.random), start, clear(처음 깬 스테이지), acts: [일, 인자…], out: 그 일이 남긴 것들(아래) + ' # ' + 저장의 지문
    남기는 것 (한 일마다 차례대로):
      pop|제목|본문 HTML|버튼(글:main:꺼짐, …)|sticky|claimList   openPop (버튼의 꺼짐은 그 일이 끝났을 때의 값)
-     close · toast|글 · flush · touch · go|갈 곳 · jp(잭팟 띠·연출 자리, U5-d) · 아이콘: text|ccIdleTxt|글, cls|ccIdle|full|0·1, dot|이름|숨김 0·1
+     close · toast|글 · flush · touch · go|갈 곳 · 아이콘: text|ccIdleTxt|글, cls|ccIdle|full|0·1, dot|이름|숨김 0·1
+     잭팟 띠(U5-d2): hidden|jpBand, cls|jpBand|on, text|jpTxt, html|jpSub, hidden|jpStrip, text|jpStrip · 시작 연출 fx|full·band
    잘라 쓰는 것: NOBATTLE, hms, CUR_NAME, gotRows, rewardRows, popReward, refreshCc, openIdle, openClaimPop, msTab·MS_GO, openMission, openAttend,
-   ccChecked, dailyCheck, codexTab·achGroup, ACH_GROUPS, openCodex, bindCodex, ccTickAt·lastGold·lastXt, ccTick.
-   openPop·closePop·toast·flushSave·renderJackpot·jackpotFxCheck·goPinball·setPhase는 남기기만 하는 가짜. 팝업의 data-* 단추는 본문 HTML에서 찾아 누른다. */
+   ccChecked, dailyCheck, codexTab·achGroup, ACH_GROUPS, openCodex, bindCodex, ccTickAt·lastGold·lastXt, ccTick, mmss, mtxt, jpShown, renderJackpot, jackpotFxCheck, bindJackpot.
+   openPop·closePop·toast·flushSave·jpFx(바로 끝남)·goPinball·setPhase는 남기기만 하는 가짜. 팝업의 data-* 단추는 본문 HTML에서 찾아 누른다. */
 'use strict';
 const fs = require('fs');
 const path = require('path');
@@ -71,12 +72,13 @@ const src = [
   lineText('let msTab = '), lineText('const MS_GO = '), fnText('openMission'), fnText('openAttend'),
   lineText('let ccChecked = '), fnText('dailyCheck'),
   lineText('let codexTab = '), lineText('const ACH_GROUPS = '), fnText('openCodex'), fnText('bindCodex'),
-  lineText('let ccTickAt = '), fnText('ccTick')
+  lineText('let ccTickAt = '), fnText('ccTick'),
+  lineText('const mmss = '), fnText('mtxt'), lineText('let jpShown = '), fnText('renderJackpot'), fnText('jackpotFxCheck'), fnText('bindJackpot')
 ].join('\n');
 
 /* ───── 가짜 DOM ───── */
 function makeEnv(log) {
-  const env = { pop: null, body: '', handlers: {}, delegated: [], cardClick: null };
+  const env = { pop: null, body: '', handlers: {}, delegated: [], cardClick: null, listeners: {} };
   const plain = function (id) {
     const el = {
       classList: { toggle: function (c, on) { log('cls|' + id + '|' + c + '|' + (on ? 1 : 0)); }, add: function () {}, remove: function () {} },
@@ -84,9 +86,11 @@ function makeEnv(log) {
         if (sel === '.dot') { const d = {}; Object.defineProperty(d, 'hidden', { set: function (v) { log('dot|' + id + '|' + (v ? 1 : 0)); } }); return d; }
         return null;
       },
-      addEventListener: function () {}
+      addEventListener: function (t, fn) { env.listeners[id] = fn; }
     };
     Object.defineProperty(el, 'textContent', { set: function (v) { log('text|' + id + '|' + S(v)); } });
+    Object.defineProperty(el, 'innerHTML', { set: function (v) { log('html|' + id + '|' + S(v)); } });
+    Object.defineProperty(el, 'hidden', { set: function (v) { log('hidden|' + id + '|' + (v ? 1 : 0)); } });
     return el;
   };
   const els = {};
@@ -139,13 +143,13 @@ function harness(env, sc) {
   function touchSave() { __env.log('touch'); }
   function tap() {} function chord() {}
   const setTimeout = function () {};
-  function renderJackpot() { __env.log('jp'); }
-  function jackpotFxCheck() { __env.log('jp'); }
+  const sim = { balls: [] }; let queue = [];
+  function jpFx(mode) { __env.log('fx|' + mode); return { then: function (f) { f(); } }; }
   function goPinball() { __env.log('go|pinball'); }
   function setPhase(p) { __env.log('go|' + p); }
   `;
   const tail = `
-  return { openIdle: openIdle, openMission: openMission, openAttend: function () { openAttend(); }, openCodex: openCodex, dailyCheck: dailyCheck, refreshCc: refreshCc, bindCodex: bindCodex,
+  return { bindJackpot: bindJackpot, openIdle: openIdle, openMission: openMission, openAttend: function () { openAttend(); }, openCodex: openCodex, dailyCheck: dailyCheck, refreshCc: refreshCc, bindCodex: bindCodex,
     ccTick: function (t, ph) { phase = ph; ccTick(t); phase = 'lobby'; },
     get popOpen() { return popOpen; }, closePop: closePop, get msTab() { return msTab; } };`;
   return new Function('deps', prelude + src + tail)({ Rules: Rules, Content: Content, DB: sc.db, __env: env });
@@ -181,7 +185,7 @@ function runScenario(sc) {
   env.logPop = function (p) { const at = entries.length; entries.push(null); pending.push({ at: at, p: p }); };
   env.clickBtn = function (el) { if (el.disabled) { log('disabled'); return; } env.pop = null; H.closePop(); if (el.fn) el.fn(); };
   const H = harness(env, { db: db });
-  H.bindCodex();
+  H.bindCodex(); H.bindJackpot();
   const acts = [], out = [];
   const pick = function (a) { return a[Math.floor(pr() * a.length)]; };
   const ri = function (a, b) { return a + Math.floor(pr() * (b - a + 1)); };
@@ -213,6 +217,7 @@ function runScenario(sc) {
         break;
       }
       case 'tick': tick = a[1]; H.ccTick(a[1], a[2]); break;
+      case 'band': env.listeners.jpBand(); break;
       case 'setClear': save.stage.clear_id = a[1]; break;
       case 'give': save.cur[a[1]] = save.cur[a[1]] + a[2]; break;
       case 'bumpDaily': for (const t of DAILY_TYPES) Content.bump(db, save, t, 1000, 'daily'); break;
@@ -240,11 +245,17 @@ function runScenario(sc) {
       }
       return ['btn', ri(0, p.btnEls.length - 1)];
     }
-    if (x < 0.7) return pick([['openIdle'], ['openMission'], ['openAttend'], ['openCodex'], ['openCodex'], ['refreshCc'], ['dailyCheck']]);
+    if (x < 0.7) return pick([['openIdle'], ['openMission'], ['openAttend'], ['openCodex'], ['openCodex'], ['refreshCc'], ['dailyCheck'], ['band'], ['refreshCc']]);
     if (x < 0.8) { tick += pick([400, 1000, 1500, 3000]); return ['tick', tick, pick(['lobby', 'lobby', 'chars', 'dungeon', 'pinball', 'result'])]; }
     if (x < 0.88) {
       const y = pr();
-      return ['at', env.now + (y < 0.4 ? ri(1, 120) * 1000 : y < 0.7 ? ri(1, 120) * 60000 : y < 0.9 ? ri(4, 30) * 3600000 : -ri(1, 60) * 60000)];
+      if (y < 0.3) {   // 잭팟 시간대의 앞뒤 (지역 11:50 ~ 13:05, 19:55 ~ 21:00)
+        const d = new Date(env.now), h = pick([11, 12, 12, 19, 20, 20]), m = h === 11 || h === 19 ? ri(48, 59) : ri(0, 64);
+        let t = new Date(d.getFullYear(), d.getMonth(), d.getDate(), h, m, ri(0, 59)).getTime();
+        if (t <= env.now) t += 86400000;
+        return ['at', t];
+      }
+      return ['at', env.now + (y < 0.5 ? ri(1, 120) * 1000 : y < 0.7 ? ri(1, 120) * 60000 : y < 0.9 ? ri(4, 30) * 3600000 : -ri(1, 60) * 60000)];
     }
     const y = pr();
     if (y < 0.25) return ['bumpDaily'];

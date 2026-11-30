@@ -8,9 +8,9 @@
    만드는 것: Assets/_Project/Tests/Golden/u5c_challenge.json
      scenarios  판마다: tz, seed(Math.random), start, clear, acts: [일, 인자…], out: 그 일이 남긴 것들 + ' # ' + 저장의 지문
    남기는 것: DOM에 쓴 것(html|id|글, text|id|글, hidden|id|0·1, disabled|id|0·1), phase|화면, start|cx(JSON, 던전에 들어감), toast|글, flush,
-     pop|…(받은 보상, make_u5b.js와 같은 꼴), close, 아이콘(text|ccIdleTxt …), jp, disabled(꺼진 단추를 누름)
+     pop|…(받은 보상, make_u5b.js와 같은 꼴), close, 아이콘(text|ccIdleTxt …), 잭팟 띠(hidden|jpBand …), disabled(꺼진 단추를 누름)
    잘라 쓰는 것: hms, CUR_NAME, gotRows, rewardRows, popReward, refreshCc, renderChallenge, rdNow, openRd, renderRd, rdStart, renderTower, towerStart,
-     bindContent(도전 카드·뒤로·파츠·단계·출격·소탕·모두 소탕·탑 도전의 단추). eqSvg는 {eq:파츠}, sprUrl은 sprites/…, startRun은 남기기만. */
+     bindContent(도전 카드·뒤로·파츠·단계·출격·소탕·모두 소탕·탑 도전의 단추), mmss, mtxt, jpShown, renderJackpot. eqSvg는 {eq:파츠}, sprUrl은 sprites/…, startRun은 남기기만. */
 'use strict';
 const fs = require('fs');
 const path = require('path');
@@ -65,7 +65,8 @@ function lineText(head) {
 
 const src = [
   lineText('const hms = '), lineText('const CUR_NAME = '), fnText('gotRows'), fnText('rewardRows'), fnText('popReward'), fnText('refreshCc'),
-  fnText('renderChallenge'), lineText('let rdNow = '), fnText('openRd'), fnText('renderRd'), fnText('rdStart'), fnText('renderTower'), fnText('towerStart'), fnText('bindContent')
+  fnText('renderChallenge'), lineText('let rdNow = '), fnText('openRd'), fnText('renderRd'), fnText('rdStart'), fnText('renderTower'), fnText('towerStart'), fnText('bindContent'),
+  lineText('const mmss = '), fnText('mtxt'), lineText('let jpShown = '), fnText('renderJackpot')
 ].join('\n');
 
 function makeEnv(log) {
@@ -97,6 +98,7 @@ function harness(env, db) {
   const { Rules, Content, DB, __env } = deps;
   const fmtS = Rules.fmtNum, PART_NAME = (DB.tables.equip && DB.tables.equip.value && DB.tables.equip.value.part_name) || { helm: '투구', armor: '갑옷', boots: '신발', weapon: '무기' };
   const $ = __env.$, nowTs = function () { return __env.now; };
+  const esc = function (s) { return String(s).replace(/[&<>"]/g, function (ch) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[ch]; }); };
   let save = __env.save, phase = 'lobby', popOpen = false, chain = null, run = null;
   function icoHtml(kind) { return '<canvas class="ico" data-ico="' + kind + '" width="48" height="48" aria-hidden="true"></canvas>'; }
   function eqSvg(p) { return '{eq:' + p + '}'; }
@@ -110,7 +112,6 @@ function harness(env, db) {
   function toast(t) { __env.log('toast|' + t); }
   function flushSave() { __env.log('flush'); }
   function tap() {} function chord() {}
-  function renderJackpot() { __env.log('jp'); }
   function bindJackpot() {} function bindCodex() {}
   function openIdle() {} function openMission() {} function openAttend() {}
   function startRun(cx) { __env.log('start|' + JSON.stringify(cx)); }

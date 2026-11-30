@@ -25,7 +25,7 @@ namespace PD.Game
     /// <c>gotRows</c>, <c>rewardRows</c>, <c>popReward</c>, <c>ccTick</c>을 옮겼다. 팝업의 글(<see cref="ContentPop.Body"/>)은 HTML과 같다.
     /// 규칙은 <see cref="ContentRules"/>. UnityEngine을 쓰지 않는다. 확인: Tests/EditMode/U5bContentLobbyTests.
     /// <para>
-    /// 잭팟 타임의 띠·연출(<c>renderJackpot</c>, <c>jackpotFxCheck</c>)은 U5-d: 그때까지 <see cref="OnJackpot"/>를 부른다.
+    /// 잭팟 타임(U5-d2): 로비의 띠와 선물, 핀볼의 띠(<c>renderJackpot</c>), 시간대마다 한 번의 시작 연출(<c>jackpotFxCheck</c>), 띠 누르기(<c>bindJackpot</c>).
     /// 연속 진행의 최고(ach_auto_run)와 배수 최대(ach_mult_max)는 던전이 센다 (U5-d).
     /// </para>
     /// </summary>
@@ -50,8 +50,13 @@ namespace PD.Game
         public Action<string> OnGo;
         /// <summary>아이콘의 글과 빨간 점을 고친다.</summary>
         public Action<CcIcons> OnIcons;
-        /// <summary>잭팟 타임의 띠와 시작 연출을 볼 때 (U5-d).</summary>
-        public Action OnJackpot;
+        /// <summary>잭팟 띠(로비의 #jpBand와 핀볼의 #jpStrip)가 바뀌었을 때 (HTML renderJackpot의 jpShown이 바뀐 때만).</summary>
+        public Action<JpBandView> OnBand;
+        /// <summary>잭팟 타임의 시작 연출 (mode: full, band). 끝나면 done을 부른다 (HTML jpFx의 Promise).</summary>
+        public Action<string, Action> OnJackpotFx;
+        /// <summary>HTML <c>phase</c> 가운데 잭팟이 보는 것: lobby, pinball, 그 밖. 핀볼이면 <see cref="BallsInPlay"/>(판에 구슬이 있다).</summary>
+        public string Phase = "lobby";
+        public bool BallsInPlay;
 
         public bool PopOpen;
         public string MsTab = "daily";
@@ -60,6 +65,7 @@ namespace PD.Game
         double _ccChecked = -2;
         List<MissionTierItem> _msTiers = new List<MissionTierItem>();
         double _ccTickAt;                                   // HTML의 ccTickAt = 0 (프레임 시각은 0부터)
+        string _jpShown = "";
         double _lastGold = double.NaN, _lastXt = double.NaN;
 
         static readonly Dictionary<string, string> CurName = new Dictionary<string, string> { { "gold", "골드" }, { "exp", "경험치" }, { "ball", "구슬" }, { "ticket", "뽑기권" } };
@@ -232,7 +238,7 @@ namespace PD.Game
                 IdleText = inf.Full ? "가득" : Hms(inf.Sec), IdleFull = inf.Full, DotIdle = d.Idle, DotMission = d.Mission, DotChallenge = d.Challenge, DotAchieve = d.Achieve,
             };
             if (OnIcons != null) OnIcons(ic);
-            if (OnJackpot != null) OnJackpot();
+            RenderJackpot(now);
             return ic;
         }
 
@@ -503,7 +509,7 @@ namespace PD.Game
 
         void JackpotCheck()
         {
-            if (OnJackpot != null) OnJackpot();
+            JackpotFxCheck();
         }
 
         // ───── 도감과 업적 (scr_codex, AC-3 ~ AC-9) ─────
@@ -609,6 +615,88 @@ namespace PD.Game
         {
             JsDict<double> got = ContentRules.AchClaim(Db, Save, id, false, _rand);
             if (got != null) PopReward("업적 보상", got, OpenCodex);
+        }
+
+        // ───── 잭팟 타임 (System/10 7.1, 16차 1.7): 로비의 띠와 선물, 핀볼의 띠, 시작 연출 ─────
+
+        /// <summary>HTML <c>mmss</c>: 초 → "mm:ss".</summary>
+        public static string Mmss(double sec)
+        {
+            sec = JsMath.Max(0, Math.Floor(sec));
+            double m = Math.Floor(sec / 60), x = sec % 60;
+            return (m < 10 ? "0" : "") + S(m) + ":" + (x < 10 ? "0" : "") + S(x);
+        }
+
+        /// <summary>HTML <c>mtxt</c>: 소수 한 자리.</summary>
+        public static string Mtxt(double v)
+        {
+            return S(JsMath.Round(v * 10) / 10);
+        }
+
+        /// <summary>HTML <c>renderJackpot(now)</c>: 띠의 글이 바뀌었을 때만 <see cref="OnBand"/>. now가 NaN이면 지금.</summary>
+        public JpBandView RenderJackpot(double now = double.NaN)
+        {
+            if (Save.Cc == null) return null;
+            double t = double.IsNaN(now) || now == 0 ? Now() : now;
+            bool open = ContentRules.Unlocked(Db, Save, "jackpot");
+            JackpotState st = open ? ContentRules.JackpotState(Db, Save, t) : new JackpotState();
+            JackpotGiftInfo g = st.On ? ContentRules.JackpotGiftInfo(Db, Save, t) : null;
+            string txt = st.On ? "잭팟 타임" : st.Soon ? "곧 잭팟 타임" : "", sub = st.On ? "남은 " + Mmss(st.Left) : st.Soon ? Mmss(st.Left) : "";
+            string key = txt + "|" + sub + "|" + (g != null ? (g.Taken ? "t" : S(g.Ball)) : "");
+            if (key == _jpShown) return null;
+            _jpShown = key;
+            var v = new JpBandView
+            {
+                Hidden = txt.Length == 0, On = st.On, Txt = txt, Sub = sub, Gift = g != null && !g.Taken, StripHidden = !st.On,
+                StripText = st.On ? "잭팟 타임 · 골드·경험치 ×" + Mtxt(st.Mult) + " · 남은 " + Mmss(st.Left) : "",
+            };
+            v.SubHtml = Esc(sub) + (v.Gift ? " <i class=\"gift\">선물 받기</i>" : "");
+            if (OnBand != null) OnBand(v);
+            return v;
+        }
+
+        /// <summary>띠를 새로 그린 화면이 처음 그릴 때 (유니티는 장면마다 띠를 새로 만든다. HTML은 띠가 늘 있다).</summary>
+        public void ForceBand()
+        {
+            _jpShown = "";
+            RenderJackpot();
+        }
+
+        /// <summary>HTML <c>jackpotFxCheck</c>: 시간대마다 한 번, 로비나 핀볼에 있고 팝업이 없을 때 시작 연출 (JT-6. 출석과 지난 보상 다음).</summary>
+        public void JackpotFxCheck()
+        {
+            if (Save.Cc == null || PopOpen || (Phase != "lobby" && Phase != "pinball") || !ContentRules.Unlocked(Db, Save, "jackpot")) return;
+            string key = ContentRules.JackpotFxDue(Db, Save, Now());
+            if (key == null) return;
+            ContentRules.JackpotFxSeen(Db, Save, key);
+            Flush();
+            RenderJackpot(Now());
+            JpFx(Phase == "pinball" && BallsInPlay ? "band" : "full", null);
+        }
+
+        void JpFx(string mode, Action done)
+        {
+            if (OnJackpotFx != null) OnJackpotFx(mode, done ?? delegate { });
+            else if (done != null) done();
+        }
+
+        /// <summary>
+        /// 로비의 잭팟 띠를 누름 (HTML bindJackpot): 이 시간대의 선물을 받지 않았으면 받고 띠의 연출 뒤 "잭팟 선물",
+        /// 아니고 잭팟 타임이면 핀볼로 (<see cref="OnGo"/>("pinball")).
+        /// </summary>
+        public void BandTap()
+        {
+            JackpotGiftInfo g = ContentRules.JackpotGiftInfo(Db, Save, Now());
+            if (g != null && !g.Taken)
+            {
+                JsDict<double> got = ContentRules.JackpotGift(Db, Save, Now());
+                Flush();
+                _jpShown = "";
+                RenderJackpot();
+                JpFx("band", delegate { PopReward("잭팟 선물", got ?? new JsDict<double>(), null); });
+                return;
+            }
+            if (ContentRules.JackpotState(Db, Save, Now()).On && OnGo != null) OnGo("pinball");
         }
 
         // ───── 켤 때와 1초마다 ─────
