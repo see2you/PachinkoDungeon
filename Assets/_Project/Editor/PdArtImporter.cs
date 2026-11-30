@@ -16,6 +16,8 @@ namespace PD.EditorTools
     /// <item>캐릭터 대기 그림 → <c>Art/Characters/{ID}.png</c>: HTML 빌드의 <c>Build/js/art/cast_img.js</c>가 쓰는 원본
     /// <c>Art/Character/source/codex16/{ID}.png</c>(Codex 4 × 4칸)의 1칸(대기 첫 칸)을 잘라 투명한 가장자리를 떼고,
     /// 높이를 cast_img.js의 설계 키(fh × k, HTML HEIGHT 330 단위)에 맞춘다. 그래서 그림의 픽셀 높이가 설계 단위의 키다 (화면이 L.key / 330을 곱한다).</item>
+    /// <item>핀볼 사제 배경 45컷 → <c>Art/UI/PinballBg/frame_001.png</c> ~ (U4-c, 인트로·로딩의 배경): HTML 빌드의 <c>Build/sprites/pinball/frame_*.webp</c>(496 × 640)는
+    /// UI의 <c>Art/UI/핀볼_사제_45컷_좌우확장/webp/</c>와 같은 파일이고, 유니티는 WebP를 읽지 못해서 그 원본 <c>Art/UI/핀볼_사제_45컷_좌우확장/frames/frame_*.png</c>를 그대로 복사한다.</item>
     /// </list>
     /// 여러 번 눌러도 같은 것이 나온다 (덮어쓴다). 원본 폴더는 읽기만 한다. 가져온 곳은 <c>Art/Characters/출처.txt</c>에 적는다.
     /// </summary>
@@ -23,6 +25,9 @@ namespace PD.EditorTools
     {
         const string PrefKey = "PD.DesignFolder";
         const string CharDir = "Assets/_Project/Art/Characters";
+        const string BgDir = "Assets/_Project/Art/UI/PinballBg";
+        static readonly string[] BgSource = { "Art", "UI", "핀볼_사제_45컷_좌우확장", "frames" };
+        static readonly Regex BgFrame = new Regex("^frame_[0-9]{3}\\.png$");
         const int Grid = 4;                       // codex16: 4 × 4칸
         const byte AlphaCut = 8;                  // 이보다 옅은 칸은 가장자리로 본다
 
@@ -65,6 +70,7 @@ namespace PD.EditorTools
                     src.AppendLine(kv.Key + ".png: 높이 " + height + " (fh × k = " + JsNum.ToString(kv.Value) + ")");
                 }
                 File.WriteAllText(Path.Combine(CharDir, "출처.txt"), src.ToString(), new UTF8Encoding(false));
+                List<string> bg = CopyPinballBg(root);
                 AssetDatabase.Refresh();
                 foreach (string id in made)
                 {
@@ -75,14 +81,55 @@ namespace PD.EditorTools
                     imp.mipmapEnabled = false;
                     imp.SaveAndReimport();
                 }
-                Debug.Log("[PD] 캐릭터 그림 " + made.Count + "개를 " + CharDir + "에 만들었다. 메뉴 PD/Build Scenes를 다시 누르면 로비가 쓴다.");
-                EditorUtility.DisplayDialog("PD/Import Design Art", "캐릭터 그림 " + made.Count + "개를 만들었다.\n이어서 PD/Build Scenes를 누른다.", "확인");
+                foreach (string file in bg)
+                {
+                    var imp = AssetImporter.GetAtPath(BgDir + "/" + file) as TextureImporter;
+                    if (imp == null) continue;
+                    imp.textureType = TextureImporterType.Sprite;   // 2의 거듭제곱으로 늘이지 않는다 (496 × 640 그대로)
+                    imp.alphaIsTransparency = true;
+                    imp.mipmapEnabled = false;
+                    imp.SaveAndReimport();
+                }
+                Debug.Log("[PD] 캐릭터 그림 " + made.Count + "개를 " + CharDir + "에, 사제 배경 " + bg.Count + "컷을 " + BgDir + "에 만들었다. 메뉴 PD/Build Scenes를 다시 누르면 로비와 인트로가 쓴다.");
+                EditorUtility.DisplayDialog("PD/Import Design Art", "캐릭터 그림 " + made.Count + "개, 사제 배경 " + bg.Count + "컷을 만들었다.\n이어서 PD/Build Scenes를 누른다.", "확인");
             }
             catch (Exception e)
             {
                 Debug.LogException(e);
                 EditorUtility.DisplayDialog("PD/Import Design Art", "그림을 가져오지 못했다: " + e.Message, "확인");
             }
+        }
+
+        /// <summary>사제 배경 컷을 그대로 복사한다 (바이트 그대로). 복사한 파일 이름들.</summary>
+        static List<string> CopyPinballBg(string root)
+        {
+            var copied = new List<string>();
+            string dir = root;
+            foreach (string part in BgSource) dir = Path.Combine(dir, part);
+            if (!Directory.Exists(dir))
+            {
+                Debug.LogWarning("[PD] 사제 배경의 원본 폴더가 없다: " + dir);
+                return copied;
+            }
+            Directory.CreateDirectory(BgDir);
+            var names = new List<string>();
+            foreach (string f in Directory.GetFiles(dir, "frame_*.png"))
+            {
+                string name = Path.GetFileName(f);
+                if (BgFrame.IsMatch(name)) names.Add(name);
+            }
+            names.Sort(StringComparer.Ordinal);
+            var src = new StringBuilder();
+            src.AppendLine("PD/Import Design Art가 복사한 그림 (U4-c). 원본 폴더: " + dir);
+            src.AppendLine("frame_###.png ← " + string.Join("/", BgSource) + "/frame_###.png (바이트 그대로). HTML 빌드의 Build/sprites/pinball/frame_###.webp는 같은 폴더의 webp/와 같은 파일이다.");
+            foreach (string name in names)
+            {
+                File.Copy(Path.Combine(dir, name), Path.Combine(BgDir, name), true);
+                copied.Add(name);
+            }
+            src.AppendLine(copied.Count + "컷");
+            File.WriteAllText(Path.Combine(BgDir, "출처.txt"), src.ToString(), new UTF8Encoding(false));
+            return copied;
         }
 
         /// <summary>설계도 폴더: 지난번에 고른 곳 → ~/Documents/Pachinko Dungeon → 고르기.</summary>

@@ -48,6 +48,10 @@ namespace PD.Core.Pinball
         public double HoldGapSec = 0.145;
         /// <summary><c>hold_limit || 30</c>.</summary>
         public double HoldLimit = 30;
+        /// <summary>판의 배경으로 도는 사제 그림의 컷 수 (<c>bg_frames || 0</c>, sprites/pinball/frame_001 ~). 인트로와 로딩의 배경도 같은 컷이다.</summary>
+        public double BgFrames;
+        /// <summary>배경 컷의 1초 컷 수 (<c>bg_fps || 15</c>).</summary>
+        public double BgFps = 15;
         /// <summary>
         /// 핀볼에서 번 것에 구슬의 값(보상 배율)을 곱하는가. HTML <c>db.rewardCfg</c> (<c>cfg_reward.value</c>, 없으면 gold 1, exp 0, box 0, ticket 0).
         /// 1이면 곱하고 반올림한다 (<c>Rules.scaleReward</c>).

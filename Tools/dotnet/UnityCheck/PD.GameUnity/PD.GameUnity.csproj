@@ -1,11 +1,14 @@
 <Project Sdk="Microsoft.NET.Sdk">
   <!-- asmdef PD.Game 전체(Scripts/Game/: Boot/와 UnityEngine을 쓰는 Unity/)를 asmdef와 같은 참조(PD.Core, PD.Data, PD.Save, UnityEngine)로 컴파일만 한다.
-       UnityEngine은 UnityStubs(빈 껍데기)라 동작은 보지 못한다. Json.NET은 asmdef처럼 넣지 않는다 (PD.Game이 쓰면 여기서 틀린다) -->
+       UnityEngine은 UnityStubs(빈 껍데기)라 동작은 보지 못한다.
+       Json.NET: asmdef PD.Game은 overrideReferences가 없어 유니티가 자동 참조하는 dll(com.unity.nuget.newtonsoft-json)을 받는다 (U4-d의 CombatSpritePlayer가 JObject를 쓴다). 그래서 여기도 넣는다 -->
   <PropertyGroup>
     <TargetFramework>netstandard2.1</TargetFramework>
     <AssemblyName>PD.Game</AssemblyName>
     <RootNamespace>PD.Game</RootNamespace>
     <DisableTransitiveProjectReferences>true</DisableTransitiveProjectReferences>
+    <!-- 에디터 메뉴가 부르는 #if UNITY_EDITOR 칸(U4-d CombatStage.EditorTestDeck)이 있어 유니티 에디터처럼 켠다 (안드로이드 빌드에는 없다) -->
+    <DefineConstants>$(DefineConstants);UNITY_EDITOR</DefineConstants>
   </PropertyGroup>
   <ItemGroup>
     <Compile Include="$(ProjRoot)Assets\_Project\Scripts\Game\**\*.cs" />
@@ -15,5 +18,6 @@
     <ProjectReference Include="..\..\PD.Data\PD.Data.csproj" />
     <ProjectReference Include="..\..\PD.Save\PD.Save.csproj" />
     <ProjectReference Include="..\UnityStubs\UnityStubs.csproj" />
+    <Reference Include="Newtonsoft.Json"><HintPath>$(DepsDir)Newtonsoft.Json.dll</HintPath></Reference>
   </ItemGroup>
 </Project>

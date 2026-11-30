@@ -14,5 +14,6 @@
     <ProjectReference Include="..\..\PD.Save\PD.Save.csproj" />
     <ProjectReference Include="..\PD.GameUnity\PD.GameUnity.csproj" />
     <ProjectReference Include="..\UnityStubs\UnityStubs.csproj" />
+    <Reference Include="Newtonsoft.Json"><HintPath>$(DepsDir)Newtonsoft.Json.dll</HintPath></Reference>
   </ItemGroup>
 </Project>

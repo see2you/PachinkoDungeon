@@ -15,7 +15,8 @@ namespace PD.EditorTools
     /// <list type="number">
     /// <item><c>Config/PD_PanelSettings.asset</c>: UI Toolkit의 패널. 테마 <c>Art/UI/Styles/pd_theme.tss</c>, 390 × 760을 화면 안에 맞춤 (Scale With Screen Size, Expand: 남는 곳은 레터박스).</item>
     /// <item><c>Config/TableBundle.asset</c>: <c>Data/*.json</c> 전부와 표 목록, 원격 표의 설정 (표를 더하거나 빼면 다시 누른다).</item>
-    /// <item><c>Config/ArtCatalog.asset</c>: <c>Art/Characters/*.png</c> (메뉴 <c>PD/Import Design Art</c>가 만든 것. 없으면 로비는 HTML처럼 동그라미를 그린다).</item>
+    /// <item><c>Config/ArtCatalog.asset</c>: <c>Art/Characters/*.png</c> (메뉴 <c>PD/Import Design Art</c>가 만든 것. 없으면 로비는 HTML처럼 동그라미를 그린다)와
+    /// <c>Art/UI/PinballBg/frame_*.png</c> (같은 메뉴가 만든 사제 배경 컷. 인트로·로딩의 배경, U4-c).</item>
     /// <item><c>Scenes/Boot.unity</c>, <c>Lobby.unity</c>, <c>Dungeon.unity</c>, <c>Pinball.unity</c>: 카메라 하나와 UI(UIDocument + 화면 스크립트).</item>
     /// <item>빌드 설정의 장면 목록을 이 넷으로 바꾼다 (Boot가 0번. 템플릿의 SampleScene은 목록에서만 뺀다).</item>
     /// </list>
@@ -31,6 +32,7 @@ namespace PD.EditorTools
         const string BundlePath = ConfigDir + "/TableBundle.asset";
         const string ArtPath = ConfigDir + "/ArtCatalog.asset";
         const string CharArtDir = Root + "/Art/Characters";
+        const string PinballBgDir = Root + "/Art/UI/PinballBg";
         const string ManifestPath = ConfigDir + "/tables_manifest.json";
         const string RemotePath = ConfigDir + "/remote_tables.json";
 
@@ -62,7 +64,7 @@ namespace PD.EditorTools
                 EditorBuildSettings.scenes = list.ToArray();
                 AssetDatabase.SaveAssets();
                 EditorSceneManager.OpenScene(ScenesDir + "/" + SceneNames.Boot + ".unity");
-                Debug.Log("[PD] 장면 " + list.Count + "개를 만들었다 (" + string.Join(", ", SceneNames.All) + "). 표 " + bundle.Count + "개, 캐릭터 그림 " + art.CharacterCount + "개. Boot 장면을 열었다. 플레이를 누르면 켜기부터 돈다.");
+                Debug.Log("[PD] 장면 " + list.Count + "개를 만들었다 (" + string.Join(", ", SceneNames.All) + "). 표 " + bundle.Count + "개, 캐릭터 그림 " + art.CharacterCount + "개, 사제 배경 " + art.PinballBgCount + "컷. Boot 장면을 열었다. 플레이를 누르면 인트로부터 돈다.");
             }
             catch (Exception e)
             {
@@ -123,27 +125,32 @@ namespace PD.EditorTools
             return bundle;
         }
 
+        static List<Texture2D> Textures(string dir)
+        {
+            var list = new List<Texture2D>();
+            if (!AssetDatabase.IsValidFolder(dir)) return list;
+            var paths = new List<string>();
+            foreach (string guid in AssetDatabase.FindAssets("t:Texture2D", new[] { dir })) paths.Add(AssetDatabase.GUIDToAssetPath(guid));
+            paths.Sort(StringComparer.Ordinal);
+            foreach (string p in paths)
+            {
+                var t = AssetDatabase.LoadAssetAtPath<Texture2D>(p);
+                if (t != null) list.Add(t);
+            }
+            return list;
+        }
+
         static ArtCatalog BuildArtCatalog()
         {
-            var chars = new List<Texture2D>();
-            if (AssetDatabase.IsValidFolder(CharArtDir))
-            {
-                var paths = new List<string>();
-                foreach (string guid in AssetDatabase.FindAssets("t:Texture2D", new[] { CharArtDir })) paths.Add(AssetDatabase.GUIDToAssetPath(guid));
-                paths.Sort(StringComparer.Ordinal);
-                foreach (string p in paths)
-                {
-                    var t = AssetDatabase.LoadAssetAtPath<Texture2D>(p);
-                    if (t != null) chars.Add(t);
-                }
-            }
+            List<Texture2D> chars = Textures(CharArtDir);
+            List<Texture2D> bg = Textures(PinballBgDir);
             var art = AssetDatabase.LoadAssetAtPath<ArtCatalog>(ArtPath);
             if (art == null)
             {
                 art = ScriptableObject.CreateInstance<ArtCatalog>();
                 AssetDatabase.CreateAsset(art, ArtPath);
             }
-            art.Set(chars);
+            art.Set(chars, bg);
             EditorUtility.SetDirty(art);
             return art;
         }
@@ -171,7 +178,15 @@ namespace PD.EditorTools
             var so = new SerializedObject(doc);
             so.FindProperty("m_PanelSettings").objectReferenceValue = panel;
             so.ApplyModifiedPropertiesWithoutUndo();
-            if (name == SceneNames.Boot) ui.AddComponent<BootScreen>().SetTables(bundle);
+            // 그림 목록과 표 묶음도 새 장면을 열 때 내려가면 다시 읽는다 (패널과 같은 까닭)
+            if (art == null) art = AssetDatabase.LoadAssetAtPath<ArtCatalog>(ArtPath);
+            if (bundle == null) bundle = AssetDatabase.LoadAssetAtPath<TableBundleAsset>(BundlePath);
+            if (name == SceneNames.Boot)
+            {
+                BootScreen boot = ui.AddComponent<BootScreen>();
+                boot.SetTables(bundle);
+                boot.SetArt(art);
+            }
             else if (name == SceneNames.Lobby) ui.AddComponent<LobbyScreen>().SetArt(art);
             else if (name == SceneNames.Dungeon) ui.AddComponent<DungeonScreen>();
             else if (name == SceneNames.Pinball) ui.AddComponent<PinballScreen>();

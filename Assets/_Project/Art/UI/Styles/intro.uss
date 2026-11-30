@@ -1,0 +1,185 @@
+/* 인트로 → 로딩 (Boot 장면). HTML index.html의 #intro, #load (Art/UI/screens/08_인트로/인트로.html, 16차 1.1)를 옮겼다.
+   자리와 크기는 HTML 빌드(모여라_용자들_샘플.html)를 390 × 760으로 켜서 잰 값이다 (Tools/golden/make_u4c.js, 테스트 U4cIntroTests.UssLayoutSameAsHtml가
+   아래 #id의 left·top·width·height를 기준 결과와 견준다). 글이 든 상자의 top·height는 글 줄의 상자(글꼴의 위아래)다.
+   그라데이션은 USS에 없어 화면이 CSS 글로 그림을 만들어 깐다 (CssGradient, IntroArt). 그림자는 단단한 것 하나만 따로 둔 상자로, 흐린 그림자는 뺐다.
+   틀(.pd-frame) 안의 좌표다. 틀의 padding은 0으로 둔다 (.pd-intro). */
+
+.pd-frame.pd-intro {
+    padding: 0;
+    background-color: #070b1c;
+}
+
+/* 로비로 넘어가는 동안 (로딩이 0.45초에 사라지며 아래의 로비가 보인다): 틀과 화면의 바탕을 비운다 */
+.pd-frame.pd-intro.pd-intro-leaving {
+    background-color: rgba(0, 0, 0, 0);
+}
+.pd-screen.pd-intro-leaving {
+    background-color: rgba(0, 0, 0, 0);
+}
+
+/* .scene: 0.45초에 걸쳐 나타나고 사라진다 (transition: opacity .45s) */
+.pd-scene {
+    position: absolute;
+    left: 0; top: 0; width: 390px; height: 760px;
+    overflow: hidden;
+    opacity: 0;
+    transition-property: opacity;
+    transition-duration: 0.45s;
+    transition-timing-function: ease;
+}
+.pd-scene.on {
+    opacity: 1;
+}
+#intro { background-color: #171b40; }
+#load { background-color: #070b1c; }
+
+/* 배경 그림 (object-fit: cover. 자리는 화면이 그림의 크기로 셈한다) */
+.pd-scene-bg {
+    position: absolute;
+    left: 0; top: 0; width: 390px; height: 760px;
+    overflow: hidden;
+}
+#intro-bg { opacity: 0.92; }
+#load-bg { opacity: 0.3; }
+.pd-veil {
+    position: absolute;
+    left: 0; top: 0; width: 390px; height: 760px;
+}
+
+/* .veil::before: inset 13px; border 1px #fff6e244; border-radius 26px */
+#intro-rim {
+    position: absolute;
+    left: 13px; top: 13px; width: 364px; height: 734px;
+    border-width: 1px; border-color: rgba(255, 246, 226, 0.267); border-radius: 26px;
+}
+
+/* 글 (테마의 여백을 뺀다) */
+.pd-frame .pd-itext {
+    position: absolute;
+    margin: 0; padding: 0;
+    -unity-text-align: middle-center;
+    white-space: nowrap;
+}
+.pd-frame .pd-jua {
+    -unity-font-definition: url("/Assets/_Project/Art/UI/Fonts/Jua-Regular.ttf");
+    -unity-font-style: normal;
+}
+
+/* .title: font 400 70px/.89 Jua; color #fff6e2; -webkit-text-stroke 6px #343664 (paint-order stroke fill: 바깥 3px); text-shadow 0 4px 0 #343664, 0 7px 12px #141834b5 */
+.pd-frame .pd-title-line {
+    font-size: 70px;
+    color: #fff6e2;
+    -unity-text-outline-width: 3px;
+    -unity-text-outline-color: #343664;
+    text-shadow: 0 4px 0 #343664;
+}
+#intro-title-1 { left: 22px; top: 413.906px; width: 346px; height: 70px; }
+/* .title span: color #ffe09e */
+#intro-title-2 { left: 22px; top: 476.203px; width: 346px; height: 70px; color: #ffe09e; }
+
+/* .sub: margin-top 16px; font 400 18px/1.25 Jua; flex, 가운데, gap 10px. ::before·::after는 5px 동그라미 #c9c7ff (빛 box-shadow는 뺐다) */
+#intro-sub {
+    position: absolute;
+    left: 22px; top: 558.5px; width: 346px; height: 22.5px;
+    flex-direction: row; justify-content: center; align-items: center;
+}
+.pd-intro-dot {
+    width: 5px; height: 5px; border-radius: 2.5px;
+    background-color: #c9c7ff;
+    flex-shrink: 0;
+}
+#intro-sub-text {
+    position: relative;
+    margin: 0 10px; padding: 0;
+    font-size: 18px;
+    color: #fff6e2;
+    -unity-text-align: middle-center;
+    white-space: nowrap;
+}
+
+/* .tap: inset auto 64px 85px; min-height 54px; border 1px #fff2c9; border-radius 999px; color #342d50; 바탕 linear-gradient(180deg, #fff1c7, #ffd281);
+   box-shadow inset 0 2px #fff9e2, 0 4px #ad7754, 0 9px 18px #12143188. 눌림(:active): 0 2px #ad7754.
+   유니티: #intro-tap(누르는 자리) 안에 그림자 상자(아래로 4px, 눌리면 2px)와 얼굴(바탕 그림, 테두리, 글). 안쪽 빛 2px는 위 테두리 색으로, 흐린 그림자는 뺐다 */
+#intro-tap {
+    position: absolute;
+    left: 64px; top: 621px; width: 262px; height: 54px;
+}
+#intro-tap-shadow {
+    position: absolute;
+    left: 0; top: 4px; width: 262px; height: 54px;
+    border-radius: 27px;
+    background-color: #ad7754;
+}
+#intro-tap:active #intro-tap-shadow {
+    top: 2px;
+}
+#intro-tap-face {
+    position: absolute;
+    left: 0; top: 0; width: 262px; height: 54px;
+    border-width: 1px; border-color: #fff2c9; border-top-color: #fff9e2; border-radius: 27px;
+}
+#intro-tap-text {
+    left: 0; top: 0; width: 260px; height: 52px;
+    font-size: 21px; color: #342d50;
+}
+
+/* .legal: inset auto 24px 39px; color #c2c6e5; font-size 10.5px; line-height 1.5 */
+#intro-legal { left: 24px; top: 705.25px; width: 342px; height: 15px; font-size: 10.5px; color: #c2c6e5; }
+
+/* 로딩 .ltitle: font-family --disp; 26px/1.3; color #ffe08a; -webkit-text-stroke 6px #2a1530 */
+#load-title {
+    left: 34px; top: 332.563px; width: 322px; height: 26px;
+    font-size: 26px; color: #ffe08a;
+    -unity-text-outline-width: 3px;
+    -unity-text-outline-color: #2a1530;
+}
+
+/* .lbar: margin-top 22px; height 14px; border-radius 9px; background #0a0f26; border 2px #33427e; overflow hidden (안쪽 그림자는 뺐다) */
+#load-bar {
+    position: absolute;
+    left: 34px; top: 385.359px; width: 322px; height: 14px;
+    border-width: 2px; border-color: #33427e; border-radius: 9px;
+    background-color: #0a0f26;
+    overflow: hidden;
+}
+/* .lbar i: 왼쪽에서 자라는 막대, border-radius 7px, transition: width .18s linear */
+#load-fill {
+    position: absolute;
+    left: 0; top: 0; width: 0; height: 10px;
+    border-radius: 7px;
+    overflow: hidden;
+    transition-property: width;
+    transition-duration: 0.18s;
+    transition-timing-function: linear;
+}
+.pd-fill-layer {
+    position: absolute;
+    top: 0; height: 10px;
+}
+#load-fill-gold { left: 0; width: 318px; }
+/* 줄무늬: 44px 조각이 되풀이되고 0.8초에 44px씩 오른쪽으로 (화면이 left를 옮긴다) */
+#load-fill-stripe { left: -44px; width: 362px; }
+/* .lbar i::after: 오른쪽 끝 9px, linear-gradient(90deg, transparent, cream) (빛 box-shadow는 뺐다) */
+#load-fill-tip { right: 0; width: 9px; }
+
+/* .pct: margin-top 9px; --disp 17px/1.3; color #cfe0ff */
+#load-pct { left: 34px; top: 410.359px; width: 322px; height: 17px; font-size: 17px; color: #cfe0ff; }
+
+/* .ltip: left 24px; right 24px; bottom 72px; 가운데; color #9aa6cf; 12.5px/1.6; min-height 40px. b는 금색 (TipRich) */
+#load-tip {
+    left: 24px; top: 648px; width: 342px; height: 40px;
+    font-size: 12.5px; color: #9aa6cf;
+    -unity-text-align: upper-center;
+    white-space: normal;
+}
+
+/* .dots i: 8px 동그라미 #5fe3ff, gap 7px, bottom 36px. 위아래와 opacity는 화면이 CssAnim.LoadDot으로 */
+.pd-load-dot {
+    position: absolute;
+    border-radius: 4px;
+    background-color: #5fe3ff;
+    opacity: 0.3;
+}
+#load-dot-0 { left: 176px; top: 716px; width: 8px; height: 8px; }
+#load-dot-1 { left: 191px; top: 716px; width: 8px; height: 8px; }
+#load-dot-2 { left: 206px; top: 716px; width: 8px; height: 8px; }

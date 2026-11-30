@@ -108,6 +108,8 @@ namespace PD.Data
             c.FireLock = DungeonJson.Truthy(v["fire_lock"]);
             c.HoldGapSec = DungeonJson.NumOr(v, "hold_gap_sec", 0.145);
             c.HoldLimit = DungeonJson.NumOr(v, "hold_limit", 30);
+            c.BgFrames = DungeonJson.NumOr(v, "bg_frames", 0);        // game.js loadPinBg: CFG.bg_frames || 0
+            c.BgFps = DungeonJson.NumOr(v, "bg_fps", 15);             // pinBgFrame: CFG.bg_fps || 15
             var launch = v["launch"] as JObject;
             if (launch != null)
             {

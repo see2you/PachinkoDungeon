@@ -12,6 +12,8 @@ namespace UnityEngine
         public string name { get; set; }
         public static void DontDestroyOnLoad(Object target) { }
         public static void DestroyImmediate(Object obj) { }
+        public static void Destroy(Object obj) { }
+        public static void Destroy(Object obj, float t) { }
         public static bool operator ==(Object x, Object y) { return ReferenceEquals(x, y); }
         public static bool operator !=(Object x, Object y) { return !ReferenceEquals(x, y); }
         public static implicit operator bool(Object exists) { return !ReferenceEquals(exists, null); }
@@ -24,6 +26,51 @@ namespace UnityEngine
         public T GetComponent<T>() { return default(T); }
     }
 
+    public class Renderer : Component
+    {
+        public bool enabled { get; set; }
+        public int sortingOrder { get; set; }
+    }
+
+    public enum SpriteMeshType
+    {
+        FullRect = 0,
+        Tight = 1,
+    }
+
+    public enum SpriteAlignment
+    {
+        Center = 0,
+        TopLeft = 1,
+        TopCenter = 2,
+        TopRight = 3,
+        LeftCenter = 4,
+        RightCenter = 5,
+        BottomLeft = 6,
+        BottomCenter = 7,
+        BottomRight = 8,
+        Custom = 9,
+    }
+
+    public sealed class Sprite : Object
+    {
+        public Rect rect { get { return default(Rect); } }
+        public Vector2 pivot { get { return default(Vector2); } }
+        public Texture2D texture { get { return null; } }
+        public float pixelsPerUnit { get { return 0; } }
+        public static Sprite Create(Texture2D texture, Rect rect, Vector2 pivot) { return null; }
+        public static Sprite Create(Texture2D texture, Rect rect, Vector2 pivot, float pixelsPerUnit) { return null; }
+        public static Sprite Create(Texture2D texture, Rect rect, Vector2 pivot, float pixelsPerUnit, uint extrude, SpriteMeshType meshType) { return null; }
+    }
+
+    public sealed class SpriteRenderer : Renderer
+    {
+        public Sprite sprite { get; set; }
+        public Color color { get; set; }
+        public bool flipX { get; set; }
+        public bool flipY { get; set; }
+    }
+
     public class Behaviour : Component
     {
         public bool enabled { get; set; }
@@ -32,6 +79,9 @@ namespace UnityEngine
     public class MonoBehaviour : Behaviour
     {
         public Coroutine StartCoroutine(System.Collections.IEnumerator routine) { return null; }
+        public void StopCoroutine(Coroutine routine) { }
+        public void Invoke(string methodName, float time) { }
+        public void CancelInvoke(string methodName) { }
     }
 
     public class ScriptableObject : Object
@@ -53,14 +103,28 @@ namespace UnityEngine
         public T GetComponent<T>() { return default(T); }
     }
 
-    public class Transform : Component
+    public class Transform : Component, System.Collections.IEnumerable
     {
         public Vector3 position { get; set; }
+        public Vector3 localPosition { get; set; }
+        public Vector3 localScale { get; set; }
+        public void SetParent(Transform parent, bool worldPositionStays) { }
+        public Vector3 TransformPoint(Vector3 position) { return position; }
+        public System.Collections.IEnumerator GetEnumerator() { return null; }
     }
 
     public struct Vector3
     {
-        public Vector3(float x, float y, float z) { }
+        public float x, y, z;
+        public Vector3(float x, float y, float z) { this.x = x; this.y = y; this.z = z; }
+        public static Vector3 zero { get { return default(Vector3); } }
+        public static Vector3 one { get { return new Vector3(1, 1, 1); } }
+        public static Vector3 MoveTowards(Vector3 current, Vector3 target, float maxDistanceDelta) { return target; }
+        public static Vector3 Lerp(Vector3 a, Vector3 b, float t) { return b; }
+        public static Vector3 operator +(Vector3 a, Vector3 b) { return a; }
+        public static Vector3 operator -(Vector3 a, Vector3 b) { return a; }
+        public static Vector3 operator *(Vector3 a, float d) { return a; }
+        public static Vector3 operator *(float d, Vector3 a) { return a; }
     }
 
     public struct Vector2Int
@@ -72,7 +136,9 @@ namespace UnityEngine
     {
         public float r, g, b, a;
         public Color(float r, float g, float b, float a) { this.r = r; this.g = g; this.b = b; this.a = a; }
+        public Color(float r, float g, float b) { this.r = r; this.g = g; this.b = b; this.a = 1; }
         public static Color white { get { return new Color(1, 1, 1, 1); } }
+        public static Color clear { get { return new Color(0, 0, 0, 0); } }
     }
 
     public struct Color32
@@ -85,10 +151,20 @@ namespace UnityEngine
     {
         public float x, y;
         public Vector2(float x, float y) { this.x = x; this.y = y; }
+        public static float Distance(Vector2 a, Vector2 b) { return 0; }
+        public static Vector2 operator +(Vector2 a, Vector2 b) { return a; }
+        public static Vector2 operator -(Vector2 a, Vector2 b) { return a; }
     }
 
     public struct Rect
     {
+        public Rect(float x, float y, float width, float height) { }
+        public static Rect MinMaxRect(float xmin, float ymin, float xmax, float ymax) { return default(Rect); }
+        public Vector2 min { get { return default(Vector2); } set { } }
+        public float xMin { get { return 0; } set { } }
+        public float yMin { get { return 0; } set { } }
+        public float xMax { get { return 0; } set { } }
+        public float yMax { get { return 0; } set { } }
         public float x { get { return 0; } set { } }
         public float y { get { return 0; } set { } }
         public float width { get { return 0; } set { } }
@@ -99,6 +175,18 @@ namespace UnityEngine
     {
         public static float Min(float a, float b) { return a < b ? a : b; }
         public static float Max(float a, float b) { return a > b ? a : b; }
+        public static int Max(int a, int b) { return a > b ? a : b; }
+        public static float Clamp(float value, float min, float max) { return value; }
+        public static float Clamp01(float value) { return value; }
+        public static int NextPowerOfTwo(int value) { return value; }
+    }
+
+    public enum TextureWrapMode
+    {
+        Repeat = 0,
+        Clamp = 1,
+        Mirror = 2,
+        MirrorOnce = 3,
     }
 
     public enum ScaleMode
@@ -117,6 +205,8 @@ namespace UnityEngine
     {
         public virtual int width { get { return 0; } set { } }
         public virtual int height { get { return 0; } set { } }
+        public FilterMode filterMode { get; set; }
+        public TextureWrapMode wrapMode { get; set; }
     }
 
     public sealed class Texture2D : Texture
@@ -124,6 +214,8 @@ namespace UnityEngine
         public Texture2D(int width, int height, TextureFormat textureFormat, bool mipChain) { }
         public Color32[] GetPixels32() { return null; }
         public void SetPixels32(Color32[] colors) { }
+        public void SetPixel(int x, int y, Color color) { }
+        public void LoadRawTextureData(byte[] data) { }
         public void Apply() { }
     }
 
@@ -154,8 +246,26 @@ namespace UnityEngine
     {
     }
 
-    public class Coroutine
+    public class YieldInstruction
     {
+    }
+
+    public class Coroutine : YieldInstruction
+    {
+    }
+
+    public class AsyncOperation : YieldInstruction
+    {
+        public bool isDone { get { return false; } }
+        public float progress { get { return 0; } }
+        public bool allowSceneActivation { get; set; }
+    }
+
+    public enum FilterMode
+    {
+        Point = 0,
+        Bilinear = 1,
+        Trilinear = 2,
     }
 
     public sealed class Screen
@@ -173,11 +283,15 @@ namespace UnityEngine
         public static string persistentDataPath { get { return null; } }
         public static string version { get { return null; } }
         public static int targetFrameRate { get; set; }
+        public static bool isBatchMode { get { return false; } }
     }
 
     public static class Time
     {
         public static double realtimeSinceStartupAsDouble { get { return 0; } }
+        public static float deltaTime { get { return 0; } }
+        public static float unscaledDeltaTime { get { return 0; } }
+        public static int frameCount { get { return 0; } }
     }
 
     public static class Debug
@@ -231,6 +345,7 @@ namespace UnityEngine.SceneManagement
     {
         public static void LoadScene(string sceneName) { }
         public static void LoadScene(int sceneBuildIndex) { }
+        public static AsyncOperation LoadSceneAsync(string sceneName) { return null; }
     }
 }
 
@@ -251,6 +366,87 @@ namespace UnityEngine.UIElements
     public struct StyleLength
     {
         public static implicit operator StyleLength(float v) { return default(StyleLength); }
+    }
+
+    public struct StyleFloat
+    {
+        public static implicit operator StyleFloat(float v) { return default(StyleFloat); }
+    }
+
+    public struct StyleColor
+    {
+        public static implicit operator StyleColor(Color v) { return default(StyleColor); }
+    }
+
+    public struct StyleBackground
+    {
+        public StyleBackground(Background v) { }
+        public StyleBackground(Texture2D v) { }
+        public StyleBackground(Sprite v) { }
+    }
+
+    public interface IManipulator
+    {
+        VisualElement target { get; set; }
+    }
+
+    public abstract class Manipulator : IManipulator
+    {
+        public VisualElement target { get; set; }
+    }
+
+    public abstract class PointerManipulator : MouseManipulator
+    {
+    }
+
+    public abstract class MouseManipulator : Manipulator
+    {
+    }
+
+    public class Clickable : PointerManipulator
+    {
+        public Clickable(Action handler) { }
+        public Clickable(Action handler, long delay, long interval) { }
+        public event Action clicked;
+    }
+
+    public static class VisualElementExtensions
+    {
+        public static void AddManipulator(this VisualElement ele, IManipulator manipulator) { }
+        public static void RemoveManipulator(this VisualElement ele, IManipulator manipulator) { }
+    }
+
+    public enum FlexDirection
+    {
+        Column,
+        ColumnReverse,
+        Row,
+        RowReverse,
+    }
+
+    public enum Align
+    {
+        Auto,
+        FlexStart,
+        Center,
+        FlexEnd,
+        Stretch,
+    }
+
+    public enum Justify
+    {
+        FlexStart,
+        Center,
+        FlexEnd,
+        SpaceBetween,
+        SpaceAround,
+        SpaceEvenly,
+    }
+
+    public enum DisplayStyle
+    {
+        Flex,
+        None,
     }
 
     public struct StyleEnum<T> where T : struct, IConvertible
@@ -281,8 +477,27 @@ namespace UnityEngine.UIElements
         StyleEnum<Position> position { get; set; }
         StyleLength left { get; set; }
         StyleLength top { get; set; }
+        StyleLength right { get; set; }
+        StyleLength bottom { get; set; }
         StyleLength width { get; set; }
         StyleLength height { get; set; }
+        StyleLength marginRight { get; set; }
+        StyleColor backgroundColor { get; set; }
+        StyleBackground backgroundImage { get; set; }
+        StyleColor color { get; set; }
+        StyleFloat opacity { get; set; }
+        StyleEnum<FlexDirection> flexDirection { get; set; }
+        StyleEnum<Align> alignItems { get; set; }
+        StyleEnum<Justify> justifyContent { get; set; }
+        StyleEnum<DisplayStyle> display { get; set; }
+        StyleFloat borderTopWidth { get; set; }
+        StyleFloat borderBottomWidth { get; set; }
+        StyleFloat borderLeftWidth { get; set; }
+        StyleFloat borderRightWidth { get; set; }
+        StyleColor borderTopColor { get; set; }
+        StyleColor borderBottomColor { get; set; }
+        StyleColor borderLeftColor { get; set; }
+        StyleColor borderRightColor { get; set; }
     }
 
     public enum FillRule
@@ -330,6 +545,7 @@ namespace UnityEngine.UIElements
     {
         public Image() { }
         public Texture image { get; set; }
+        public Sprite sprite { get; set; }
         public ScaleMode scaleMode { get; set; }
     }
 
@@ -339,6 +555,7 @@ namespace UnityEngine.UIElements
         public IStyle style { get { return null; } }
         public IResolvedStyle resolvedStyle { get { return null; } }
         public IPanel panel { get { return null; } }
+        public VisualElement parent { get { return null; } }
         public Rect worldBound { get { return default(Rect); } }
         public PickingMode pickingMode { get; set; }
         public Rect contentRect { get { return default(Rect); } }
@@ -383,6 +600,7 @@ namespace UnityEngine.UIElements
     public sealed class UIDocument : MonoBehaviour
     {
         public PanelSettings panelSettings { get; set; }
+        public float sortingOrder { get; set; }
         public VisualElement rootVisualElement { get { return null; } }
     }
 
@@ -428,9 +646,51 @@ namespace UnityEditor
         public MenuItem(string itemName, bool isValidateFunction, int priority) { }
     }
 
+    [AttributeUsage(AttributeTargets.Class)]
+    public class InitializeOnLoadAttribute : Attribute
+    {
+    }
+
+    public static class SessionState
+    {
+        public static bool GetBool(string key, bool defaultValue) { return defaultValue; }
+        public static void SetBool(string key, bool value) { }
+    }
+
+    public sealed class EditorApplication
+    {
+        public delegate void CallbackFunction();
+        public static CallbackFunction delayCall;
+        public static bool isPlaying { get { return false; } set { } }
+    }
+
+    public struct GUID
+    {
+        public static GUID Generate() { return default(GUID); }
+    }
+
+    public class SerializedProperty
+    {
+        public UnityEngine.Object objectReferenceValue { get; set; }
+    }
+
+    public class SerializedObject : IDisposable
+    {
+        public SerializedObject(UnityEngine.Object obj) { }
+        public SerializedProperty FindProperty(string propertyPath) { return null; }
+        public bool ApplyModifiedPropertiesWithoutUndo() { return true; }
+        public void Dispose() { }
+    }
+
     public sealed class AssetDatabase
     {
         public static T LoadAssetAtPath<T>(string assetPath) where T : UnityEngine.Object { return null; }
+        public static UnityEngine.Object LoadMainAssetAtPath(string assetPath) { return null; }
+        public static UnityEngine.Object[] LoadAllAssetRepresentationsAtPath(string assetPath) { return null; }
+        public static Type GetMainAssetTypeAtPath(string assetPath) { return null; }
+        public static bool DeleteAsset(string path) { return true; }
+        public static string AssetPathToGUID(string path) { return null; }
+        public static void ImportAsset(string path) { }
         public static void CreateAsset(UnityEngine.Object asset, string path) { }
         public static void SaveAssets() { }
         public static void Refresh() { }
@@ -454,11 +714,49 @@ namespace UnityEditor
         Sprite = 8,
     }
 
+    public enum SpriteImportMode
+    {
+        None = 0,
+        Single = 1,
+        Multiple = 2,
+        Polygon = 3,
+    }
+
+    public enum TextureImporterNPOTScale
+    {
+        None = 0,
+        ToNearest = 1,
+        ToLarger = 2,
+        ToSmaller = 3,
+    }
+
+    public enum TextureImporterCompression
+    {
+        Uncompressed = 0,
+        Compressed = 1,
+        CompressedHQ = 2,
+        CompressedLQ = 3,
+    }
+
+    public sealed class TextureImporterSettings
+    {
+        public UnityEngine.SpriteMeshType spriteMeshType { get; set; }
+    }
+
     public sealed class TextureImporter : AssetImporter
     {
         public TextureImporterType textureType { get; set; }
         public bool alphaIsTransparency { get; set; }
         public bool mipmapEnabled { get; set; }
+        public SpriteImportMode spriteImportMode { get; set; }
+        public float spritePixelsPerUnit { get; set; }
+        public UnityEngine.TextureWrapMode wrapMode { get; set; }
+        public TextureImporterNPOTScale npotScale { get; set; }
+        public TextureImporterCompression textureCompression { get; set; }
+        public int maxTextureSize { get; set; }
+        public void GetSourceTextureWidthAndHeight(out int width, out int height) { width = 0; height = 0; }
+        public void ReadTextureSettings(TextureImporterSettings dest) { }
+        public void SetTextureSettings(TextureImporterSettings src) { }
     }
 
     public sealed class EditorPrefs
@@ -514,5 +812,147 @@ namespace UnityEditor.SceneManagement
         public static bool SaveScene(UnityEngine.SceneManagement.Scene scene, string dstScenePath = "", bool saveAsCopy = false) { return true; }
         public static UnityEngine.SceneManagement.Scene OpenScene(string scenePath, OpenSceneMode mode = OpenSceneMode.Single) { return default(UnityEngine.SceneManagement.Scene); }
         public static bool SaveCurrentModifiedScenesIfUserWantsTo() { return true; }
+    }
+}
+
+namespace UnityEngine.ResourceManagement.AsyncOperations
+{
+    public enum AsyncOperationStatus
+    {
+        None,
+        Succeeded,
+        Failed,
+    }
+
+    public struct AsyncOperationHandle
+    {
+        public bool IsValid() { return false; }
+    }
+
+    public struct AsyncOperationHandle<TObject>
+    {
+        public event Action<AsyncOperationHandle<TObject>> Completed;
+        public AsyncOperationStatus Status { get { return AsyncOperationStatus.None; } }
+        public TObject Result { get { return default(TObject); } }
+        public Exception OperationException { get { return null; } }
+        public bool IsValid() { return false; }
+        public static implicit operator AsyncOperationHandle(AsyncOperationHandle<TObject> obj) { return default(AsyncOperationHandle); }
+    }
+}
+
+namespace UnityEngine.AddressableAssets
+{
+    using UnityEngine.ResourceManagement.AsyncOperations;
+
+    public static class Addressables
+    {
+        public static AsyncOperationHandle<TObject> LoadAssetAsync<TObject>(object key) { return default(AsyncOperationHandle<TObject>); }
+        public static void Release<TObject>(AsyncOperationHandle<TObject> handle) { }
+        public static void Release(AsyncOperationHandle handle) { }
+    }
+}
+
+namespace UnityEditor.AddressableAssets.Settings
+{
+    using System.Collections.Generic;
+
+    public class AddressableAssetGroupSchema : UnityEngine.ScriptableObject
+    {
+    }
+
+    public class ProfileValueReference
+    {
+        public bool SetVariableByName(AddressableAssetSettings settings, string profileVariableName) { return true; }
+    }
+
+    public class AddressableAssetEntry
+    {
+        public string address { get; set; }
+        public bool SetLabel(string label, bool enable, bool force = false, bool postEvent = true) { return true; }
+    }
+
+    public class AddressableAssetGroup : UnityEngine.ScriptableObject
+    {
+        public TSchema GetSchema<TSchema>() where TSchema : AddressableAssetGroupSchema { return null; }
+    }
+
+    public class AddressableAssetSettings : UnityEngine.ScriptableObject
+    {
+        public bool BuildRemoteCatalog { get; set; }
+        public AddressableAssetGroup FindGroup(string name) { return null; }
+        public AddressableAssetGroup CreateGroup(string groupName, bool setAsDefaultGroup, bool readOnly, bool postEvent, List<AddressableAssetGroupSchema> schemasToCopy, params Type[] types) { return null; }
+        public void AddLabel(string label, bool postEvent = true) { }
+        public AddressableAssetEntry CreateOrMoveEntry(string guid, AddressableAssetGroup targetParent, bool readOnly = false, bool postEvent = true) { return null; }
+    }
+}
+
+namespace UnityEditor.AddressableAssets.Settings.GroupSchemas
+{
+    public class BundledAssetGroupSchema : UnityEditor.AddressableAssets.Settings.AddressableAssetGroupSchema
+    {
+        public enum BundlePackingMode
+        {
+            PackTogether,
+            PackSeparately,
+            PackTogetherByLabel,
+        }
+
+        public UnityEditor.AddressableAssets.Settings.ProfileValueReference BuildPath { get { return null; } }
+        public UnityEditor.AddressableAssets.Settings.ProfileValueReference LoadPath { get { return null; } }
+        public BundlePackingMode BundleMode { get; set; }
+    }
+
+    public class ContentUpdateGroupSchema : UnityEditor.AddressableAssets.Settings.AddressableAssetGroupSchema
+    {
+        public bool StaticContent { get; set; }
+    }
+}
+
+namespace UnityEditor.AddressableAssets
+{
+    public class AddressableAssetSettingsDefaultObject : UnityEngine.ScriptableObject
+    {
+        public static UnityEditor.AddressableAssets.Settings.AddressableAssetSettings Settings { get { return null; } set { } }
+        public static UnityEditor.AddressableAssets.Settings.AddressableAssetSettings GetSettings(bool create) { return null; }
+    }
+}
+
+namespace UnityEditor.U2D.Sprites
+{
+    using System.Collections.Generic;
+
+    public class SpriteRect
+    {
+        public string name { get; set; }
+        public UnityEditor.GUID spriteID { get; set; }
+        public UnityEngine.Rect rect { get; set; }
+        public UnityEngine.SpriteAlignment alignment { get; set; }
+        public UnityEngine.Vector2 pivot { get; set; }
+    }
+
+    public struct SpriteNameFileIdPair
+    {
+        public SpriteNameFileIdPair(string name, UnityEditor.GUID fileId) { }
+    }
+
+    public interface ISpriteNameFileIdDataProvider
+    {
+        IEnumerable<SpriteNameFileIdPair> GetNameFileIdPairs();
+        void SetNameFileIdPairs(IEnumerable<SpriteNameFileIdPair> nameFileIdPairs);
+    }
+
+    public interface ISpriteEditorDataProvider
+    {
+        void InitSpriteEditorDataProvider();
+        SpriteRect[] GetSpriteRects();
+        void SetSpriteRects(SpriteRect[] spriteRects);
+        void Apply();
+        T GetDataProvider<T>() where T : class;
+    }
+
+    public class SpriteDataProviderFactories
+    {
+        public void Init() { }
+        public ISpriteEditorDataProvider GetSpriteEditorDataProviderFromObject(UnityEngine.Object obj) { return null; }
     }
 }
