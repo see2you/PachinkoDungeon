@@ -1,0 +1,111 @@
+{
+ "table": "mission_tier",
+ "state": "가정",
+ "note": "밸런스 v0.1 (2026-11-28). 꾸준히 하게 하는 콘텐츠. 표 이름과 열은 System/Balance/지속_콘텐츠.md를 따른다. 값은 가정이고 근거는 Design/Balance/15_지속_콘텐츠.md. 표 4. 활동 포인트가 point에 닿으면 여는 단계 상자. 한 단계에 여러 줄. 뽑기권은 일일 100점(1장)과 주간 60점(1장), 100점(2장). unit: run이면 amount는 한 판 몫이다 (골드 = amount × base_gold_run × reward_mult, 경험치 = amount × base_exp_run). cnt면 개수 그대로다. ",
+ "rows": [
+  {
+   "period": "daily",
+   "point": 20,
+   "kind": "cur",
+   "id": "gold",
+   "amount": 1,
+   "unit": "run"
+  },
+  {
+   "period": "daily",
+   "point": 40,
+   "kind": "cur",
+   "id": "exp",
+   "amount": 0.5,
+   "unit": "run"
+  },
+  {
+   "period": "daily",
+   "point": 60,
+   "kind": "cur",
+   "id": "box_rand",
+   "amount": 2,
+   "unit": "cnt"
+  },
+  {
+   "period": "daily",
+   "point": 80,
+   "kind": "cur",
+   "id": "gold",
+   "amount": 1,
+   "unit": "run"
+  },
+  {
+   "period": "daily",
+   "point": 80,
+   "kind": "cur",
+   "id": "box_rand",
+   "amount": 2,
+   "unit": "cnt"
+  },
+  {
+   "period": "daily",
+   "point": 100,
+   "kind": "cur",
+   "id": "box_rand",
+   "amount": 3,
+   "unit": "cnt"
+  },
+  {
+   "period": "daily",
+   "point": 100,
+   "kind": "cur",
+   "id": "ticket",
+   "amount": 1,
+   "unit": "cnt"
+  },
+  {
+   "period": "weekly",
+   "point": 20,
+   "kind": "cur",
+   "id": "gold",
+   "amount": 5,
+   "unit": "run"
+  },
+  {
+   "period": "weekly",
+   "point": 40,
+   "kind": "cur",
+   "id": "box_rand",
+   "amount": 10,
+   "unit": "cnt"
+  },
+  {
+   "period": "weekly",
+   "point": 60,
+   "kind": "cur",
+   "id": "ticket",
+   "amount": 1,
+   "unit": "cnt"
+  },
+  {
+   "period": "weekly",
+   "point": 80,
+   "kind": "cur",
+   "id": "exp",
+   "amount": 2,
+   "unit": "run"
+  },
+  {
+   "period": "weekly",
+   "point": 100,
+   "kind": "cur",
+   "id": "box_rand",
+   "amount": 20,
+   "unit": "cnt"
+  },
+  {
+   "period": "weekly",
+   "point": 100,
+   "kind": "cur",
+   "id": "ticket",
+   "amount": 2,
+   "unit": "cnt"
+  }
+ ]
+}

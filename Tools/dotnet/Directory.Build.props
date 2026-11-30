@@ -1,0 +1,15 @@
+<Project>
+  <!-- 유니티 밖에서 PD.Core, PD.Data와 EditMode 테스트를 컴파일하는 공통 설정.
+       유니티 6000.3과 같게: C# 9, .NET Standard 2.1 API. 소스는 Assets/_Project/ 아래의 것을 그대로 쓴다 (복사하지 않는다). -->
+  <PropertyGroup>
+    <LangVersion>9.0</LangVersion>
+    <Nullable>disable</Nullable>
+    <ImplicitUsings>disable</ImplicitUsings>
+    <EnableDefaultCompileItems>false</EnableDefaultCompileItems>
+    <GenerateDocumentationFile>false</GenerateDocumentationFile>
+    <Deterministic>true</Deterministic>
+    <ProjRoot>$(MSBuildThisFileDirectory)..\..\</ProjRoot>
+    <DepsDir>$(MSBuildThisFileDirectory).deps\</DepsDir>
+    <NoWarn>$(NoWarn);MSB3277;NU1701;CS1591</NoWarn>
+  </PropertyGroup>
+</Project>

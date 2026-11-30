@@ -1,0 +1,340 @@
+{
+  "state": "가정",
+  "note": "등급별_연출_기준.md 1.3, 7장. 21종. 속성은 연출의 색과 모양을 가르는 낱말이고 전투의 계산에는 넣지 않는다 (시스템·콘텐츠 제안). 13종의 속성은 이 부서의 가정이고 고유색은 캐릭터 아트 후보표를 따랐다. s1, s3는 시안의 FX 함수이고 13종은 설계서(11/30) 전이라 같은 갈래의 것을 빌린 자리표시다 2026-11-28: 영웅 이상 일곱(taon, kiki, pip, mira, nell, aila, mora)은 큰 스킬(s3)이 고유하다. 스킬(s1)은 아직 빌린다. 같은 날 나머지 여섯(lia, bram, goro, hans, karl, hana)도 큰 스킬이 고유해졌다. 21종 모두 큰 스킬이 다르다.",
+  "chars": {
+    "hero": {
+      "theme": "flame",
+      "theme_name": "불꽃",
+      "ramp": {
+        "core": "#FFF6D0",
+        "hot": "#FFD24A",
+        "mid": "#FF8A1F",
+        "deep": "#E0341A"
+      },
+      "motif": "tongue",
+      "s1": "crescent",
+      "s3": "crossfire",
+      "atk": "slash"
+    },
+    "rian": {
+      "theme": "steel",
+      "theme_name": "강철",
+      "ramp": {
+        "core": "#F0F8FF",
+        "hot": "#A0CDFF",
+        "mid": "#5F96EB",
+        "deep": "#3255BE"
+      },
+      "motif": "shard",
+      "s1": "bash",
+      "s3": "bulwark",
+      "atk": "thrust"
+    },
+    "fin": {
+      "theme": "wind",
+      "theme_name": "바람",
+      "ramp": {
+        "core": "#F4FFE0",
+        "hot": "#C9F58A",
+        "mid": "#7FD45A",
+        "deep": "#2F9A55"
+      },
+      "motif": "streak",
+      "s1": "pierce",
+      "s3": "rain",
+      "atk": "arrow"
+    },
+    "orvin": {
+      "theme": "arcane",
+      "theme_name": "비전",
+      "ramp": {
+        "core": "#F5EBFF",
+        "hot": "#CDAAFF",
+        "mid": "#9664FF",
+        "deep": "#552DC8"
+      },
+      "motif": "rune",
+      "s1": "nova",
+      "s3": "sigil",
+      "atk": "orb"
+    },
+    "sena": {
+      "theme": "bloom",
+      "theme_name": "새싹",
+      "ramp": {
+        "core": "#FFFFE6",
+        "hot": "#E6FF9A",
+        "mid": "#9FE06A",
+        "deep": "#3FAE6A"
+      },
+      "motif": "leaf",
+      "s1": "mend",
+      "s3": "grove",
+      "atk": "pouch"
+    },
+    "rumi": {
+      "theme": "alchemy",
+      "theme_name": "연금",
+      "ramp": {
+        "core": "#FFF0FA",
+        "hot": "#FFB3E0",
+        "mid": "#FF5FB0",
+        "deep": "#B02A8A"
+      },
+      "motif": "bubble",
+      "s1": "brew",
+      "s3": "chain",
+      "alt_mid": "#5FE3D0",
+      "atk": "flask"
+    },
+    "dor": {
+      "theme": "earth",
+      "theme_name": "대지",
+      "ramp": {
+        "core": "#FFF3D0",
+        "hot": "#FFD08A",
+        "mid": "#D99A4A",
+        "deep": "#8A5A2A"
+      },
+      "motif": "rock",
+      "s1": "spikes",
+      "s3": "quake",
+      "atk": "smash"
+    },
+    "teo": {
+      "theme": "harvest",
+      "theme_name": "수확",
+      "ramp": {
+        "core": "#FFFBE0",
+        "hot": "#FFE680",
+        "mid": "#FFC93A",
+        "deep": "#D98A1A"
+      },
+      "motif": "straw",
+      "s1": "tripoke",
+      "s3": "reap",
+      "atk": "prong"
+    },
+    "taon": {
+      "theme": "holy",
+      "theme_name": "성광",
+      "ramp": {
+        "core": "#FFFDF0",
+        "hot": "#FFE89A",
+        "mid": "#FFCE4A",
+        "deep": "#C88C1E"
+      },
+      "motif": "shard",
+      "s1": "bash",
+      "s3": "sanctum",
+      "s_placeholder": "s1만 빌림",
+      "atk": "smash",
+      "s3_desc": "성역: 빛의 십자가 맨 앞의 적을 치고 아군을 금빛 막으로 감싼다",
+      "s3_state": "고유 (2026-11-28). 하는 일은 역할에서 가정, 설계서(11/30) 뒤 다듬는다"
+    },
+    "kiki": {
+      "theme": "crimson",
+      "theme_name": "진홍",
+      "ramp": {
+        "core": "#FFF0F0",
+        "hot": "#FF9A9A",
+        "mid": "#FF4D5E",
+        "deep": "#B01E3A"
+      },
+      "motif": "streak",
+      "s1": "crescent",
+      "s3": "bladestorm",
+      "s_placeholder": "s1만 빌림",
+      "atk": "twin",
+      "s3_desc": "칼바람: 적 사이를 가르는 핏빛 베기 여러 번과 마지막 X자",
+      "s3_state": "고유 (2026-11-28). 하는 일은 역할에서 가정, 설계서(11/30) 뒤 다듬는다"
+    },
+    "pip": {
+      "theme": "melody",
+      "theme_name": "선율",
+      "ramp": {
+        "core": "#F0FFFC",
+        "hot": "#A8F5E6",
+        "mid": "#52D9C0",
+        "deep": "#1E9A8C"
+      },
+      "motif": "note",
+      "s1": "nova",
+      "s3": "anthem",
+      "s_placeholder": "s1만 빌림",
+      "atk": "sound",
+      "s3_desc": "찬가: 오선의 물결과 음표가 아군을 감싸 북돋운다",
+      "s3_state": "고유 (2026-11-28). 하는 일은 역할에서 가정, 설계서(11/30) 뒤 다듬는다"
+    },
+    "mira": {
+      "theme": "radiance",
+      "theme_name": "광휘",
+      "ramp": {
+        "core": "#FFFFFF",
+        "hot": "#FFF6C8",
+        "mid": "#FFE27A",
+        "deep": "#E0A83A"
+      },
+      "motif": "rune",
+      "s1": "mend",
+      "s3": "heavenlight",
+      "s_placeholder": "s1만 빌림",
+      "atk": "smite",
+      "s3_desc": "천상의 빛: 하늘의 빛 고리에서 빛이 쏟아져 아군 전체 회복",
+      "s3_state": "고유 (2026-11-28). 하는 일은 역할에서 가정, 설계서(11/30) 뒤 다듬는다"
+    },
+    "nell": {
+      "theme": "star",
+      "theme_name": "별빛",
+      "ramp": {
+        "core": "#FFFFFF",
+        "hot": "#DDE8FF",
+        "mid": "#A9BEFF",
+        "deep": "#5E6FD6"
+      },
+      "motif": "streak",
+      "s1": "pierce",
+      "s3": "starfall",
+      "s_placeholder": "s1만 빌림",
+      "atk": "arrow",
+      "s3_desc": "유성우: 하늘로 쏜 화살이 별이 되어 쏟아진다",
+      "s3_state": "고유 (2026-11-28). 하는 일은 역할에서 가정, 설계서(11/30) 뒤 다듬는다"
+    },
+    "aila": {
+      "theme": "frost",
+      "theme_name": "서리",
+      "ramp": {
+        "core": "#F4FFFF",
+        "hot": "#C6F6FF",
+        "mid": "#7FE2F5",
+        "deep": "#2A9CC8"
+      },
+      "motif": "shard",
+      "s1": "tripoke",
+      "s3": "icewall",
+      "s_placeholder": "s1만 빌림",
+      "atk": "thrust",
+      "s3_desc": "얼음 성벽: 아군 앞에 얼음 결정 벽, 냉기로 적을 얼린다",
+      "s3_state": "고유 (2026-11-28). 하는 일은 역할에서 가정, 설계서(11/30) 뒤 다듬는다"
+    },
+    "mora": {
+      "theme": "eclipse",
+      "theme_name": "일식",
+      "ramp": {
+        "core": "#FFF0E0",
+        "hot": "#FFB86A",
+        "mid": "#D8503A",
+        "deep": "#5A1846"
+      },
+      "motif": "tongue",
+      "s1": "crescent",
+      "s3": "eclipse",
+      "s_placeholder": "s1만 빌림",
+      "atk": "great",
+      "s3_desc": "일식: 검은 해와 화면을 가로지르는 큰 베기, 늦게 갈라지는 금",
+      "s3_state": "고유 (2026-11-28). 하는 일은 역할에서 가정, 설계서(11/30) 뒤 다듬는다"
+    },
+    "lia": {
+      "theme": "firefly",
+      "theme_name": "반딧불",
+      "ramp": {
+        "core": "#FFFFE8",
+        "hot": "#F0FF9A",
+        "mid": "#C8F05A",
+        "deep": "#7AA82A"
+      },
+      "motif": "ember",
+      "s1": "mend",
+      "s3": "fireflies",
+      "s_placeholder": "s1만 빌림",
+      "atk": "orb",
+      "s3_desc": "반딧불: 등불에서 반딧불 떼가 날아올라 아군에게 내려앉아 조금 회복",
+      "s3_state": "고유 (2026-11-28). 하는 일은 역할에서 가정, 설계서(11/30) 뒤 다듬는다"
+    },
+    "bram": {
+      "theme": "timber",
+      "theme_name": "나무",
+      "ramp": {
+        "core": "#FFF4E0",
+        "hot": "#F0C890",
+        "mid": "#C08A4E",
+        "deep": "#7A4E26"
+      },
+      "motif": "rock",
+      "s1": "spikes",
+      "s3": "timberfall",
+      "s_placeholder": "s1만 빌림",
+      "atk": "smash",
+      "s3_desc": "쓰러지는 통나무: 큰 통나무가 쓰러지며 맨 앞의 적을 내리찍는다",
+      "s3_state": "고유 (2026-11-28). 하는 일은 역할에서 가정, 설계서(11/30) 뒤 다듬는다"
+    },
+    "goro": {
+      "theme": "forge",
+      "theme_name": "대장간",
+      "ramp": {
+        "core": "#FFFFFF",
+        "hot": "#FFE08A",
+        "mid": "#FF9A2A",
+        "deep": "#D0401A"
+      },
+      "motif": "shard",
+      "s1": "spikes",
+      "s3": "anvil",
+      "s_placeholder": "s1만 빌림",
+      "atk": "smash",
+      "s3_desc": "모루: 모루를 내리쳐 불티를 뿌리고 아군에게 쇠의 막",
+      "s3_state": "고유 (2026-11-28). 하는 일은 역할에서 가정, 설계서(11/30) 뒤 다듬는다"
+    },
+    "hans": {
+      "theme": "hunt",
+      "theme_name": "사냥",
+      "ramp": {
+        "core": "#F8F4E8",
+        "hot": "#D8D0B0",
+        "mid": "#A89868",
+        "deep": "#5E5030"
+      },
+      "motif": "streak",
+      "s1": "pierce",
+      "s3": "volley",
+      "s_placeholder": "s1만 빌림",
+      "atk": "arrow",
+      "s3_desc": "연사: 석궁 볼트를 부채꼴로 연달아 쏜다",
+      "s3_state": "고유 (2026-11-28). 하는 일은 역할에서 가정, 설계서(11/30) 뒤 다듬는다"
+    },
+    "karl": {
+      "theme": "storm",
+      "theme_name": "폭풍",
+      "ramp": {
+        "core": "#FFFFFF",
+        "hot": "#E0E8FF",
+        "mid": "#9CB0FF",
+        "deep": "#5A5AE0"
+      },
+      "motif": "bolt",
+      "s1": "tripoke",
+      "s3": "stormlance",
+      "s_placeholder": "s1만 빌림",
+      "atk": "lance",
+      "s3_desc": "폭풍 창: 창을 꽂아 번개의 벽을 세우고 번개가 적에게 떨어진다",
+      "s3_state": "고유 (2026-11-28). 하는 일은 역할에서 가정, 설계서(11/30) 뒤 다듬는다"
+    },
+    "hana": {
+      "theme": "sakura",
+      "theme_name": "벚꽃",
+      "ramp": {
+        "core": "#FFF8FC",
+        "hot": "#FFD6E8",
+        "mid": "#FFA0C8",
+        "deep": "#D05A96"
+      },
+      "motif": "petal",
+      "s1": "nova",
+      "s3": "petalbell",
+      "s_placeholder": "s1만 빌림",
+      "atk": "sound",
+      "s3_desc": "꽃잎 방울: 방울 소리에 벚꽃잎이 소용돌이치며 아군을 감싸 회복",
+      "s3_state": "고유 (2026-11-28). 하는 일은 역할에서 가정, 설계서(11/30) 뒤 다듬는다"
+    }
+  }
+}

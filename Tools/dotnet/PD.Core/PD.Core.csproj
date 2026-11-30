@@ -1,0 +1,11 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- Assets/_Project/Scripts/Core (asmdef PD.Core, noEngineReferences) -->
+  <PropertyGroup>
+    <TargetFramework>netstandard2.1</TargetFramework>
+    <AssemblyName>PD.Core</AssemblyName>
+    <RootNamespace>PD.Core</RootNamespace>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="$(ProjRoot)Assets\_Project\Scripts\Core\**\*.cs" />
+  </ItemGroup>
+</Project>

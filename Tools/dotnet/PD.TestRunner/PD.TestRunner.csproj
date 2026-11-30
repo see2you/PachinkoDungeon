@@ -1,0 +1,18 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- PD.Tests를 NUnitLite 3.5로 돌리는 실행 파일. 유니티에는 들어가지 않는다 -->
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net8.0</TargetFramework>
+    <AssemblyName>PD.TestRunner</AssemblyName>
+    <RollForward>Major</RollForward>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="Program.cs" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\PD.Tests\PD.Tests.csproj" />
+    <Reference Include="nunit.framework"><HintPath>$(DepsDir)nunit.framework.dll</HintPath></Reference>
+    <Reference Include="nunitlite"><HintPath>$(DepsDir)nunitlite.dll</HintPath></Reference>
+    <Reference Include="Newtonsoft.Json"><HintPath>$(DepsDir)Newtonsoft.Json.dll</HintPath></Reference>
+  </ItemGroup>
+</Project>

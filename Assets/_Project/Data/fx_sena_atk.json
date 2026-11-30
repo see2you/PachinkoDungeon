@@ -1,0 +1,39 @@
+{
+  "id": "sena_atk",
+  "char": "sena",
+  "atk_type": "ranged",
+  "group": "throw",
+  "base": "pouch",
+  "theme": "bloom",
+  "color": "#9FE06A",
+  "anim_sec": 0.6,
+  "hit_at_sec": 0.24,
+  "release_at_sec": 0.24,
+  "travel_sec": 0.16,
+  "release_from": [
+    40,
+    90
+  ],
+  "linger_sec": 0.24,
+  "max_dia": 44,
+  "clock": "game",
+  "layer": "atk",
+  "shake": 0,
+  "desc": "포물선으로 나는 약초 주머니, 초록 가루와 잎",
+  "png": {
+    "hit": "fx_sena_atk.png",
+    "shot": "fx_sena_atk_shot.png"
+  },
+  "state": "가정. 시간은 캐릭터 아트 공격_동작.md 3.3, 자리는 Codex 16칸 스프라이트(cast_img.js, 2026-11-27 21:41)를 따른다",
+  "note": "등급별_연출_기준.md 5차 7장과 7.4. weapon_tip과 release_from은 예전 코드 그림(키 121.5)의 값이고, Codex 스프라이트를 쓸 때는 sprite를 따른다. 그리는 코드는 mockups/02_연출_시안/시안.html의 attack()",
+  "sprite": {
+    "tip": [
+      128,
+      -230
+    ],
+    "unit": "Codex 16칸 스프라이트의 설계 단위 (발 가운데 0,0, 위가 -y, 키 330). Cast[ID].TIP, 캐릭터 아트 얼굴과_공격_자리.md (2026-11-27 21:50)와 같다",
+    "release_from": "tip",
+    "charge_glow": false,
+    "note": "날아가는 것은 스프라이트 공격 칸의 끝(TIP)에서 떠난다. 16칸 그림의 공격 칸은 빈 활, 빈 손이라 날아가는 것이 둘로 보이지 않는다"
+  }
+}

@@ -1,0 +1,55 @@
+{
+ "table": "mission",
+ "state": "가정",
+ "note": "밸런스 v0.1 (2026-11-28). 꾸준히 하게 하는 콘텐츠. 표 이름과 열은 System/Balance/지속_콘텐츠.md를 따른다. 값은 가정이고 근거는 Design/Balance/15_지속_콘텐츠.md. 표 3. goal_cnt는 끝내는 데 필요한 수. msd_box_open은 1-10 전에 msd_rd_run 대신, msw_ball_shot은 2-10 전에 msw_tower_floor 대신 쓴다 (명세). 하루 15 ~ 20분이면 일일 다섯이 끝나는 크기다 (던전 5판 약 5분, 구슬 200발은 한 판의 구슬 173개와 비슷하다).",
+ "rows": [
+  {
+   "id": "msd_login",
+   "goal_cnt": 1
+  },
+  {
+   "id": "msd_dungeon_run",
+   "goal_cnt": 5
+  },
+  {
+   "id": "msd_ball_shot",
+   "goal_cnt": 200
+  },
+  {
+   "id": "msd_enh",
+   "goal_cnt": 3
+  },
+  {
+   "id": "msd_rd_run",
+   "goal_cnt": 2
+  },
+  {
+   "id": "msd_box_open",
+   "goal_cnt": 3
+  },
+  {
+   "id": "msw_daily_all",
+   "goal_cnt": 5
+  },
+  {
+   "id": "msw_dungeon_run",
+   "goal_cnt": 100
+  },
+  {
+   "id": "msw_gacha",
+   "goal_cnt": 50
+  },
+  {
+   "id": "msw_box_open",
+   "goal_cnt": 100
+  },
+  {
+   "id": "msw_tower_floor",
+   "goal_cnt": 3
+  },
+  {
+   "id": "msw_ball_shot",
+   "goal_cnt": 1000
+  }
+ ]
+}

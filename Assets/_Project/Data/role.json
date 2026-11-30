@@ -1,0 +1,22 @@
+{
+ "table": "role",
+ "state": "확정",
+ "note": "00_ID_규칙 3.5. sort는 추천 순서에서 앞에 서는 차례다 (02_덱_편성 D-7, 가정).",
+ "rows": [
+  {
+   "id": "guard",
+   "name": "방어",
+   "sort": 1
+  },
+  {
+   "id": "attack",
+   "name": "공격",
+   "sort": 2
+  },
+  {
+   "id": "support",
+   "name": "지원",
+   "sort": 3
+  }
+ ]
+}

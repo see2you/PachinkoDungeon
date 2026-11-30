@@ -1,0 +1,68 @@
+{
+ "table": "content",
+ "state": "가정",
+ "source": "System/10_지속_콘텐츠.md 표 1 (시스템·콘텐츠, 2026-11-28)",
+ "note": "지속 콘텐츠의 목록과 여는 스테이지 (CC-6). use 0은 이번 빌드에 넣지 않은 것이다 (주간 보스, 특별 판: 12/10에 넣지 않음, 10 12장).",
+ "rows": [
+  {
+   "id": "idle",
+   "name": "방치 보상",
+   "unlock_stage": 0,
+   "use": 1
+  },
+  {
+   "id": "mission",
+   "name": "미션",
+   "unlock_stage": 0,
+   "use": 1
+  },
+  {
+   "id": "attend",
+   "name": "출석",
+   "unlock_stage": 0,
+   "use": 1
+  },
+  {
+   "id": "rd_gold",
+   "name": "골드 던전",
+   "unlock_stage": 110,
+   "use": 1
+  },
+  {
+   "id": "rd_equip",
+   "name": "장비 던전",
+   "unlock_stage": 110,
+   "use": 1
+  },
+  {
+   "id": "tower",
+   "name": "끝없는 탑",
+   "unlock_stage": 210,
+   "use": 1
+  },
+  {
+   "id": "raid",
+   "name": "주간 보스",
+   "unlock_stage": 310,
+   "use": 0
+  },
+  {
+   "id": "jackpot",
+   "name": "잭팟 타임",
+   "unlock_stage": 0,
+   "use": 1
+  },
+  {
+   "id": "special_board",
+   "name": "특별 판",
+   "unlock_stage": 0,
+   "use": 0
+  },
+  {
+   "id": "achieve",
+   "name": "업적",
+   "unlock_stage": 0,
+   "use": 1
+  }
+ ]
+}

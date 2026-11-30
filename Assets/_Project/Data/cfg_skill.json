@@ -1,0 +1,50 @@
+{
+ "table": "cfg_skill",
+ "state": "가정",
+ "note": "System/03_스킬 표 5와 K-5 ~ K-8. rows는 등급마다의 컷인: cutin_use 넣는지 (모든 등급 1, 확정), cutin_sec 컷인의 길이 (스킬 아트의 시안, 가정), fx_sec 큰 스킬 이펙트의 길이 (Art/SKILL/effects/fxgrade.json의 s3.dur_sec). value: skill_use 스킬을 쓰는지 (0이면 스킬 없이 싸운다. 스킬 표가 임시라 여기서 끌 수 있게 두었다), cutin_per_run 캐릭터마다 한 판에 컷인으로 멈추는 횟수 (1, 확정), cutin_gap_sec 앞 큰 스킬의 이펙트가 끝나고 다음 것이 나갈 때까지 (0.2, 스킬 아트의 기준), cutin_reduce_sec 움직임 줄이기에서의 컷인 길이 (0.6), slot_hold_sec 슬롯머신이 멈춘 뒤 큰 스킬이 기다리는 시간 (배수 알림 1.1초 + 0.2초).",
+ "rows": [
+  {
+   "grade": 1,
+   "cutin_use": 1,
+   "cutin_sec": 0.6,
+   "fx_sec": 0.7
+  },
+  {
+   "grade": 2,
+   "cutin_use": 1,
+   "cutin_sec": 0.7,
+   "fx_sec": 0.7
+  },
+  {
+   "grade": 3,
+   "cutin_use": 1,
+   "cutin_sec": 0.8,
+   "fx_sec": 0.8
+  },
+  {
+   "grade": 4,
+   "cutin_use": 1,
+   "cutin_sec": 0.9,
+   "fx_sec": 0.8
+  },
+  {
+   "grade": 5,
+   "cutin_use": 1,
+   "cutin_sec": 1.0,
+   "fx_sec": 0.9
+  },
+  {
+   "grade": 6,
+   "cutin_use": 1,
+   "cutin_sec": 1.2,
+   "fx_sec": 0.8
+  }
+ ],
+ "value": {
+  "skill_use": 1,
+  "cutin_per_run": 1,
+  "cutin_gap_sec": 0.2,
+  "cutin_reduce_sec": 0.6,
+  "slot_hold_sec": 1.3
+ }
+}

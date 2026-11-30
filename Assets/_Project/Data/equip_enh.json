@@ -1,0 +1,611 @@
+{
+ "table": "equip_enh",
+ "state": "가정",
+ "note": "밸런스 v0.1 5차 (2026-11-27). 장비 강화의 비용. level은 지금 단계, cost_gold는 다음 단계로 가는 골드다 (= 8,500 × 등급 배율 1, 2, 4, 8, 16, 32 × 1.2^level). 실패하지 않는다. equip_enh_max는 최대 단계, equip_enh_step은 단계 하나가 기본 비율에 더하는 몫이다 (+20에서 1.9배). 근거는 문서 13.",
+ "value": {
+  "equip_enh_max": 20,
+  "equip_enh_step": 0.045
+ },
+ "rows": [
+  {
+   "grade": 1,
+   "level": 0,
+   "cost_gold": 8500
+  },
+  {
+   "grade": 1,
+   "level": 1,
+   "cost_gold": 10200
+  },
+  {
+   "grade": 1,
+   "level": 2,
+   "cost_gold": 12200
+  },
+  {
+   "grade": 1,
+   "level": 3,
+   "cost_gold": 14700
+  },
+  {
+   "grade": 1,
+   "level": 4,
+   "cost_gold": 17600
+  },
+  {
+   "grade": 1,
+   "level": 5,
+   "cost_gold": 21200
+  },
+  {
+   "grade": 1,
+   "level": 6,
+   "cost_gold": 25400
+  },
+  {
+   "grade": 1,
+   "level": 7,
+   "cost_gold": 30500
+  },
+  {
+   "grade": 1,
+   "level": 8,
+   "cost_gold": 36500
+  },
+  {
+   "grade": 1,
+   "level": 9,
+   "cost_gold": 43900
+  },
+  {
+   "grade": 1,
+   "level": 10,
+   "cost_gold": 52600
+  },
+  {
+   "grade": 1,
+   "level": 11,
+   "cost_gold": 63200
+  },
+  {
+   "grade": 1,
+   "level": 12,
+   "cost_gold": 75800
+  },
+  {
+   "grade": 1,
+   "level": 13,
+   "cost_gold": 90900
+  },
+  {
+   "grade": 1,
+   "level": 14,
+   "cost_gold": 109000
+  },
+  {
+   "grade": 1,
+   "level": 15,
+   "cost_gold": 131000
+  },
+  {
+   "grade": 1,
+   "level": 16,
+   "cost_gold": 157000
+  },
+  {
+   "grade": 1,
+   "level": 17,
+   "cost_gold": 189000
+  },
+  {
+   "grade": 1,
+   "level": 18,
+   "cost_gold": 226000
+  },
+  {
+   "grade": 1,
+   "level": 19,
+   "cost_gold": 272000
+  },
+  {
+   "grade": 2,
+   "level": 0,
+   "cost_gold": 17000
+  },
+  {
+   "grade": 2,
+   "level": 1,
+   "cost_gold": 20400
+  },
+  {
+   "grade": 2,
+   "level": 2,
+   "cost_gold": 24500
+  },
+  {
+   "grade": 2,
+   "level": 3,
+   "cost_gold": 29400
+  },
+  {
+   "grade": 2,
+   "level": 4,
+   "cost_gold": 35300
+  },
+  {
+   "grade": 2,
+   "level": 5,
+   "cost_gold": 42300
+  },
+  {
+   "grade": 2,
+   "level": 6,
+   "cost_gold": 50800
+  },
+  {
+   "grade": 2,
+   "level": 7,
+   "cost_gold": 60900
+  },
+  {
+   "grade": 2,
+   "level": 8,
+   "cost_gold": 73100
+  },
+  {
+   "grade": 2,
+   "level": 9,
+   "cost_gold": 87700
+  },
+  {
+   "grade": 2,
+   "level": 10,
+   "cost_gold": 105000
+  },
+  {
+   "grade": 2,
+   "level": 11,
+   "cost_gold": 126000
+  },
+  {
+   "grade": 2,
+   "level": 12,
+   "cost_gold": 152000
+  },
+  {
+   "grade": 2,
+   "level": 13,
+   "cost_gold": 182000
+  },
+  {
+   "grade": 2,
+   "level": 14,
+   "cost_gold": 218000
+  },
+  {
+   "grade": 2,
+   "level": 15,
+   "cost_gold": 262000
+  },
+  {
+   "grade": 2,
+   "level": 16,
+   "cost_gold": 314000
+  },
+  {
+   "grade": 2,
+   "level": 17,
+   "cost_gold": 377000
+  },
+  {
+   "grade": 2,
+   "level": 18,
+   "cost_gold": 453000
+  },
+  {
+   "grade": 2,
+   "level": 19,
+   "cost_gold": 543000
+  },
+  {
+   "grade": 3,
+   "level": 0,
+   "cost_gold": 34000
+  },
+  {
+   "grade": 3,
+   "level": 1,
+   "cost_gold": 40800
+  },
+  {
+   "grade": 3,
+   "level": 2,
+   "cost_gold": 49000
+  },
+  {
+   "grade": 3,
+   "level": 3,
+   "cost_gold": 58800
+  },
+  {
+   "grade": 3,
+   "level": 4,
+   "cost_gold": 70500
+  },
+  {
+   "grade": 3,
+   "level": 5,
+   "cost_gold": 84600
+  },
+  {
+   "grade": 3,
+   "level": 6,
+   "cost_gold": 102000
+  },
+  {
+   "grade": 3,
+   "level": 7,
+   "cost_gold": 122000
+  },
+  {
+   "grade": 3,
+   "level": 8,
+   "cost_gold": 146000
+  },
+  {
+   "grade": 3,
+   "level": 9,
+   "cost_gold": 175000
+  },
+  {
+   "grade": 3,
+   "level": 10,
+   "cost_gold": 211000
+  },
+  {
+   "grade": 3,
+   "level": 11,
+   "cost_gold": 253000
+  },
+  {
+   "grade": 3,
+   "level": 12,
+   "cost_gold": 303000
+  },
+  {
+   "grade": 3,
+   "level": 13,
+   "cost_gold": 364000
+  },
+  {
+   "grade": 3,
+   "level": 14,
+   "cost_gold": 437000
+  },
+  {
+   "grade": 3,
+   "level": 15,
+   "cost_gold": 524000
+  },
+  {
+   "grade": 3,
+   "level": 16,
+   "cost_gold": 629000
+  },
+  {
+   "grade": 3,
+   "level": 17,
+   "cost_gold": 754000
+  },
+  {
+   "grade": 3,
+   "level": 18,
+   "cost_gold": 905000
+  },
+  {
+   "grade": 3,
+   "level": 19,
+   "cost_gold": 1090000
+  },
+  {
+   "grade": 4,
+   "level": 0,
+   "cost_gold": 68000
+  },
+  {
+   "grade": 4,
+   "level": 1,
+   "cost_gold": 81600
+  },
+  {
+   "grade": 4,
+   "level": 2,
+   "cost_gold": 97900
+  },
+  {
+   "grade": 4,
+   "level": 3,
+   "cost_gold": 118000
+  },
+  {
+   "grade": 4,
+   "level": 4,
+   "cost_gold": 141000
+  },
+  {
+   "grade": 4,
+   "level": 5,
+   "cost_gold": 169000
+  },
+  {
+   "grade": 4,
+   "level": 6,
+   "cost_gold": 203000
+  },
+  {
+   "grade": 4,
+   "level": 7,
+   "cost_gold": 244000
+  },
+  {
+   "grade": 4,
+   "level": 8,
+   "cost_gold": 292000
+  },
+  {
+   "grade": 4,
+   "level": 9,
+   "cost_gold": 351000
+  },
+  {
+   "grade": 4,
+   "level": 10,
+   "cost_gold": 421000
+  },
+  {
+   "grade": 4,
+   "level": 11,
+   "cost_gold": 505000
+  },
+  {
+   "grade": 4,
+   "level": 12,
+   "cost_gold": 606000
+  },
+  {
+   "grade": 4,
+   "level": 13,
+   "cost_gold": 728000
+  },
+  {
+   "grade": 4,
+   "level": 14,
+   "cost_gold": 873000
+  },
+  {
+   "grade": 4,
+   "level": 15,
+   "cost_gold": 1050000
+  },
+  {
+   "grade": 4,
+   "level": 16,
+   "cost_gold": 1260000
+  },
+  {
+   "grade": 4,
+   "level": 17,
+   "cost_gold": 1510000
+  },
+  {
+   "grade": 4,
+   "level": 18,
+   "cost_gold": 1810000
+  },
+  {
+   "grade": 4,
+   "level": 19,
+   "cost_gold": 2170000
+  },
+  {
+   "grade": 5,
+   "level": 0,
+   "cost_gold": 136000
+  },
+  {
+   "grade": 5,
+   "level": 1,
+   "cost_gold": 163000
+  },
+  {
+   "grade": 5,
+   "level": 2,
+   "cost_gold": 196000
+  },
+  {
+   "grade": 5,
+   "level": 3,
+   "cost_gold": 235000
+  },
+  {
+   "grade": 5,
+   "level": 4,
+   "cost_gold": 282000
+  },
+  {
+   "grade": 5,
+   "level": 5,
+   "cost_gold": 338000
+  },
+  {
+   "grade": 5,
+   "level": 6,
+   "cost_gold": 406000
+  },
+  {
+   "grade": 5,
+   "level": 7,
+   "cost_gold": 487000
+  },
+  {
+   "grade": 5,
+   "level": 8,
+   "cost_gold": 585000
+  },
+  {
+   "grade": 5,
+   "level": 9,
+   "cost_gold": 702000
+  },
+  {
+   "grade": 5,
+   "level": 10,
+   "cost_gold": 842000
+  },
+  {
+   "grade": 5,
+   "level": 11,
+   "cost_gold": 1010000
+  },
+  {
+   "grade": 5,
+   "level": 12,
+   "cost_gold": 1210000
+  },
+  {
+   "grade": 5,
+   "level": 13,
+   "cost_gold": 1460000
+  },
+  {
+   "grade": 5,
+   "level": 14,
+   "cost_gold": 1750000
+  },
+  {
+   "grade": 5,
+   "level": 15,
+   "cost_gold": 2100000
+  },
+  {
+   "grade": 5,
+   "level": 16,
+   "cost_gold": 2510000
+  },
+  {
+   "grade": 5,
+   "level": 17,
+   "cost_gold": 3020000
+  },
+  {
+   "grade": 5,
+   "level": 18,
+   "cost_gold": 3620000
+  },
+  {
+   "grade": 5,
+   "level": 19,
+   "cost_gold": 4340000
+  },
+  {
+   "grade": 6,
+   "level": 0,
+   "cost_gold": 272000
+  },
+  {
+   "grade": 6,
+   "level": 1,
+   "cost_gold": 326000
+  },
+  {
+   "grade": 6,
+   "level": 2,
+   "cost_gold": 392000
+  },
+  {
+   "grade": 6,
+   "level": 3,
+   "cost_gold": 470000
+  },
+  {
+   "grade": 6,
+   "level": 4,
+   "cost_gold": 564000
+  },
+  {
+   "grade": 6,
+   "level": 5,
+   "cost_gold": 677000
+  },
+  {
+   "grade": 6,
+   "level": 6,
+   "cost_gold": 812000
+  },
+  {
+   "grade": 6,
+   "level": 7,
+   "cost_gold": 975000
+  },
+  {
+   "grade": 6,
+   "level": 8,
+   "cost_gold": 1170000
+  },
+  {
+   "grade": 6,
+   "level": 9,
+   "cost_gold": 1400000
+  },
+  {
+   "grade": 6,
+   "level": 10,
+   "cost_gold": 1680000
+  },
+  {
+   "grade": 6,
+   "level": 11,
+   "cost_gold": 2020000
+  },
+  {
+   "grade": 6,
+   "level": 12,
+   "cost_gold": 2430000
+  },
+  {
+   "grade": 6,
+   "level": 13,
+   "cost_gold": 2910000
+  },
+  {
+   "grade": 6,
+   "level": 14,
+   "cost_gold": 3490000
+  },
+  {
+   "grade": 6,
+   "level": 15,
+   "cost_gold": 4190000
+  },
+  {
+   "grade": 6,
+   "level": 16,
+   "cost_gold": 5030000
+  },
+  {
+   "grade": 6,
+   "level": 17,
+   "cost_gold": 6030000
+  },
+  {
+   "grade": 6,
+   "level": 18,
+   "cost_gold": 7240000
+  },
+  {
+   "grade": 6,
+   "level": 19,
+   "cost_gold": 8690000
+  }
+ ]
+}

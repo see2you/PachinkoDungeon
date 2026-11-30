@@ -136,3 +136,10 @@ crashlytics-build.properties
 
 # Auto-generated cache in Assets folder
 /[Aa]ssets/[Ss]ceneDependencyCache*
+
+# 유니티 밖의 dotnet 검사 (Tools/dotnet/test.sh)가 만드는 것
+/Tools/dotnet/.deps/
+/Tools/dotnet/**/bin/
+/Tools/dotnet/**/obj/
+# 위의 *.csproj 무시에서 Tools/dotnet의 프로젝트 파일은 뺀다 (손으로 쓴 것)
+!/Tools/dotnet/**/*.csproj

@@ -1,0 +1,1356 @@
+{
+ "table": "achieve_tier",
+ "state": "가정",
+ "note": "밸런스 v0.1 (2026-11-28). 꾸준히 하게 하는 콘텐츠. 표 이름과 열은 System/Balance/지속_콘텐츠.md를 따른다. 값은 가정이고 근거는 Design/Balance/15_지속_콘텐츠.md. 표 16. 업적 39개 (ach_codex는 도감 명세 뒤에 채운다, use 0). goal은 명세의 예시 그대로이고 ach_deck_cp(뽑기권 10장 직후가 약 2,000이라 5천부터)와 ach_gold_use(골드가 크게 남아 10만부터 100배씩)만 고쳤다. 보상은 단계로 정한다: 1단계 상자 5, 2단계 골드 3판 몫, 3단계 뽑기권 1, 4단계 상자 15, 5단계 뽑기권 2, 6단계부터 홀수 뽑기권 1과 짝수 상자 10. 뽑기권은 다 합쳐 54장이다 (한 번만 받는다. 하루 상한 5장에 넣지 않는다). endless_mult: 끝없는 업적(endless 1)은 마지막 단계 뒤로 목표 × 2, 보상은 마지막 단계의 것을 되풀이한다. unit: run이면 amount는 한 판 몫이다 (골드 = amount × base_gold_run × reward_mult, 경험치 = amount × base_exp_run). cnt면 개수 그대로다. ",
+ "value": {
+  "endless_mult": 2,
+  "endless": [
+   "ach_tower",
+   "ach_mon_kill",
+   "ach_gacha",
+   "ach_box_open",
+   "ach_char_enh_sum",
+   "ach_equip_enh_sum",
+   "ach_account_lv",
+   "ach_deck_cp",
+   "ach_gold_use",
+   "ach_ball_shot",
+   "ach_fever",
+   "ach_ring"
+  ]
+ },
+ "rows": [
+  {
+   "achieve": "ach_chapter",
+   "tier": 1,
+   "goal": 1,
+   "kind": "cur",
+   "id": "box_rand",
+   "amount": 5,
+   "unit": "cnt"
+  },
+  {
+   "achieve": "ach_chapter",
+   "tier": 2,
+   "goal": 2,
+   "kind": "cur",
+   "id": "gold",
+   "amount": 3,
+   "unit": "run"
+  },
+  {
+   "achieve": "ach_chapter",
+   "tier": 3,
+   "goal": 3,
+   "kind": "cur",
+   "id": "ticket",
+   "amount": 1,
+   "unit": "cnt"
+  },
+  {
+   "achieve": "ach_chapter",
+   "tier": 4,
+   "goal": 5,
+   "kind": "cur",
+   "id": "box_rand",
+   "amount": 15,
+   "unit": "cnt"
+  },
+  {
+   "achieve": "ach_chapter",
+   "tier": 5,
+   "goal": 10,
+   "kind": "cur",
+   "id": "ticket",
+   "amount": 2,
+   "unit": "cnt"
+  },
+  {
+   "achieve": "ach_chapter",
+   "tier": 6,
+   "goal": 20,
+   "kind": "cur",
+   "id": "box_rand",
+   "amount": 10,
+   "unit": "cnt"
+  },
+  {
+   "achieve": "ach_chapter",
+   "tier": 7,
+   "goal": 30,
+   "kind": "cur",
+   "id": "ticket",
+   "amount": 1,
+   "unit": "cnt"
+  },
+  {
+   "achieve": "ach_chapter",
+   "tier": 8,
+   "goal": 50,
+   "kind": "cur",
+   "id": "box_rand",
+   "amount": 10,
+   "unit": "cnt"
+  },
+  {
+   "achieve": "ach_chapter",
+   "tier": 9,
+   "goal": 100,
+   "kind": "cur",
+   "id": "ticket",
+   "amount": 1,
+   "unit": "cnt"
+  },
+  {
+   "achieve": "ach_chapter",
+   "tier": 10,
+   "goal": 200,
+   "kind": "cur",
+   "id": "box_rand",
+   "amount": 10,
+   "unit": "cnt"
+  },
+  {
+   "achieve": "ach_chapter",
+   "tier": 11,
+   "goal": 300,
+   "kind": "cur",
+   "id": "ticket",
+   "amount": 1,
+   "unit": "cnt"
+  },
+  {
+   "achieve": "ach_chapter",
+   "tier": 12,
+   "goal": 500,
+   "kind": "cur",
+   "id": "box_rand",
+   "amount": 10,
+   "unit": "cnt"
+  },
+  {
+   "achieve": "ach_stage_clear",
+   "tier": 1,
+   "goal": 10,
+   "kind": "cur",
+   "id": "box_rand",
+   "amount": 5,
+   "unit": "cnt"
+  },
+  {
+   "achieve": "ach_stage_clear",
+   "tier": 2,
+   "goal": 50,
+   "kind": "cur",
+   "id": "gold",
+   "amount": 3,
+   "unit": "run"
+  },
+  {
+   "achieve": "ach_stage_clear",
+   "tier": 3,
+   "goal": 100,
+   "kind": "cur",
+   "id": "ticket",
+   "amount": 1,
+   "unit": "cnt"
+  },
+  {
+   "achieve": "ach_stage_clear",
+   "tier": 4,
+   "goal": 500,
+   "kind": "cur",
+   "id": "box_rand",
+   "amount": 15,
+   "unit": "cnt"
+  },
+  {
+   "achieve": "ach_stage_clear",
+   "tier": 5,
+   "goal": 1000,
+   "kind": "cur",
+   "id": "ticket",
+   "amount": 2,
+   "unit": "cnt"
+  },
+  {
+   "achieve": "ach_stage_clear",
+   "tier": 6,
+   "goal": 5000,
+   "kind": "cur",
+   "id": "box_rand",
+   "amount": 10,
+   "unit": "cnt"
+  },
+  {
+   "achieve": "ach_boss_clear",
+   "tier": 1,
+   "goal": 1,
+   "kind": "cur",
+   "id": "box_rand",
+   "amount": 5,
+   "unit": "cnt"
+  },
+  {
+   "achieve": "ach_boss_clear",
+   "tier": 2,
+   "goal": 5,
+   "kind": "cur",
+   "id": "gold",
+   "amount": 3,
+   "unit": "run"
+  },
+  {
+   "achieve": "ach_boss_clear",
+   "tier": 3,
+   "goal": 10,
+   "kind": "cur",
+   "id": "ticket",
+   "amount": 1,
+   "unit": "cnt"
+  },
+  {
+   "achieve": "ach_boss_clear",
+   "tier": 4,
+   "goal": 50,
+   "kind": "cur",
+   "id": "box_rand",
+   "amount": 15,
+   "unit": "cnt"
+  },
+  {
+   "achieve": "ach_boss_clear",
+   "tier": 5,
+   "goal": 100,
+   "kind": "cur",
+   "id": "ticket",
+   "amount": 2,
+   "unit": "cnt"
+  },
+  {
+   "achieve": "ach_boss_clear",
+   "tier": 6,
+   "goal": 500,
+   "kind": "cur",
+   "id": "box_rand",
+   "amount": 10,
+   "unit": "cnt"
+  },
+  {
+   "achieve": "ach_tower",
+   "tier": 1,
+   "goal": 10,
+   "kind": "cur",
+   "id": "box_rand",
+   "amount": 5,
+   "unit": "cnt"
+  },
+  {
+   "achieve": "ach_tower",
+   "tier": 2,
+   "goal": 20,
+   "kind": "cur",
+   "id": "gold",
+   "amount": 3,
+   "unit": "run"
+  },
+  {
+   "achieve": "ach_tower",
+   "tier": 3,
+   "goal": 30,
+   "kind": "cur",
+   "id": "ticket",
+   "amount": 1,
+   "unit": "cnt"
+  },
+  {
+   "achieve": "ach_tower",
+   "tier": 4,
+   "goal": 50,
+   "kind": "cur",
+   "id": "box_rand",
+   "amount": 15,
+   "unit": "cnt"
+  },
+  {
+   "achieve": "ach_tower",
+   "tier": 5,
+   "goal": 100,
+   "kind": "cur",
+   "id": "ticket",
+   "amount": 2,
+   "unit": "cnt"
+  },
+  {
+   "achieve": "ach_rd_gold",
+   "tier": 1,
+   "goal": 1,
+   "kind": "cur",
+   "id": "box_rand",
+   "amount": 5,
+   "unit": "cnt"
+  },
+  {
+   "achieve": "ach_rd_gold",
+   "tier": 2,
+   "goal": 5,
+   "kind": "cur",
+   "id": "gold",
+   "amount": 3,
+   "unit": "run"
+  },
+  {
+   "achieve": "ach_rd_gold",
+   "tier": 3,
+   "goal": 10,
+   "kind": "cur",
+   "id": "ticket",
+   "amount": 1,
+   "unit": "cnt"
+  },
+  {
+   "achieve": "ach_rd_gold",
+   "tier": 4,
+   "goal": 20,
+   "kind": "cur",
+   "id": "box_rand",
+   "amount": 15,
+   "unit": "cnt"
+  },
+  {
+   "achieve": "ach_rd_gold",
+   "tier": 5,
+   "goal": 30,
+   "kind": "cur",
+   "id": "ticket",
+   "amount": 2,
+   "unit": "cnt"
+  },
+  {
+   "achieve": "ach_rd_equip",
+   "tier": 1,
+   "goal": 1,
+   "kind": "cur",
+   "id": "box_rand",
+   "amount": 5,
+   "unit": "cnt"
+  },
+  {
+   "achieve": "ach_rd_equip",
+   "tier": 2,
+   "goal": 5,
+   "kind": "cur",
+   "id": "gold",
+   "amount": 3,
+   "unit": "run"
+  },
+  {
+   "achieve": "ach_rd_equip",
+   "tier": 3,
+   "goal": 10,
+   "kind": "cur",
+   "id": "ticket",
+   "amount": 1,
+   "unit": "cnt"
+  },
+  {
+   "achieve": "ach_rd_equip",
+   "tier": 4,
+   "goal": 20,
+   "kind": "cur",
+   "id": "box_rand",
+   "amount": 15,
+   "unit": "cnt"
+  },
+  {
+   "achieve": "ach_rd_equip",
+   "tier": 5,
+   "goal": 30,
+   "kind": "cur",
+   "id": "ticket",
+   "amount": 2,
+   "unit": "cnt"
+  },
+  {
+   "achieve": "ach_rd_run",
+   "tier": 1,
+   "goal": 10,
+   "kind": "cur",
+   "id": "box_rand",
+   "amount": 5,
+   "unit": "cnt"
+  },
+  {
+   "achieve": "ach_rd_run",
+   "tier": 2,
+   "goal": 50,
+   "kind": "cur",
+   "id": "gold",
+   "amount": 3,
+   "unit": "run"
+  },
+  {
+   "achieve": "ach_rd_run",
+   "tier": 3,
+   "goal": 100,
+   "kind": "cur",
+   "id": "ticket",
+   "amount": 1,
+   "unit": "cnt"
+  },
+  {
+   "achieve": "ach_rd_run",
+   "tier": 4,
+   "goal": 500,
+   "kind": "cur",
+   "id": "box_rand",
+   "amount": 15,
+   "unit": "cnt"
+  },
+  {
+   "achieve": "ach_auto_run",
+   "tier": 1,
+   "goal": 5,
+   "kind": "cur",
+   "id": "box_rand",
+   "amount": 5,
+   "unit": "cnt"
+  },
+  {
+   "achieve": "ach_auto_run",
+   "tier": 2,
+   "goal": 10,
+   "kind": "cur",
+   "id": "gold",
+   "amount": 3,
+   "unit": "run"
+  },
+  {
+   "achieve": "ach_auto_run",
+   "tier": 3,
+   "goal": 20,
+   "kind": "cur",
+   "id": "ticket",
+   "amount": 1,
+   "unit": "cnt"
+  },
+  {
+   "achieve": "ach_dungeon_run",
+   "tier": 1,
+   "goal": 100,
+   "kind": "cur",
+   "id": "box_rand",
+   "amount": 5,
+   "unit": "cnt"
+  },
+  {
+   "achieve": "ach_dungeon_run",
+   "tier": 2,
+   "goal": 500,
+   "kind": "cur",
+   "id": "gold",
+   "amount": 3,
+   "unit": "run"
+  },
+  {
+   "achieve": "ach_dungeon_run",
+   "tier": 3,
+   "goal": 1000,
+   "kind": "cur",
+   "id": "ticket",
+   "amount": 1,
+   "unit": "cnt"
+  },
+  {
+   "achieve": "ach_dungeon_run",
+   "tier": 4,
+   "goal": 5000,
+   "kind": "cur",
+   "id": "box_rand",
+   "amount": 15,
+   "unit": "cnt"
+  },
+  {
+   "achieve": "ach_mon_kill",
+   "tier": 1,
+   "goal": 1000,
+   "kind": "cur",
+   "id": "box_rand",
+   "amount": 5,
+   "unit": "cnt"
+  },
+  {
+   "achieve": "ach_mon_kill",
+   "tier": 2,
+   "goal": 10000,
+   "kind": "cur",
+   "id": "gold",
+   "amount": 3,
+   "unit": "run"
+  },
+  {
+   "achieve": "ach_mon_kill",
+   "tier": 3,
+   "goal": 100000,
+   "kind": "cur",
+   "id": "ticket",
+   "amount": 1,
+   "unit": "cnt"
+  },
+  {
+   "achieve": "ach_char_own",
+   "tier": 1,
+   "goal": 3,
+   "kind": "cur",
+   "id": "box_rand",
+   "amount": 5,
+   "unit": "cnt"
+  },
+  {
+   "achieve": "ach_char_own",
+   "tier": 2,
+   "goal": 5,
+   "kind": "cur",
+   "id": "gold",
+   "amount": 3,
+   "unit": "run"
+  },
+  {
+   "achieve": "ach_char_own",
+   "tier": 3,
+   "goal": 10,
+   "kind": "cur",
+   "id": "ticket",
+   "amount": 1,
+   "unit": "cnt"
+  },
+  {
+   "achieve": "ach_char_own",
+   "tier": 4,
+   "goal": 15,
+   "kind": "cur",
+   "id": "box_rand",
+   "amount": 15,
+   "unit": "cnt"
+  },
+  {
+   "achieve": "ach_char_own",
+   "tier": 5,
+   "goal": 21,
+   "kind": "cur",
+   "id": "ticket",
+   "amount": 2,
+   "unit": "cnt"
+  },
+  {
+   "achieve": "ach_char_rare",
+   "tier": 1,
+   "goal": 1,
+   "kind": "cur",
+   "id": "box_rand",
+   "amount": 5,
+   "unit": "cnt"
+  },
+  {
+   "achieve": "ach_char_rare",
+   "tier": 2,
+   "goal": 3,
+   "kind": "cur",
+   "id": "gold",
+   "amount": 3,
+   "unit": "run"
+  },
+  {
+   "achieve": "ach_char_rare",
+   "tier": 3,
+   "goal": 6,
+   "kind": "cur",
+   "id": "ticket",
+   "amount": 1,
+   "unit": "cnt"
+  },
+  {
+   "achieve": "ach_char_rare",
+   "tier": 4,
+   "goal": 11,
+   "kind": "cur",
+   "id": "box_rand",
+   "amount": 15,
+   "unit": "cnt"
+  },
+  {
+   "achieve": "ach_char_epic",
+   "tier": 1,
+   "goal": 1,
+   "kind": "cur",
+   "id": "box_rand",
+   "amount": 5,
+   "unit": "cnt"
+  },
+  {
+   "achieve": "ach_char_epic",
+   "tier": 2,
+   "goal": 3,
+   "kind": "cur",
+   "id": "gold",
+   "amount": 3,
+   "unit": "run"
+  },
+  {
+   "achieve": "ach_char_epic",
+   "tier": 3,
+   "goal": 7,
+   "kind": "cur",
+   "id": "ticket",
+   "amount": 1,
+   "unit": "cnt"
+  },
+  {
+   "achieve": "ach_char_legend",
+   "tier": 1,
+   "goal": 1,
+   "kind": "cur",
+   "id": "box_rand",
+   "amount": 5,
+   "unit": "cnt"
+  },
+  {
+   "achieve": "ach_char_legend",
+   "tier": 2,
+   "goal": 2,
+   "kind": "cur",
+   "id": "gold",
+   "amount": 3,
+   "unit": "run"
+  },
+  {
+   "achieve": "ach_char_legend",
+   "tier": 3,
+   "goal": 4,
+   "kind": "cur",
+   "id": "ticket",
+   "amount": 1,
+   "unit": "cnt"
+  },
+  {
+   "achieve": "ach_char_mythic",
+   "tier": 1,
+   "goal": 1,
+   "kind": "cur",
+   "id": "box_rand",
+   "amount": 5,
+   "unit": "cnt"
+  },
+  {
+   "achieve": "ach_char_mythic",
+   "tier": 2,
+   "goal": 2,
+   "kind": "cur",
+   "id": "gold",
+   "amount": 3,
+   "unit": "run"
+  },
+  {
+   "achieve": "ach_gacha",
+   "tier": 1,
+   "goal": 10,
+   "kind": "cur",
+   "id": "box_rand",
+   "amount": 5,
+   "unit": "cnt"
+  },
+  {
+   "achieve": "ach_gacha",
+   "tier": 2,
+   "goal": 100,
+   "kind": "cur",
+   "id": "gold",
+   "amount": 3,
+   "unit": "run"
+  },
+  {
+   "achieve": "ach_gacha",
+   "tier": 3,
+   "goal": 500,
+   "kind": "cur",
+   "id": "ticket",
+   "amount": 1,
+   "unit": "cnt"
+  },
+  {
+   "achieve": "ach_gacha",
+   "tier": 4,
+   "goal": 1000,
+   "kind": "cur",
+   "id": "box_rand",
+   "amount": 15,
+   "unit": "cnt"
+  },
+  {
+   "achieve": "ach_box_open",
+   "tier": 1,
+   "goal": 10,
+   "kind": "cur",
+   "id": "box_rand",
+   "amount": 5,
+   "unit": "cnt"
+  },
+  {
+   "achieve": "ach_box_open",
+   "tier": 2,
+   "goal": 100,
+   "kind": "cur",
+   "id": "gold",
+   "amount": 3,
+   "unit": "run"
+  },
+  {
+   "achieve": "ach_box_open",
+   "tier": 3,
+   "goal": 1000,
+   "kind": "cur",
+   "id": "ticket",
+   "amount": 1,
+   "unit": "cnt"
+  },
+  {
+   "achieve": "ach_equip_epic",
+   "tier": 1,
+   "goal": 1,
+   "kind": "cur",
+   "id": "box_rand",
+   "amount": 5,
+   "unit": "cnt"
+  },
+  {
+   "achieve": "ach_equip_epic",
+   "tier": 2,
+   "goal": 10,
+   "kind": "cur",
+   "id": "gold",
+   "amount": 3,
+   "unit": "run"
+  },
+  {
+   "achieve": "ach_equip_epic",
+   "tier": 3,
+   "goal": 50,
+   "kind": "cur",
+   "id": "ticket",
+   "amount": 1,
+   "unit": "cnt"
+  },
+  {
+   "achieve": "ach_equip_full",
+   "tier": 1,
+   "goal": 1,
+   "kind": "cur",
+   "id": "box_rand",
+   "amount": 5,
+   "unit": "cnt"
+  },
+  {
+   "achieve": "ach_equip_full",
+   "tier": 2,
+   "goal": 4,
+   "kind": "cur",
+   "id": "gold",
+   "amount": 3,
+   "unit": "run"
+  },
+  {
+   "achieve": "ach_equip_full",
+   "tier": 3,
+   "goal": 10,
+   "kind": "cur",
+   "id": "ticket",
+   "amount": 1,
+   "unit": "cnt"
+  },
+  {
+   "achieve": "ach_char_enh_sum",
+   "tier": 1,
+   "goal": 10,
+   "kind": "cur",
+   "id": "box_rand",
+   "amount": 5,
+   "unit": "cnt"
+  },
+  {
+   "achieve": "ach_char_enh_sum",
+   "tier": 2,
+   "goal": 100,
+   "kind": "cur",
+   "id": "gold",
+   "amount": 3,
+   "unit": "run"
+  },
+  {
+   "achieve": "ach_char_enh_sum",
+   "tier": 3,
+   "goal": 500,
+   "kind": "cur",
+   "id": "ticket",
+   "amount": 1,
+   "unit": "cnt"
+  },
+  {
+   "achieve": "ach_char_enh_sum",
+   "tier": 4,
+   "goal": 1000,
+   "kind": "cur",
+   "id": "box_rand",
+   "amount": 15,
+   "unit": "cnt"
+  },
+  {
+   "achieve": "ach_char_enh_max",
+   "tier": 1,
+   "goal": 10,
+   "kind": "cur",
+   "id": "box_rand",
+   "amount": 5,
+   "unit": "cnt"
+  },
+  {
+   "achieve": "ach_char_enh_max",
+   "tier": 2,
+   "goal": 30,
+   "kind": "cur",
+   "id": "gold",
+   "amount": 3,
+   "unit": "run"
+  },
+  {
+   "achieve": "ach_char_enh_max",
+   "tier": 3,
+   "goal": 50,
+   "kind": "cur",
+   "id": "ticket",
+   "amount": 1,
+   "unit": "cnt"
+  },
+  {
+   "achieve": "ach_char_enh_max",
+   "tier": 4,
+   "goal": 99,
+   "kind": "cur",
+   "id": "box_rand",
+   "amount": 15,
+   "unit": "cnt"
+  },
+  {
+   "achieve": "ach_char_99",
+   "tier": 1,
+   "goal": 1,
+   "kind": "cur",
+   "id": "box_rand",
+   "amount": 5,
+   "unit": "cnt"
+  },
+  {
+   "achieve": "ach_char_99",
+   "tier": 2,
+   "goal": 5,
+   "kind": "cur",
+   "id": "gold",
+   "amount": 3,
+   "unit": "run"
+  },
+  {
+   "achieve": "ach_char_99",
+   "tier": 3,
+   "goal": 21,
+   "kind": "cur",
+   "id": "ticket",
+   "amount": 1,
+   "unit": "cnt"
+  },
+  {
+   "achieve": "ach_equip_enh_sum",
+   "tier": 1,
+   "goal": 10,
+   "kind": "cur",
+   "id": "box_rand",
+   "amount": 5,
+   "unit": "cnt"
+  },
+  {
+   "achieve": "ach_equip_enh_sum",
+   "tier": 2,
+   "goal": 100,
+   "kind": "cur",
+   "id": "gold",
+   "amount": 3,
+   "unit": "run"
+  },
+  {
+   "achieve": "ach_equip_enh_sum",
+   "tier": 3,
+   "goal": 500,
+   "kind": "cur",
+   "id": "ticket",
+   "amount": 1,
+   "unit": "cnt"
+  },
+  {
+   "achieve": "ach_equip_enh_max",
+   "tier": 1,
+   "goal": 5,
+   "kind": "cur",
+   "id": "box_rand",
+   "amount": 5,
+   "unit": "cnt"
+  },
+  {
+   "achieve": "ach_equip_enh_max",
+   "tier": 2,
+   "goal": 10,
+   "kind": "cur",
+   "id": "gold",
+   "amount": 3,
+   "unit": "run"
+  },
+  {
+   "achieve": "ach_equip_enh_max",
+   "tier": 3,
+   "goal": 20,
+   "kind": "cur",
+   "id": "ticket",
+   "amount": 1,
+   "unit": "cnt"
+  },
+  {
+   "achieve": "ach_account_lv",
+   "tier": 1,
+   "goal": 10,
+   "kind": "cur",
+   "id": "box_rand",
+   "amount": 5,
+   "unit": "cnt"
+  },
+  {
+   "achieve": "ach_account_lv",
+   "tier": 2,
+   "goal": 20,
+   "kind": "cur",
+   "id": "gold",
+   "amount": 3,
+   "unit": "run"
+  },
+  {
+   "achieve": "ach_account_lv",
+   "tier": 3,
+   "goal": 50,
+   "kind": "cur",
+   "id": "ticket",
+   "amount": 1,
+   "unit": "cnt"
+  },
+  {
+   "achieve": "ach_account_lv",
+   "tier": 4,
+   "goal": 100,
+   "kind": "cur",
+   "id": "box_rand",
+   "amount": 15,
+   "unit": "cnt"
+  },
+  {
+   "achieve": "ach_deck_cp",
+   "tier": 1,
+   "goal": 5000,
+   "kind": "cur",
+   "id": "box_rand",
+   "amount": 5,
+   "unit": "cnt"
+  },
+  {
+   "achieve": "ach_deck_cp",
+   "tier": 2,
+   "goal": 50000,
+   "kind": "cur",
+   "id": "gold",
+   "amount": 3,
+   "unit": "run"
+  },
+  {
+   "achieve": "ach_deck_cp",
+   "tier": 3,
+   "goal": 500000,
+   "kind": "cur",
+   "id": "ticket",
+   "amount": 1,
+   "unit": "cnt"
+  },
+  {
+   "achieve": "ach_deck_cp",
+   "tier": 4,
+   "goal": 5000000,
+   "kind": "cur",
+   "id": "box_rand",
+   "amount": 15,
+   "unit": "cnt"
+  },
+  {
+   "achieve": "ach_gold_use",
+   "tier": 1,
+   "goal": 100000,
+   "kind": "cur",
+   "id": "box_rand",
+   "amount": 5,
+   "unit": "cnt"
+  },
+  {
+   "achieve": "ach_gold_use",
+   "tier": 2,
+   "goal": 10000000,
+   "kind": "cur",
+   "id": "gold",
+   "amount": 3,
+   "unit": "run"
+  },
+  {
+   "achieve": "ach_gold_use",
+   "tier": 3,
+   "goal": 1000000000,
+   "kind": "cur",
+   "id": "ticket",
+   "amount": 1,
+   "unit": "cnt"
+  },
+  {
+   "achieve": "ach_xticket",
+   "tier": 1,
+   "goal": 1,
+   "kind": "cur",
+   "id": "box_rand",
+   "amount": 5,
+   "unit": "cnt"
+  },
+  {
+   "achieve": "ach_xticket",
+   "tier": 2,
+   "goal": 10,
+   "kind": "cur",
+   "id": "gold",
+   "amount": 3,
+   "unit": "run"
+  },
+  {
+   "achieve": "ach_xticket",
+   "tier": 3,
+   "goal": 50,
+   "kind": "cur",
+   "id": "ticket",
+   "amount": 1,
+   "unit": "cnt"
+  },
+  {
+   "achieve": "ach_idle_claim",
+   "tier": 1,
+   "goal": 10,
+   "kind": "cur",
+   "id": "box_rand",
+   "amount": 5,
+   "unit": "cnt"
+  },
+  {
+   "achieve": "ach_idle_claim",
+   "tier": 2,
+   "goal": 50,
+   "kind": "cur",
+   "id": "gold",
+   "amount": 3,
+   "unit": "run"
+  },
+  {
+   "achieve": "ach_idle_claim",
+   "tier": 3,
+   "goal": 100,
+   "kind": "cur",
+   "id": "ticket",
+   "amount": 1,
+   "unit": "cnt"
+  },
+  {
+   "achieve": "ach_ball_shot",
+   "tier": 1,
+   "goal": 1000,
+   "kind": "cur",
+   "id": "box_rand",
+   "amount": 5,
+   "unit": "cnt"
+  },
+  {
+   "achieve": "ach_ball_shot",
+   "tier": 2,
+   "goal": 10000,
+   "kind": "cur",
+   "id": "gold",
+   "amount": 3,
+   "unit": "run"
+  },
+  {
+   "achieve": "ach_ball_shot",
+   "tier": 3,
+   "goal": 100000,
+   "kind": "cur",
+   "id": "ticket",
+   "amount": 1,
+   "unit": "cnt"
+  },
+  {
+   "achieve": "ach_ball_shot",
+   "tier": 4,
+   "goal": 1000000,
+   "kind": "cur",
+   "id": "box_rand",
+   "amount": 15,
+   "unit": "cnt"
+  },
+  {
+   "achieve": "ach_fever",
+   "tier": 1,
+   "goal": 1,
+   "kind": "cur",
+   "id": "box_rand",
+   "amount": 5,
+   "unit": "cnt"
+  },
+  {
+   "achieve": "ach_fever",
+   "tier": 2,
+   "goal": 10,
+   "kind": "cur",
+   "id": "gold",
+   "amount": 3,
+   "unit": "run"
+  },
+  {
+   "achieve": "ach_fever",
+   "tier": 3,
+   "goal": 100,
+   "kind": "cur",
+   "id": "ticket",
+   "amount": 1,
+   "unit": "cnt"
+  },
+  {
+   "achieve": "ach_fever",
+   "tier": 4,
+   "goal": 500,
+   "kind": "cur",
+   "id": "box_rand",
+   "amount": 15,
+   "unit": "cnt"
+  },
+  {
+   "achieve": "ach_ring",
+   "tier": 1,
+   "goal": 10,
+   "kind": "cur",
+   "id": "box_rand",
+   "amount": 5,
+   "unit": "cnt"
+  },
+  {
+   "achieve": "ach_ring",
+   "tier": 2,
+   "goal": 100,
+   "kind": "cur",
+   "id": "gold",
+   "amount": 3,
+   "unit": "run"
+  },
+  {
+   "achieve": "ach_ring",
+   "tier": 3,
+   "goal": 1000,
+   "kind": "cur",
+   "id": "ticket",
+   "amount": 1,
+   "unit": "cnt"
+  },
+  {
+   "achieve": "ach_jackpot_shot",
+   "tier": 1,
+   "goal": 100,
+   "kind": "cur",
+   "id": "box_rand",
+   "amount": 5,
+   "unit": "cnt"
+  },
+  {
+   "achieve": "ach_jackpot_shot",
+   "tier": 2,
+   "goal": 1000,
+   "kind": "cur",
+   "id": "gold",
+   "amount": 3,
+   "unit": "run"
+  },
+  {
+   "achieve": "ach_jackpot_shot",
+   "tier": 3,
+   "goal": 10000,
+   "kind": "cur",
+   "id": "ticket",
+   "amount": 1,
+   "unit": "cnt"
+  },
+  {
+   "achieve": "ach_jackpot_day",
+   "tier": 1,
+   "goal": 1,
+   "kind": "cur",
+   "id": "box_rand",
+   "amount": 5,
+   "unit": "cnt"
+  },
+  {
+   "achieve": "ach_jackpot_day",
+   "tier": 2,
+   "goal": 7,
+   "kind": "cur",
+   "id": "gold",
+   "amount": 3,
+   "unit": "run"
+  },
+  {
+   "achieve": "ach_jackpot_day",
+   "tier": 3,
+   "goal": 30,
+   "kind": "cur",
+   "id": "ticket",
+   "amount": 1,
+   "unit": "cnt"
+  },
+  {
+   "achieve": "ach_mult_max",
+   "tier": 1,
+   "goal": 1,
+   "kind": "cur",
+   "id": "box_rand",
+   "amount": 5,
+   "unit": "cnt"
+  },
+  {
+   "achieve": "ach_mult_max",
+   "tier": 2,
+   "goal": 10,
+   "kind": "cur",
+   "id": "gold",
+   "amount": 3,
+   "unit": "run"
+  },
+  {
+   "achieve": "ach_mult_max",
+   "tier": 3,
+   "goal": 100,
+   "kind": "cur",
+   "id": "ticket",
+   "amount": 1,
+   "unit": "cnt"
+  },
+  {
+   "achieve": "ach_roulette_max",
+   "tier": 1,
+   "goal": 1,
+   "kind": "cur",
+   "id": "box_rand",
+   "amount": 5,
+   "unit": "cnt"
+  },
+  {
+   "achieve": "ach_roulette_max",
+   "tier": 2,
+   "goal": 10,
+   "kind": "cur",
+   "id": "gold",
+   "amount": 3,
+   "unit": "run"
+  },
+  {
+   "achieve": "ach_roulette_max",
+   "tier": 3,
+   "goal": 50,
+   "kind": "cur",
+   "id": "ticket",
+   "amount": 1,
+   "unit": "cnt"
+  },
+  {
+   "achieve": "ach_ball_hold",
+   "tier": 1,
+   "goal": 1000,
+   "kind": "cur",
+   "id": "box_rand",
+   "amount": 5,
+   "unit": "cnt"
+  },
+  {
+   "achieve": "ach_ball_hold",
+   "tier": 2,
+   "goal": 5000,
+   "kind": "cur",
+   "id": "gold",
+   "amount": 3,
+   "unit": "run"
+  },
+  {
+   "achieve": "ach_ball_hold",
+   "tier": 3,
+   "goal": 10000,
+   "kind": "cur",
+   "id": "ticket",
+   "amount": 1,
+   "unit": "cnt"
+  },
+  {
+   "achieve": "ach_bulk",
+   "tier": 1,
+   "goal": 10,
+   "kind": "cur",
+   "id": "box_rand",
+   "amount": 5,
+   "unit": "cnt"
+  },
+  {
+   "achieve": "ach_bulk",
+   "tier": 2,
+   "goal": 100,
+   "kind": "cur",
+   "id": "gold",
+   "amount": 3,
+   "unit": "run"
+  },
+  {
+   "achieve": "ach_pinball_ticket",
+   "tier": 1,
+   "goal": 1,
+   "kind": "cur",
+   "id": "box_rand",
+   "amount": 5,
+   "unit": "cnt"
+  },
+  {
+   "achieve": "ach_pinball_ticket",
+   "tier": 2,
+   "goal": 10,
+   "kind": "cur",
+   "id": "gold",
+   "amount": 3,
+   "unit": "run"
+  },
+  {
+   "achieve": "ach_pinball_ticket",
+   "tier": 3,
+   "goal": 100,
+   "kind": "cur",
+   "id": "ticket",
+   "amount": 1,
+   "unit": "cnt"
+  }
+ ]
+}

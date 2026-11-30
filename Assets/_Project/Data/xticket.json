@@ -1,0 +1,31 @@
+{
+ "table": "xticket",
+ "state": "가정",
+ "note": "밸런스 v0.1 (2026-11-24). 중복 1개의 값을 그 캐릭터가 나오기 어려운 정도(일반 한 종의 확률 ÷ 그 등급 한 종의 확률: 1, 1.5, 2.25, 4.15, 9, 36)에 맞추고 2를 곱해 정수로 만들었다. 쓰는 곳이 12/10 뒤에 정해지면 다시 본다.",
+ "rows": [
+  {
+   "grade": 1,
+   "xticket_cnt": 2
+  },
+  {
+   "grade": 2,
+   "xticket_cnt": 3
+  },
+  {
+   "grade": 3,
+   "xticket_cnt": 5
+  },
+  {
+   "grade": 4,
+   "xticket_cnt": 8
+  },
+  {
+   "grade": 5,
+   "xticket_cnt": 18
+  },
+  {
+   "grade": 6,
+   "xticket_cnt": 72
+  }
+ ]
+}

@@ -1,0 +1,328 @@
+{
+ "table": "achieve",
+ "state": "가정",
+ "source": "System/10_지속_콘텐츠.md 8.2 (시스템·콘텐츠, 2026-11-28)",
+ "note": "표 15 업적 40개. 명세 8.2의 줄을 구현이 옮겼다 (명세에 표 파일이 없어서). measure: state는 지금의 값, sum은 업적이 들어간 뒤로 쌓은 수, max는 가장 컸던 값 (AC-6, 8.2의 끝). counter는 id와 같다. endless와 endless_mult는 밸런스의 achieve_tier.value를 쓴다. ach_codex는 도감 명세 뒤 (use 0).",
+ "rows": [
+  {
+   "id": "ach_chapter",
+   "sort": 1,
+   "group": "prog",
+   "name": "깬 가장 먼 챕터",
+   "measure": "state",
+   "use": 1
+  },
+  {
+   "id": "ach_stage_clear",
+   "sort": 2,
+   "group": "prog",
+   "name": "깬 스테이지 수",
+   "measure": "state",
+   "use": 1
+  },
+  {
+   "id": "ach_boss_clear",
+   "sort": 3,
+   "group": "prog",
+   "name": "깬 챕터 보스 수",
+   "measure": "state",
+   "use": 1
+  },
+  {
+   "id": "ach_tower",
+   "sort": 4,
+   "group": "prog",
+   "name": "탑의 가장 높은 층",
+   "measure": "state",
+   "use": 1
+  },
+  {
+   "id": "ach_rd_gold",
+   "sort": 5,
+   "group": "prog",
+   "name": "골드 던전의 가장 높은 단계",
+   "measure": "state",
+   "use": 1
+  },
+  {
+   "id": "ach_rd_equip",
+   "sort": 6,
+   "group": "prog",
+   "name": "장비 던전의 가장 높은 단계",
+   "measure": "state",
+   "use": 1
+  },
+  {
+   "id": "ach_rd_run",
+   "sort": 7,
+   "group": "prog",
+   "name": "반복 던전의 이긴 판과 소탕",
+   "measure": "sum",
+   "use": 1
+  },
+  {
+   "id": "ach_auto_run",
+   "sort": 8,
+   "group": "prog",
+   "name": "연속 진행 한 번에 깬 스테이지 수의 최고",
+   "measure": "max",
+   "use": 1
+  },
+  {
+   "id": "ach_dungeon_run",
+   "sort": 9,
+   "group": "prog",
+   "name": "본 진행의 던전 판 수",
+   "measure": "sum",
+   "use": 1
+  },
+  {
+   "id": "ach_mon_kill",
+   "sort": 10,
+   "group": "prog",
+   "name": "잡은 몬스터 수",
+   "measure": "sum",
+   "use": 1
+  },
+  {
+   "id": "ach_char_own",
+   "sort": 11,
+   "group": "collect",
+   "name": "가진 캐릭터 수",
+   "measure": "state",
+   "use": 1
+  },
+  {
+   "id": "ach_char_rare",
+   "sort": 12,
+   "group": "collect",
+   "name": "가진 희귀 이상 캐릭터 수",
+   "measure": "state",
+   "use": 1
+  },
+  {
+   "id": "ach_char_epic",
+   "sort": 13,
+   "group": "collect",
+   "name": "가진 영웅 이상 캐릭터 수",
+   "measure": "state",
+   "use": 1
+  },
+  {
+   "id": "ach_char_legend",
+   "sort": 14,
+   "group": "collect",
+   "name": "가진 전설 이상 캐릭터 수",
+   "measure": "state",
+   "use": 1
+  },
+  {
+   "id": "ach_char_mythic",
+   "sort": 15,
+   "group": "collect",
+   "name": "가진 신화 캐릭터 수",
+   "measure": "state",
+   "use": 1
+  },
+  {
+   "id": "ach_gacha",
+   "sort": 16,
+   "group": "collect",
+   "name": "뽑은 캐릭터 수",
+   "measure": "sum",
+   "use": 1
+  },
+  {
+   "id": "ach_box_open",
+   "sort": 17,
+   "group": "collect",
+   "name": "연 장비 상자 수",
+   "measure": "sum",
+   "use": 1
+  },
+  {
+   "id": "ach_equip_epic",
+   "sort": 18,
+   "group": "collect",
+   "name": "얻은 영웅 이상 장비 수",
+   "measure": "sum",
+   "use": 1
+  },
+  {
+   "id": "ach_equip_full",
+   "sort": 19,
+   "group": "collect",
+   "name": "네 파츠를 다 낀 캐릭터 수",
+   "measure": "state",
+   "use": 1
+  },
+  {
+   "id": "ach_codex",
+   "sort": 20,
+   "group": "collect",
+   "name": "도감에 실린 수",
+   "measure": "state",
+   "use": 0
+  },
+  {
+   "id": "ach_char_enh_sum",
+   "sort": 21,
+   "group": "grow",
+   "name": "캐릭터 강화의 단계 수",
+   "measure": "sum",
+   "use": 1
+  },
+  {
+   "id": "ach_char_enh_max",
+   "sort": 22,
+   "group": "grow",
+   "name": "한 캐릭터의 가장 높은 강화",
+   "measure": "state",
+   "use": 1
+  },
+  {
+   "id": "ach_char_99",
+   "sort": 23,
+   "group": "grow",
+   "name": "99강 캐릭터 수",
+   "measure": "state",
+   "use": 1
+  },
+  {
+   "id": "ach_equip_enh_sum",
+   "sort": 24,
+   "group": "grow",
+   "name": "장비 강화의 단계 수",
+   "measure": "sum",
+   "use": 1
+  },
+  {
+   "id": "ach_equip_enh_max",
+   "sort": 25,
+   "group": "grow",
+   "name": "한 장비의 가장 높은 강화",
+   "measure": "state",
+   "use": 1
+  },
+  {
+   "id": "ach_account_lv",
+   "sort": 26,
+   "group": "grow",
+   "name": "계정 레벨",
+   "measure": "state",
+   "use": 1
+  },
+  {
+   "id": "ach_deck_cp",
+   "sort": 27,
+   "group": "grow",
+   "name": "덱 전투력의 가장 높았던 값",
+   "measure": "max",
+   "use": 1
+  },
+  {
+   "id": "ach_gold_use",
+   "sort": 28,
+   "group": "grow",
+   "name": "쓴 골드",
+   "measure": "sum",
+   "use": 1
+  },
+  {
+   "id": "ach_xticket",
+   "sort": 29,
+   "group": "grow",
+   "name": "얻은 교환 티켓",
+   "measure": "sum",
+   "use": 1
+  },
+  {
+   "id": "ach_idle_claim",
+   "sort": 30,
+   "group": "grow",
+   "name": "방치 보상을 받은 번 수",
+   "measure": "sum",
+   "use": 1
+  },
+  {
+   "id": "ach_ball_shot",
+   "sort": 31,
+   "group": "pinball",
+   "name": "쏜 구슬",
+   "measure": "sum",
+   "use": 1
+  },
+  {
+   "id": "ach_fever",
+   "sort": 32,
+   "group": "pinball",
+   "name": "켜진 피버",
+   "measure": "sum",
+   "use": 1
+  },
+  {
+   "id": "ach_ring",
+   "sort": 33,
+   "group": "pinball",
+   "name": "고리에 든 구슬",
+   "measure": "sum",
+   "use": 1
+  },
+  {
+   "id": "ach_jackpot_shot",
+   "sort": 34,
+   "group": "pinball",
+   "name": "잭팟 타임에 쏜 구슬",
+   "measure": "sum",
+   "use": 1
+  },
+  {
+   "id": "ach_jackpot_day",
+   "sort": 35,
+   "group": "pinball",
+   "name": "잭팟 타임에 핀볼을 친 날",
+   "measure": "sum",
+   "use": 1
+  },
+  {
+   "id": "ach_mult_max",
+   "sort": 36,
+   "group": "pinball",
+   "name": "던전에서 배수가 최대에 닿은 번 수",
+   "measure": "sum",
+   "use": 1
+  },
+  {
+   "id": "ach_roulette_max",
+   "sort": 37,
+   "group": "pinball",
+   "name": "클리어 룰렛에서 가장 큰 칸이 나온 번 수",
+   "measure": "sum",
+   "use": 1
+  },
+  {
+   "id": "ach_ball_hold",
+   "sort": 38,
+   "group": "pinball",
+   "name": "한 번에 가진 구슬의 가장 많았던 수",
+   "measure": "max",
+   "use": 1
+  },
+  {
+   "id": "ach_bulk",
+   "sort": 39,
+   "group": "pinball",
+   "name": "가장 큰 묶음으로 쏜 번 수",
+   "measure": "sum",
+   "use": 1
+  },
+  {
+   "id": "ach_pinball_ticket",
+   "sort": 40,
+   "group": "pinball",
+   "name": "핀볼에서 얻은 뽑기권",
+   "measure": "sum",
+   "use": 1
+  }
+ ]
+}

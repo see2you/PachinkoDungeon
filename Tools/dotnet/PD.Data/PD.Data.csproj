@@ -1,0 +1,15 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- Assets/_Project/Scripts/Data (asmdef PD.Data). 유니티에서는 com.unity.nuget.newtonsoft-json(Json.NET 13)을 쓴다 -->
+  <PropertyGroup>
+    <TargetFramework>netstandard2.1</TargetFramework>
+    <AssemblyName>PD.Data</AssemblyName>
+    <RootNamespace>PD.Data</RootNamespace>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="$(ProjRoot)Assets\_Project\Scripts\Data\**\*.cs" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\PD.Core\PD.Core.csproj" />
+    <Reference Include="Newtonsoft.Json"><HintPath>$(DepsDir)Newtonsoft.Json.dll</HintPath></Reference>
+  </ItemGroup>
+</Project>

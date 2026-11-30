@@ -1,0 +1,151 @@
+{
+ "table": "char_add",
+ "state": "가정",
+ "note": "구현이 char 표에 붙이는 열이다 (밸런스의 char.json을 받은 그대로 두려고 따로 두었다. 게임을 시작할 때 id로 합친다). atk_type은 기본 공격의 모습이고 계산을 바꾸지 않는다: melee 가까이, ranged 멀리 (System/03_스킬 2.6, 8종은 확정). teo는 새 그림이 쇠스랑으로 돌아와 melee다 (Direction/06 7차 1.1, 3장). slot이 있는 13줄은 임시 배정이다: Art/Character/캐릭터_후보표.md 4 ~ 5장의 ID에 char_slot의 그 자리 능력치를 붙이고 use를 1로 켠다 (06의 1.12, 가정). name은 후보표의 직업 이름이고 임시다. color는 캐릭터의 고유색이다 (등급의 빛, 임시 그림).",
+ "rows": [
+  {
+   "id": "hero",
+   "atk_type": "melee",
+   "color": "#e9a26b"
+  },
+  {
+   "id": "rian",
+   "atk_type": "melee",
+   "color": "#8fb3e8"
+  },
+  {
+   "id": "fin",
+   "atk_type": "ranged",
+   "color": "#9ad06f"
+  },
+  {
+   "id": "sena",
+   "atk_type": "ranged",
+   "color": "#f6ecc0"
+  },
+  {
+   "id": "dor",
+   "atk_type": "melee",
+   "color": "#f4c64e"
+  },
+  {
+   "id": "teo",
+   "atk_type": "melee",
+   "color": "#f29bb4"
+  },
+  {
+   "id": "orvin",
+   "atk_type": "ranged",
+   "color": "#b79af0"
+  },
+  {
+   "id": "rumi",
+   "atk_type": "ranged",
+   "color": "#ff8a70"
+  },
+  {
+   "id": "lia",
+   "slot": "C04",
+   "name": "등불지기",
+   "use": 1,
+   "atk_type": "ranged",
+   "color": "#ffe9a8"
+  },
+  {
+   "id": "bram",
+   "slot": "C05",
+   "name": "나무꾼",
+   "use": 1,
+   "atk_type": "melee",
+   "color": "#d9785a"
+  },
+  {
+   "id": "goro",
+   "slot": "C09",
+   "name": "대장장이",
+   "use": 1,
+   "atk_type": "melee",
+   "color": "#e0a060"
+  },
+  {
+   "id": "hans",
+   "slot": "C10",
+   "name": "사냥꾼",
+   "use": 1,
+   "atk_type": "ranged",
+   "color": "#a8c070"
+  },
+  {
+   "id": "karl",
+   "slot": "C13",
+   "name": "창병",
+   "use": 1,
+   "atk_type": "melee",
+   "color": "#9fb4d0"
+  },
+  {
+   "id": "hana",
+   "slot": "C14",
+   "name": "무녀",
+   "use": 1,
+   "atk_type": "ranged",
+   "color": "#ffd0d8"
+  },
+  {
+   "id": "taon",
+   "slot": "C15",
+   "name": "성기사",
+   "use": 1,
+   "atk_type": "melee",
+   "color": "#ffd86a"
+  },
+  {
+   "id": "kiki",
+   "slot": "C16",
+   "name": "쌍검 검객",
+   "use": 1,
+   "atk_type": "melee",
+   "color": "#ff7a6a"
+  },
+  {
+   "id": "pip",
+   "slot": "C17",
+   "name": "음유시인",
+   "use": 1,
+   "atk_type": "ranged",
+   "color": "#66e0c8"
+  },
+  {
+   "id": "mira",
+   "slot": "C18",
+   "name": "대신관",
+   "use": 1,
+   "atk_type": "ranged",
+   "color": "#fff2a8"
+  },
+  {
+   "id": "nell",
+   "slot": "C19",
+   "name": "명궁",
+   "use": 1,
+   "atk_type": "ranged",
+   "color": "#8fe07a"
+  },
+  {
+   "id": "aila",
+   "slot": "C20",
+   "name": "수호의 창기사",
+   "use": 1,
+   "atk_type": "melee",
+   "color": "#8ec4ff"
+  },
+  {
+   "id": "mora",
+   "slot": "C21",
+   "name": "검성",
+   "use": 1,
+   "atk_type": "melee",
+   "color": "#ff8a6a"
+  }
+ ]
+}

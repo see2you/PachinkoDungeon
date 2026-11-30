@@ -1,0 +1,101 @@
+{
+ "table": "spr_mon",
+ "state": "가정",
+ "note": "적의 그림. rows는 슬롯(A, B, E, X, G)의 기본 그림과 크기다. species는 그림 파일이 있는 종의 칸 규격이다 (sprites/monsters/{id}.png). 스테이지 표(chapter의 mon_a ~ mon_g)에 종 ID가 있고 species에 그 종이 있으면 그 그림을, 없으면 슬롯의 기본 그림을 쓴다 (내보내기_규격). 지금 가진 종은 넷이다.",
+ "rows": [
+  {
+   "id": "A",
+   "sprite": "waterslime",
+   "zoom": 1,
+   "rise": 0,
+   "shape": "slime",
+   "scale": 1
+  },
+  {
+   "id": "B",
+   "sprite": "crystalbat",
+   "zoom": 1,
+   "rise": 16,
+   "shape": "bat",
+   "scale": 0.8
+  },
+  {
+   "id": "E",
+   "sprite": "oregolem",
+   "zoom": 1.5,
+   "rise": 0,
+   "shape": "brute",
+   "scale": 1.45
+  },
+  {
+   "id": "X",
+   "sprite": "oregolem",
+   "zoom": 1.8,
+   "rise": 0,
+   "shape": "boss",
+   "scale": 2.1
+  },
+  {
+   "id": "G",
+   "sprite": "g_rock",
+   "zoom": 2,
+   "rise": 0,
+   "shape": "boss",
+   "scale": 2.3
+  }
+ ],
+ "species": [
+  {
+   "id": "waterslime",
+   "cell": [
+    35,
+    43
+   ],
+   "size": [
+    27,
+    34
+   ],
+   "lift": 0,
+   "move": "hop"
+  },
+  {
+   "id": "crystalbat",
+   "cell": [
+    50,
+    48
+   ],
+   "size": [
+    42,
+    34
+   ],
+   "lift": 5,
+   "move": "fly"
+  },
+  {
+   "id": "oregolem",
+   "cell": [
+    54,
+    55
+   ],
+   "size": [
+    46,
+    46
+   ],
+   "lift": 0,
+   "move": "stomp"
+  },
+  {
+   "id": "g_rock",
+   "cell": [
+    58,
+    59
+   ],
+   "size": [
+    50,
+    50
+   ],
+   "lift": 0,
+   "move": "stomp"
+  }
+ ]
+}

@@ -1,0 +1,1690 @@
+{
+ "table": "tower_reward",
+ "state": "가정",
+ "note": "밸런스 v0.1 (2026-11-28). 꾸준히 하게 하는 콘텐츠. 표 이름과 열은 System/Balance/지속_콘텐츠.md를 따른다. 값은 가정이고 근거는 Design/Balance/15_지속_콘텐츠.md. 표 11. 층을 처음 깰 때 한 번. 골드는 그 층의 ref_stage_id의 reward_mult를 곱한다 (스테이지 디자인의 tower.json과 같은 키). 그래서 명세의 tower_gold_step은 쓰지 않는다 (0). 101층부터는 앞 100층의 표를 되풀이하고, 골드는 그 층의 ref_stage_id를 따른다. 10층마다 뽑기권 2장과 상자 10개. unit: run이면 amount는 한 판 몫이다 (골드 = amount × base_gold_run × reward_mult, 경험치 = amount × base_exp_run). cnt면 개수 그대로다. ",
+ "value": {
+  "tower_gold_step": 0
+ },
+ "rows": [
+  {
+   "floor": 1,
+   "ref_stage_id": 301,
+   "kind": "cur",
+   "id": "gold",
+   "amount": 1,
+   "unit": "run"
+  },
+  {
+   "floor": 1,
+   "ref_stage_id": 301,
+   "kind": "cur",
+   "id": "box_rand",
+   "amount": 2,
+   "unit": "cnt"
+  },
+  {
+   "floor": 2,
+   "ref_stage_id": 302,
+   "kind": "cur",
+   "id": "gold",
+   "amount": 1,
+   "unit": "run"
+  },
+  {
+   "floor": 2,
+   "ref_stage_id": 302,
+   "kind": "cur",
+   "id": "box_rand",
+   "amount": 2,
+   "unit": "cnt"
+  },
+  {
+   "floor": 3,
+   "ref_stage_id": 303,
+   "kind": "cur",
+   "id": "gold",
+   "amount": 1,
+   "unit": "run"
+  },
+  {
+   "floor": 3,
+   "ref_stage_id": 303,
+   "kind": "cur",
+   "id": "box_rand",
+   "amount": 2,
+   "unit": "cnt"
+  },
+  {
+   "floor": 4,
+   "ref_stage_id": 304,
+   "kind": "cur",
+   "id": "gold",
+   "amount": 1,
+   "unit": "run"
+  },
+  {
+   "floor": 4,
+   "ref_stage_id": 304,
+   "kind": "cur",
+   "id": "box_rand",
+   "amount": 2,
+   "unit": "cnt"
+  },
+  {
+   "floor": 5,
+   "ref_stage_id": 305,
+   "kind": "cur",
+   "id": "gold",
+   "amount": 1,
+   "unit": "run"
+  },
+  {
+   "floor": 5,
+   "ref_stage_id": 305,
+   "kind": "cur",
+   "id": "box_rand",
+   "amount": 5,
+   "unit": "cnt"
+  },
+  {
+   "floor": 6,
+   "ref_stage_id": 306,
+   "kind": "cur",
+   "id": "gold",
+   "amount": 1,
+   "unit": "run"
+  },
+  {
+   "floor": 6,
+   "ref_stage_id": 306,
+   "kind": "cur",
+   "id": "box_rand",
+   "amount": 2,
+   "unit": "cnt"
+  },
+  {
+   "floor": 7,
+   "ref_stage_id": 307,
+   "kind": "cur",
+   "id": "gold",
+   "amount": 1,
+   "unit": "run"
+  },
+  {
+   "floor": 7,
+   "ref_stage_id": 307,
+   "kind": "cur",
+   "id": "box_rand",
+   "amount": 2,
+   "unit": "cnt"
+  },
+  {
+   "floor": 8,
+   "ref_stage_id": 308,
+   "kind": "cur",
+   "id": "gold",
+   "amount": 1,
+   "unit": "run"
+  },
+  {
+   "floor": 8,
+   "ref_stage_id": 308,
+   "kind": "cur",
+   "id": "box_rand",
+   "amount": 2,
+   "unit": "cnt"
+  },
+  {
+   "floor": 9,
+   "ref_stage_id": 309,
+   "kind": "cur",
+   "id": "gold",
+   "amount": 1,
+   "unit": "run"
+  },
+  {
+   "floor": 9,
+   "ref_stage_id": 309,
+   "kind": "cur",
+   "id": "box_rand",
+   "amount": 2,
+   "unit": "cnt"
+  },
+  {
+   "floor": 10,
+   "ref_stage_id": 310,
+   "kind": "cur",
+   "id": "gold",
+   "amount": 2,
+   "unit": "run"
+  },
+  {
+   "floor": 10,
+   "ref_stage_id": 310,
+   "kind": "cur",
+   "id": "box_rand",
+   "amount": 10,
+   "unit": "cnt"
+  },
+  {
+   "floor": 10,
+   "ref_stage_id": 310,
+   "kind": "cur",
+   "id": "ticket",
+   "amount": 2,
+   "unit": "cnt"
+  },
+  {
+   "floor": 11,
+   "ref_stage_id": 401,
+   "kind": "cur",
+   "id": "gold",
+   "amount": 1,
+   "unit": "run"
+  },
+  {
+   "floor": 11,
+   "ref_stage_id": 401,
+   "kind": "cur",
+   "id": "box_rand",
+   "amount": 2,
+   "unit": "cnt"
+  },
+  {
+   "floor": 12,
+   "ref_stage_id": 402,
+   "kind": "cur",
+   "id": "gold",
+   "amount": 1,
+   "unit": "run"
+  },
+  {
+   "floor": 12,
+   "ref_stage_id": 402,
+   "kind": "cur",
+   "id": "box_rand",
+   "amount": 2,
+   "unit": "cnt"
+  },
+  {
+   "floor": 13,
+   "ref_stage_id": 403,
+   "kind": "cur",
+   "id": "gold",
+   "amount": 1,
+   "unit": "run"
+  },
+  {
+   "floor": 13,
+   "ref_stage_id": 403,
+   "kind": "cur",
+   "id": "box_rand",
+   "amount": 2,
+   "unit": "cnt"
+  },
+  {
+   "floor": 14,
+   "ref_stage_id": 404,
+   "kind": "cur",
+   "id": "gold",
+   "amount": 1,
+   "unit": "run"
+  },
+  {
+   "floor": 14,
+   "ref_stage_id": 404,
+   "kind": "cur",
+   "id": "box_rand",
+   "amount": 2,
+   "unit": "cnt"
+  },
+  {
+   "floor": 15,
+   "ref_stage_id": 405,
+   "kind": "cur",
+   "id": "gold",
+   "amount": 1,
+   "unit": "run"
+  },
+  {
+   "floor": 15,
+   "ref_stage_id": 405,
+   "kind": "cur",
+   "id": "box_rand",
+   "amount": 5,
+   "unit": "cnt"
+  },
+  {
+   "floor": 16,
+   "ref_stage_id": 406,
+   "kind": "cur",
+   "id": "gold",
+   "amount": 1,
+   "unit": "run"
+  },
+  {
+   "floor": 16,
+   "ref_stage_id": 406,
+   "kind": "cur",
+   "id": "box_rand",
+   "amount": 2,
+   "unit": "cnt"
+  },
+  {
+   "floor": 17,
+   "ref_stage_id": 407,
+   "kind": "cur",
+   "id": "gold",
+   "amount": 1,
+   "unit": "run"
+  },
+  {
+   "floor": 17,
+   "ref_stage_id": 407,
+   "kind": "cur",
+   "id": "box_rand",
+   "amount": 2,
+   "unit": "cnt"
+  },
+  {
+   "floor": 18,
+   "ref_stage_id": 408,
+   "kind": "cur",
+   "id": "gold",
+   "amount": 1,
+   "unit": "run"
+  },
+  {
+   "floor": 18,
+   "ref_stage_id": 408,
+   "kind": "cur",
+   "id": "box_rand",
+   "amount": 2,
+   "unit": "cnt"
+  },
+  {
+   "floor": 19,
+   "ref_stage_id": 409,
+   "kind": "cur",
+   "id": "gold",
+   "amount": 1,
+   "unit": "run"
+  },
+  {
+   "floor": 19,
+   "ref_stage_id": 409,
+   "kind": "cur",
+   "id": "box_rand",
+   "amount": 2,
+   "unit": "cnt"
+  },
+  {
+   "floor": 20,
+   "ref_stage_id": 410,
+   "kind": "cur",
+   "id": "gold",
+   "amount": 2,
+   "unit": "run"
+  },
+  {
+   "floor": 20,
+   "ref_stage_id": 410,
+   "kind": "cur",
+   "id": "box_rand",
+   "amount": 10,
+   "unit": "cnt"
+  },
+  {
+   "floor": 20,
+   "ref_stage_id": 410,
+   "kind": "cur",
+   "id": "ticket",
+   "amount": 2,
+   "unit": "cnt"
+  },
+  {
+   "floor": 21,
+   "ref_stage_id": 501,
+   "kind": "cur",
+   "id": "gold",
+   "amount": 1,
+   "unit": "run"
+  },
+  {
+   "floor": 21,
+   "ref_stage_id": 501,
+   "kind": "cur",
+   "id": "box_rand",
+   "amount": 2,
+   "unit": "cnt"
+  },
+  {
+   "floor": 22,
+   "ref_stage_id": 502,
+   "kind": "cur",
+   "id": "gold",
+   "amount": 1,
+   "unit": "run"
+  },
+  {
+   "floor": 22,
+   "ref_stage_id": 502,
+   "kind": "cur",
+   "id": "box_rand",
+   "amount": 2,
+   "unit": "cnt"
+  },
+  {
+   "floor": 23,
+   "ref_stage_id": 503,
+   "kind": "cur",
+   "id": "gold",
+   "amount": 1,
+   "unit": "run"
+  },
+  {
+   "floor": 23,
+   "ref_stage_id": 503,
+   "kind": "cur",
+   "id": "box_rand",
+   "amount": 2,
+   "unit": "cnt"
+  },
+  {
+   "floor": 24,
+   "ref_stage_id": 504,
+   "kind": "cur",
+   "id": "gold",
+   "amount": 1,
+   "unit": "run"
+  },
+  {
+   "floor": 24,
+   "ref_stage_id": 504,
+   "kind": "cur",
+   "id": "box_rand",
+   "amount": 2,
+   "unit": "cnt"
+  },
+  {
+   "floor": 25,
+   "ref_stage_id": 505,
+   "kind": "cur",
+   "id": "gold",
+   "amount": 1,
+   "unit": "run"
+  },
+  {
+   "floor": 25,
+   "ref_stage_id": 505,
+   "kind": "cur",
+   "id": "box_rand",
+   "amount": 5,
+   "unit": "cnt"
+  },
+  {
+   "floor": 26,
+   "ref_stage_id": 506,
+   "kind": "cur",
+   "id": "gold",
+   "amount": 1,
+   "unit": "run"
+  },
+  {
+   "floor": 26,
+   "ref_stage_id": 506,
+   "kind": "cur",
+   "id": "box_rand",
+   "amount": 2,
+   "unit": "cnt"
+  },
+  {
+   "floor": 27,
+   "ref_stage_id": 507,
+   "kind": "cur",
+   "id": "gold",
+   "amount": 1,
+   "unit": "run"
+  },
+  {
+   "floor": 27,
+   "ref_stage_id": 507,
+   "kind": "cur",
+   "id": "box_rand",
+   "amount": 2,
+   "unit": "cnt"
+  },
+  {
+   "floor": 28,
+   "ref_stage_id": 508,
+   "kind": "cur",
+   "id": "gold",
+   "amount": 1,
+   "unit": "run"
+  },
+  {
+   "floor": 28,
+   "ref_stage_id": 508,
+   "kind": "cur",
+   "id": "box_rand",
+   "amount": 2,
+   "unit": "cnt"
+  },
+  {
+   "floor": 29,
+   "ref_stage_id": 509,
+   "kind": "cur",
+   "id": "gold",
+   "amount": 1,
+   "unit": "run"
+  },
+  {
+   "floor": 29,
+   "ref_stage_id": 509,
+   "kind": "cur",
+   "id": "box_rand",
+   "amount": 2,
+   "unit": "cnt"
+  },
+  {
+   "floor": 30,
+   "ref_stage_id": 510,
+   "kind": "cur",
+   "id": "gold",
+   "amount": 2,
+   "unit": "run"
+  },
+  {
+   "floor": 30,
+   "ref_stage_id": 510,
+   "kind": "cur",
+   "id": "box_rand",
+   "amount": 10,
+   "unit": "cnt"
+  },
+  {
+   "floor": 30,
+   "ref_stage_id": 510,
+   "kind": "cur",
+   "id": "ticket",
+   "amount": 2,
+   "unit": "cnt"
+  },
+  {
+   "floor": 31,
+   "ref_stage_id": 601,
+   "kind": "cur",
+   "id": "gold",
+   "amount": 1,
+   "unit": "run"
+  },
+  {
+   "floor": 31,
+   "ref_stage_id": 601,
+   "kind": "cur",
+   "id": "box_rand",
+   "amount": 2,
+   "unit": "cnt"
+  },
+  {
+   "floor": 32,
+   "ref_stage_id": 602,
+   "kind": "cur",
+   "id": "gold",
+   "amount": 1,
+   "unit": "run"
+  },
+  {
+   "floor": 32,
+   "ref_stage_id": 602,
+   "kind": "cur",
+   "id": "box_rand",
+   "amount": 2,
+   "unit": "cnt"
+  },
+  {
+   "floor": 33,
+   "ref_stage_id": 603,
+   "kind": "cur",
+   "id": "gold",
+   "amount": 1,
+   "unit": "run"
+  },
+  {
+   "floor": 33,
+   "ref_stage_id": 603,
+   "kind": "cur",
+   "id": "box_rand",
+   "amount": 2,
+   "unit": "cnt"
+  },
+  {
+   "floor": 34,
+   "ref_stage_id": 604,
+   "kind": "cur",
+   "id": "gold",
+   "amount": 1,
+   "unit": "run"
+  },
+  {
+   "floor": 34,
+   "ref_stage_id": 604,
+   "kind": "cur",
+   "id": "box_rand",
+   "amount": 2,
+   "unit": "cnt"
+  },
+  {
+   "floor": 35,
+   "ref_stage_id": 605,
+   "kind": "cur",
+   "id": "gold",
+   "amount": 1,
+   "unit": "run"
+  },
+  {
+   "floor": 35,
+   "ref_stage_id": 605,
+   "kind": "cur",
+   "id": "box_rand",
+   "amount": 5,
+   "unit": "cnt"
+  },
+  {
+   "floor": 36,
+   "ref_stage_id": 606,
+   "kind": "cur",
+   "id": "gold",
+   "amount": 1,
+   "unit": "run"
+  },
+  {
+   "floor": 36,
+   "ref_stage_id": 606,
+   "kind": "cur",
+   "id": "box_rand",
+   "amount": 2,
+   "unit": "cnt"
+  },
+  {
+   "floor": 37,
+   "ref_stage_id": 607,
+   "kind": "cur",
+   "id": "gold",
+   "amount": 1,
+   "unit": "run"
+  },
+  {
+   "floor": 37,
+   "ref_stage_id": 607,
+   "kind": "cur",
+   "id": "box_rand",
+   "amount": 2,
+   "unit": "cnt"
+  },
+  {
+   "floor": 38,
+   "ref_stage_id": 608,
+   "kind": "cur",
+   "id": "gold",
+   "amount": 1,
+   "unit": "run"
+  },
+  {
+   "floor": 38,
+   "ref_stage_id": 608,
+   "kind": "cur",
+   "id": "box_rand",
+   "amount": 2,
+   "unit": "cnt"
+  },
+  {
+   "floor": 39,
+   "ref_stage_id": 609,
+   "kind": "cur",
+   "id": "gold",
+   "amount": 1,
+   "unit": "run"
+  },
+  {
+   "floor": 39,
+   "ref_stage_id": 609,
+   "kind": "cur",
+   "id": "box_rand",
+   "amount": 2,
+   "unit": "cnt"
+  },
+  {
+   "floor": 40,
+   "ref_stage_id": 610,
+   "kind": "cur",
+   "id": "gold",
+   "amount": 2,
+   "unit": "run"
+  },
+  {
+   "floor": 40,
+   "ref_stage_id": 610,
+   "kind": "cur",
+   "id": "box_rand",
+   "amount": 10,
+   "unit": "cnt"
+  },
+  {
+   "floor": 40,
+   "ref_stage_id": 610,
+   "kind": "cur",
+   "id": "ticket",
+   "amount": 2,
+   "unit": "cnt"
+  },
+  {
+   "floor": 41,
+   "ref_stage_id": 701,
+   "kind": "cur",
+   "id": "gold",
+   "amount": 1,
+   "unit": "run"
+  },
+  {
+   "floor": 41,
+   "ref_stage_id": 701,
+   "kind": "cur",
+   "id": "box_rand",
+   "amount": 2,
+   "unit": "cnt"
+  },
+  {
+   "floor": 42,
+   "ref_stage_id": 702,
+   "kind": "cur",
+   "id": "gold",
+   "amount": 1,
+   "unit": "run"
+  },
+  {
+   "floor": 42,
+   "ref_stage_id": 702,
+   "kind": "cur",
+   "id": "box_rand",
+   "amount": 2,
+   "unit": "cnt"
+  },
+  {
+   "floor": 43,
+   "ref_stage_id": 703,
+   "kind": "cur",
+   "id": "gold",
+   "amount": 1,
+   "unit": "run"
+  },
+  {
+   "floor": 43,
+   "ref_stage_id": 703,
+   "kind": "cur",
+   "id": "box_rand",
+   "amount": 2,
+   "unit": "cnt"
+  },
+  {
+   "floor": 44,
+   "ref_stage_id": 704,
+   "kind": "cur",
+   "id": "gold",
+   "amount": 1,
+   "unit": "run"
+  },
+  {
+   "floor": 44,
+   "ref_stage_id": 704,
+   "kind": "cur",
+   "id": "box_rand",
+   "amount": 2,
+   "unit": "cnt"
+  },
+  {
+   "floor": 45,
+   "ref_stage_id": 705,
+   "kind": "cur",
+   "id": "gold",
+   "amount": 1,
+   "unit": "run"
+  },
+  {
+   "floor": 45,
+   "ref_stage_id": 705,
+   "kind": "cur",
+   "id": "box_rand",
+   "amount": 5,
+   "unit": "cnt"
+  },
+  {
+   "floor": 46,
+   "ref_stage_id": 706,
+   "kind": "cur",
+   "id": "gold",
+   "amount": 1,
+   "unit": "run"
+  },
+  {
+   "floor": 46,
+   "ref_stage_id": 706,
+   "kind": "cur",
+   "id": "box_rand",
+   "amount": 2,
+   "unit": "cnt"
+  },
+  {
+   "floor": 47,
+   "ref_stage_id": 707,
+   "kind": "cur",
+   "id": "gold",
+   "amount": 1,
+   "unit": "run"
+  },
+  {
+   "floor": 47,
+   "ref_stage_id": 707,
+   "kind": "cur",
+   "id": "box_rand",
+   "amount": 2,
+   "unit": "cnt"
+  },
+  {
+   "floor": 48,
+   "ref_stage_id": 708,
+   "kind": "cur",
+   "id": "gold",
+   "amount": 1,
+   "unit": "run"
+  },
+  {
+   "floor": 48,
+   "ref_stage_id": 708,
+   "kind": "cur",
+   "id": "box_rand",
+   "amount": 2,
+   "unit": "cnt"
+  },
+  {
+   "floor": 49,
+   "ref_stage_id": 709,
+   "kind": "cur",
+   "id": "gold",
+   "amount": 1,
+   "unit": "run"
+  },
+  {
+   "floor": 49,
+   "ref_stage_id": 709,
+   "kind": "cur",
+   "id": "box_rand",
+   "amount": 2,
+   "unit": "cnt"
+  },
+  {
+   "floor": 50,
+   "ref_stage_id": 710,
+   "kind": "cur",
+   "id": "gold",
+   "amount": 2,
+   "unit": "run"
+  },
+  {
+   "floor": 50,
+   "ref_stage_id": 710,
+   "kind": "cur",
+   "id": "box_rand",
+   "amount": 10,
+   "unit": "cnt"
+  },
+  {
+   "floor": 50,
+   "ref_stage_id": 710,
+   "kind": "cur",
+   "id": "ticket",
+   "amount": 2,
+   "unit": "cnt"
+  },
+  {
+   "floor": 51,
+   "ref_stage_id": 801,
+   "kind": "cur",
+   "id": "gold",
+   "amount": 1,
+   "unit": "run"
+  },
+  {
+   "floor": 51,
+   "ref_stage_id": 801,
+   "kind": "cur",
+   "id": "box_rand",
+   "amount": 2,
+   "unit": "cnt"
+  },
+  {
+   "floor": 52,
+   "ref_stage_id": 802,
+   "kind": "cur",
+   "id": "gold",
+   "amount": 1,
+   "unit": "run"
+  },
+  {
+   "floor": 52,
+   "ref_stage_id": 802,
+   "kind": "cur",
+   "id": "box_rand",
+   "amount": 2,
+   "unit": "cnt"
+  },
+  {
+   "floor": 53,
+   "ref_stage_id": 803,
+   "kind": "cur",
+   "id": "gold",
+   "amount": 1,
+   "unit": "run"
+  },
+  {
+   "floor": 53,
+   "ref_stage_id": 803,
+   "kind": "cur",
+   "id": "box_rand",
+   "amount": 2,
+   "unit": "cnt"
+  },
+  {
+   "floor": 54,
+   "ref_stage_id": 804,
+   "kind": "cur",
+   "id": "gold",
+   "amount": 1,
+   "unit": "run"
+  },
+  {
+   "floor": 54,
+   "ref_stage_id": 804,
+   "kind": "cur",
+   "id": "box_rand",
+   "amount": 2,
+   "unit": "cnt"
+  },
+  {
+   "floor": 55,
+   "ref_stage_id": 805,
+   "kind": "cur",
+   "id": "gold",
+   "amount": 1,
+   "unit": "run"
+  },
+  {
+   "floor": 55,
+   "ref_stage_id": 805,
+   "kind": "cur",
+   "id": "box_rand",
+   "amount": 5,
+   "unit": "cnt"
+  },
+  {
+   "floor": 56,
+   "ref_stage_id": 806,
+   "kind": "cur",
+   "id": "gold",
+   "amount": 1,
+   "unit": "run"
+  },
+  {
+   "floor": 56,
+   "ref_stage_id": 806,
+   "kind": "cur",
+   "id": "box_rand",
+   "amount": 2,
+   "unit": "cnt"
+  },
+  {
+   "floor": 57,
+   "ref_stage_id": 807,
+   "kind": "cur",
+   "id": "gold",
+   "amount": 1,
+   "unit": "run"
+  },
+  {
+   "floor": 57,
+   "ref_stage_id": 807,
+   "kind": "cur",
+   "id": "box_rand",
+   "amount": 2,
+   "unit": "cnt"
+  },
+  {
+   "floor": 58,
+   "ref_stage_id": 808,
+   "kind": "cur",
+   "id": "gold",
+   "amount": 1,
+   "unit": "run"
+  },
+  {
+   "floor": 58,
+   "ref_stage_id": 808,
+   "kind": "cur",
+   "id": "box_rand",
+   "amount": 2,
+   "unit": "cnt"
+  },
+  {
+   "floor": 59,
+   "ref_stage_id": 809,
+   "kind": "cur",
+   "id": "gold",
+   "amount": 1,
+   "unit": "run"
+  },
+  {
+   "floor": 59,
+   "ref_stage_id": 809,
+   "kind": "cur",
+   "id": "box_rand",
+   "amount": 2,
+   "unit": "cnt"
+  },
+  {
+   "floor": 60,
+   "ref_stage_id": 810,
+   "kind": "cur",
+   "id": "gold",
+   "amount": 2,
+   "unit": "run"
+  },
+  {
+   "floor": 60,
+   "ref_stage_id": 810,
+   "kind": "cur",
+   "id": "box_rand",
+   "amount": 10,
+   "unit": "cnt"
+  },
+  {
+   "floor": 60,
+   "ref_stage_id": 810,
+   "kind": "cur",
+   "id": "ticket",
+   "amount": 2,
+   "unit": "cnt"
+  },
+  {
+   "floor": 61,
+   "ref_stage_id": 901,
+   "kind": "cur",
+   "id": "gold",
+   "amount": 1,
+   "unit": "run"
+  },
+  {
+   "floor": 61,
+   "ref_stage_id": 901,
+   "kind": "cur",
+   "id": "box_rand",
+   "amount": 2,
+   "unit": "cnt"
+  },
+  {
+   "floor": 62,
+   "ref_stage_id": 902,
+   "kind": "cur",
+   "id": "gold",
+   "amount": 1,
+   "unit": "run"
+  },
+  {
+   "floor": 62,
+   "ref_stage_id": 902,
+   "kind": "cur",
+   "id": "box_rand",
+   "amount": 2,
+   "unit": "cnt"
+  },
+  {
+   "floor": 63,
+   "ref_stage_id": 903,
+   "kind": "cur",
+   "id": "gold",
+   "amount": 1,
+   "unit": "run"
+  },
+  {
+   "floor": 63,
+   "ref_stage_id": 903,
+   "kind": "cur",
+   "id": "box_rand",
+   "amount": 2,
+   "unit": "cnt"
+  },
+  {
+   "floor": 64,
+   "ref_stage_id": 904,
+   "kind": "cur",
+   "id": "gold",
+   "amount": 1,
+   "unit": "run"
+  },
+  {
+   "floor": 64,
+   "ref_stage_id": 904,
+   "kind": "cur",
+   "id": "box_rand",
+   "amount": 2,
+   "unit": "cnt"
+  },
+  {
+   "floor": 65,
+   "ref_stage_id": 905,
+   "kind": "cur",
+   "id": "gold",
+   "amount": 1,
+   "unit": "run"
+  },
+  {
+   "floor": 65,
+   "ref_stage_id": 905,
+   "kind": "cur",
+   "id": "box_rand",
+   "amount": 5,
+   "unit": "cnt"
+  },
+  {
+   "floor": 66,
+   "ref_stage_id": 906,
+   "kind": "cur",
+   "id": "gold",
+   "amount": 1,
+   "unit": "run"
+  },
+  {
+   "floor": 66,
+   "ref_stage_id": 906,
+   "kind": "cur",
+   "id": "box_rand",
+   "amount": 2,
+   "unit": "cnt"
+  },
+  {
+   "floor": 67,
+   "ref_stage_id": 907,
+   "kind": "cur",
+   "id": "gold",
+   "amount": 1,
+   "unit": "run"
+  },
+  {
+   "floor": 67,
+   "ref_stage_id": 907,
+   "kind": "cur",
+   "id": "box_rand",
+   "amount": 2,
+   "unit": "cnt"
+  },
+  {
+   "floor": 68,
+   "ref_stage_id": 908,
+   "kind": "cur",
+   "id": "gold",
+   "amount": 1,
+   "unit": "run"
+  },
+  {
+   "floor": 68,
+   "ref_stage_id": 908,
+   "kind": "cur",
+   "id": "box_rand",
+   "amount": 2,
+   "unit": "cnt"
+  },
+  {
+   "floor": 69,
+   "ref_stage_id": 909,
+   "kind": "cur",
+   "id": "gold",
+   "amount": 1,
+   "unit": "run"
+  },
+  {
+   "floor": 69,
+   "ref_stage_id": 909,
+   "kind": "cur",
+   "id": "box_rand",
+   "amount": 2,
+   "unit": "cnt"
+  },
+  {
+   "floor": 70,
+   "ref_stage_id": 910,
+   "kind": "cur",
+   "id": "gold",
+   "amount": 2,
+   "unit": "run"
+  },
+  {
+   "floor": 70,
+   "ref_stage_id": 910,
+   "kind": "cur",
+   "id": "box_rand",
+   "amount": 10,
+   "unit": "cnt"
+  },
+  {
+   "floor": 70,
+   "ref_stage_id": 910,
+   "kind": "cur",
+   "id": "ticket",
+   "amount": 2,
+   "unit": "cnt"
+  },
+  {
+   "floor": 71,
+   "ref_stage_id": 1001,
+   "kind": "cur",
+   "id": "gold",
+   "amount": 1,
+   "unit": "run"
+  },
+  {
+   "floor": 71,
+   "ref_stage_id": 1001,
+   "kind": "cur",
+   "id": "box_rand",
+   "amount": 2,
+   "unit": "cnt"
+  },
+  {
+   "floor": 72,
+   "ref_stage_id": 1002,
+   "kind": "cur",
+   "id": "gold",
+   "amount": 1,
+   "unit": "run"
+  },
+  {
+   "floor": 72,
+   "ref_stage_id": 1002,
+   "kind": "cur",
+   "id": "box_rand",
+   "amount": 2,
+   "unit": "cnt"
+  },
+  {
+   "floor": 73,
+   "ref_stage_id": 1003,
+   "kind": "cur",
+   "id": "gold",
+   "amount": 1,
+   "unit": "run"
+  },
+  {
+   "floor": 73,
+   "ref_stage_id": 1003,
+   "kind": "cur",
+   "id": "box_rand",
+   "amount": 2,
+   "unit": "cnt"
+  },
+  {
+   "floor": 74,
+   "ref_stage_id": 1004,
+   "kind": "cur",
+   "id": "gold",
+   "amount": 1,
+   "unit": "run"
+  },
+  {
+   "floor": 74,
+   "ref_stage_id": 1004,
+   "kind": "cur",
+   "id": "box_rand",
+   "amount": 2,
+   "unit": "cnt"
+  },
+  {
+   "floor": 75,
+   "ref_stage_id": 1005,
+   "kind": "cur",
+   "id": "gold",
+   "amount": 1,
+   "unit": "run"
+  },
+  {
+   "floor": 75,
+   "ref_stage_id": 1005,
+   "kind": "cur",
+   "id": "box_rand",
+   "amount": 5,
+   "unit": "cnt"
+  },
+  {
+   "floor": 76,
+   "ref_stage_id": 1006,
+   "kind": "cur",
+   "id": "gold",
+   "amount": 1,
+   "unit": "run"
+  },
+  {
+   "floor": 76,
+   "ref_stage_id": 1006,
+   "kind": "cur",
+   "id": "box_rand",
+   "amount": 2,
+   "unit": "cnt"
+  },
+  {
+   "floor": 77,
+   "ref_stage_id": 1007,
+   "kind": "cur",
+   "id": "gold",
+   "amount": 1,
+   "unit": "run"
+  },
+  {
+   "floor": 77,
+   "ref_stage_id": 1007,
+   "kind": "cur",
+   "id": "box_rand",
+   "amount": 2,
+   "unit": "cnt"
+  },
+  {
+   "floor": 78,
+   "ref_stage_id": 1008,
+   "kind": "cur",
+   "id": "gold",
+   "amount": 1,
+   "unit": "run"
+  },
+  {
+   "floor": 78,
+   "ref_stage_id": 1008,
+   "kind": "cur",
+   "id": "box_rand",
+   "amount": 2,
+   "unit": "cnt"
+  },
+  {
+   "floor": 79,
+   "ref_stage_id": 1009,
+   "kind": "cur",
+   "id": "gold",
+   "amount": 1,
+   "unit": "run"
+  },
+  {
+   "floor": 79,
+   "ref_stage_id": 1009,
+   "kind": "cur",
+   "id": "box_rand",
+   "amount": 2,
+   "unit": "cnt"
+  },
+  {
+   "floor": 80,
+   "ref_stage_id": 1010,
+   "kind": "cur",
+   "id": "gold",
+   "amount": 2,
+   "unit": "run"
+  },
+  {
+   "floor": 80,
+   "ref_stage_id": 1010,
+   "kind": "cur",
+   "id": "box_rand",
+   "amount": 10,
+   "unit": "cnt"
+  },
+  {
+   "floor": 80,
+   "ref_stage_id": 1010,
+   "kind": "cur",
+   "id": "ticket",
+   "amount": 2,
+   "unit": "cnt"
+  },
+  {
+   "floor": 81,
+   "ref_stage_id": 1101,
+   "kind": "cur",
+   "id": "gold",
+   "amount": 1,
+   "unit": "run"
+  },
+  {
+   "floor": 81,
+   "ref_stage_id": 1101,
+   "kind": "cur",
+   "id": "box_rand",
+   "amount": 2,
+   "unit": "cnt"
+  },
+  {
+   "floor": 82,
+   "ref_stage_id": 1102,
+   "kind": "cur",
+   "id": "gold",
+   "amount": 1,
+   "unit": "run"
+  },
+  {
+   "floor": 82,
+   "ref_stage_id": 1102,
+   "kind": "cur",
+   "id": "box_rand",
+   "amount": 2,
+   "unit": "cnt"
+  },
+  {
+   "floor": 83,
+   "ref_stage_id": 1103,
+   "kind": "cur",
+   "id": "gold",
+   "amount": 1,
+   "unit": "run"
+  },
+  {
+   "floor": 83,
+   "ref_stage_id": 1103,
+   "kind": "cur",
+   "id": "box_rand",
+   "amount": 2,
+   "unit": "cnt"
+  },
+  {
+   "floor": 84,
+   "ref_stage_id": 1104,
+   "kind": "cur",
+   "id": "gold",
+   "amount": 1,
+   "unit": "run"
+  },
+  {
+   "floor": 84,
+   "ref_stage_id": 1104,
+   "kind": "cur",
+   "id": "box_rand",
+   "amount": 2,
+   "unit": "cnt"
+  },
+  {
+   "floor": 85,
+   "ref_stage_id": 1105,
+   "kind": "cur",
+   "id": "gold",
+   "amount": 1,
+   "unit": "run"
+  },
+  {
+   "floor": 85,
+   "ref_stage_id": 1105,
+   "kind": "cur",
+   "id": "box_rand",
+   "amount": 5,
+   "unit": "cnt"
+  },
+  {
+   "floor": 86,
+   "ref_stage_id": 1106,
+   "kind": "cur",
+   "id": "gold",
+   "amount": 1,
+   "unit": "run"
+  },
+  {
+   "floor": 86,
+   "ref_stage_id": 1106,
+   "kind": "cur",
+   "id": "box_rand",
+   "amount": 2,
+   "unit": "cnt"
+  },
+  {
+   "floor": 87,
+   "ref_stage_id": 1107,
+   "kind": "cur",
+   "id": "gold",
+   "amount": 1,
+   "unit": "run"
+  },
+  {
+   "floor": 87,
+   "ref_stage_id": 1107,
+   "kind": "cur",
+   "id": "box_rand",
+   "amount": 2,
+   "unit": "cnt"
+  },
+  {
+   "floor": 88,
+   "ref_stage_id": 1108,
+   "kind": "cur",
+   "id": "gold",
+   "amount": 1,
+   "unit": "run"
+  },
+  {
+   "floor": 88,
+   "ref_stage_id": 1108,
+   "kind": "cur",
+   "id": "box_rand",
+   "amount": 2,
+   "unit": "cnt"
+  },
+  {
+   "floor": 89,
+   "ref_stage_id": 1109,
+   "kind": "cur",
+   "id": "gold",
+   "amount": 1,
+   "unit": "run"
+  },
+  {
+   "floor": 89,
+   "ref_stage_id": 1109,
+   "kind": "cur",
+   "id": "box_rand",
+   "amount": 2,
+   "unit": "cnt"
+  },
+  {
+   "floor": 90,
+   "ref_stage_id": 1110,
+   "kind": "cur",
+   "id": "gold",
+   "amount": 2,
+   "unit": "run"
+  },
+  {
+   "floor": 90,
+   "ref_stage_id": 1110,
+   "kind": "cur",
+   "id": "box_rand",
+   "amount": 10,
+   "unit": "cnt"
+  },
+  {
+   "floor": 90,
+   "ref_stage_id": 1110,
+   "kind": "cur",
+   "id": "ticket",
+   "amount": 2,
+   "unit": "cnt"
+  },
+  {
+   "floor": 91,
+   "ref_stage_id": 1201,
+   "kind": "cur",
+   "id": "gold",
+   "amount": 1,
+   "unit": "run"
+  },
+  {
+   "floor": 91,
+   "ref_stage_id": 1201,
+   "kind": "cur",
+   "id": "box_rand",
+   "amount": 2,
+   "unit": "cnt"
+  },
+  {
+   "floor": 92,
+   "ref_stage_id": 1202,
+   "kind": "cur",
+   "id": "gold",
+   "amount": 1,
+   "unit": "run"
+  },
+  {
+   "floor": 92,
+   "ref_stage_id": 1202,
+   "kind": "cur",
+   "id": "box_rand",
+   "amount": 2,
+   "unit": "cnt"
+  },
+  {
+   "floor": 93,
+   "ref_stage_id": 1203,
+   "kind": "cur",
+   "id": "gold",
+   "amount": 1,
+   "unit": "run"
+  },
+  {
+   "floor": 93,
+   "ref_stage_id": 1203,
+   "kind": "cur",
+   "id": "box_rand",
+   "amount": 2,
+   "unit": "cnt"
+  },
+  {
+   "floor": 94,
+   "ref_stage_id": 1204,
+   "kind": "cur",
+   "id": "gold",
+   "amount": 1,
+   "unit": "run"
+  },
+  {
+   "floor": 94,
+   "ref_stage_id": 1204,
+   "kind": "cur",
+   "id": "box_rand",
+   "amount": 2,
+   "unit": "cnt"
+  },
+  {
+   "floor": 95,
+   "ref_stage_id": 1205,
+   "kind": "cur",
+   "id": "gold",
+   "amount": 1,
+   "unit": "run"
+  },
+  {
+   "floor": 95,
+   "ref_stage_id": 1205,
+   "kind": "cur",
+   "id": "box_rand",
+   "amount": 5,
+   "unit": "cnt"
+  },
+  {
+   "floor": 96,
+   "ref_stage_id": 1206,
+   "kind": "cur",
+   "id": "gold",
+   "amount": 1,
+   "unit": "run"
+  },
+  {
+   "floor": 96,
+   "ref_stage_id": 1206,
+   "kind": "cur",
+   "id": "box_rand",
+   "amount": 2,
+   "unit": "cnt"
+  },
+  {
+   "floor": 97,
+   "ref_stage_id": 1207,
+   "kind": "cur",
+   "id": "gold",
+   "amount": 1,
+   "unit": "run"
+  },
+  {
+   "floor": 97,
+   "ref_stage_id": 1207,
+   "kind": "cur",
+   "id": "box_rand",
+   "amount": 2,
+   "unit": "cnt"
+  },
+  {
+   "floor": 98,
+   "ref_stage_id": 1208,
+   "kind": "cur",
+   "id": "gold",
+   "amount": 1,
+   "unit": "run"
+  },
+  {
+   "floor": 98,
+   "ref_stage_id": 1208,
+   "kind": "cur",
+   "id": "box_rand",
+   "amount": 2,
+   "unit": "cnt"
+  },
+  {
+   "floor": 99,
+   "ref_stage_id": 1209,
+   "kind": "cur",
+   "id": "gold",
+   "amount": 1,
+   "unit": "run"
+  },
+  {
+   "floor": 99,
+   "ref_stage_id": 1209,
+   "kind": "cur",
+   "id": "box_rand",
+   "amount": 2,
+   "unit": "cnt"
+  },
+  {
+   "floor": 100,
+   "ref_stage_id": 1210,
+   "kind": "cur",
+   "id": "gold",
+   "amount": 2,
+   "unit": "run"
+  },
+  {
+   "floor": 100,
+   "ref_stage_id": 1210,
+   "kind": "cur",
+   "id": "box_rand",
+   "amount": 10,
+   "unit": "cnt"
+  },
+  {
+   "floor": 100,
+   "ref_stage_id": 1210,
+   "kind": "cur",
+   "id": "ticket",
+   "amount": 2,
+   "unit": "cnt"
+  }
+ ]
+}

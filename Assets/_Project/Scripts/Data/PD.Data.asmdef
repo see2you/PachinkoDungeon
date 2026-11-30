@@ -1,1 +1,1 @@
-{ "name": "PD.Data", "rootNamespace": "PD.Data", "references": ["PD.Core"] }
+{ "name": "PD.Data", "rootNamespace": "PD.Data", "references": ["PD.Core"], "overrideReferences": true, "precompiledReferences": ["Newtonsoft.Json.dll"] }

@@ -1,0 +1,36 @@
+{
+  "id": "taon_atk",
+  "char": "taon",
+  "atk_type": "melee",
+  "group": "smash",
+  "base": "smash",
+  "theme": "holy",
+  "color": "#FFCE4A",
+  "anim_sec": 0.6,
+  "hit_at_sec": 0.24,
+  "weapon_tip": [
+    64,
+    59
+  ],
+  "linger_sec": 0.24,
+  "max_dia": 44,
+  "clock": "game",
+  "layer": "atk",
+  "shake": 0,
+  "desc": "철퇴로 내려치는 금빛 충격, 금속 파편",
+  "png": {
+    "hit": "fx_taon_atk.png",
+    "shot": null
+  },
+  "state": "가정. 시간은 캐릭터 아트 공격_동작.md 3.3, 자리는 Codex 16칸 스프라이트(cast_img.js, 2026-11-27 21:41)를 따른다",
+  "note": "등급별_연출_기준.md 5차 7장과 7.4. weapon_tip과 release_from은 예전 코드 그림(키 121.5)의 값이고, Codex 스프라이트를 쓸 때는 sprite를 따른다. 그리는 코드는 mockups/02_연출_시안/시안.html의 attack()",
+  "sprite": {
+    "tip": [
+      168,
+      -89
+    ],
+    "unit": "Codex 16칸 스프라이트의 설계 단위 (발 가운데 0,0, 위가 -y, 키 330). Cast[ID].TIP, 캐릭터 아트 얼굴과_공격_자리.md (2026-11-27 21:50)와 같다",
+    "trail": "fx",
+    "note": "16칸 그림에는 휘두른 자국이 없다 (캐릭터 아트, 2026-11-27). 이펙트가 자국까지 그린다"
+  }
+}

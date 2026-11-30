@@ -1,0 +1,1 @@
+{"table":"stage_param","version":"v0.4.1","source":"StageTable.xlsx v0.4.1 · 2026-11-28","state":"가정","note":"스테이지 표 전체에 쓰는 값. ball_gold는 보상 배율 1에서 구슬 1개가 핀볼에서 버는 골드다. 보상 배율은 골드에만 곱한다 (밸런스 cfg_reward, 2026-11-24): ball_exp에는 곱하지 않는다. 둘 다 토이 실측이고 밸런스가 정한다.","value":{"base_cp":1000,"room_scale":0.08,"ball_gold":65.4,"ball_exp":62,"chapter_cnt":500,"stage_per_chapter":10}}

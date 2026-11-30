@@ -1,0 +1,145 @@
+{
+ "table": "rate_box",
+ "state": "가정",
+ "note": "밸런스 v0.1 4차 (2026-11-25). 상자 네 종류(현 확정)의 등급 확률. 네 상자가 같은 표를 쓴다. 등급을 뽑은 뒤 그 파츠와 그 등급의 장비 가운데 하나를 같은 확률로 뽑는다 (System/05_인벤토리.md X-2). 뽑기(rate_gacha_main)와 따로 잡았다: 상자가 판당 9개로 뽑기권의 약 7배라서 높은 등급을 더 낮췄다. 한 파츠의 신화가 처음 나오는 것은 평균 약 1,380판, 전설은 약 150판, 영웅은 약 28판이다 (계산, 판당 상자 5.8개 = 토이 9개 × 0.645, 그 파츠에 1.45개). box_part_rate는 핀볼에서 나온 상자가 각 종류가 될 확률이다. 근거는 문서 12의 10장.",
+ "box_part_rate": [
+  {
+   "box": "box_helm",
+   "rate": 0.25
+  },
+  {
+   "box": "box_armor",
+   "rate": 0.25
+  },
+  {
+   "box": "box_boots",
+   "rate": 0.25
+  },
+  {
+   "box": "box_weapon",
+   "rate": 0.25
+  }
+ ],
+ "rows": [
+  {
+   "box": "box_helm",
+   "grade": 1,
+   "rate_pct": 60
+  },
+  {
+   "box": "box_helm",
+   "grade": 2,
+   "rate_pct": 28
+  },
+  {
+   "box": "box_helm",
+   "grade": 3,
+   "rate_pct": 9
+  },
+  {
+   "box": "box_helm",
+   "grade": 4,
+   "rate_pct": 2.5
+  },
+  {
+   "box": "box_helm",
+   "grade": 5,
+   "rate_pct": 0.45
+  },
+  {
+   "box": "box_helm",
+   "grade": 6,
+   "rate_pct": 0.05
+  },
+  {
+   "box": "box_armor",
+   "grade": 1,
+   "rate_pct": 60
+  },
+  {
+   "box": "box_armor",
+   "grade": 2,
+   "rate_pct": 28
+  },
+  {
+   "box": "box_armor",
+   "grade": 3,
+   "rate_pct": 9
+  },
+  {
+   "box": "box_armor",
+   "grade": 4,
+   "rate_pct": 2.5
+  },
+  {
+   "box": "box_armor",
+   "grade": 5,
+   "rate_pct": 0.45
+  },
+  {
+   "box": "box_armor",
+   "grade": 6,
+   "rate_pct": 0.05
+  },
+  {
+   "box": "box_boots",
+   "grade": 1,
+   "rate_pct": 60
+  },
+  {
+   "box": "box_boots",
+   "grade": 2,
+   "rate_pct": 28
+  },
+  {
+   "box": "box_boots",
+   "grade": 3,
+   "rate_pct": 9
+  },
+  {
+   "box": "box_boots",
+   "grade": 4,
+   "rate_pct": 2.5
+  },
+  {
+   "box": "box_boots",
+   "grade": 5,
+   "rate_pct": 0.45
+  },
+  {
+   "box": "box_boots",
+   "grade": 6,
+   "rate_pct": 0.05
+  },
+  {
+   "box": "box_weapon",
+   "grade": 1,
+   "rate_pct": 60
+  },
+  {
+   "box": "box_weapon",
+   "grade": 2,
+   "rate_pct": 28
+  },
+  {
+   "box": "box_weapon",
+   "grade": 3,
+   "rate_pct": 9
+  },
+  {
+   "box": "box_weapon",
+   "grade": 4,
+   "rate_pct": 2.5
+  },
+  {
+   "box": "box_weapon",
+   "grade": 5,
+   "rate_pct": 0.45
+  },
+  {
+   "box": "box_weapon",
+   "grade": 6,
+   "rate_pct": 0.05
+  }
+ ]
+}

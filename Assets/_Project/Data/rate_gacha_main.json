@@ -1,0 +1,46 @@
+{
+ "table": "rate_gacha_main",
+ "state": "확정",
+ "note": "밸런스 v0.1 (2026-11-24). 현이 채택했다 (2026-11-24 02:00). 21종(일반 5, 고급 5, 희귀 4, 영웅 3, 전설 2, 신화 2) 기준. char_cnt와 char_rate_pct(캐릭터 한 종의 확률)는 더한 열이고 계산값이다. 천장은 없다 (현 확정). high_grade는 구현의 표에 있던 열이라 남겨 두었고 쓰이지 않는다. 근거는 문서 12의 2장.",
+ "pool": "pool_main",
+ "draw_max_cnt": 10,
+ "rows": [
+  {
+   "grade": 1,
+   "rate_pct": 45,
+   "char_cnt": 5,
+   "char_rate_pct": 9
+  },
+  {
+   "grade": 2,
+   "rate_pct": 30,
+   "char_cnt": 5,
+   "char_rate_pct": 6
+  },
+  {
+   "grade": 3,
+   "rate_pct": 16,
+   "char_cnt": 4,
+   "char_rate_pct": 4
+  },
+  {
+   "grade": 4,
+   "rate_pct": 6.5,
+   "char_cnt": 3,
+   "char_rate_pct": 2.1667
+  },
+  {
+   "grade": 5,
+   "rate_pct": 2,
+   "char_cnt": 2,
+   "char_rate_pct": 1
+  },
+  {
+   "grade": 6,
+   "rate_pct": 0.5,
+   "char_cnt": 2,
+   "char_rate_pct": 0.25
+  }
+ ],
+ "high_grade": 5
+}

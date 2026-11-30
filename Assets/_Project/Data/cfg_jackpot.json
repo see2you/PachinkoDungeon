@@ -1,0 +1,10 @@
+{
+ "table": "cfg_jackpot",
+ "state": "가정",
+ "note": "밸런스 v0.1 (2026-11-28). 꾸준히 하게 하는 콘텐츠. 표 이름과 열은 System/Balance/지속_콘텐츠.md를 따른다. 값은 가정이고 근거는 Design/Balance/15_지속_콘텐츠.md. 표 14. jackpot_mult는 잭팟 타임에 쏜 구슬의 핀볼 골드와 경험치에 곱한다. jackpot_gift_ball_run은 시간대마다 한 번 주는 구슬 (0.25판 몫, 약 43개). jackpot_ball_cap은 이 부서가 더한 키다: 한 시간대에 앞의 250개에만 배수를 붙여 구슬을 모아 두었다가 잭팟 타임에만 쏘는 몫을 묶는다 (시스템·콘텐츠에 규칙을 요청했다). 피버 3배와 겹치면 바닥 칸 4.5배, 발사 배수와도 곱한다 (구슬 수로 세므로 발사 배수가 몫을 늘리지 않는다).",
+ "value": {
+  "jackpot_mult": 1.5,
+  "jackpot_gift_ball_run": 0.25,
+  "jackpot_ball_cap": 250
+ }
+}

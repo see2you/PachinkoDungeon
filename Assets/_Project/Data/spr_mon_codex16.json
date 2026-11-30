@@ -1,0 +1,147 @@
+{
+ "table": "spr_mon_codex16",
+ "state": "가정",
+ "source": "Art/Monster/게임용_규격.md (아트 총괄, 2026-11-28)",
+ "note": "Codex 16칸 몬스터 시트의 값. species의 cell, foot, body_h, body_w는 make_codex16.py가 잰 칸 픽셀이다. value는 크기와 동작의 규칙이다 (게임용_규격.md 2 ~ 3장). 기존 spr_mon.species(예전 6 × 2 시트)는 그대로 두고, 같은 종이 여기에 있으면 이것을 먼저 쓴다.",
+ "value": {
+  "key_ref": "cfg_view.tile.dungeon.key",
+  "ratio": {
+   "A": 0.45,
+   "B": 0.42,
+   "E": 0.85,
+   "X": 1.0,
+   "G": 1.25
+  },
+  "fly_hover": 0.25,
+  "idle_frames": [
+   0,
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7
+  ],
+  "idle_fps": 8,
+  "windup_frames": [
+   8,
+   9,
+   10,
+   11
+  ],
+  "strike_frames": [
+   12,
+   13,
+   14,
+   15
+  ],
+  "strike_sec": 0.32,
+  "windup_sec": 0.32,
+  "shadow_w": 0.7,
+  "hp_bar_gap": 8
+ },
+ "species": [
+  {
+   "id": "crystalbat",
+   "file": "monsters16/crystalbat.webp",
+   "cell": [
+    320,
+    320
+   ],
+   "foot": [
+    160,
+    240
+   ],
+   "body_h": 176,
+   "body_w": 257,
+   "move": "fly",
+   "h_mult": 1
+  },
+  {
+   "id": "g_rock",
+   "file": "monsters16/g_rock.webp",
+   "cell": [
+    320,
+    320
+   ],
+   "foot": [
+    152,
+    274
+   ],
+   "body_h": 212,
+   "body_w": 214,
+   "move": "stomp",
+   "h_mult": 1
+  },
+  {
+   "id": "oregolem",
+   "file": "monsters16/oregolem.webp",
+   "cell": [
+    320,
+    320
+   ],
+   "foot": [
+    160,
+    274
+   ],
+   "body_h": 168,
+   "body_w": 198,
+   "move": "stomp",
+   "h_mult": 1
+  },
+  {
+   "id": "waterslime",
+   "file": "monsters16/waterslime.webp",
+   "cell": [
+    320,
+    320
+   ],
+   "foot": [
+    159,
+    274
+   ],
+   "body_h": 178,
+   "body_w": 169,
+   "move": "hop",
+   "h_mult": 1
+  }
+ ],
+ "variants": [
+  {
+   "id": "wildboar_king",
+   "base": "wildboar",
+   "name": "멧돼지 두목",
+   "tint": "#ffcf5a",
+   "tint_a": 0.22
+  },
+  {
+   "id": "bull_king",
+   "base": "bull",
+   "name": "들소 대장",
+   "tint": "#ffcf5a",
+   "tint_a": 0.22
+  },
+  {
+   "id": "rockcrab_king",
+   "base": "rockcrab",
+   "name": "대왕 바위게",
+   "tint": "#7fe0ff",
+   "tint_a": 0.22
+  },
+  {
+   "id": "oregolem_king",
+   "base": "oregolem",
+   "name": "광석골렘 왕",
+   "tint": "#ffd76a",
+   "tint_a": 0.22
+  },
+  {
+   "id": "magmagolem_lord",
+   "base": "magmagolem",
+   "name": "마그마골렘 군주",
+   "tint": "#ff6a3a",
+   "tint_a": 0.22
+  }
+ ]
+}

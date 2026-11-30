@@ -1,0 +1,151 @@
+{
+ "table": "equip_stat",
+ "state": "가정",
+ "note": "밸런스 v0.1 5차 (2026-11-27). 파츠와 등급마다 강화하지 않은 장비의 비율. base_pct는 % 단위다 (3.29는 3.29%). 장비 하나의 비율 = base_pct × (1 + equip_enh_step × 강화 단계) ÷ 100. 공격 배율 = 1 + (무기 + 신발의 비율), 체력 배율 = 1 + (갑옷 + 투구의 비율) (System/04_장비.md T-2). 같은 파츠와 등급이면 종류가 달라도 값이 같다 (T-3). 등급 사이는 2배이고 낮은 등급의 +20이 바로 위 등급의 +0보다 조금 약하다 (1.9배 대 2배). 근거는 문서 13.",
+ "rows": [
+  {
+   "part": "helm",
+   "grade": 1,
+   "stat": "hp",
+   "base_pct": 3.29
+  },
+  {
+   "part": "helm",
+   "grade": 2,
+   "stat": "hp",
+   "base_pct": 6.58
+  },
+  {
+   "part": "helm",
+   "grade": 3,
+   "stat": "hp",
+   "base_pct": 13.16
+  },
+  {
+   "part": "helm",
+   "grade": 4,
+   "stat": "hp",
+   "base_pct": 26.32
+  },
+  {
+   "part": "helm",
+   "grade": 5,
+   "stat": "hp",
+   "base_pct": 52.64
+  },
+  {
+   "part": "helm",
+   "grade": 6,
+   "stat": "hp",
+   "base_pct": 105.28
+  },
+  {
+   "part": "armor",
+   "grade": 1,
+   "stat": "hp",
+   "base_pct": 3.29
+  },
+  {
+   "part": "armor",
+   "grade": 2,
+   "stat": "hp",
+   "base_pct": 6.58
+  },
+  {
+   "part": "armor",
+   "grade": 3,
+   "stat": "hp",
+   "base_pct": 13.16
+  },
+  {
+   "part": "armor",
+   "grade": 4,
+   "stat": "hp",
+   "base_pct": 26.32
+  },
+  {
+   "part": "armor",
+   "grade": 5,
+   "stat": "hp",
+   "base_pct": 52.64
+  },
+  {
+   "part": "armor",
+   "grade": 6,
+   "stat": "hp",
+   "base_pct": 105.28
+  },
+  {
+   "part": "boots",
+   "grade": 1,
+   "stat": "atk",
+   "base_pct": 3.29
+  },
+  {
+   "part": "boots",
+   "grade": 2,
+   "stat": "atk",
+   "base_pct": 6.58
+  },
+  {
+   "part": "boots",
+   "grade": 3,
+   "stat": "atk",
+   "base_pct": 13.16
+  },
+  {
+   "part": "boots",
+   "grade": 4,
+   "stat": "atk",
+   "base_pct": 26.32
+  },
+  {
+   "part": "boots",
+   "grade": 5,
+   "stat": "atk",
+   "base_pct": 52.64
+  },
+  {
+   "part": "boots",
+   "grade": 6,
+   "stat": "atk",
+   "base_pct": 105.28
+  },
+  {
+   "part": "weapon",
+   "grade": 1,
+   "stat": "atk",
+   "base_pct": 3.29
+  },
+  {
+   "part": "weapon",
+   "grade": 2,
+   "stat": "atk",
+   "base_pct": 6.58
+  },
+  {
+   "part": "weapon",
+   "grade": 3,
+   "stat": "atk",
+   "base_pct": 13.16
+  },
+  {
+   "part": "weapon",
+   "grade": 4,
+   "stat": "atk",
+   "base_pct": 26.32
+  },
+  {
+   "part": "weapon",
+   "grade": 5,
+   "stat": "atk",
+   "base_pct": 52.64
+  },
+  {
+   "part": "weapon",
+   "grade": 6,
+   "stat": "atk",
+   "base_pct": 105.28
+  }
+ ]
+}

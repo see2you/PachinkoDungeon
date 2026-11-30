@@ -1,0 +1,203 @@
+{
+ "table": "spr_char",
+ "state": "가정",
+ "note": "새 화풍의 캐릭터 그림(코드로 그린다. js/art/의 사본)에 붙는 값이다. rows는 Art/Character/공격_동작.md 3.3의 표: atk_len_sec 공격 동작의 길이, atk_hit_sec 타격이나 발사의 때, tip_x와 tip_y는 무기 끝이나 손을 떠나는 자리 (발 중앙에서 앞으로, 바닥에서 위로. 판 좌표이고 키 1.4배 기준이다. 키 배율을 바꾸면 같은 비율로 줄인다). fx_base와 travel_sec은 스킬 아트의 공격 이펙트(fx_{id}_atk.json)가 없는 13종에 쓰는 임시 이펙트다 (스킬 아트의 json이 있으면 쓰지 않는다): hit 작은 섬광, orb 빛 구슬, arrow와 bolt 화살 줄기, pouch 던지는 주머니. value: unit_h 그림의 설계 단위에서 어른의 키, base_h 키 배율 1에서의 키(판 좌표. 프로토타입의 스프라이트 62 × 1.4), face_s와 face_m은 카드의 얼굴로 잘라 쓰는 자리 (설계 단위. 가운데 x, 가운데 y, 폭, 높이. UI의 얼굴 자리 S 58 × 58과 M 88 × 120의 비율), bust는 컷인의 윗몸 자리다. pre_sec는 kiki의 뒷손 칼이 먼저 나가는 때다 (공격_동작.md 3.3, 그림만. 피해는 atk_hit_sec 한 번). 스킬 아트의 json이 있으면 시간과 자리는 json을 먼저 쓴다.",
+ "value": {
+  "unit_h": 335,
+  "base_h": 86.8,
+  "face_s": [
+   4,
+   -268,
+   150,
+   150
+  ],
+  "face_m": [
+   4,
+   -232,
+   176,
+   240
+  ],
+  "bust": [
+   0,
+   -150,
+   260,
+   300
+  ]
+ },
+ "rows": [
+  {
+   "id": "hero",
+   "atk_len_sec": 0.6,
+   "atk_hit_sec": 0.24,
+   "tip_x": 80,
+   "tip_y": 46
+  },
+  {
+   "id": "rian",
+   "atk_len_sec": 0.6,
+   "atk_hit_sec": 0.24,
+   "tip_x": 66,
+   "tip_y": 85
+  },
+  {
+   "id": "fin",
+   "atk_len_sec": 0.4,
+   "atk_hit_sec": 0.16,
+   "tip_x": 25,
+   "tip_y": 63
+  },
+  {
+   "id": "sena",
+   "atk_len_sec": 0.6,
+   "atk_hit_sec": 0.24,
+   "tip_x": 40,
+   "tip_y": 90
+  },
+  {
+   "id": "dor",
+   "atk_len_sec": 0.6,
+   "atk_hit_sec": 0.24,
+   "tip_x": 82,
+   "tip_y": 57
+  },
+  {
+   "id": "teo",
+   "atk_len_sec": 0.6,
+   "atk_hit_sec": 0.24,
+   "tip_x": 86,
+   "tip_y": 84
+  },
+  {
+   "id": "orvin",
+   "atk_len_sec": 0.6,
+   "atk_hit_sec": 0.24,
+   "tip_x": 54,
+   "tip_y": 129
+  },
+  {
+   "id": "rumi",
+   "atk_len_sec": 0.6,
+   "atk_hit_sec": 0.24,
+   "tip_x": 41,
+   "tip_y": 88
+  },
+  {
+   "id": "taon",
+   "atk_len_sec": 0.6,
+   "atk_hit_sec": 0.24,
+   "tip_x": 64,
+   "tip_y": 59,
+   "fx_base": "hit",
+   "travel_sec": 0
+  },
+  {
+   "id": "kiki",
+   "atk_len_sec": 0.6,
+   "atk_hit_sec": 0.24,
+   "tip_x": 66,
+   "tip_y": 52,
+   "fx_base": "hit",
+   "travel_sec": 0,
+   "pre_sec": 0.1
+  },
+  {
+   "id": "pip",
+   "atk_len_sec": 0.6,
+   "atk_hit_sec": 0.24,
+   "tip_x": 8,
+   "tip_y": 74,
+   "fx_base": "orb",
+   "travel_sec": 0.12
+  },
+  {
+   "id": "mira",
+   "atk_len_sec": 0.6,
+   "atk_hit_sec": 0.24,
+   "tip_x": 32,
+   "tip_y": 121,
+   "fx_base": "orb",
+   "travel_sec": 0.12
+  },
+  {
+   "id": "nell",
+   "atk_len_sec": 0.6,
+   "atk_hit_sec": 0.24,
+   "tip_x": 32,
+   "tip_y": 87,
+   "fx_base": "arrow",
+   "travel_sec": 0.1
+  },
+  {
+   "id": "aila",
+   "atk_len_sec": 0.6,
+   "atk_hit_sec": 0.24,
+   "tip_x": 86,
+   "tip_y": 89,
+   "fx_base": "hit",
+   "travel_sec": 0
+  },
+  {
+   "id": "mora",
+   "atk_len_sec": 0.6,
+   "atk_hit_sec": 0.24,
+   "tip_x": 106,
+   "tip_y": 38,
+   "fx_base": "hit",
+   "travel_sec": 0
+  },
+  {
+   "id": "lia",
+   "atk_len_sec": 0.6,
+   "atk_hit_sec": 0.24,
+   "tip_x": 59,
+   "tip_y": 109,
+   "fx_base": "orb",
+   "travel_sec": 0.12
+  },
+  {
+   "id": "bram",
+   "atk_len_sec": 0.6,
+   "atk_hit_sec": 0.24,
+   "tip_x": 62,
+   "tip_y": 39,
+   "fx_base": "hit",
+   "travel_sec": 0
+  },
+  {
+   "id": "goro",
+   "atk_len_sec": 0.6,
+   "atk_hit_sec": 0.24,
+   "tip_x": 54,
+   "tip_y": 63,
+   "fx_base": "hit",
+   "travel_sec": 0
+  },
+  {
+   "id": "hans",
+   "atk_len_sec": 0.6,
+   "atk_hit_sec": 0.24,
+   "tip_x": 54,
+   "tip_y": 84,
+   "fx_base": "bolt",
+   "travel_sec": 0.1
+  },
+  {
+   "id": "karl",
+   "atk_len_sec": 0.6,
+   "atk_hit_sec": 0.24,
+   "tip_x": 127,
+   "tip_y": 79,
+   "fx_base": "hit",
+   "travel_sec": 0
+  },
+  {
+   "id": "hana",
+   "atk_len_sec": 0.6,
+   "atk_hit_sec": 0.24,
+   "tip_x": 45,
+   "tip_y": 104,
+   "fx_base": "orb",
+   "travel_sec": 0.12
+  }
+ ]
+}

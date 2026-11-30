@@ -1,0 +1,17 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- Assets/_Project/Tests/EditMode (asmdef PD.Tests). 유니티의 NUnit(com.unity.ext.nunit)은 NUnit 3.5라 같은 판으로 컴파일한다 -->
+  <PropertyGroup>
+    <TargetFramework>netstandard2.1</TargetFramework>
+    <AssemblyName>PD.Tests</AssemblyName>
+    <RootNamespace>PD.Tests</RootNamespace>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="$(ProjRoot)Assets\_Project\Tests\EditMode\**\*.cs" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\PD.Core\PD.Core.csproj" />
+    <ProjectReference Include="..\PD.Data\PD.Data.csproj" />
+    <Reference Include="nunit.framework"><HintPath>$(DepsDir)nunit.framework.dll</HintPath></Reference>
+    <Reference Include="Newtonsoft.Json"><HintPath>$(DepsDir)Newtonsoft.Json.dll</HintPath></Reference>
+  </ItemGroup>
+</Project>

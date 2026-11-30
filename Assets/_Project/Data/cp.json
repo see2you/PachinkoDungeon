@@ -1,0 +1,28 @@
+{
+ "table": "cp",
+ "state": "가정",
+ "note": "밸런스 v0.1 (2026-11-24). 식이 바뀌었다 (덱 전투력이 캐릭터 전투력의 합이 아니다). 버티는 힘 E = (hp + heal_sec × 뒤에서 받는 초당 회복) ÷ guard_mult. 공격 D = atk ÷ atk_interval_sec × (basic_aoe면 aoe_mult). 초당 회복 = heal_mult × atk ÷ heal_sec. 덱 전투력 = k × (덱이 1명이면 solo_mult) × √(Σ_i E_i × (i번째와 그 뒤 자리의 D의 합)). i는 앞에서부터의 자리다. E의 회복은 i번째와 그 뒤 자리의 회복을 더한다. 캐릭터 한 명의 전투력 = k × √(E × D) (자기 회복 포함). k는 고정값이다. 계정 레벨의 보너스(account_level의 stat_mult)는 체력과 공격에 먼저 곱하고 이 식에 넣는다 (전투력이 같은 비율로 오른다). 스테이지 표의 눈금(토이의 기준 덱이 1,000)에 맞춘 값이므로 캐릭터 표가 바뀌어도 다시 계산하지 않는다. 추천 순서는 front(= E ÷ D)가 큰 캐릭터가 앞이다. band는 덱 전투력 ÷ 권장 전투력의 구간이다. 근거와 오차는 문서 12의 5장.",
+ "value": {
+  "k": 3.621,
+  "aoe_mult": 3,
+  "heal_sec": 15,
+  "solo_mult": 0.8,
+  "band": [
+   {
+    "id": "low",
+    "name": "낮다",
+    "max_ratio": 0.9
+   },
+   {
+    "id": "similar",
+    "name": "비슷하다",
+    "max_ratio": 1.1
+   },
+   {
+    "id": "high",
+    "name": "높다",
+    "max_ratio": null
+   }
+  ]
+ }
+}

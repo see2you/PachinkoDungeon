@@ -1,0 +1,55 @@
+{
+ "table": "grade",
+ "state": "확정",
+ "note": "00_ID_규칙 3.1. 색과 표식은 Art/UI/표시_체계.md 1 ~ 2장의 A안이다 (현 확정 2026-11-24). gem_cnt는 틀 위의 보석 수, frame은 틀 장식: plain 없음, stud 좌우 징, stud_dia 징과 아래 마름모, corner 네 모서리와 바깥 빛, crown 금 모서리와 왕관, wing 금 모서리와 날개 달린 무지갯빛 볏(빛이 지나간다). 최종 틀 그림은 UI 키트에서 온다.",
+ "rows": [
+  {
+   "grade": 1,
+   "id": "common",
+   "name": "일반",
+   "color": "#9aa5b4",
+   "gem_cnt": 1,
+   "frame": "plain"
+  },
+  {
+   "grade": 2,
+   "id": "uncommon",
+   "name": "고급",
+   "color": "#5cc36b",
+   "gem_cnt": 2,
+   "frame": "stud"
+  },
+  {
+   "grade": 3,
+   "id": "rare",
+   "name": "희귀",
+   "color": "#3f8cff",
+   "gem_cnt": 3,
+   "frame": "stud_dia"
+  },
+  {
+   "grade": 4,
+   "id": "epic",
+   "name": "영웅",
+   "color": "#a35cff",
+   "gem_cnt": 4,
+   "frame": "corner"
+  },
+  {
+   "grade": 5,
+   "id": "legendary",
+   "name": "전설",
+   "color": "#ffb02e",
+   "gem_cnt": 5,
+   "frame": "crown"
+  },
+  {
+   "grade": 6,
+   "id": "mythic",
+   "name": "신화",
+   "color": "#ff4f6e",
+   "gem_cnt": 6,
+   "frame": "wing"
+  }
+ ]
+}

@@ -1,0 +1,56 @@
+{
+ "table": "attend_reward",
+ "state": "가정",
+ "note": "밸런스 v0.1 (2026-11-28). 꾸준히 하게 하는 콘텐츠. 표 이름과 열은 System/Balance/지속_콘텐츠.md를 따른다. 값은 가정이고 근거는 Design/Balance/15_지속_콘텐츠.md. 표 5. 7칸 한 바퀴. 뽑기권은 3일째 1장, 7일째 2장 (7일째가 가장 크다). 명세의 배치(1 골드, 2 상자, 3 골드, 4 경험치, 5 상자, 6 골드, 7 뽑기권)에서 3일째에 뽑기권을 하나 더 두었다 (일주일 3장). unit: run이면 amount는 한 판 몫이다 (골드 = amount × base_gold_run × reward_mult, 경험치 = amount × base_exp_run). cnt면 개수 그대로다. ",
+ "rows": [
+  {
+   "day": 1,
+   "kind": "cur",
+   "id": "gold",
+   "amount": 2,
+   "unit": "run"
+  },
+  {
+   "day": 2,
+   "kind": "cur",
+   "id": "box_rand",
+   "amount": 5,
+   "unit": "cnt"
+  },
+  {
+   "day": 3,
+   "kind": "cur",
+   "id": "ticket",
+   "amount": 1,
+   "unit": "cnt"
+  },
+  {
+   "day": 4,
+   "kind": "cur",
+   "id": "gold",
+   "amount": 3,
+   "unit": "run"
+  },
+  {
+   "day": 5,
+   "kind": "cur",
+   "id": "box_rand",
+   "amount": 10,
+   "unit": "cnt"
+  },
+  {
+   "day": 6,
+   "kind": "cur",
+   "id": "exp",
+   "amount": 1,
+   "unit": "run"
+  },
+  {
+   "day": 7,
+   "kind": "cur",
+   "id": "ticket",
+   "amount": 2,
+   "unit": "cnt"
+  }
+ ]
+}

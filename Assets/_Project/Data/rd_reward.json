@@ -1,0 +1,7010 @@
+{
+ "table": "rd_reward",
+ "state": "가정",
+ "note": "밸런스 v0.1 (2026-11-28). 꾸준히 하게 하는 콘텐츠. 표 이름과 열은 System/Balance/지속_콘텐츠.md를 따른다. 값은 가정이고 근거는 Design/Balance/15_지속_콘텐츠.md. 표 9. 한 번 이기거나 소탕할 때의 보상. 골드 던전은 골드(amount판 몫 × base_gold_run × ref_stage_id의 reward_mult), 장비 던전은 고른 파츠의 상자 수. 하루 3번씩. unit: run이면 amount는 한 판 몫이다 (골드 = amount × base_gold_run × reward_mult, 경험치 = amount × base_exp_run). cnt면 개수 그대로다. ",
+ "value": {
+  "base_gold_run": 10965
+ },
+ "rows": [
+  {
+   "dungeon": "rd_gold",
+   "tier": 1,
+   "ref_stage_id": 109,
+   "amount": 2,
+   "unit": "run"
+  },
+  {
+   "dungeon": "rd_equip",
+   "tier": 1,
+   "ref_stage_id": 109,
+   "amount": 4,
+   "unit": "cnt"
+  },
+  {
+   "dungeon": "rd_gold",
+   "tier": 2,
+   "ref_stage_id": 209,
+   "amount": 2,
+   "unit": "run"
+  },
+  {
+   "dungeon": "rd_equip",
+   "tier": 2,
+   "ref_stage_id": 209,
+   "amount": 4,
+   "unit": "cnt"
+  },
+  {
+   "dungeon": "rd_gold",
+   "tier": 3,
+   "ref_stage_id": 309,
+   "amount": 2,
+   "unit": "run"
+  },
+  {
+   "dungeon": "rd_equip",
+   "tier": 3,
+   "ref_stage_id": 309,
+   "amount": 4,
+   "unit": "cnt"
+  },
+  {
+   "dungeon": "rd_gold",
+   "tier": 4,
+   "ref_stage_id": 409,
+   "amount": 2,
+   "unit": "run"
+  },
+  {
+   "dungeon": "rd_equip",
+   "tier": 4,
+   "ref_stage_id": 409,
+   "amount": 4,
+   "unit": "cnt"
+  },
+  {
+   "dungeon": "rd_gold",
+   "tier": 5,
+   "ref_stage_id": 509,
+   "amount": 2,
+   "unit": "run"
+  },
+  {
+   "dungeon": "rd_equip",
+   "tier": 5,
+   "ref_stage_id": 509,
+   "amount": 4,
+   "unit": "cnt"
+  },
+  {
+   "dungeon": "rd_gold",
+   "tier": 6,
+   "ref_stage_id": 609,
+   "amount": 2,
+   "unit": "run"
+  },
+  {
+   "dungeon": "rd_equip",
+   "tier": 6,
+   "ref_stage_id": 609,
+   "amount": 4,
+   "unit": "cnt"
+  },
+  {
+   "dungeon": "rd_gold",
+   "tier": 7,
+   "ref_stage_id": 709,
+   "amount": 2,
+   "unit": "run"
+  },
+  {
+   "dungeon": "rd_equip",
+   "tier": 7,
+   "ref_stage_id": 709,
+   "amount": 4,
+   "unit": "cnt"
+  },
+  {
+   "dungeon": "rd_gold",
+   "tier": 8,
+   "ref_stage_id": 809,
+   "amount": 2,
+   "unit": "run"
+  },
+  {
+   "dungeon": "rd_equip",
+   "tier": 8,
+   "ref_stage_id": 809,
+   "amount": 4,
+   "unit": "cnt"
+  },
+  {
+   "dungeon": "rd_gold",
+   "tier": 9,
+   "ref_stage_id": 909,
+   "amount": 2,
+   "unit": "run"
+  },
+  {
+   "dungeon": "rd_equip",
+   "tier": 9,
+   "ref_stage_id": 909,
+   "amount": 4,
+   "unit": "cnt"
+  },
+  {
+   "dungeon": "rd_gold",
+   "tier": 10,
+   "ref_stage_id": 1009,
+   "amount": 2,
+   "unit": "run"
+  },
+  {
+   "dungeon": "rd_equip",
+   "tier": 10,
+   "ref_stage_id": 1009,
+   "amount": 4,
+   "unit": "cnt"
+  },
+  {
+   "dungeon": "rd_gold",
+   "tier": 11,
+   "ref_stage_id": 1109,
+   "amount": 2,
+   "unit": "run"
+  },
+  {
+   "dungeon": "rd_equip",
+   "tier": 11,
+   "ref_stage_id": 1109,
+   "amount": 4,
+   "unit": "cnt"
+  },
+  {
+   "dungeon": "rd_gold",
+   "tier": 12,
+   "ref_stage_id": 1209,
+   "amount": 2,
+   "unit": "run"
+  },
+  {
+   "dungeon": "rd_equip",
+   "tier": 12,
+   "ref_stage_id": 1209,
+   "amount": 4,
+   "unit": "cnt"
+  },
+  {
+   "dungeon": "rd_gold",
+   "tier": 13,
+   "ref_stage_id": 1309,
+   "amount": 2,
+   "unit": "run"
+  },
+  {
+   "dungeon": "rd_equip",
+   "tier": 13,
+   "ref_stage_id": 1309,
+   "amount": 4,
+   "unit": "cnt"
+  },
+  {
+   "dungeon": "rd_gold",
+   "tier": 14,
+   "ref_stage_id": 1409,
+   "amount": 2,
+   "unit": "run"
+  },
+  {
+   "dungeon": "rd_equip",
+   "tier": 14,
+   "ref_stage_id": 1409,
+   "amount": 4,
+   "unit": "cnt"
+  },
+  {
+   "dungeon": "rd_gold",
+   "tier": 15,
+   "ref_stage_id": 1509,
+   "amount": 2,
+   "unit": "run"
+  },
+  {
+   "dungeon": "rd_equip",
+   "tier": 15,
+   "ref_stage_id": 1509,
+   "amount": 4,
+   "unit": "cnt"
+  },
+  {
+   "dungeon": "rd_gold",
+   "tier": 16,
+   "ref_stage_id": 1609,
+   "amount": 2,
+   "unit": "run"
+  },
+  {
+   "dungeon": "rd_equip",
+   "tier": 16,
+   "ref_stage_id": 1609,
+   "amount": 4,
+   "unit": "cnt"
+  },
+  {
+   "dungeon": "rd_gold",
+   "tier": 17,
+   "ref_stage_id": 1709,
+   "amount": 2,
+   "unit": "run"
+  },
+  {
+   "dungeon": "rd_equip",
+   "tier": 17,
+   "ref_stage_id": 1709,
+   "amount": 4,
+   "unit": "cnt"
+  },
+  {
+   "dungeon": "rd_gold",
+   "tier": 18,
+   "ref_stage_id": 1809,
+   "amount": 2,
+   "unit": "run"
+  },
+  {
+   "dungeon": "rd_equip",
+   "tier": 18,
+   "ref_stage_id": 1809,
+   "amount": 4,
+   "unit": "cnt"
+  },
+  {
+   "dungeon": "rd_gold",
+   "tier": 19,
+   "ref_stage_id": 1909,
+   "amount": 2,
+   "unit": "run"
+  },
+  {
+   "dungeon": "rd_equip",
+   "tier": 19,
+   "ref_stage_id": 1909,
+   "amount": 4,
+   "unit": "cnt"
+  },
+  {
+   "dungeon": "rd_gold",
+   "tier": 20,
+   "ref_stage_id": 2009,
+   "amount": 2,
+   "unit": "run"
+  },
+  {
+   "dungeon": "rd_equip",
+   "tier": 20,
+   "ref_stage_id": 2009,
+   "amount": 4,
+   "unit": "cnt"
+  },
+  {
+   "dungeon": "rd_gold",
+   "tier": 21,
+   "ref_stage_id": 2109,
+   "amount": 2,
+   "unit": "run"
+  },
+  {
+   "dungeon": "rd_equip",
+   "tier": 21,
+   "ref_stage_id": 2109,
+   "amount": 4,
+   "unit": "cnt"
+  },
+  {
+   "dungeon": "rd_gold",
+   "tier": 22,
+   "ref_stage_id": 2209,
+   "amount": 2,
+   "unit": "run"
+  },
+  {
+   "dungeon": "rd_equip",
+   "tier": 22,
+   "ref_stage_id": 2209,
+   "amount": 4,
+   "unit": "cnt"
+  },
+  {
+   "dungeon": "rd_gold",
+   "tier": 23,
+   "ref_stage_id": 2309,
+   "amount": 2,
+   "unit": "run"
+  },
+  {
+   "dungeon": "rd_equip",
+   "tier": 23,
+   "ref_stage_id": 2309,
+   "amount": 4,
+   "unit": "cnt"
+  },
+  {
+   "dungeon": "rd_gold",
+   "tier": 24,
+   "ref_stage_id": 2409,
+   "amount": 2,
+   "unit": "run"
+  },
+  {
+   "dungeon": "rd_equip",
+   "tier": 24,
+   "ref_stage_id": 2409,
+   "amount": 4,
+   "unit": "cnt"
+  },
+  {
+   "dungeon": "rd_gold",
+   "tier": 25,
+   "ref_stage_id": 2509,
+   "amount": 2,
+   "unit": "run"
+  },
+  {
+   "dungeon": "rd_equip",
+   "tier": 25,
+   "ref_stage_id": 2509,
+   "amount": 4,
+   "unit": "cnt"
+  },
+  {
+   "dungeon": "rd_gold",
+   "tier": 26,
+   "ref_stage_id": 2609,
+   "amount": 2,
+   "unit": "run"
+  },
+  {
+   "dungeon": "rd_equip",
+   "tier": 26,
+   "ref_stage_id": 2609,
+   "amount": 4,
+   "unit": "cnt"
+  },
+  {
+   "dungeon": "rd_gold",
+   "tier": 27,
+   "ref_stage_id": 2709,
+   "amount": 2,
+   "unit": "run"
+  },
+  {
+   "dungeon": "rd_equip",
+   "tier": 27,
+   "ref_stage_id": 2709,
+   "amount": 4,
+   "unit": "cnt"
+  },
+  {
+   "dungeon": "rd_gold",
+   "tier": 28,
+   "ref_stage_id": 2809,
+   "amount": 2,
+   "unit": "run"
+  },
+  {
+   "dungeon": "rd_equip",
+   "tier": 28,
+   "ref_stage_id": 2809,
+   "amount": 4,
+   "unit": "cnt"
+  },
+  {
+   "dungeon": "rd_gold",
+   "tier": 29,
+   "ref_stage_id": 2909,
+   "amount": 2,
+   "unit": "run"
+  },
+  {
+   "dungeon": "rd_equip",
+   "tier": 29,
+   "ref_stage_id": 2909,
+   "amount": 4,
+   "unit": "cnt"
+  },
+  {
+   "dungeon": "rd_gold",
+   "tier": 30,
+   "ref_stage_id": 3009,
+   "amount": 2,
+   "unit": "run"
+  },
+  {
+   "dungeon": "rd_equip",
+   "tier": 30,
+   "ref_stage_id": 3009,
+   "amount": 4,
+   "unit": "cnt"
+  },
+  {
+   "dungeon": "rd_gold",
+   "tier": 31,
+   "ref_stage_id": 3109,
+   "amount": 2,
+   "unit": "run"
+  },
+  {
+   "dungeon": "rd_equip",
+   "tier": 31,
+   "ref_stage_id": 3109,
+   "amount": 4,
+   "unit": "cnt"
+  },
+  {
+   "dungeon": "rd_gold",
+   "tier": 32,
+   "ref_stage_id": 3209,
+   "amount": 2,
+   "unit": "run"
+  },
+  {
+   "dungeon": "rd_equip",
+   "tier": 32,
+   "ref_stage_id": 3209,
+   "amount": 4,
+   "unit": "cnt"
+  },
+  {
+   "dungeon": "rd_gold",
+   "tier": 33,
+   "ref_stage_id": 3309,
+   "amount": 2,
+   "unit": "run"
+  },
+  {
+   "dungeon": "rd_equip",
+   "tier": 33,
+   "ref_stage_id": 3309,
+   "amount": 4,
+   "unit": "cnt"
+  },
+  {
+   "dungeon": "rd_gold",
+   "tier": 34,
+   "ref_stage_id": 3409,
+   "amount": 2,
+   "unit": "run"
+  },
+  {
+   "dungeon": "rd_equip",
+   "tier": 34,
+   "ref_stage_id": 3409,
+   "amount": 4,
+   "unit": "cnt"
+  },
+  {
+   "dungeon": "rd_gold",
+   "tier": 35,
+   "ref_stage_id": 3509,
+   "amount": 2,
+   "unit": "run"
+  },
+  {
+   "dungeon": "rd_equip",
+   "tier": 35,
+   "ref_stage_id": 3509,
+   "amount": 4,
+   "unit": "cnt"
+  },
+  {
+   "dungeon": "rd_gold",
+   "tier": 36,
+   "ref_stage_id": 3609,
+   "amount": 2,
+   "unit": "run"
+  },
+  {
+   "dungeon": "rd_equip",
+   "tier": 36,
+   "ref_stage_id": 3609,
+   "amount": 4,
+   "unit": "cnt"
+  },
+  {
+   "dungeon": "rd_gold",
+   "tier": 37,
+   "ref_stage_id": 3709,
+   "amount": 2,
+   "unit": "run"
+  },
+  {
+   "dungeon": "rd_equip",
+   "tier": 37,
+   "ref_stage_id": 3709,
+   "amount": 4,
+   "unit": "cnt"
+  },
+  {
+   "dungeon": "rd_gold",
+   "tier": 38,
+   "ref_stage_id": 3809,
+   "amount": 2,
+   "unit": "run"
+  },
+  {
+   "dungeon": "rd_equip",
+   "tier": 38,
+   "ref_stage_id": 3809,
+   "amount": 4,
+   "unit": "cnt"
+  },
+  {
+   "dungeon": "rd_gold",
+   "tier": 39,
+   "ref_stage_id": 3909,
+   "amount": 2,
+   "unit": "run"
+  },
+  {
+   "dungeon": "rd_equip",
+   "tier": 39,
+   "ref_stage_id": 3909,
+   "amount": 4,
+   "unit": "cnt"
+  },
+  {
+   "dungeon": "rd_gold",
+   "tier": 40,
+   "ref_stage_id": 4009,
+   "amount": 2,
+   "unit": "run"
+  },
+  {
+   "dungeon": "rd_equip",
+   "tier": 40,
+   "ref_stage_id": 4009,
+   "amount": 4,
+   "unit": "cnt"
+  },
+  {
+   "dungeon": "rd_gold",
+   "tier": 41,
+   "ref_stage_id": 4109,
+   "amount": 2,
+   "unit": "run"
+  },
+  {
+   "dungeon": "rd_equip",
+   "tier": 41,
+   "ref_stage_id": 4109,
+   "amount": 4,
+   "unit": "cnt"
+  },
+  {
+   "dungeon": "rd_gold",
+   "tier": 42,
+   "ref_stage_id": 4209,
+   "amount": 2,
+   "unit": "run"
+  },
+  {
+   "dungeon": "rd_equip",
+   "tier": 42,
+   "ref_stage_id": 4209,
+   "amount": 4,
+   "unit": "cnt"
+  },
+  {
+   "dungeon": "rd_gold",
+   "tier": 43,
+   "ref_stage_id": 4309,
+   "amount": 2,
+   "unit": "run"
+  },
+  {
+   "dungeon": "rd_equip",
+   "tier": 43,
+   "ref_stage_id": 4309,
+   "amount": 4,
+   "unit": "cnt"
+  },
+  {
+   "dungeon": "rd_gold",
+   "tier": 44,
+   "ref_stage_id": 4409,
+   "amount": 2,
+   "unit": "run"
+  },
+  {
+   "dungeon": "rd_equip",
+   "tier": 44,
+   "ref_stage_id": 4409,
+   "amount": 4,
+   "unit": "cnt"
+  },
+  {
+   "dungeon": "rd_gold",
+   "tier": 45,
+   "ref_stage_id": 4509,
+   "amount": 2,
+   "unit": "run"
+  },
+  {
+   "dungeon": "rd_equip",
+   "tier": 45,
+   "ref_stage_id": 4509,
+   "amount": 4,
+   "unit": "cnt"
+  },
+  {
+   "dungeon": "rd_gold",
+   "tier": 46,
+   "ref_stage_id": 4609,
+   "amount": 2,
+   "unit": "run"
+  },
+  {
+   "dungeon": "rd_equip",
+   "tier": 46,
+   "ref_stage_id": 4609,
+   "amount": 4,
+   "unit": "cnt"
+  },
+  {
+   "dungeon": "rd_gold",
+   "tier": 47,
+   "ref_stage_id": 4709,
+   "amount": 2,
+   "unit": "run"
+  },
+  {
+   "dungeon": "rd_equip",
+   "tier": 47,
+   "ref_stage_id": 4709,
+   "amount": 4,
+   "unit": "cnt"
+  },
+  {
+   "dungeon": "rd_gold",
+   "tier": 48,
+   "ref_stage_id": 4809,
+   "amount": 2,
+   "unit": "run"
+  },
+  {
+   "dungeon": "rd_equip",
+   "tier": 48,
+   "ref_stage_id": 4809,
+   "amount": 4,
+   "unit": "cnt"
+  },
+  {
+   "dungeon": "rd_gold",
+   "tier": 49,
+   "ref_stage_id": 4909,
+   "amount": 2,
+   "unit": "run"
+  },
+  {
+   "dungeon": "rd_equip",
+   "tier": 49,
+   "ref_stage_id": 4909,
+   "amount": 4,
+   "unit": "cnt"
+  },
+  {
+   "dungeon": "rd_gold",
+   "tier": 50,
+   "ref_stage_id": 5009,
+   "amount": 2,
+   "unit": "run"
+  },
+  {
+   "dungeon": "rd_equip",
+   "tier": 50,
+   "ref_stage_id": 5009,
+   "amount": 4,
+   "unit": "cnt"
+  },
+  {
+   "dungeon": "rd_gold",
+   "tier": 51,
+   "ref_stage_id": 5109,
+   "amount": 2,
+   "unit": "run"
+  },
+  {
+   "dungeon": "rd_equip",
+   "tier": 51,
+   "ref_stage_id": 5109,
+   "amount": 5,
+   "unit": "cnt"
+  },
+  {
+   "dungeon": "rd_gold",
+   "tier": 52,
+   "ref_stage_id": 5209,
+   "amount": 2,
+   "unit": "run"
+  },
+  {
+   "dungeon": "rd_equip",
+   "tier": 52,
+   "ref_stage_id": 5209,
+   "amount": 5,
+   "unit": "cnt"
+  },
+  {
+   "dungeon": "rd_gold",
+   "tier": 53,
+   "ref_stage_id": 5309,
+   "amount": 2,
+   "unit": "run"
+  },
+  {
+   "dungeon": "rd_equip",
+   "tier": 53,
+   "ref_stage_id": 5309,
+   "amount": 5,
+   "unit": "cnt"
+  },
+  {
+   "dungeon": "rd_gold",
+   "tier": 54,
+   "ref_stage_id": 5409,
+   "amount": 2,
+   "unit": "run"
+  },
+  {
+   "dungeon": "rd_equip",
+   "tier": 54,
+   "ref_stage_id": 5409,
+   "amount": 5,
+   "unit": "cnt"
+  },
+  {
+   "dungeon": "rd_gold",
+   "tier": 55,
+   "ref_stage_id": 5509,
+   "amount": 2,
+   "unit": "run"
+  },
+  {
+   "dungeon": "rd_equip",
+   "tier": 55,
+   "ref_stage_id": 5509,
+   "amount": 5,
+   "unit": "cnt"
+  },
+  {
+   "dungeon": "rd_gold",
+   "tier": 56,
+   "ref_stage_id": 5609,
+   "amount": 2,
+   "unit": "run"
+  },
+  {
+   "dungeon": "rd_equip",
+   "tier": 56,
+   "ref_stage_id": 5609,
+   "amount": 5,
+   "unit": "cnt"
+  },
+  {
+   "dungeon": "rd_gold",
+   "tier": 57,
+   "ref_stage_id": 5709,
+   "amount": 2,
+   "unit": "run"
+  },
+  {
+   "dungeon": "rd_equip",
+   "tier": 57,
+   "ref_stage_id": 5709,
+   "amount": 5,
+   "unit": "cnt"
+  },
+  {
+   "dungeon": "rd_gold",
+   "tier": 58,
+   "ref_stage_id": 5809,
+   "amount": 2,
+   "unit": "run"
+  },
+  {
+   "dungeon": "rd_equip",
+   "tier": 58,
+   "ref_stage_id": 5809,
+   "amount": 5,
+   "unit": "cnt"
+  },
+  {
+   "dungeon": "rd_gold",
+   "tier": 59,
+   "ref_stage_id": 5909,
+   "amount": 2,
+   "unit": "run"
+  },
+  {
+   "dungeon": "rd_equip",
+   "tier": 59,
+   "ref_stage_id": 5909,
+   "amount": 5,
+   "unit": "cnt"
+  },
+  {
+   "dungeon": "rd_gold",
+   "tier": 60,
+   "ref_stage_id": 6009,
+   "amount": 2,
+   "unit": "run"
+  },
+  {
+   "dungeon": "rd_equip",
+   "tier": 60,
+   "ref_stage_id": 6009,
+   "amount": 5,
+   "unit": "cnt"
+  },
+  {
+   "dungeon": "rd_gold",
+   "tier": 61,
+   "ref_stage_id": 6109,
+   "amount": 2,
+   "unit": "run"
+  },
+  {
+   "dungeon": "rd_equip",
+   "tier": 61,
+   "ref_stage_id": 6109,
+   "amount": 5,
+   "unit": "cnt"
+  },
+  {
+   "dungeon": "rd_gold",
+   "tier": 62,
+   "ref_stage_id": 6209,
+   "amount": 2,
+   "unit": "run"
+  },
+  {
+   "dungeon": "rd_equip",
+   "tier": 62,
+   "ref_stage_id": 6209,
+   "amount": 5,
+   "unit": "cnt"
+  },
+  {
+   "dungeon": "rd_gold",
+   "tier": 63,
+   "ref_stage_id": 6309,
+   "amount": 2,
+   "unit": "run"
+  },
+  {
+   "dungeon": "rd_equip",
+   "tier": 63,
+   "ref_stage_id": 6309,
+   "amount": 5,
+   "unit": "cnt"
+  },
+  {
+   "dungeon": "rd_gold",
+   "tier": 64,
+   "ref_stage_id": 6409,
+   "amount": 2,
+   "unit": "run"
+  },
+  {
+   "dungeon": "rd_equip",
+   "tier": 64,
+   "ref_stage_id": 6409,
+   "amount": 5,
+   "unit": "cnt"
+  },
+  {
+   "dungeon": "rd_gold",
+   "tier": 65,
+   "ref_stage_id": 6509,
+   "amount": 2,
+   "unit": "run"
+  },
+  {
+   "dungeon": "rd_equip",
+   "tier": 65,
+   "ref_stage_id": 6509,
+   "amount": 5,
+   "unit": "cnt"
+  },
+  {
+   "dungeon": "rd_gold",
+   "tier": 66,
+   "ref_stage_id": 6609,
+   "amount": 2,
+   "unit": "run"
+  },
+  {
+   "dungeon": "rd_equip",
+   "tier": 66,
+   "ref_stage_id": 6609,
+   "amount": 5,
+   "unit": "cnt"
+  },
+  {
+   "dungeon": "rd_gold",
+   "tier": 67,
+   "ref_stage_id": 6709,
+   "amount": 2,
+   "unit": "run"
+  },
+  {
+   "dungeon": "rd_equip",
+   "tier": 67,
+   "ref_stage_id": 6709,
+   "amount": 5,
+   "unit": "cnt"
+  },
+  {
+   "dungeon": "rd_gold",
+   "tier": 68,
+   "ref_stage_id": 6809,
+   "amount": 2,
+   "unit": "run"
+  },
+  {
+   "dungeon": "rd_equip",
+   "tier": 68,
+   "ref_stage_id": 6809,
+   "amount": 5,
+   "unit": "cnt"
+  },
+  {
+   "dungeon": "rd_gold",
+   "tier": 69,
+   "ref_stage_id": 6909,
+   "amount": 2,
+   "unit": "run"
+  },
+  {
+   "dungeon": "rd_equip",
+   "tier": 69,
+   "ref_stage_id": 6909,
+   "amount": 5,
+   "unit": "cnt"
+  },
+  {
+   "dungeon": "rd_gold",
+   "tier": 70,
+   "ref_stage_id": 7009,
+   "amount": 2,
+   "unit": "run"
+  },
+  {
+   "dungeon": "rd_equip",
+   "tier": 70,
+   "ref_stage_id": 7009,
+   "amount": 5,
+   "unit": "cnt"
+  },
+  {
+   "dungeon": "rd_gold",
+   "tier": 71,
+   "ref_stage_id": 7109,
+   "amount": 2,
+   "unit": "run"
+  },
+  {
+   "dungeon": "rd_equip",
+   "tier": 71,
+   "ref_stage_id": 7109,
+   "amount": 5,
+   "unit": "cnt"
+  },
+  {
+   "dungeon": "rd_gold",
+   "tier": 72,
+   "ref_stage_id": 7209,
+   "amount": 2,
+   "unit": "run"
+  },
+  {
+   "dungeon": "rd_equip",
+   "tier": 72,
+   "ref_stage_id": 7209,
+   "amount": 5,
+   "unit": "cnt"
+  },
+  {
+   "dungeon": "rd_gold",
+   "tier": 73,
+   "ref_stage_id": 7309,
+   "amount": 2,
+   "unit": "run"
+  },
+  {
+   "dungeon": "rd_equip",
+   "tier": 73,
+   "ref_stage_id": 7309,
+   "amount": 5,
+   "unit": "cnt"
+  },
+  {
+   "dungeon": "rd_gold",
+   "tier": 74,
+   "ref_stage_id": 7409,
+   "amount": 2,
+   "unit": "run"
+  },
+  {
+   "dungeon": "rd_equip",
+   "tier": 74,
+   "ref_stage_id": 7409,
+   "amount": 5,
+   "unit": "cnt"
+  },
+  {
+   "dungeon": "rd_gold",
+   "tier": 75,
+   "ref_stage_id": 7509,
+   "amount": 2,
+   "unit": "run"
+  },
+  {
+   "dungeon": "rd_equip",
+   "tier": 75,
+   "ref_stage_id": 7509,
+   "amount": 5,
+   "unit": "cnt"
+  },
+  {
+   "dungeon": "rd_gold",
+   "tier": 76,
+   "ref_stage_id": 7609,
+   "amount": 2,
+   "unit": "run"
+  },
+  {
+   "dungeon": "rd_equip",
+   "tier": 76,
+   "ref_stage_id": 7609,
+   "amount": 5,
+   "unit": "cnt"
+  },
+  {
+   "dungeon": "rd_gold",
+   "tier": 77,
+   "ref_stage_id": 7709,
+   "amount": 2,
+   "unit": "run"
+  },
+  {
+   "dungeon": "rd_equip",
+   "tier": 77,
+   "ref_stage_id": 7709,
+   "amount": 5,
+   "unit": "cnt"
+  },
+  {
+   "dungeon": "rd_gold",
+   "tier": 78,
+   "ref_stage_id": 7809,
+   "amount": 2,
+   "unit": "run"
+  },
+  {
+   "dungeon": "rd_equip",
+   "tier": 78,
+   "ref_stage_id": 7809,
+   "amount": 5,
+   "unit": "cnt"
+  },
+  {
+   "dungeon": "rd_gold",
+   "tier": 79,
+   "ref_stage_id": 7909,
+   "amount": 2,
+   "unit": "run"
+  },
+  {
+   "dungeon": "rd_equip",
+   "tier": 79,
+   "ref_stage_id": 7909,
+   "amount": 5,
+   "unit": "cnt"
+  },
+  {
+   "dungeon": "rd_gold",
+   "tier": 80,
+   "ref_stage_id": 8009,
+   "amount": 2,
+   "unit": "run"
+  },
+  {
+   "dungeon": "rd_equip",
+   "tier": 80,
+   "ref_stage_id": 8009,
+   "amount": 5,
+   "unit": "cnt"
+  },
+  {
+   "dungeon": "rd_gold",
+   "tier": 81,
+   "ref_stage_id": 8109,
+   "amount": 2,
+   "unit": "run"
+  },
+  {
+   "dungeon": "rd_equip",
+   "tier": 81,
+   "ref_stage_id": 8109,
+   "amount": 5,
+   "unit": "cnt"
+  },
+  {
+   "dungeon": "rd_gold",
+   "tier": 82,
+   "ref_stage_id": 8209,
+   "amount": 2,
+   "unit": "run"
+  },
+  {
+   "dungeon": "rd_equip",
+   "tier": 82,
+   "ref_stage_id": 8209,
+   "amount": 5,
+   "unit": "cnt"
+  },
+  {
+   "dungeon": "rd_gold",
+   "tier": 83,
+   "ref_stage_id": 8309,
+   "amount": 2,
+   "unit": "run"
+  },
+  {
+   "dungeon": "rd_equip",
+   "tier": 83,
+   "ref_stage_id": 8309,
+   "amount": 5,
+   "unit": "cnt"
+  },
+  {
+   "dungeon": "rd_gold",
+   "tier": 84,
+   "ref_stage_id": 8409,
+   "amount": 2,
+   "unit": "run"
+  },
+  {
+   "dungeon": "rd_equip",
+   "tier": 84,
+   "ref_stage_id": 8409,
+   "amount": 5,
+   "unit": "cnt"
+  },
+  {
+   "dungeon": "rd_gold",
+   "tier": 85,
+   "ref_stage_id": 8509,
+   "amount": 2,
+   "unit": "run"
+  },
+  {
+   "dungeon": "rd_equip",
+   "tier": 85,
+   "ref_stage_id": 8509,
+   "amount": 5,
+   "unit": "cnt"
+  },
+  {
+   "dungeon": "rd_gold",
+   "tier": 86,
+   "ref_stage_id": 8609,
+   "amount": 2,
+   "unit": "run"
+  },
+  {
+   "dungeon": "rd_equip",
+   "tier": 86,
+   "ref_stage_id": 8609,
+   "amount": 5,
+   "unit": "cnt"
+  },
+  {
+   "dungeon": "rd_gold",
+   "tier": 87,
+   "ref_stage_id": 8709,
+   "amount": 2,
+   "unit": "run"
+  },
+  {
+   "dungeon": "rd_equip",
+   "tier": 87,
+   "ref_stage_id": 8709,
+   "amount": 5,
+   "unit": "cnt"
+  },
+  {
+   "dungeon": "rd_gold",
+   "tier": 88,
+   "ref_stage_id": 8809,
+   "amount": 2,
+   "unit": "run"
+  },
+  {
+   "dungeon": "rd_equip",
+   "tier": 88,
+   "ref_stage_id": 8809,
+   "amount": 5,
+   "unit": "cnt"
+  },
+  {
+   "dungeon": "rd_gold",
+   "tier": 89,
+   "ref_stage_id": 8909,
+   "amount": 2,
+   "unit": "run"
+  },
+  {
+   "dungeon": "rd_equip",
+   "tier": 89,
+   "ref_stage_id": 8909,
+   "amount": 5,
+   "unit": "cnt"
+  },
+  {
+   "dungeon": "rd_gold",
+   "tier": 90,
+   "ref_stage_id": 9009,
+   "amount": 2,
+   "unit": "run"
+  },
+  {
+   "dungeon": "rd_equip",
+   "tier": 90,
+   "ref_stage_id": 9009,
+   "amount": 5,
+   "unit": "cnt"
+  },
+  {
+   "dungeon": "rd_gold",
+   "tier": 91,
+   "ref_stage_id": 9109,
+   "amount": 2,
+   "unit": "run"
+  },
+  {
+   "dungeon": "rd_equip",
+   "tier": 91,
+   "ref_stage_id": 9109,
+   "amount": 5,
+   "unit": "cnt"
+  },
+  {
+   "dungeon": "rd_gold",
+   "tier": 92,
+   "ref_stage_id": 9209,
+   "amount": 2,
+   "unit": "run"
+  },
+  {
+   "dungeon": "rd_equip",
+   "tier": 92,
+   "ref_stage_id": 9209,
+   "amount": 5,
+   "unit": "cnt"
+  },
+  {
+   "dungeon": "rd_gold",
+   "tier": 93,
+   "ref_stage_id": 9309,
+   "amount": 2,
+   "unit": "run"
+  },
+  {
+   "dungeon": "rd_equip",
+   "tier": 93,
+   "ref_stage_id": 9309,
+   "amount": 5,
+   "unit": "cnt"
+  },
+  {
+   "dungeon": "rd_gold",
+   "tier": 94,
+   "ref_stage_id": 9409,
+   "amount": 2,
+   "unit": "run"
+  },
+  {
+   "dungeon": "rd_equip",
+   "tier": 94,
+   "ref_stage_id": 9409,
+   "amount": 5,
+   "unit": "cnt"
+  },
+  {
+   "dungeon": "rd_gold",
+   "tier": 95,
+   "ref_stage_id": 9509,
+   "amount": 2,
+   "unit": "run"
+  },
+  {
+   "dungeon": "rd_equip",
+   "tier": 95,
+   "ref_stage_id": 9509,
+   "amount": 5,
+   "unit": "cnt"
+  },
+  {
+   "dungeon": "rd_gold",
+   "tier": 96,
+   "ref_stage_id": 9609,
+   "amount": 2,
+   "unit": "run"
+  },
+  {
+   "dungeon": "rd_equip",
+   "tier": 96,
+   "ref_stage_id": 9609,
+   "amount": 5,
+   "unit": "cnt"
+  },
+  {
+   "dungeon": "rd_gold",
+   "tier": 97,
+   "ref_stage_id": 9709,
+   "amount": 2,
+   "unit": "run"
+  },
+  {
+   "dungeon": "rd_equip",
+   "tier": 97,
+   "ref_stage_id": 9709,
+   "amount": 5,
+   "unit": "cnt"
+  },
+  {
+   "dungeon": "rd_gold",
+   "tier": 98,
+   "ref_stage_id": 9809,
+   "amount": 2,
+   "unit": "run"
+  },
+  {
+   "dungeon": "rd_equip",
+   "tier": 98,
+   "ref_stage_id": 9809,
+   "amount": 5,
+   "unit": "cnt"
+  },
+  {
+   "dungeon": "rd_gold",
+   "tier": 99,
+   "ref_stage_id": 9909,
+   "amount": 2,
+   "unit": "run"
+  },
+  {
+   "dungeon": "rd_equip",
+   "tier": 99,
+   "ref_stage_id": 9909,
+   "amount": 5,
+   "unit": "cnt"
+  },
+  {
+   "dungeon": "rd_gold",
+   "tier": 100,
+   "ref_stage_id": 10009,
+   "amount": 2,
+   "unit": "run"
+  },
+  {
+   "dungeon": "rd_equip",
+   "tier": 100,
+   "ref_stage_id": 10009,
+   "amount": 5,
+   "unit": "cnt"
+  },
+  {
+   "dungeon": "rd_gold",
+   "tier": 101,
+   "ref_stage_id": 10109,
+   "amount": 2,
+   "unit": "run"
+  },
+  {
+   "dungeon": "rd_equip",
+   "tier": 101,
+   "ref_stage_id": 10109,
+   "amount": 6,
+   "unit": "cnt"
+  },
+  {
+   "dungeon": "rd_gold",
+   "tier": 102,
+   "ref_stage_id": 10209,
+   "amount": 2,
+   "unit": "run"
+  },
+  {
+   "dungeon": "rd_equip",
+   "tier": 102,
+   "ref_stage_id": 10209,
+   "amount": 6,
+   "unit": "cnt"
+  },
+  {
+   "dungeon": "rd_gold",
+   "tier": 103,
+   "ref_stage_id": 10309,
+   "amount": 2,
+   "unit": "run"
+  },
+  {
+   "dungeon": "rd_equip",
+   "tier": 103,
+   "ref_stage_id": 10309,
+   "amount": 6,
+   "unit": "cnt"
+  },
+  {
+   "dungeon": "rd_gold",
+   "tier": 104,
+   "ref_stage_id": 10409,
+   "amount": 2,
+   "unit": "run"
+  },
+  {
+   "dungeon": "rd_equip",
+   "tier": 104,
+   "ref_stage_id": 10409,
+   "amount": 6,
+   "unit": "cnt"
+  },
+  {
+   "dungeon": "rd_gold",
+   "tier": 105,
+   "ref_stage_id": 10509,
+   "amount": 2,
+   "unit": "run"
+  },
+  {
+   "dungeon": "rd_equip",
+   "tier": 105,
+   "ref_stage_id": 10509,
+   "amount": 6,
+   "unit": "cnt"
+  },
+  {
+   "dungeon": "rd_gold",
+   "tier": 106,
+   "ref_stage_id": 10609,
+   "amount": 2,
+   "unit": "run"
+  },
+  {
+   "dungeon": "rd_equip",
+   "tier": 106,
+   "ref_stage_id": 10609,
+   "amount": 6,
+   "unit": "cnt"
+  },
+  {
+   "dungeon": "rd_gold",
+   "tier": 107,
+   "ref_stage_id": 10709,
+   "amount": 2,
+   "unit": "run"
+  },
+  {
+   "dungeon": "rd_equip",
+   "tier": 107,
+   "ref_stage_id": 10709,
+   "amount": 6,
+   "unit": "cnt"
+  },
+  {
+   "dungeon": "rd_gold",
+   "tier": 108,
+   "ref_stage_id": 10809,
+   "amount": 2,
+   "unit": "run"
+  },
+  {
+   "dungeon": "rd_equip",
+   "tier": 108,
+   "ref_stage_id": 10809,
+   "amount": 6,
+   "unit": "cnt"
+  },
+  {
+   "dungeon": "rd_gold",
+   "tier": 109,
+   "ref_stage_id": 10909,
+   "amount": 2,
+   "unit": "run"
+  },
+  {
+   "dungeon": "rd_equip",
+   "tier": 109,
+   "ref_stage_id": 10909,
+   "amount": 6,
+   "unit": "cnt"
+  },
+  {
+   "dungeon": "rd_gold",
+   "tier": 110,
+   "ref_stage_id": 11009,
+   "amount": 2,
+   "unit": "run"
+  },
+  {
+   "dungeon": "rd_equip",
+   "tier": 110,
+   "ref_stage_id": 11009,
+   "amount": 6,
+   "unit": "cnt"
+  },
+  {
+   "dungeon": "rd_gold",
+   "tier": 111,
+   "ref_stage_id": 11109,
+   "amount": 2,
+   "unit": "run"
+  },
+  {
+   "dungeon": "rd_equip",
+   "tier": 111,
+   "ref_stage_id": 11109,
+   "amount": 6,
+   "unit": "cnt"
+  },
+  {
+   "dungeon": "rd_gold",
+   "tier": 112,
+   "ref_stage_id": 11209,
+   "amount": 2,
+   "unit": "run"
+  },
+  {
+   "dungeon": "rd_equip",
+   "tier": 112,
+   "ref_stage_id": 11209,
+   "amount": 6,
+   "unit": "cnt"
+  },
+  {
+   "dungeon": "rd_gold",
+   "tier": 113,
+   "ref_stage_id": 11309,
+   "amount": 2,
+   "unit": "run"
+  },
+  {
+   "dungeon": "rd_equip",
+   "tier": 113,
+   "ref_stage_id": 11309,
+   "amount": 6,
+   "unit": "cnt"
+  },
+  {
+   "dungeon": "rd_gold",
+   "tier": 114,
+   "ref_stage_id": 11409,
+   "amount": 2,
+   "unit": "run"
+  },
+  {
+   "dungeon": "rd_equip",
+   "tier": 114,
+   "ref_stage_id": 11409,
+   "amount": 6,
+   "unit": "cnt"
+  },
+  {
+   "dungeon": "rd_gold",
+   "tier": 115,
+   "ref_stage_id": 11509,
+   "amount": 2,
+   "unit": "run"
+  },
+  {
+   "dungeon": "rd_equip",
+   "tier": 115,
+   "ref_stage_id": 11509,
+   "amount": 6,
+   "unit": "cnt"
+  },
+  {
+   "dungeon": "rd_gold",
+   "tier": 116,
+   "ref_stage_id": 11609,
+   "amount": 2,
+   "unit": "run"
+  },
+  {
+   "dungeon": "rd_equip",
+   "tier": 116,
+   "ref_stage_id": 11609,
+   "amount": 6,
+   "unit": "cnt"
+  },
+  {
+   "dungeon": "rd_gold",
+   "tier": 117,
+   "ref_stage_id": 11709,
+   "amount": 2,
+   "unit": "run"
+  },
+  {
+   "dungeon": "rd_equip",
+   "tier": 117,
+   "ref_stage_id": 11709,
+   "amount": 6,
+   "unit": "cnt"
+  },
+  {
+   "dungeon": "rd_gold",
+   "tier": 118,
+   "ref_stage_id": 11809,
+   "amount": 2,
+   "unit": "run"
+  },
+  {
+   "dungeon": "rd_equip",
+   "tier": 118,
+   "ref_stage_id": 11809,
+   "amount": 6,
+   "unit": "cnt"
+  },
+  {
+   "dungeon": "rd_gold",
+   "tier": 119,
+   "ref_stage_id": 11909,
+   "amount": 2,
+   "unit": "run"
+  },
+  {
+   "dungeon": "rd_equip",
+   "tier": 119,
+   "ref_stage_id": 11909,
+   "amount": 6,
+   "unit": "cnt"
+  },
+  {
+   "dungeon": "rd_gold",
+   "tier": 120,
+   "ref_stage_id": 12009,
+   "amount": 2,
+   "unit": "run"
+  },
+  {
+   "dungeon": "rd_equip",
+   "tier": 120,
+   "ref_stage_id": 12009,
+   "amount": 6,
+   "unit": "cnt"
+  },
+  {
+   "dungeon": "rd_gold",
+   "tier": 121,
+   "ref_stage_id": 12109,
+   "amount": 2,
+   "unit": "run"
+  },
+  {
+   "dungeon": "rd_equip",
+   "tier": 121,
+   "ref_stage_id": 12109,
+   "amount": 6,
+   "unit": "cnt"
+  },
+  {
+   "dungeon": "rd_gold",
+   "tier": 122,
+   "ref_stage_id": 12209,
+   "amount": 2,
+   "unit": "run"
+  },
+  {
+   "dungeon": "rd_equip",
+   "tier": 122,
+   "ref_stage_id": 12209,
+   "amount": 6,
+   "unit": "cnt"
+  },
+  {
+   "dungeon": "rd_gold",
+   "tier": 123,
+   "ref_stage_id": 12309,
+   "amount": 2,
+   "unit": "run"
+  },
+  {
+   "dungeon": "rd_equip",
+   "tier": 123,
+   "ref_stage_id": 12309,
+   "amount": 6,
+   "unit": "cnt"
+  },
+  {
+   "dungeon": "rd_gold",
+   "tier": 124,
+   "ref_stage_id": 12409,
+   "amount": 2,
+   "unit": "run"
+  },
+  {
+   "dungeon": "rd_equip",
+   "tier": 124,
+   "ref_stage_id": 12409,
+   "amount": 6,
+   "unit": "cnt"
+  },
+  {
+   "dungeon": "rd_gold",
+   "tier": 125,
+   "ref_stage_id": 12509,
+   "amount": 2,
+   "unit": "run"
+  },
+  {
+   "dungeon": "rd_equip",
+   "tier": 125,
+   "ref_stage_id": 12509,
+   "amount": 6,
+   "unit": "cnt"
+  },
+  {
+   "dungeon": "rd_gold",
+   "tier": 126,
+   "ref_stage_id": 12609,
+   "amount": 2,
+   "unit": "run"
+  },
+  {
+   "dungeon": "rd_equip",
+   "tier": 126,
+   "ref_stage_id": 12609,
+   "amount": 6,
+   "unit": "cnt"
+  },
+  {
+   "dungeon": "rd_gold",
+   "tier": 127,
+   "ref_stage_id": 12709,
+   "amount": 2,
+   "unit": "run"
+  },
+  {
+   "dungeon": "rd_equip",
+   "tier": 127,
+   "ref_stage_id": 12709,
+   "amount": 6,
+   "unit": "cnt"
+  },
+  {
+   "dungeon": "rd_gold",
+   "tier": 128,
+   "ref_stage_id": 12809,
+   "amount": 2,
+   "unit": "run"
+  },
+  {
+   "dungeon": "rd_equip",
+   "tier": 128,
+   "ref_stage_id": 12809,
+   "amount": 6,
+   "unit": "cnt"
+  },
+  {
+   "dungeon": "rd_gold",
+   "tier": 129,
+   "ref_stage_id": 12909,
+   "amount": 2,
+   "unit": "run"
+  },
+  {
+   "dungeon": "rd_equip",
+   "tier": 129,
+   "ref_stage_id": 12909,
+   "amount": 6,
+   "unit": "cnt"
+  },
+  {
+   "dungeon": "rd_gold",
+   "tier": 130,
+   "ref_stage_id": 13009,
+   "amount": 2,
+   "unit": "run"
+  },
+  {
+   "dungeon": "rd_equip",
+   "tier": 130,
+   "ref_stage_id": 13009,
+   "amount": 6,
+   "unit": "cnt"
+  },
+  {
+   "dungeon": "rd_gold",
+   "tier": 131,
+   "ref_stage_id": 13109,
+   "amount": 2,
+   "unit": "run"
+  },
+  {
+   "dungeon": "rd_equip",
+   "tier": 131,
+   "ref_stage_id": 13109,
+   "amount": 6,
+   "unit": "cnt"
+  },
+  {
+   "dungeon": "rd_gold",
+   "tier": 132,
+   "ref_stage_id": 13209,
+   "amount": 2,
+   "unit": "run"
+  },
+  {
+   "dungeon": "rd_equip",
+   "tier": 132,
+   "ref_stage_id": 13209,
+   "amount": 6,
+   "unit": "cnt"
+  },
+  {
+   "dungeon": "rd_gold",
+   "tier": 133,
+   "ref_stage_id": 13309,
+   "amount": 2,
+   "unit": "run"
+  },
+  {
+   "dungeon": "rd_equip",
+   "tier": 133,
+   "ref_stage_id": 13309,
+   "amount": 6,
+   "unit": "cnt"
+  },
+  {
+   "dungeon": "rd_gold",
+   "tier": 134,
+   "ref_stage_id": 13409,
+   "amount": 2,
+   "unit": "run"
+  },
+  {
+   "dungeon": "rd_equip",
+   "tier": 134,
+   "ref_stage_id": 13409,
+   "amount": 6,
+   "unit": "cnt"
+  },
+  {
+   "dungeon": "rd_gold",
+   "tier": 135,
+   "ref_stage_id": 13509,
+   "amount": 2,
+   "unit": "run"
+  },
+  {
+   "dungeon": "rd_equip",
+   "tier": 135,
+   "ref_stage_id": 13509,
+   "amount": 6,
+   "unit": "cnt"
+  },
+  {
+   "dungeon": "rd_gold",
+   "tier": 136,
+   "ref_stage_id": 13609,
+   "amount": 2,
+   "unit": "run"
+  },
+  {
+   "dungeon": "rd_equip",
+   "tier": 136,
+   "ref_stage_id": 13609,
+   "amount": 6,
+   "unit": "cnt"
+  },
+  {
+   "dungeon": "rd_gold",
+   "tier": 137,
+   "ref_stage_id": 13709,
+   "amount": 2,
+   "unit": "run"
+  },
+  {
+   "dungeon": "rd_equip",
+   "tier": 137,
+   "ref_stage_id": 13709,
+   "amount": 6,
+   "unit": "cnt"
+  },
+  {
+   "dungeon": "rd_gold",
+   "tier": 138,
+   "ref_stage_id": 13809,
+   "amount": 2,
+   "unit": "run"
+  },
+  {
+   "dungeon": "rd_equip",
+   "tier": 138,
+   "ref_stage_id": 13809,
+   "amount": 6,
+   "unit": "cnt"
+  },
+  {
+   "dungeon": "rd_gold",
+   "tier": 139,
+   "ref_stage_id": 13909,
+   "amount": 2,
+   "unit": "run"
+  },
+  {
+   "dungeon": "rd_equip",
+   "tier": 139,
+   "ref_stage_id": 13909,
+   "amount": 6,
+   "unit": "cnt"
+  },
+  {
+   "dungeon": "rd_gold",
+   "tier": 140,
+   "ref_stage_id": 14009,
+   "amount": 2,
+   "unit": "run"
+  },
+  {
+   "dungeon": "rd_equip",
+   "tier": 140,
+   "ref_stage_id": 14009,
+   "amount": 6,
+   "unit": "cnt"
+  },
+  {
+   "dungeon": "rd_gold",
+   "tier": 141,
+   "ref_stage_id": 14109,
+   "amount": 2,
+   "unit": "run"
+  },
+  {
+   "dungeon": "rd_equip",
+   "tier": 141,
+   "ref_stage_id": 14109,
+   "amount": 6,
+   "unit": "cnt"
+  },
+  {
+   "dungeon": "rd_gold",
+   "tier": 142,
+   "ref_stage_id": 14209,
+   "amount": 2,
+   "unit": "run"
+  },
+  {
+   "dungeon": "rd_equip",
+   "tier": 142,
+   "ref_stage_id": 14209,
+   "amount": 6,
+   "unit": "cnt"
+  },
+  {
+   "dungeon": "rd_gold",
+   "tier": 143,
+   "ref_stage_id": 14309,
+   "amount": 2,
+   "unit": "run"
+  },
+  {
+   "dungeon": "rd_equip",
+   "tier": 143,
+   "ref_stage_id": 14309,
+   "amount": 6,
+   "unit": "cnt"
+  },
+  {
+   "dungeon": "rd_gold",
+   "tier": 144,
+   "ref_stage_id": 14409,
+   "amount": 2,
+   "unit": "run"
+  },
+  {
+   "dungeon": "rd_equip",
+   "tier": 144,
+   "ref_stage_id": 14409,
+   "amount": 6,
+   "unit": "cnt"
+  },
+  {
+   "dungeon": "rd_gold",
+   "tier": 145,
+   "ref_stage_id": 14509,
+   "amount": 2,
+   "unit": "run"
+  },
+  {
+   "dungeon": "rd_equip",
+   "tier": 145,
+   "ref_stage_id": 14509,
+   "amount": 6,
+   "unit": "cnt"
+  },
+  {
+   "dungeon": "rd_gold",
+   "tier": 146,
+   "ref_stage_id": 14609,
+   "amount": 2,
+   "unit": "run"
+  },
+  {
+   "dungeon": "rd_equip",
+   "tier": 146,
+   "ref_stage_id": 14609,
+   "amount": 6,
+   "unit": "cnt"
+  },
+  {
+   "dungeon": "rd_gold",
+   "tier": 147,
+   "ref_stage_id": 14709,
+   "amount": 2,
+   "unit": "run"
+  },
+  {
+   "dungeon": "rd_equip",
+   "tier": 147,
+   "ref_stage_id": 14709,
+   "amount": 6,
+   "unit": "cnt"
+  },
+  {
+   "dungeon": "rd_gold",
+   "tier": 148,
+   "ref_stage_id": 14809,
+   "amount": 2,
+   "unit": "run"
+  },
+  {
+   "dungeon": "rd_equip",
+   "tier": 148,
+   "ref_stage_id": 14809,
+   "amount": 6,
+   "unit": "cnt"
+  },
+  {
+   "dungeon": "rd_gold",
+   "tier": 149,
+   "ref_stage_id": 14909,
+   "amount": 2,
+   "unit": "run"
+  },
+  {
+   "dungeon": "rd_equip",
+   "tier": 149,
+   "ref_stage_id": 14909,
+   "amount": 6,
+   "unit": "cnt"
+  },
+  {
+   "dungeon": "rd_gold",
+   "tier": 150,
+   "ref_stage_id": 15009,
+   "amount": 2,
+   "unit": "run"
+  },
+  {
+   "dungeon": "rd_equip",
+   "tier": 150,
+   "ref_stage_id": 15009,
+   "amount": 6,
+   "unit": "cnt"
+  },
+  {
+   "dungeon": "rd_gold",
+   "tier": 151,
+   "ref_stage_id": 15109,
+   "amount": 2,
+   "unit": "run"
+  },
+  {
+   "dungeon": "rd_equip",
+   "tier": 151,
+   "ref_stage_id": 15109,
+   "amount": 7,
+   "unit": "cnt"
+  },
+  {
+   "dungeon": "rd_gold",
+   "tier": 152,
+   "ref_stage_id": 15209,
+   "amount": 2,
+   "unit": "run"
+  },
+  {
+   "dungeon": "rd_equip",
+   "tier": 152,
+   "ref_stage_id": 15209,
+   "amount": 7,
+   "unit": "cnt"
+  },
+  {
+   "dungeon": "rd_gold",
+   "tier": 153,
+   "ref_stage_id": 15309,
+   "amount": 2,
+   "unit": "run"
+  },
+  {
+   "dungeon": "rd_equip",
+   "tier": 153,
+   "ref_stage_id": 15309,
+   "amount": 7,
+   "unit": "cnt"
+  },
+  {
+   "dungeon": "rd_gold",
+   "tier": 154,
+   "ref_stage_id": 15409,
+   "amount": 2,
+   "unit": "run"
+  },
+  {
+   "dungeon": "rd_equip",
+   "tier": 154,
+   "ref_stage_id": 15409,
+   "amount": 7,
+   "unit": "cnt"
+  },
+  {
+   "dungeon": "rd_gold",
+   "tier": 155,
+   "ref_stage_id": 15509,
+   "amount": 2,
+   "unit": "run"
+  },
+  {
+   "dungeon": "rd_equip",
+   "tier": 155,
+   "ref_stage_id": 15509,
+   "amount": 7,
+   "unit": "cnt"
+  },
+  {
+   "dungeon": "rd_gold",
+   "tier": 156,
+   "ref_stage_id": 15609,
+   "amount": 2,
+   "unit": "run"
+  },
+  {
+   "dungeon": "rd_equip",
+   "tier": 156,
+   "ref_stage_id": 15609,
+   "amount": 7,
+   "unit": "cnt"
+  },
+  {
+   "dungeon": "rd_gold",
+   "tier": 157,
+   "ref_stage_id": 15709,
+   "amount": 2,
+   "unit": "run"
+  },
+  {
+   "dungeon": "rd_equip",
+   "tier": 157,
+   "ref_stage_id": 15709,
+   "amount": 7,
+   "unit": "cnt"
+  },
+  {
+   "dungeon": "rd_gold",
+   "tier": 158,
+   "ref_stage_id": 15809,
+   "amount": 2,
+   "unit": "run"
+  },
+  {
+   "dungeon": "rd_equip",
+   "tier": 158,
+   "ref_stage_id": 15809,
+   "amount": 7,
+   "unit": "cnt"
+  },
+  {
+   "dungeon": "rd_gold",
+   "tier": 159,
+   "ref_stage_id": 15909,
+   "amount": 2,
+   "unit": "run"
+  },
+  {
+   "dungeon": "rd_equip",
+   "tier": 159,
+   "ref_stage_id": 15909,
+   "amount": 7,
+   "unit": "cnt"
+  },
+  {
+   "dungeon": "rd_gold",
+   "tier": 160,
+   "ref_stage_id": 16009,
+   "amount": 2,
+   "unit": "run"
+  },
+  {
+   "dungeon": "rd_equip",
+   "tier": 160,
+   "ref_stage_id": 16009,
+   "amount": 7,
+   "unit": "cnt"
+  },
+  {
+   "dungeon": "rd_gold",
+   "tier": 161,
+   "ref_stage_id": 16109,
+   "amount": 2,
+   "unit": "run"
+  },
+  {
+   "dungeon": "rd_equip",
+   "tier": 161,
+   "ref_stage_id": 16109,
+   "amount": 7,
+   "unit": "cnt"
+  },
+  {
+   "dungeon": "rd_gold",
+   "tier": 162,
+   "ref_stage_id": 16209,
+   "amount": 2,
+   "unit": "run"
+  },
+  {
+   "dungeon": "rd_equip",
+   "tier": 162,
+   "ref_stage_id": 16209,
+   "amount": 7,
+   "unit": "cnt"
+  },
+  {
+   "dungeon": "rd_gold",
+   "tier": 163,
+   "ref_stage_id": 16309,
+   "amount": 2,
+   "unit": "run"
+  },
+  {
+   "dungeon": "rd_equip",
+   "tier": 163,
+   "ref_stage_id": 16309,
+   "amount": 7,
+   "unit": "cnt"
+  },
+  {
+   "dungeon": "rd_gold",
+   "tier": 164,
+   "ref_stage_id": 16409,
+   "amount": 2,
+   "unit": "run"
+  },
+  {
+   "dungeon": "rd_equip",
+   "tier": 164,
+   "ref_stage_id": 16409,
+   "amount": 7,
+   "unit": "cnt"
+  },
+  {
+   "dungeon": "rd_gold",
+   "tier": 165,
+   "ref_stage_id": 16509,
+   "amount": 2,
+   "unit": "run"
+  },
+  {
+   "dungeon": "rd_equip",
+   "tier": 165,
+   "ref_stage_id": 16509,
+   "amount": 7,
+   "unit": "cnt"
+  },
+  {
+   "dungeon": "rd_gold",
+   "tier": 166,
+   "ref_stage_id": 16609,
+   "amount": 2,
+   "unit": "run"
+  },
+  {
+   "dungeon": "rd_equip",
+   "tier": 166,
+   "ref_stage_id": 16609,
+   "amount": 7,
+   "unit": "cnt"
+  },
+  {
+   "dungeon": "rd_gold",
+   "tier": 167,
+   "ref_stage_id": 16709,
+   "amount": 2,
+   "unit": "run"
+  },
+  {
+   "dungeon": "rd_equip",
+   "tier": 167,
+   "ref_stage_id": 16709,
+   "amount": 7,
+   "unit": "cnt"
+  },
+  {
+   "dungeon": "rd_gold",
+   "tier": 168,
+   "ref_stage_id": 16809,
+   "amount": 2,
+   "unit": "run"
+  },
+  {
+   "dungeon": "rd_equip",
+   "tier": 168,
+   "ref_stage_id": 16809,
+   "amount": 7,
+   "unit": "cnt"
+  },
+  {
+   "dungeon": "rd_gold",
+   "tier": 169,
+   "ref_stage_id": 16909,
+   "amount": 2,
+   "unit": "run"
+  },
+  {
+   "dungeon": "rd_equip",
+   "tier": 169,
+   "ref_stage_id": 16909,
+   "amount": 7,
+   "unit": "cnt"
+  },
+  {
+   "dungeon": "rd_gold",
+   "tier": 170,
+   "ref_stage_id": 17009,
+   "amount": 2,
+   "unit": "run"
+  },
+  {
+   "dungeon": "rd_equip",
+   "tier": 170,
+   "ref_stage_id": 17009,
+   "amount": 7,
+   "unit": "cnt"
+  },
+  {
+   "dungeon": "rd_gold",
+   "tier": 171,
+   "ref_stage_id": 17109,
+   "amount": 2,
+   "unit": "run"
+  },
+  {
+   "dungeon": "rd_equip",
+   "tier": 171,
+   "ref_stage_id": 17109,
+   "amount": 7,
+   "unit": "cnt"
+  },
+  {
+   "dungeon": "rd_gold",
+   "tier": 172,
+   "ref_stage_id": 17209,
+   "amount": 2,
+   "unit": "run"
+  },
+  {
+   "dungeon": "rd_equip",
+   "tier": 172,
+   "ref_stage_id": 17209,
+   "amount": 7,
+   "unit": "cnt"
+  },
+  {
+   "dungeon": "rd_gold",
+   "tier": 173,
+   "ref_stage_id": 17309,
+   "amount": 2,
+   "unit": "run"
+  },
+  {
+   "dungeon": "rd_equip",
+   "tier": 173,
+   "ref_stage_id": 17309,
+   "amount": 7,
+   "unit": "cnt"
+  },
+  {
+   "dungeon": "rd_gold",
+   "tier": 174,
+   "ref_stage_id": 17409,
+   "amount": 2,
+   "unit": "run"
+  },
+  {
+   "dungeon": "rd_equip",
+   "tier": 174,
+   "ref_stage_id": 17409,
+   "amount": 7,
+   "unit": "cnt"
+  },
+  {
+   "dungeon": "rd_gold",
+   "tier": 175,
+   "ref_stage_id": 17509,
+   "amount": 2,
+   "unit": "run"
+  },
+  {
+   "dungeon": "rd_equip",
+   "tier": 175,
+   "ref_stage_id": 17509,
+   "amount": 7,
+   "unit": "cnt"
+  },
+  {
+   "dungeon": "rd_gold",
+   "tier": 176,
+   "ref_stage_id": 17609,
+   "amount": 2,
+   "unit": "run"
+  },
+  {
+   "dungeon": "rd_equip",
+   "tier": 176,
+   "ref_stage_id": 17609,
+   "amount": 7,
+   "unit": "cnt"
+  },
+  {
+   "dungeon": "rd_gold",
+   "tier": 177,
+   "ref_stage_id": 17709,
+   "amount": 2,
+   "unit": "run"
+  },
+  {
+   "dungeon": "rd_equip",
+   "tier": 177,
+   "ref_stage_id": 17709,
+   "amount": 7,
+   "unit": "cnt"
+  },
+  {
+   "dungeon": "rd_gold",
+   "tier": 178,
+   "ref_stage_id": 17809,
+   "amount": 2,
+   "unit": "run"
+  },
+  {
+   "dungeon": "rd_equip",
+   "tier": 178,
+   "ref_stage_id": 17809,
+   "amount": 7,
+   "unit": "cnt"
+  },
+  {
+   "dungeon": "rd_gold",
+   "tier": 179,
+   "ref_stage_id": 17909,
+   "amount": 2,
+   "unit": "run"
+  },
+  {
+   "dungeon": "rd_equip",
+   "tier": 179,
+   "ref_stage_id": 17909,
+   "amount": 7,
+   "unit": "cnt"
+  },
+  {
+   "dungeon": "rd_gold",
+   "tier": 180,
+   "ref_stage_id": 18009,
+   "amount": 2,
+   "unit": "run"
+  },
+  {
+   "dungeon": "rd_equip",
+   "tier": 180,
+   "ref_stage_id": 18009,
+   "amount": 7,
+   "unit": "cnt"
+  },
+  {
+   "dungeon": "rd_gold",
+   "tier": 181,
+   "ref_stage_id": 18109,
+   "amount": 2,
+   "unit": "run"
+  },
+  {
+   "dungeon": "rd_equip",
+   "tier": 181,
+   "ref_stage_id": 18109,
+   "amount": 7,
+   "unit": "cnt"
+  },
+  {
+   "dungeon": "rd_gold",
+   "tier": 182,
+   "ref_stage_id": 18209,
+   "amount": 2,
+   "unit": "run"
+  },
+  {
+   "dungeon": "rd_equip",
+   "tier": 182,
+   "ref_stage_id": 18209,
+   "amount": 7,
+   "unit": "cnt"
+  },
+  {
+   "dungeon": "rd_gold",
+   "tier": 183,
+   "ref_stage_id": 18309,
+   "amount": 2,
+   "unit": "run"
+  },
+  {
+   "dungeon": "rd_equip",
+   "tier": 183,
+   "ref_stage_id": 18309,
+   "amount": 7,
+   "unit": "cnt"
+  },
+  {
+   "dungeon": "rd_gold",
+   "tier": 184,
+   "ref_stage_id": 18409,
+   "amount": 2,
+   "unit": "run"
+  },
+  {
+   "dungeon": "rd_equip",
+   "tier": 184,
+   "ref_stage_id": 18409,
+   "amount": 7,
+   "unit": "cnt"
+  },
+  {
+   "dungeon": "rd_gold",
+   "tier": 185,
+   "ref_stage_id": 18509,
+   "amount": 2,
+   "unit": "run"
+  },
+  {
+   "dungeon": "rd_equip",
+   "tier": 185,
+   "ref_stage_id": 18509,
+   "amount": 7,
+   "unit": "cnt"
+  },
+  {
+   "dungeon": "rd_gold",
+   "tier": 186,
+   "ref_stage_id": 18609,
+   "amount": 2,
+   "unit": "run"
+  },
+  {
+   "dungeon": "rd_equip",
+   "tier": 186,
+   "ref_stage_id": 18609,
+   "amount": 7,
+   "unit": "cnt"
+  },
+  {
+   "dungeon": "rd_gold",
+   "tier": 187,
+   "ref_stage_id": 18709,
+   "amount": 2,
+   "unit": "run"
+  },
+  {
+   "dungeon": "rd_equip",
+   "tier": 187,
+   "ref_stage_id": 18709,
+   "amount": 7,
+   "unit": "cnt"
+  },
+  {
+   "dungeon": "rd_gold",
+   "tier": 188,
+   "ref_stage_id": 18809,
+   "amount": 2,
+   "unit": "run"
+  },
+  {
+   "dungeon": "rd_equip",
+   "tier": 188,
+   "ref_stage_id": 18809,
+   "amount": 7,
+   "unit": "cnt"
+  },
+  {
+   "dungeon": "rd_gold",
+   "tier": 189,
+   "ref_stage_id": 18909,
+   "amount": 2,
+   "unit": "run"
+  },
+  {
+   "dungeon": "rd_equip",
+   "tier": 189,
+   "ref_stage_id": 18909,
+   "amount": 7,
+   "unit": "cnt"
+  },
+  {
+   "dungeon": "rd_gold",
+   "tier": 190,
+   "ref_stage_id": 19009,
+   "amount": 2,
+   "unit": "run"
+  },
+  {
+   "dungeon": "rd_equip",
+   "tier": 190,
+   "ref_stage_id": 19009,
+   "amount": 7,
+   "unit": "cnt"
+  },
+  {
+   "dungeon": "rd_gold",
+   "tier": 191,
+   "ref_stage_id": 19109,
+   "amount": 2,
+   "unit": "run"
+  },
+  {
+   "dungeon": "rd_equip",
+   "tier": 191,
+   "ref_stage_id": 19109,
+   "amount": 7,
+   "unit": "cnt"
+  },
+  {
+   "dungeon": "rd_gold",
+   "tier": 192,
+   "ref_stage_id": 19209,
+   "amount": 2,
+   "unit": "run"
+  },
+  {
+   "dungeon": "rd_equip",
+   "tier": 192,
+   "ref_stage_id": 19209,
+   "amount": 7,
+   "unit": "cnt"
+  },
+  {
+   "dungeon": "rd_gold",
+   "tier": 193,
+   "ref_stage_id": 19309,
+   "amount": 2,
+   "unit": "run"
+  },
+  {
+   "dungeon": "rd_equip",
+   "tier": 193,
+   "ref_stage_id": 19309,
+   "amount": 7,
+   "unit": "cnt"
+  },
+  {
+   "dungeon": "rd_gold",
+   "tier": 194,
+   "ref_stage_id": 19409,
+   "amount": 2,
+   "unit": "run"
+  },
+  {
+   "dungeon": "rd_equip",
+   "tier": 194,
+   "ref_stage_id": 19409,
+   "amount": 7,
+   "unit": "cnt"
+  },
+  {
+   "dungeon": "rd_gold",
+   "tier": 195,
+   "ref_stage_id": 19509,
+   "amount": 2,
+   "unit": "run"
+  },
+  {
+   "dungeon": "rd_equip",
+   "tier": 195,
+   "ref_stage_id": 19509,
+   "amount": 7,
+   "unit": "cnt"
+  },
+  {
+   "dungeon": "rd_gold",
+   "tier": 196,
+   "ref_stage_id": 19609,
+   "amount": 2,
+   "unit": "run"
+  },
+  {
+   "dungeon": "rd_equip",
+   "tier": 196,
+   "ref_stage_id": 19609,
+   "amount": 7,
+   "unit": "cnt"
+  },
+  {
+   "dungeon": "rd_gold",
+   "tier": 197,
+   "ref_stage_id": 19709,
+   "amount": 2,
+   "unit": "run"
+  },
+  {
+   "dungeon": "rd_equip",
+   "tier": 197,
+   "ref_stage_id": 19709,
+   "amount": 7,
+   "unit": "cnt"
+  },
+  {
+   "dungeon": "rd_gold",
+   "tier": 198,
+   "ref_stage_id": 19809,
+   "amount": 2,
+   "unit": "run"
+  },
+  {
+   "dungeon": "rd_equip",
+   "tier": 198,
+   "ref_stage_id": 19809,
+   "amount": 7,
+   "unit": "cnt"
+  },
+  {
+   "dungeon": "rd_gold",
+   "tier": 199,
+   "ref_stage_id": 19909,
+   "amount": 2,
+   "unit": "run"
+  },
+  {
+   "dungeon": "rd_equip",
+   "tier": 199,
+   "ref_stage_id": 19909,
+   "amount": 7,
+   "unit": "cnt"
+  },
+  {
+   "dungeon": "rd_gold",
+   "tier": 200,
+   "ref_stage_id": 20009,
+   "amount": 2,
+   "unit": "run"
+  },
+  {
+   "dungeon": "rd_equip",
+   "tier": 200,
+   "ref_stage_id": 20009,
+   "amount": 7,
+   "unit": "cnt"
+  },
+  {
+   "dungeon": "rd_gold",
+   "tier": 201,
+   "ref_stage_id": 20109,
+   "amount": 2,
+   "unit": "run"
+  },
+  {
+   "dungeon": "rd_equip",
+   "tier": 201,
+   "ref_stage_id": 20109,
+   "amount": 8,
+   "unit": "cnt"
+  },
+  {
+   "dungeon": "rd_gold",
+   "tier": 202,
+   "ref_stage_id": 20209,
+   "amount": 2,
+   "unit": "run"
+  },
+  {
+   "dungeon": "rd_equip",
+   "tier": 202,
+   "ref_stage_id": 20209,
+   "amount": 8,
+   "unit": "cnt"
+  },
+  {
+   "dungeon": "rd_gold",
+   "tier": 203,
+   "ref_stage_id": 20309,
+   "amount": 2,
+   "unit": "run"
+  },
+  {
+   "dungeon": "rd_equip",
+   "tier": 203,
+   "ref_stage_id": 20309,
+   "amount": 8,
+   "unit": "cnt"
+  },
+  {
+   "dungeon": "rd_gold",
+   "tier": 204,
+   "ref_stage_id": 20409,
+   "amount": 2,
+   "unit": "run"
+  },
+  {
+   "dungeon": "rd_equip",
+   "tier": 204,
+   "ref_stage_id": 20409,
+   "amount": 8,
+   "unit": "cnt"
+  },
+  {
+   "dungeon": "rd_gold",
+   "tier": 205,
+   "ref_stage_id": 20509,
+   "amount": 2,
+   "unit": "run"
+  },
+  {
+   "dungeon": "rd_equip",
+   "tier": 205,
+   "ref_stage_id": 20509,
+   "amount": 8,
+   "unit": "cnt"
+  },
+  {
+   "dungeon": "rd_gold",
+   "tier": 206,
+   "ref_stage_id": 20609,
+   "amount": 2,
+   "unit": "run"
+  },
+  {
+   "dungeon": "rd_equip",
+   "tier": 206,
+   "ref_stage_id": 20609,
+   "amount": 8,
+   "unit": "cnt"
+  },
+  {
+   "dungeon": "rd_gold",
+   "tier": 207,
+   "ref_stage_id": 20709,
+   "amount": 2,
+   "unit": "run"
+  },
+  {
+   "dungeon": "rd_equip",
+   "tier": 207,
+   "ref_stage_id": 20709,
+   "amount": 8,
+   "unit": "cnt"
+  },
+  {
+   "dungeon": "rd_gold",
+   "tier": 208,
+   "ref_stage_id": 20809,
+   "amount": 2,
+   "unit": "run"
+  },
+  {
+   "dungeon": "rd_equip",
+   "tier": 208,
+   "ref_stage_id": 20809,
+   "amount": 8,
+   "unit": "cnt"
+  },
+  {
+   "dungeon": "rd_gold",
+   "tier": 209,
+   "ref_stage_id": 20909,
+   "amount": 2,
+   "unit": "run"
+  },
+  {
+   "dungeon": "rd_equip",
+   "tier": 209,
+   "ref_stage_id": 20909,
+   "amount": 8,
+   "unit": "cnt"
+  },
+  {
+   "dungeon": "rd_gold",
+   "tier": 210,
+   "ref_stage_id": 21009,
+   "amount": 2,
+   "unit": "run"
+  },
+  {
+   "dungeon": "rd_equip",
+   "tier": 210,
+   "ref_stage_id": 21009,
+   "amount": 8,
+   "unit": "cnt"
+  },
+  {
+   "dungeon": "rd_gold",
+   "tier": 211,
+   "ref_stage_id": 21109,
+   "amount": 2,
+   "unit": "run"
+  },
+  {
+   "dungeon": "rd_equip",
+   "tier": 211,
+   "ref_stage_id": 21109,
+   "amount": 8,
+   "unit": "cnt"
+  },
+  {
+   "dungeon": "rd_gold",
+   "tier": 212,
+   "ref_stage_id": 21209,
+   "amount": 2,
+   "unit": "run"
+  },
+  {
+   "dungeon": "rd_equip",
+   "tier": 212,
+   "ref_stage_id": 21209,
+   "amount": 8,
+   "unit": "cnt"
+  },
+  {
+   "dungeon": "rd_gold",
+   "tier": 213,
+   "ref_stage_id": 21309,
+   "amount": 2,
+   "unit": "run"
+  },
+  {
+   "dungeon": "rd_equip",
+   "tier": 213,
+   "ref_stage_id": 21309,
+   "amount": 8,
+   "unit": "cnt"
+  },
+  {
+   "dungeon": "rd_gold",
+   "tier": 214,
+   "ref_stage_id": 21409,
+   "amount": 2,
+   "unit": "run"
+  },
+  {
+   "dungeon": "rd_equip",
+   "tier": 214,
+   "ref_stage_id": 21409,
+   "amount": 8,
+   "unit": "cnt"
+  },
+  {
+   "dungeon": "rd_gold",
+   "tier": 215,
+   "ref_stage_id": 21509,
+   "amount": 2,
+   "unit": "run"
+  },
+  {
+   "dungeon": "rd_equip",
+   "tier": 215,
+   "ref_stage_id": 21509,
+   "amount": 8,
+   "unit": "cnt"
+  },
+  {
+   "dungeon": "rd_gold",
+   "tier": 216,
+   "ref_stage_id": 21609,
+   "amount": 2,
+   "unit": "run"
+  },
+  {
+   "dungeon": "rd_equip",
+   "tier": 216,
+   "ref_stage_id": 21609,
+   "amount": 8,
+   "unit": "cnt"
+  },
+  {
+   "dungeon": "rd_gold",
+   "tier": 217,
+   "ref_stage_id": 21709,
+   "amount": 2,
+   "unit": "run"
+  },
+  {
+   "dungeon": "rd_equip",
+   "tier": 217,
+   "ref_stage_id": 21709,
+   "amount": 8,
+   "unit": "cnt"
+  },
+  {
+   "dungeon": "rd_gold",
+   "tier": 218,
+   "ref_stage_id": 21809,
+   "amount": 2,
+   "unit": "run"
+  },
+  {
+   "dungeon": "rd_equip",
+   "tier": 218,
+   "ref_stage_id": 21809,
+   "amount": 8,
+   "unit": "cnt"
+  },
+  {
+   "dungeon": "rd_gold",
+   "tier": 219,
+   "ref_stage_id": 21909,
+   "amount": 2,
+   "unit": "run"
+  },
+  {
+   "dungeon": "rd_equip",
+   "tier": 219,
+   "ref_stage_id": 21909,
+   "amount": 8,
+   "unit": "cnt"
+  },
+  {
+   "dungeon": "rd_gold",
+   "tier": 220,
+   "ref_stage_id": 22009,
+   "amount": 2,
+   "unit": "run"
+  },
+  {
+   "dungeon": "rd_equip",
+   "tier": 220,
+   "ref_stage_id": 22009,
+   "amount": 8,
+   "unit": "cnt"
+  },
+  {
+   "dungeon": "rd_gold",
+   "tier": 221,
+   "ref_stage_id": 22109,
+   "amount": 2,
+   "unit": "run"
+  },
+  {
+   "dungeon": "rd_equip",
+   "tier": 221,
+   "ref_stage_id": 22109,
+   "amount": 8,
+   "unit": "cnt"
+  },
+  {
+   "dungeon": "rd_gold",
+   "tier": 222,
+   "ref_stage_id": 22209,
+   "amount": 2,
+   "unit": "run"
+  },
+  {
+   "dungeon": "rd_equip",
+   "tier": 222,
+   "ref_stage_id": 22209,
+   "amount": 8,
+   "unit": "cnt"
+  },
+  {
+   "dungeon": "rd_gold",
+   "tier": 223,
+   "ref_stage_id": 22309,
+   "amount": 2,
+   "unit": "run"
+  },
+  {
+   "dungeon": "rd_equip",
+   "tier": 223,
+   "ref_stage_id": 22309,
+   "amount": 8,
+   "unit": "cnt"
+  },
+  {
+   "dungeon": "rd_gold",
+   "tier": 224,
+   "ref_stage_id": 22409,
+   "amount": 2,
+   "unit": "run"
+  },
+  {
+   "dungeon": "rd_equip",
+   "tier": 224,
+   "ref_stage_id": 22409,
+   "amount": 8,
+   "unit": "cnt"
+  },
+  {
+   "dungeon": "rd_gold",
+   "tier": 225,
+   "ref_stage_id": 22509,
+   "amount": 2,
+   "unit": "run"
+  },
+  {
+   "dungeon": "rd_equip",
+   "tier": 225,
+   "ref_stage_id": 22509,
+   "amount": 8,
+   "unit": "cnt"
+  },
+  {
+   "dungeon": "rd_gold",
+   "tier": 226,
+   "ref_stage_id": 22609,
+   "amount": 2,
+   "unit": "run"
+  },
+  {
+   "dungeon": "rd_equip",
+   "tier": 226,
+   "ref_stage_id": 22609,
+   "amount": 8,
+   "unit": "cnt"
+  },
+  {
+   "dungeon": "rd_gold",
+   "tier": 227,
+   "ref_stage_id": 22709,
+   "amount": 2,
+   "unit": "run"
+  },
+  {
+   "dungeon": "rd_equip",
+   "tier": 227,
+   "ref_stage_id": 22709,
+   "amount": 8,
+   "unit": "cnt"
+  },
+  {
+   "dungeon": "rd_gold",
+   "tier": 228,
+   "ref_stage_id": 22809,
+   "amount": 2,
+   "unit": "run"
+  },
+  {
+   "dungeon": "rd_equip",
+   "tier": 228,
+   "ref_stage_id": 22809,
+   "amount": 8,
+   "unit": "cnt"
+  },
+  {
+   "dungeon": "rd_gold",
+   "tier": 229,
+   "ref_stage_id": 22909,
+   "amount": 2,
+   "unit": "run"
+  },
+  {
+   "dungeon": "rd_equip",
+   "tier": 229,
+   "ref_stage_id": 22909,
+   "amount": 8,
+   "unit": "cnt"
+  },
+  {
+   "dungeon": "rd_gold",
+   "tier": 230,
+   "ref_stage_id": 23009,
+   "amount": 2,
+   "unit": "run"
+  },
+  {
+   "dungeon": "rd_equip",
+   "tier": 230,
+   "ref_stage_id": 23009,
+   "amount": 8,
+   "unit": "cnt"
+  },
+  {
+   "dungeon": "rd_gold",
+   "tier": 231,
+   "ref_stage_id": 23109,
+   "amount": 2,
+   "unit": "run"
+  },
+  {
+   "dungeon": "rd_equip",
+   "tier": 231,
+   "ref_stage_id": 23109,
+   "amount": 8,
+   "unit": "cnt"
+  },
+  {
+   "dungeon": "rd_gold",
+   "tier": 232,
+   "ref_stage_id": 23209,
+   "amount": 2,
+   "unit": "run"
+  },
+  {
+   "dungeon": "rd_equip",
+   "tier": 232,
+   "ref_stage_id": 23209,
+   "amount": 8,
+   "unit": "cnt"
+  },
+  {
+   "dungeon": "rd_gold",
+   "tier": 233,
+   "ref_stage_id": 23309,
+   "amount": 2,
+   "unit": "run"
+  },
+  {
+   "dungeon": "rd_equip",
+   "tier": 233,
+   "ref_stage_id": 23309,
+   "amount": 8,
+   "unit": "cnt"
+  },
+  {
+   "dungeon": "rd_gold",
+   "tier": 234,
+   "ref_stage_id": 23409,
+   "amount": 2,
+   "unit": "run"
+  },
+  {
+   "dungeon": "rd_equip",
+   "tier": 234,
+   "ref_stage_id": 23409,
+   "amount": 8,
+   "unit": "cnt"
+  },
+  {
+   "dungeon": "rd_gold",
+   "tier": 235,
+   "ref_stage_id": 23509,
+   "amount": 2,
+   "unit": "run"
+  },
+  {
+   "dungeon": "rd_equip",
+   "tier": 235,
+   "ref_stage_id": 23509,
+   "amount": 8,
+   "unit": "cnt"
+  },
+  {
+   "dungeon": "rd_gold",
+   "tier": 236,
+   "ref_stage_id": 23609,
+   "amount": 2,
+   "unit": "run"
+  },
+  {
+   "dungeon": "rd_equip",
+   "tier": 236,
+   "ref_stage_id": 23609,
+   "amount": 8,
+   "unit": "cnt"
+  },
+  {
+   "dungeon": "rd_gold",
+   "tier": 237,
+   "ref_stage_id": 23709,
+   "amount": 2,
+   "unit": "run"
+  },
+  {
+   "dungeon": "rd_equip",
+   "tier": 237,
+   "ref_stage_id": 23709,
+   "amount": 8,
+   "unit": "cnt"
+  },
+  {
+   "dungeon": "rd_gold",
+   "tier": 238,
+   "ref_stage_id": 23809,
+   "amount": 2,
+   "unit": "run"
+  },
+  {
+   "dungeon": "rd_equip",
+   "tier": 238,
+   "ref_stage_id": 23809,
+   "amount": 8,
+   "unit": "cnt"
+  },
+  {
+   "dungeon": "rd_gold",
+   "tier": 239,
+   "ref_stage_id": 23909,
+   "amount": 2,
+   "unit": "run"
+  },
+  {
+   "dungeon": "rd_equip",
+   "tier": 239,
+   "ref_stage_id": 23909,
+   "amount": 8,
+   "unit": "cnt"
+  },
+  {
+   "dungeon": "rd_gold",
+   "tier": 240,
+   "ref_stage_id": 24009,
+   "amount": 2,
+   "unit": "run"
+  },
+  {
+   "dungeon": "rd_equip",
+   "tier": 240,
+   "ref_stage_id": 24009,
+   "amount": 8,
+   "unit": "cnt"
+  },
+  {
+   "dungeon": "rd_gold",
+   "tier": 241,
+   "ref_stage_id": 24109,
+   "amount": 2,
+   "unit": "run"
+  },
+  {
+   "dungeon": "rd_equip",
+   "tier": 241,
+   "ref_stage_id": 24109,
+   "amount": 8,
+   "unit": "cnt"
+  },
+  {
+   "dungeon": "rd_gold",
+   "tier": 242,
+   "ref_stage_id": 24209,
+   "amount": 2,
+   "unit": "run"
+  },
+  {
+   "dungeon": "rd_equip",
+   "tier": 242,
+   "ref_stage_id": 24209,
+   "amount": 8,
+   "unit": "cnt"
+  },
+  {
+   "dungeon": "rd_gold",
+   "tier": 243,
+   "ref_stage_id": 24309,
+   "amount": 2,
+   "unit": "run"
+  },
+  {
+   "dungeon": "rd_equip",
+   "tier": 243,
+   "ref_stage_id": 24309,
+   "amount": 8,
+   "unit": "cnt"
+  },
+  {
+   "dungeon": "rd_gold",
+   "tier": 244,
+   "ref_stage_id": 24409,
+   "amount": 2,
+   "unit": "run"
+  },
+  {
+   "dungeon": "rd_equip",
+   "tier": 244,
+   "ref_stage_id": 24409,
+   "amount": 8,
+   "unit": "cnt"
+  },
+  {
+   "dungeon": "rd_gold",
+   "tier": 245,
+   "ref_stage_id": 24509,
+   "amount": 2,
+   "unit": "run"
+  },
+  {
+   "dungeon": "rd_equip",
+   "tier": 245,
+   "ref_stage_id": 24509,
+   "amount": 8,
+   "unit": "cnt"
+  },
+  {
+   "dungeon": "rd_gold",
+   "tier": 246,
+   "ref_stage_id": 24609,
+   "amount": 2,
+   "unit": "run"
+  },
+  {
+   "dungeon": "rd_equip",
+   "tier": 246,
+   "ref_stage_id": 24609,
+   "amount": 8,
+   "unit": "cnt"
+  },
+  {
+   "dungeon": "rd_gold",
+   "tier": 247,
+   "ref_stage_id": 24709,
+   "amount": 2,
+   "unit": "run"
+  },
+  {
+   "dungeon": "rd_equip",
+   "tier": 247,
+   "ref_stage_id": 24709,
+   "amount": 8,
+   "unit": "cnt"
+  },
+  {
+   "dungeon": "rd_gold",
+   "tier": 248,
+   "ref_stage_id": 24809,
+   "amount": 2,
+   "unit": "run"
+  },
+  {
+   "dungeon": "rd_equip",
+   "tier": 248,
+   "ref_stage_id": 24809,
+   "amount": 8,
+   "unit": "cnt"
+  },
+  {
+   "dungeon": "rd_gold",
+   "tier": 249,
+   "ref_stage_id": 24909,
+   "amount": 2,
+   "unit": "run"
+  },
+  {
+   "dungeon": "rd_equip",
+   "tier": 249,
+   "ref_stage_id": 24909,
+   "amount": 8,
+   "unit": "cnt"
+  },
+  {
+   "dungeon": "rd_gold",
+   "tier": 250,
+   "ref_stage_id": 25009,
+   "amount": 2,
+   "unit": "run"
+  },
+  {
+   "dungeon": "rd_equip",
+   "tier": 250,
+   "ref_stage_id": 25009,
+   "amount": 8,
+   "unit": "cnt"
+  },
+  {
+   "dungeon": "rd_gold",
+   "tier": 251,
+   "ref_stage_id": 25109,
+   "amount": 2,
+   "unit": "run"
+  },
+  {
+   "dungeon": "rd_equip",
+   "tier": 251,
+   "ref_stage_id": 25109,
+   "amount": 9,
+   "unit": "cnt"
+  },
+  {
+   "dungeon": "rd_gold",
+   "tier": 252,
+   "ref_stage_id": 25209,
+   "amount": 2,
+   "unit": "run"
+  },
+  {
+   "dungeon": "rd_equip",
+   "tier": 252,
+   "ref_stage_id": 25209,
+   "amount": 9,
+   "unit": "cnt"
+  },
+  {
+   "dungeon": "rd_gold",
+   "tier": 253,
+   "ref_stage_id": 25309,
+   "amount": 2,
+   "unit": "run"
+  },
+  {
+   "dungeon": "rd_equip",
+   "tier": 253,
+   "ref_stage_id": 25309,
+   "amount": 9,
+   "unit": "cnt"
+  },
+  {
+   "dungeon": "rd_gold",
+   "tier": 254,
+   "ref_stage_id": 25409,
+   "amount": 2,
+   "unit": "run"
+  },
+  {
+   "dungeon": "rd_equip",
+   "tier": 254,
+   "ref_stage_id": 25409,
+   "amount": 9,
+   "unit": "cnt"
+  },
+  {
+   "dungeon": "rd_gold",
+   "tier": 255,
+   "ref_stage_id": 25509,
+   "amount": 2,
+   "unit": "run"
+  },
+  {
+   "dungeon": "rd_equip",
+   "tier": 255,
+   "ref_stage_id": 25509,
+   "amount": 9,
+   "unit": "cnt"
+  },
+  {
+   "dungeon": "rd_gold",
+   "tier": 256,
+   "ref_stage_id": 25609,
+   "amount": 2,
+   "unit": "run"
+  },
+  {
+   "dungeon": "rd_equip",
+   "tier": 256,
+   "ref_stage_id": 25609,
+   "amount": 9,
+   "unit": "cnt"
+  },
+  {
+   "dungeon": "rd_gold",
+   "tier": 257,
+   "ref_stage_id": 25709,
+   "amount": 2,
+   "unit": "run"
+  },
+  {
+   "dungeon": "rd_equip",
+   "tier": 257,
+   "ref_stage_id": 25709,
+   "amount": 9,
+   "unit": "cnt"
+  },
+  {
+   "dungeon": "rd_gold",
+   "tier": 258,
+   "ref_stage_id": 25809,
+   "amount": 2,
+   "unit": "run"
+  },
+  {
+   "dungeon": "rd_equip",
+   "tier": 258,
+   "ref_stage_id": 25809,
+   "amount": 9,
+   "unit": "cnt"
+  },
+  {
+   "dungeon": "rd_gold",
+   "tier": 259,
+   "ref_stage_id": 25909,
+   "amount": 2,
+   "unit": "run"
+  },
+  {
+   "dungeon": "rd_equip",
+   "tier": 259,
+   "ref_stage_id": 25909,
+   "amount": 9,
+   "unit": "cnt"
+  },
+  {
+   "dungeon": "rd_gold",
+   "tier": 260,
+   "ref_stage_id": 26009,
+   "amount": 2,
+   "unit": "run"
+  },
+  {
+   "dungeon": "rd_equip",
+   "tier": 260,
+   "ref_stage_id": 26009,
+   "amount": 9,
+   "unit": "cnt"
+  },
+  {
+   "dungeon": "rd_gold",
+   "tier": 261,
+   "ref_stage_id": 26109,
+   "amount": 2,
+   "unit": "run"
+  },
+  {
+   "dungeon": "rd_equip",
+   "tier": 261,
+   "ref_stage_id": 26109,
+   "amount": 9,
+   "unit": "cnt"
+  },
+  {
+   "dungeon": "rd_gold",
+   "tier": 262,
+   "ref_stage_id": 26209,
+   "amount": 2,
+   "unit": "run"
+  },
+  {
+   "dungeon": "rd_equip",
+   "tier": 262,
+   "ref_stage_id": 26209,
+   "amount": 9,
+   "unit": "cnt"
+  },
+  {
+   "dungeon": "rd_gold",
+   "tier": 263,
+   "ref_stage_id": 26309,
+   "amount": 2,
+   "unit": "run"
+  },
+  {
+   "dungeon": "rd_equip",
+   "tier": 263,
+   "ref_stage_id": 26309,
+   "amount": 9,
+   "unit": "cnt"
+  },
+  {
+   "dungeon": "rd_gold",
+   "tier": 264,
+   "ref_stage_id": 26409,
+   "amount": 2,
+   "unit": "run"
+  },
+  {
+   "dungeon": "rd_equip",
+   "tier": 264,
+   "ref_stage_id": 26409,
+   "amount": 9,
+   "unit": "cnt"
+  },
+  {
+   "dungeon": "rd_gold",
+   "tier": 265,
+   "ref_stage_id": 26509,
+   "amount": 2,
+   "unit": "run"
+  },
+  {
+   "dungeon": "rd_equip",
+   "tier": 265,
+   "ref_stage_id": 26509,
+   "amount": 9,
+   "unit": "cnt"
+  },
+  {
+   "dungeon": "rd_gold",
+   "tier": 266,
+   "ref_stage_id": 26609,
+   "amount": 2,
+   "unit": "run"
+  },
+  {
+   "dungeon": "rd_equip",
+   "tier": 266,
+   "ref_stage_id": 26609,
+   "amount": 9,
+   "unit": "cnt"
+  },
+  {
+   "dungeon": "rd_gold",
+   "tier": 267,
+   "ref_stage_id": 26709,
+   "amount": 2,
+   "unit": "run"
+  },
+  {
+   "dungeon": "rd_equip",
+   "tier": 267,
+   "ref_stage_id": 26709,
+   "amount": 9,
+   "unit": "cnt"
+  },
+  {
+   "dungeon": "rd_gold",
+   "tier": 268,
+   "ref_stage_id": 26809,
+   "amount": 2,
+   "unit": "run"
+  },
+  {
+   "dungeon": "rd_equip",
+   "tier": 268,
+   "ref_stage_id": 26809,
+   "amount": 9,
+   "unit": "cnt"
+  },
+  {
+   "dungeon": "rd_gold",
+   "tier": 269,
+   "ref_stage_id": 26909,
+   "amount": 2,
+   "unit": "run"
+  },
+  {
+   "dungeon": "rd_equip",
+   "tier": 269,
+   "ref_stage_id": 26909,
+   "amount": 9,
+   "unit": "cnt"
+  },
+  {
+   "dungeon": "rd_gold",
+   "tier": 270,
+   "ref_stage_id": 27009,
+   "amount": 2,
+   "unit": "run"
+  },
+  {
+   "dungeon": "rd_equip",
+   "tier": 270,
+   "ref_stage_id": 27009,
+   "amount": 9,
+   "unit": "cnt"
+  },
+  {
+   "dungeon": "rd_gold",
+   "tier": 271,
+   "ref_stage_id": 27109,
+   "amount": 2,
+   "unit": "run"
+  },
+  {
+   "dungeon": "rd_equip",
+   "tier": 271,
+   "ref_stage_id": 27109,
+   "amount": 9,
+   "unit": "cnt"
+  },
+  {
+   "dungeon": "rd_gold",
+   "tier": 272,
+   "ref_stage_id": 27209,
+   "amount": 2,
+   "unit": "run"
+  },
+  {
+   "dungeon": "rd_equip",
+   "tier": 272,
+   "ref_stage_id": 27209,
+   "amount": 9,
+   "unit": "cnt"
+  },
+  {
+   "dungeon": "rd_gold",
+   "tier": 273,
+   "ref_stage_id": 27309,
+   "amount": 2,
+   "unit": "run"
+  },
+  {
+   "dungeon": "rd_equip",
+   "tier": 273,
+   "ref_stage_id": 27309,
+   "amount": 9,
+   "unit": "cnt"
+  },
+  {
+   "dungeon": "rd_gold",
+   "tier": 274,
+   "ref_stage_id": 27409,
+   "amount": 2,
+   "unit": "run"
+  },
+  {
+   "dungeon": "rd_equip",
+   "tier": 274,
+   "ref_stage_id": 27409,
+   "amount": 9,
+   "unit": "cnt"
+  },
+  {
+   "dungeon": "rd_gold",
+   "tier": 275,
+   "ref_stage_id": 27509,
+   "amount": 2,
+   "unit": "run"
+  },
+  {
+   "dungeon": "rd_equip",
+   "tier": 275,
+   "ref_stage_id": 27509,
+   "amount": 9,
+   "unit": "cnt"
+  },
+  {
+   "dungeon": "rd_gold",
+   "tier": 276,
+   "ref_stage_id": 27609,
+   "amount": 2,
+   "unit": "run"
+  },
+  {
+   "dungeon": "rd_equip",
+   "tier": 276,
+   "ref_stage_id": 27609,
+   "amount": 9,
+   "unit": "cnt"
+  },
+  {
+   "dungeon": "rd_gold",
+   "tier": 277,
+   "ref_stage_id": 27709,
+   "amount": 2,
+   "unit": "run"
+  },
+  {
+   "dungeon": "rd_equip",
+   "tier": 277,
+   "ref_stage_id": 27709,
+   "amount": 9,
+   "unit": "cnt"
+  },
+  {
+   "dungeon": "rd_gold",
+   "tier": 278,
+   "ref_stage_id": 27809,
+   "amount": 2,
+   "unit": "run"
+  },
+  {
+   "dungeon": "rd_equip",
+   "tier": 278,
+   "ref_stage_id": 27809,
+   "amount": 9,
+   "unit": "cnt"
+  },
+  {
+   "dungeon": "rd_gold",
+   "tier": 279,
+   "ref_stage_id": 27909,
+   "amount": 2,
+   "unit": "run"
+  },
+  {
+   "dungeon": "rd_equip",
+   "tier": 279,
+   "ref_stage_id": 27909,
+   "amount": 9,
+   "unit": "cnt"
+  },
+  {
+   "dungeon": "rd_gold",
+   "tier": 280,
+   "ref_stage_id": 28009,
+   "amount": 2,
+   "unit": "run"
+  },
+  {
+   "dungeon": "rd_equip",
+   "tier": 280,
+   "ref_stage_id": 28009,
+   "amount": 9,
+   "unit": "cnt"
+  },
+  {
+   "dungeon": "rd_gold",
+   "tier": 281,
+   "ref_stage_id": 28109,
+   "amount": 2,
+   "unit": "run"
+  },
+  {
+   "dungeon": "rd_equip",
+   "tier": 281,
+   "ref_stage_id": 28109,
+   "amount": 9,
+   "unit": "cnt"
+  },
+  {
+   "dungeon": "rd_gold",
+   "tier": 282,
+   "ref_stage_id": 28209,
+   "amount": 2,
+   "unit": "run"
+  },
+  {
+   "dungeon": "rd_equip",
+   "tier": 282,
+   "ref_stage_id": 28209,
+   "amount": 9,
+   "unit": "cnt"
+  },
+  {
+   "dungeon": "rd_gold",
+   "tier": 283,
+   "ref_stage_id": 28309,
+   "amount": 2,
+   "unit": "run"
+  },
+  {
+   "dungeon": "rd_equip",
+   "tier": 283,
+   "ref_stage_id": 28309,
+   "amount": 9,
+   "unit": "cnt"
+  },
+  {
+   "dungeon": "rd_gold",
+   "tier": 284,
+   "ref_stage_id": 28409,
+   "amount": 2,
+   "unit": "run"
+  },
+  {
+   "dungeon": "rd_equip",
+   "tier": 284,
+   "ref_stage_id": 28409,
+   "amount": 9,
+   "unit": "cnt"
+  },
+  {
+   "dungeon": "rd_gold",
+   "tier": 285,
+   "ref_stage_id": 28509,
+   "amount": 2,
+   "unit": "run"
+  },
+  {
+   "dungeon": "rd_equip",
+   "tier": 285,
+   "ref_stage_id": 28509,
+   "amount": 9,
+   "unit": "cnt"
+  },
+  {
+   "dungeon": "rd_gold",
+   "tier": 286,
+   "ref_stage_id": 28609,
+   "amount": 2,
+   "unit": "run"
+  },
+  {
+   "dungeon": "rd_equip",
+   "tier": 286,
+   "ref_stage_id": 28609,
+   "amount": 9,
+   "unit": "cnt"
+  },
+  {
+   "dungeon": "rd_gold",
+   "tier": 287,
+   "ref_stage_id": 28709,
+   "amount": 2,
+   "unit": "run"
+  },
+  {
+   "dungeon": "rd_equip",
+   "tier": 287,
+   "ref_stage_id": 28709,
+   "amount": 9,
+   "unit": "cnt"
+  },
+  {
+   "dungeon": "rd_gold",
+   "tier": 288,
+   "ref_stage_id": 28809,
+   "amount": 2,
+   "unit": "run"
+  },
+  {
+   "dungeon": "rd_equip",
+   "tier": 288,
+   "ref_stage_id": 28809,
+   "amount": 9,
+   "unit": "cnt"
+  },
+  {
+   "dungeon": "rd_gold",
+   "tier": 289,
+   "ref_stage_id": 28909,
+   "amount": 2,
+   "unit": "run"
+  },
+  {
+   "dungeon": "rd_equip",
+   "tier": 289,
+   "ref_stage_id": 28909,
+   "amount": 9,
+   "unit": "cnt"
+  },
+  {
+   "dungeon": "rd_gold",
+   "tier": 290,
+   "ref_stage_id": 29009,
+   "amount": 2,
+   "unit": "run"
+  },
+  {
+   "dungeon": "rd_equip",
+   "tier": 290,
+   "ref_stage_id": 29009,
+   "amount": 9,
+   "unit": "cnt"
+  },
+  {
+   "dungeon": "rd_gold",
+   "tier": 291,
+   "ref_stage_id": 29109,
+   "amount": 2,
+   "unit": "run"
+  },
+  {
+   "dungeon": "rd_equip",
+   "tier": 291,
+   "ref_stage_id": 29109,
+   "amount": 9,
+   "unit": "cnt"
+  },
+  {
+   "dungeon": "rd_gold",
+   "tier": 292,
+   "ref_stage_id": 29209,
+   "amount": 2,
+   "unit": "run"
+  },
+  {
+   "dungeon": "rd_equip",
+   "tier": 292,
+   "ref_stage_id": 29209,
+   "amount": 9,
+   "unit": "cnt"
+  },
+  {
+   "dungeon": "rd_gold",
+   "tier": 293,
+   "ref_stage_id": 29309,
+   "amount": 2,
+   "unit": "run"
+  },
+  {
+   "dungeon": "rd_equip",
+   "tier": 293,
+   "ref_stage_id": 29309,
+   "amount": 9,
+   "unit": "cnt"
+  },
+  {
+   "dungeon": "rd_gold",
+   "tier": 294,
+   "ref_stage_id": 29409,
+   "amount": 2,
+   "unit": "run"
+  },
+  {
+   "dungeon": "rd_equip",
+   "tier": 294,
+   "ref_stage_id": 29409,
+   "amount": 9,
+   "unit": "cnt"
+  },
+  {
+   "dungeon": "rd_gold",
+   "tier": 295,
+   "ref_stage_id": 29509,
+   "amount": 2,
+   "unit": "run"
+  },
+  {
+   "dungeon": "rd_equip",
+   "tier": 295,
+   "ref_stage_id": 29509,
+   "amount": 9,
+   "unit": "cnt"
+  },
+  {
+   "dungeon": "rd_gold",
+   "tier": 296,
+   "ref_stage_id": 29609,
+   "amount": 2,
+   "unit": "run"
+  },
+  {
+   "dungeon": "rd_equip",
+   "tier": 296,
+   "ref_stage_id": 29609,
+   "amount": 9,
+   "unit": "cnt"
+  },
+  {
+   "dungeon": "rd_gold",
+   "tier": 297,
+   "ref_stage_id": 29709,
+   "amount": 2,
+   "unit": "run"
+  },
+  {
+   "dungeon": "rd_equip",
+   "tier": 297,
+   "ref_stage_id": 29709,
+   "amount": 9,
+   "unit": "cnt"
+  },
+  {
+   "dungeon": "rd_gold",
+   "tier": 298,
+   "ref_stage_id": 29809,
+   "amount": 2,
+   "unit": "run"
+  },
+  {
+   "dungeon": "rd_equip",
+   "tier": 298,
+   "ref_stage_id": 29809,
+   "amount": 9,
+   "unit": "cnt"
+  },
+  {
+   "dungeon": "rd_gold",
+   "tier": 299,
+   "ref_stage_id": 29909,
+   "amount": 2,
+   "unit": "run"
+  },
+  {
+   "dungeon": "rd_equip",
+   "tier": 299,
+   "ref_stage_id": 29909,
+   "amount": 9,
+   "unit": "cnt"
+  },
+  {
+   "dungeon": "rd_gold",
+   "tier": 300,
+   "ref_stage_id": 30009,
+   "amount": 2,
+   "unit": "run"
+  },
+  {
+   "dungeon": "rd_equip",
+   "tier": 300,
+   "ref_stage_id": 30009,
+   "amount": 9,
+   "unit": "cnt"
+  },
+  {
+   "dungeon": "rd_gold",
+   "tier": 301,
+   "ref_stage_id": 30109,
+   "amount": 2,
+   "unit": "run"
+  },
+  {
+   "dungeon": "rd_equip",
+   "tier": 301,
+   "ref_stage_id": 30109,
+   "amount": 10,
+   "unit": "cnt"
+  },
+  {
+   "dungeon": "rd_gold",
+   "tier": 302,
+   "ref_stage_id": 30209,
+   "amount": 2,
+   "unit": "run"
+  },
+  {
+   "dungeon": "rd_equip",
+   "tier": 302,
+   "ref_stage_id": 30209,
+   "amount": 10,
+   "unit": "cnt"
+  },
+  {
+   "dungeon": "rd_gold",
+   "tier": 303,
+   "ref_stage_id": 30309,
+   "amount": 2,
+   "unit": "run"
+  },
+  {
+   "dungeon": "rd_equip",
+   "tier": 303,
+   "ref_stage_id": 30309,
+   "amount": 10,
+   "unit": "cnt"
+  },
+  {
+   "dungeon": "rd_gold",
+   "tier": 304,
+   "ref_stage_id": 30409,
+   "amount": 2,
+   "unit": "run"
+  },
+  {
+   "dungeon": "rd_equip",
+   "tier": 304,
+   "ref_stage_id": 30409,
+   "amount": 10,
+   "unit": "cnt"
+  },
+  {
+   "dungeon": "rd_gold",
+   "tier": 305,
+   "ref_stage_id": 30509,
+   "amount": 2,
+   "unit": "run"
+  },
+  {
+   "dungeon": "rd_equip",
+   "tier": 305,
+   "ref_stage_id": 30509,
+   "amount": 10,
+   "unit": "cnt"
+  },
+  {
+   "dungeon": "rd_gold",
+   "tier": 306,
+   "ref_stage_id": 30609,
+   "amount": 2,
+   "unit": "run"
+  },
+  {
+   "dungeon": "rd_equip",
+   "tier": 306,
+   "ref_stage_id": 30609,
+   "amount": 10,
+   "unit": "cnt"
+  },
+  {
+   "dungeon": "rd_gold",
+   "tier": 307,
+   "ref_stage_id": 30709,
+   "amount": 2,
+   "unit": "run"
+  },
+  {
+   "dungeon": "rd_equip",
+   "tier": 307,
+   "ref_stage_id": 30709,
+   "amount": 10,
+   "unit": "cnt"
+  },
+  {
+   "dungeon": "rd_gold",
+   "tier": 308,
+   "ref_stage_id": 30809,
+   "amount": 2,
+   "unit": "run"
+  },
+  {
+   "dungeon": "rd_equip",
+   "tier": 308,
+   "ref_stage_id": 30809,
+   "amount": 10,
+   "unit": "cnt"
+  },
+  {
+   "dungeon": "rd_gold",
+   "tier": 309,
+   "ref_stage_id": 30909,
+   "amount": 2,
+   "unit": "run"
+  },
+  {
+   "dungeon": "rd_equip",
+   "tier": 309,
+   "ref_stage_id": 30909,
+   "amount": 10,
+   "unit": "cnt"
+  },
+  {
+   "dungeon": "rd_gold",
+   "tier": 310,
+   "ref_stage_id": 31009,
+   "amount": 2,
+   "unit": "run"
+  },
+  {
+   "dungeon": "rd_equip",
+   "tier": 310,
+   "ref_stage_id": 31009,
+   "amount": 10,
+   "unit": "cnt"
+  },
+  {
+   "dungeon": "rd_gold",
+   "tier": 311,
+   "ref_stage_id": 31109,
+   "amount": 2,
+   "unit": "run"
+  },
+  {
+   "dungeon": "rd_equip",
+   "tier": 311,
+   "ref_stage_id": 31109,
+   "amount": 10,
+   "unit": "cnt"
+  },
+  {
+   "dungeon": "rd_gold",
+   "tier": 312,
+   "ref_stage_id": 31209,
+   "amount": 2,
+   "unit": "run"
+  },
+  {
+   "dungeon": "rd_equip",
+   "tier": 312,
+   "ref_stage_id": 31209,
+   "amount": 10,
+   "unit": "cnt"
+  },
+  {
+   "dungeon": "rd_gold",
+   "tier": 313,
+   "ref_stage_id": 31309,
+   "amount": 2,
+   "unit": "run"
+  },
+  {
+   "dungeon": "rd_equip",
+   "tier": 313,
+   "ref_stage_id": 31309,
+   "amount": 10,
+   "unit": "cnt"
+  },
+  {
+   "dungeon": "rd_gold",
+   "tier": 314,
+   "ref_stage_id": 31409,
+   "amount": 2,
+   "unit": "run"
+  },
+  {
+   "dungeon": "rd_equip",
+   "tier": 314,
+   "ref_stage_id": 31409,
+   "amount": 10,
+   "unit": "cnt"
+  },
+  {
+   "dungeon": "rd_gold",
+   "tier": 315,
+   "ref_stage_id": 31509,
+   "amount": 2,
+   "unit": "run"
+  },
+  {
+   "dungeon": "rd_equip",
+   "tier": 315,
+   "ref_stage_id": 31509,
+   "amount": 10,
+   "unit": "cnt"
+  },
+  {
+   "dungeon": "rd_gold",
+   "tier": 316,
+   "ref_stage_id": 31609,
+   "amount": 2,
+   "unit": "run"
+  },
+  {
+   "dungeon": "rd_equip",
+   "tier": 316,
+   "ref_stage_id": 31609,
+   "amount": 10,
+   "unit": "cnt"
+  },
+  {
+   "dungeon": "rd_gold",
+   "tier": 317,
+   "ref_stage_id": 31709,
+   "amount": 2,
+   "unit": "run"
+  },
+  {
+   "dungeon": "rd_equip",
+   "tier": 317,
+   "ref_stage_id": 31709,
+   "amount": 10,
+   "unit": "cnt"
+  },
+  {
+   "dungeon": "rd_gold",
+   "tier": 318,
+   "ref_stage_id": 31809,
+   "amount": 2,
+   "unit": "run"
+  },
+  {
+   "dungeon": "rd_equip",
+   "tier": 318,
+   "ref_stage_id": 31809,
+   "amount": 10,
+   "unit": "cnt"
+  },
+  {
+   "dungeon": "rd_gold",
+   "tier": 319,
+   "ref_stage_id": 31909,
+   "amount": 2,
+   "unit": "run"
+  },
+  {
+   "dungeon": "rd_equip",
+   "tier": 319,
+   "ref_stage_id": 31909,
+   "amount": 10,
+   "unit": "cnt"
+  },
+  {
+   "dungeon": "rd_gold",
+   "tier": 320,
+   "ref_stage_id": 32009,
+   "amount": 2,
+   "unit": "run"
+  },
+  {
+   "dungeon": "rd_equip",
+   "tier": 320,
+   "ref_stage_id": 32009,
+   "amount": 10,
+   "unit": "cnt"
+  },
+  {
+   "dungeon": "rd_gold",
+   "tier": 321,
+   "ref_stage_id": 32109,
+   "amount": 2,
+   "unit": "run"
+  },
+  {
+   "dungeon": "rd_equip",
+   "tier": 321,
+   "ref_stage_id": 32109,
+   "amount": 10,
+   "unit": "cnt"
+  },
+  {
+   "dungeon": "rd_gold",
+   "tier": 322,
+   "ref_stage_id": 32209,
+   "amount": 2,
+   "unit": "run"
+  },
+  {
+   "dungeon": "rd_equip",
+   "tier": 322,
+   "ref_stage_id": 32209,
+   "amount": 10,
+   "unit": "cnt"
+  },
+  {
+   "dungeon": "rd_gold",
+   "tier": 323,
+   "ref_stage_id": 32309,
+   "amount": 2,
+   "unit": "run"
+  },
+  {
+   "dungeon": "rd_equip",
+   "tier": 323,
+   "ref_stage_id": 32309,
+   "amount": 10,
+   "unit": "cnt"
+  },
+  {
+   "dungeon": "rd_gold",
+   "tier": 324,
+   "ref_stage_id": 32409,
+   "amount": 2,
+   "unit": "run"
+  },
+  {
+   "dungeon": "rd_equip",
+   "tier": 324,
+   "ref_stage_id": 32409,
+   "amount": 10,
+   "unit": "cnt"
+  },
+  {
+   "dungeon": "rd_gold",
+   "tier": 325,
+   "ref_stage_id": 32509,
+   "amount": 2,
+   "unit": "run"
+  },
+  {
+   "dungeon": "rd_equip",
+   "tier": 325,
+   "ref_stage_id": 32509,
+   "amount": 10,
+   "unit": "cnt"
+  },
+  {
+   "dungeon": "rd_gold",
+   "tier": 326,
+   "ref_stage_id": 32609,
+   "amount": 2,
+   "unit": "run"
+  },
+  {
+   "dungeon": "rd_equip",
+   "tier": 326,
+   "ref_stage_id": 32609,
+   "amount": 10,
+   "unit": "cnt"
+  },
+  {
+   "dungeon": "rd_gold",
+   "tier": 327,
+   "ref_stage_id": 32709,
+   "amount": 2,
+   "unit": "run"
+  },
+  {
+   "dungeon": "rd_equip",
+   "tier": 327,
+   "ref_stage_id": 32709,
+   "amount": 10,
+   "unit": "cnt"
+  },
+  {
+   "dungeon": "rd_gold",
+   "tier": 328,
+   "ref_stage_id": 32809,
+   "amount": 2,
+   "unit": "run"
+  },
+  {
+   "dungeon": "rd_equip",
+   "tier": 328,
+   "ref_stage_id": 32809,
+   "amount": 10,
+   "unit": "cnt"
+  },
+  {
+   "dungeon": "rd_gold",
+   "tier": 329,
+   "ref_stage_id": 32909,
+   "amount": 2,
+   "unit": "run"
+  },
+  {
+   "dungeon": "rd_equip",
+   "tier": 329,
+   "ref_stage_id": 32909,
+   "amount": 10,
+   "unit": "cnt"
+  },
+  {
+   "dungeon": "rd_gold",
+   "tier": 330,
+   "ref_stage_id": 33009,
+   "amount": 2,
+   "unit": "run"
+  },
+  {
+   "dungeon": "rd_equip",
+   "tier": 330,
+   "ref_stage_id": 33009,
+   "amount": 10,
+   "unit": "cnt"
+  },
+  {
+   "dungeon": "rd_gold",
+   "tier": 331,
+   "ref_stage_id": 33109,
+   "amount": 2,
+   "unit": "run"
+  },
+  {
+   "dungeon": "rd_equip",
+   "tier": 331,
+   "ref_stage_id": 33109,
+   "amount": 10,
+   "unit": "cnt"
+  },
+  {
+   "dungeon": "rd_gold",
+   "tier": 332,
+   "ref_stage_id": 33209,
+   "amount": 2,
+   "unit": "run"
+  },
+  {
+   "dungeon": "rd_equip",
+   "tier": 332,
+   "ref_stage_id": 33209,
+   "amount": 10,
+   "unit": "cnt"
+  },
+  {
+   "dungeon": "rd_gold",
+   "tier": 333,
+   "ref_stage_id": 33309,
+   "amount": 2,
+   "unit": "run"
+  },
+  {
+   "dungeon": "rd_equip",
+   "tier": 333,
+   "ref_stage_id": 33309,
+   "amount": 10,
+   "unit": "cnt"
+  },
+  {
+   "dungeon": "rd_gold",
+   "tier": 334,
+   "ref_stage_id": 33409,
+   "amount": 2,
+   "unit": "run"
+  },
+  {
+   "dungeon": "rd_equip",
+   "tier": 334,
+   "ref_stage_id": 33409,
+   "amount": 10,
+   "unit": "cnt"
+  },
+  {
+   "dungeon": "rd_gold",
+   "tier": 335,
+   "ref_stage_id": 33509,
+   "amount": 2,
+   "unit": "run"
+  },
+  {
+   "dungeon": "rd_equip",
+   "tier": 335,
+   "ref_stage_id": 33509,
+   "amount": 10,
+   "unit": "cnt"
+  },
+  {
+   "dungeon": "rd_gold",
+   "tier": 336,
+   "ref_stage_id": 33609,
+   "amount": 2,
+   "unit": "run"
+  },
+  {
+   "dungeon": "rd_equip",
+   "tier": 336,
+   "ref_stage_id": 33609,
+   "amount": 10,
+   "unit": "cnt"
+  },
+  {
+   "dungeon": "rd_gold",
+   "tier": 337,
+   "ref_stage_id": 33709,
+   "amount": 2,
+   "unit": "run"
+  },
+  {
+   "dungeon": "rd_equip",
+   "tier": 337,
+   "ref_stage_id": 33709,
+   "amount": 10,
+   "unit": "cnt"
+  },
+  {
+   "dungeon": "rd_gold",
+   "tier": 338,
+   "ref_stage_id": 33809,
+   "amount": 2,
+   "unit": "run"
+  },
+  {
+   "dungeon": "rd_equip",
+   "tier": 338,
+   "ref_stage_id": 33809,
+   "amount": 10,
+   "unit": "cnt"
+  },
+  {
+   "dungeon": "rd_gold",
+   "tier": 339,
+   "ref_stage_id": 33909,
+   "amount": 2,
+   "unit": "run"
+  },
+  {
+   "dungeon": "rd_equip",
+   "tier": 339,
+   "ref_stage_id": 33909,
+   "amount": 10,
+   "unit": "cnt"
+  },
+  {
+   "dungeon": "rd_gold",
+   "tier": 340,
+   "ref_stage_id": 34009,
+   "amount": 2,
+   "unit": "run"
+  },
+  {
+   "dungeon": "rd_equip",
+   "tier": 340,
+   "ref_stage_id": 34009,
+   "amount": 10,
+   "unit": "cnt"
+  },
+  {
+   "dungeon": "rd_gold",
+   "tier": 341,
+   "ref_stage_id": 34109,
+   "amount": 2,
+   "unit": "run"
+  },
+  {
+   "dungeon": "rd_equip",
+   "tier": 341,
+   "ref_stage_id": 34109,
+   "amount": 10,
+   "unit": "cnt"
+  },
+  {
+   "dungeon": "rd_gold",
+   "tier": 342,
+   "ref_stage_id": 34209,
+   "amount": 2,
+   "unit": "run"
+  },
+  {
+   "dungeon": "rd_equip",
+   "tier": 342,
+   "ref_stage_id": 34209,
+   "amount": 10,
+   "unit": "cnt"
+  },
+  {
+   "dungeon": "rd_gold",
+   "tier": 343,
+   "ref_stage_id": 34309,
+   "amount": 2,
+   "unit": "run"
+  },
+  {
+   "dungeon": "rd_equip",
+   "tier": 343,
+   "ref_stage_id": 34309,
+   "amount": 10,
+   "unit": "cnt"
+  },
+  {
+   "dungeon": "rd_gold",
+   "tier": 344,
+   "ref_stage_id": 34409,
+   "amount": 2,
+   "unit": "run"
+  },
+  {
+   "dungeon": "rd_equip",
+   "tier": 344,
+   "ref_stage_id": 34409,
+   "amount": 10,
+   "unit": "cnt"
+  },
+  {
+   "dungeon": "rd_gold",
+   "tier": 345,
+   "ref_stage_id": 34509,
+   "amount": 2,
+   "unit": "run"
+  },
+  {
+   "dungeon": "rd_equip",
+   "tier": 345,
+   "ref_stage_id": 34509,
+   "amount": 10,
+   "unit": "cnt"
+  },
+  {
+   "dungeon": "rd_gold",
+   "tier": 346,
+   "ref_stage_id": 34609,
+   "amount": 2,
+   "unit": "run"
+  },
+  {
+   "dungeon": "rd_equip",
+   "tier": 346,
+   "ref_stage_id": 34609,
+   "amount": 10,
+   "unit": "cnt"
+  },
+  {
+   "dungeon": "rd_gold",
+   "tier": 347,
+   "ref_stage_id": 34709,
+   "amount": 2,
+   "unit": "run"
+  },
+  {
+   "dungeon": "rd_equip",
+   "tier": 347,
+   "ref_stage_id": 34709,
+   "amount": 10,
+   "unit": "cnt"
+  },
+  {
+   "dungeon": "rd_gold",
+   "tier": 348,
+   "ref_stage_id": 34809,
+   "amount": 2,
+   "unit": "run"
+  },
+  {
+   "dungeon": "rd_equip",
+   "tier": 348,
+   "ref_stage_id": 34809,
+   "amount": 10,
+   "unit": "cnt"
+  },
+  {
+   "dungeon": "rd_gold",
+   "tier": 349,
+   "ref_stage_id": 34909,
+   "amount": 2,
+   "unit": "run"
+  },
+  {
+   "dungeon": "rd_equip",
+   "tier": 349,
+   "ref_stage_id": 34909,
+   "amount": 10,
+   "unit": "cnt"
+  },
+  {
+   "dungeon": "rd_gold",
+   "tier": 350,
+   "ref_stage_id": 35009,
+   "amount": 2,
+   "unit": "run"
+  },
+  {
+   "dungeon": "rd_equip",
+   "tier": 350,
+   "ref_stage_id": 35009,
+   "amount": 10,
+   "unit": "cnt"
+  },
+  {
+   "dungeon": "rd_gold",
+   "tier": 351,
+   "ref_stage_id": 35109,
+   "amount": 2,
+   "unit": "run"
+  },
+  {
+   "dungeon": "rd_equip",
+   "tier": 351,
+   "ref_stage_id": 35109,
+   "amount": 11,
+   "unit": "cnt"
+  },
+  {
+   "dungeon": "rd_gold",
+   "tier": 352,
+   "ref_stage_id": 35209,
+   "amount": 2,
+   "unit": "run"
+  },
+  {
+   "dungeon": "rd_equip",
+   "tier": 352,
+   "ref_stage_id": 35209,
+   "amount": 11,
+   "unit": "cnt"
+  },
+  {
+   "dungeon": "rd_gold",
+   "tier": 353,
+   "ref_stage_id": 35309,
+   "amount": 2,
+   "unit": "run"
+  },
+  {
+   "dungeon": "rd_equip",
+   "tier": 353,
+   "ref_stage_id": 35309,
+   "amount": 11,
+   "unit": "cnt"
+  },
+  {
+   "dungeon": "rd_gold",
+   "tier": 354,
+   "ref_stage_id": 35409,
+   "amount": 2,
+   "unit": "run"
+  },
+  {
+   "dungeon": "rd_equip",
+   "tier": 354,
+   "ref_stage_id": 35409,
+   "amount": 11,
+   "unit": "cnt"
+  },
+  {
+   "dungeon": "rd_gold",
+   "tier": 355,
+   "ref_stage_id": 35509,
+   "amount": 2,
+   "unit": "run"
+  },
+  {
+   "dungeon": "rd_equip",
+   "tier": 355,
+   "ref_stage_id": 35509,
+   "amount": 11,
+   "unit": "cnt"
+  },
+  {
+   "dungeon": "rd_gold",
+   "tier": 356,
+   "ref_stage_id": 35609,
+   "amount": 2,
+   "unit": "run"
+  },
+  {
+   "dungeon": "rd_equip",
+   "tier": 356,
+   "ref_stage_id": 35609,
+   "amount": 11,
+   "unit": "cnt"
+  },
+  {
+   "dungeon": "rd_gold",
+   "tier": 357,
+   "ref_stage_id": 35709,
+   "amount": 2,
+   "unit": "run"
+  },
+  {
+   "dungeon": "rd_equip",
+   "tier": 357,
+   "ref_stage_id": 35709,
+   "amount": 11,
+   "unit": "cnt"
+  },
+  {
+   "dungeon": "rd_gold",
+   "tier": 358,
+   "ref_stage_id": 35809,
+   "amount": 2,
+   "unit": "run"
+  },
+  {
+   "dungeon": "rd_equip",
+   "tier": 358,
+   "ref_stage_id": 35809,
+   "amount": 11,
+   "unit": "cnt"
+  },
+  {
+   "dungeon": "rd_gold",
+   "tier": 359,
+   "ref_stage_id": 35909,
+   "amount": 2,
+   "unit": "run"
+  },
+  {
+   "dungeon": "rd_equip",
+   "tier": 359,
+   "ref_stage_id": 35909,
+   "amount": 11,
+   "unit": "cnt"
+  },
+  {
+   "dungeon": "rd_gold",
+   "tier": 360,
+   "ref_stage_id": 36009,
+   "amount": 2,
+   "unit": "run"
+  },
+  {
+   "dungeon": "rd_equip",
+   "tier": 360,
+   "ref_stage_id": 36009,
+   "amount": 11,
+   "unit": "cnt"
+  },
+  {
+   "dungeon": "rd_gold",
+   "tier": 361,
+   "ref_stage_id": 36109,
+   "amount": 2,
+   "unit": "run"
+  },
+  {
+   "dungeon": "rd_equip",
+   "tier": 361,
+   "ref_stage_id": 36109,
+   "amount": 11,
+   "unit": "cnt"
+  },
+  {
+   "dungeon": "rd_gold",
+   "tier": 362,
+   "ref_stage_id": 36209,
+   "amount": 2,
+   "unit": "run"
+  },
+  {
+   "dungeon": "rd_equip",
+   "tier": 362,
+   "ref_stage_id": 36209,
+   "amount": 11,
+   "unit": "cnt"
+  },
+  {
+   "dungeon": "rd_gold",
+   "tier": 363,
+   "ref_stage_id": 36309,
+   "amount": 2,
+   "unit": "run"
+  },
+  {
+   "dungeon": "rd_equip",
+   "tier": 363,
+   "ref_stage_id": 36309,
+   "amount": 11,
+   "unit": "cnt"
+  },
+  {
+   "dungeon": "rd_gold",
+   "tier": 364,
+   "ref_stage_id": 36409,
+   "amount": 2,
+   "unit": "run"
+  },
+  {
+   "dungeon": "rd_equip",
+   "tier": 364,
+   "ref_stage_id": 36409,
+   "amount": 11,
+   "unit": "cnt"
+  },
+  {
+   "dungeon": "rd_gold",
+   "tier": 365,
+   "ref_stage_id": 36509,
+   "amount": 2,
+   "unit": "run"
+  },
+  {
+   "dungeon": "rd_equip",
+   "tier": 365,
+   "ref_stage_id": 36509,
+   "amount": 11,
+   "unit": "cnt"
+  },
+  {
+   "dungeon": "rd_gold",
+   "tier": 366,
+   "ref_stage_id": 36609,
+   "amount": 2,
+   "unit": "run"
+  },
+  {
+   "dungeon": "rd_equip",
+   "tier": 366,
+   "ref_stage_id": 36609,
+   "amount": 11,
+   "unit": "cnt"
+  },
+  {
+   "dungeon": "rd_gold",
+   "tier": 367,
+   "ref_stage_id": 36709,
+   "amount": 2,
+   "unit": "run"
+  },
+  {
+   "dungeon": "rd_equip",
+   "tier": 367,
+   "ref_stage_id": 36709,
+   "amount": 11,
+   "unit": "cnt"
+  },
+  {
+   "dungeon": "rd_gold",
+   "tier": 368,
+   "ref_stage_id": 36809,
+   "amount": 2,
+   "unit": "run"
+  },
+  {
+   "dungeon": "rd_equip",
+   "tier": 368,
+   "ref_stage_id": 36809,
+   "amount": 11,
+   "unit": "cnt"
+  },
+  {
+   "dungeon": "rd_gold",
+   "tier": 369,
+   "ref_stage_id": 36909,
+   "amount": 2,
+   "unit": "run"
+  },
+  {
+   "dungeon": "rd_equip",
+   "tier": 369,
+   "ref_stage_id": 36909,
+   "amount": 11,
+   "unit": "cnt"
+  },
+  {
+   "dungeon": "rd_gold",
+   "tier": 370,
+   "ref_stage_id": 37009,
+   "amount": 2,
+   "unit": "run"
+  },
+  {
+   "dungeon": "rd_equip",
+   "tier": 370,
+   "ref_stage_id": 37009,
+   "amount": 11,
+   "unit": "cnt"
+  },
+  {
+   "dungeon": "rd_gold",
+   "tier": 371,
+   "ref_stage_id": 37109,
+   "amount": 2,
+   "unit": "run"
+  },
+  {
+   "dungeon": "rd_equip",
+   "tier": 371,
+   "ref_stage_id": 37109,
+   "amount": 11,
+   "unit": "cnt"
+  },
+  {
+   "dungeon": "rd_gold",
+   "tier": 372,
+   "ref_stage_id": 37209,
+   "amount": 2,
+   "unit": "run"
+  },
+  {
+   "dungeon": "rd_equip",
+   "tier": 372,
+   "ref_stage_id": 37209,
+   "amount": 11,
+   "unit": "cnt"
+  },
+  {
+   "dungeon": "rd_gold",
+   "tier": 373,
+   "ref_stage_id": 37309,
+   "amount": 2,
+   "unit": "run"
+  },
+  {
+   "dungeon": "rd_equip",
+   "tier": 373,
+   "ref_stage_id": 37309,
+   "amount": 11,
+   "unit": "cnt"
+  },
+  {
+   "dungeon": "rd_gold",
+   "tier": 374,
+   "ref_stage_id": 37409,
+   "amount": 2,
+   "unit": "run"
+  },
+  {
+   "dungeon": "rd_equip",
+   "tier": 374,
+   "ref_stage_id": 37409,
+   "amount": 11,
+   "unit": "cnt"
+  },
+  {
+   "dungeon": "rd_gold",
+   "tier": 375,
+   "ref_stage_id": 37509,
+   "amount": 2,
+   "unit": "run"
+  },
+  {
+   "dungeon": "rd_equip",
+   "tier": 375,
+   "ref_stage_id": 37509,
+   "amount": 11,
+   "unit": "cnt"
+  },
+  {
+   "dungeon": "rd_gold",
+   "tier": 376,
+   "ref_stage_id": 37609,
+   "amount": 2,
+   "unit": "run"
+  },
+  {
+   "dungeon": "rd_equip",
+   "tier": 376,
+   "ref_stage_id": 37609,
+   "amount": 11,
+   "unit": "cnt"
+  },
+  {
+   "dungeon": "rd_gold",
+   "tier": 377,
+   "ref_stage_id": 37709,
+   "amount": 2,
+   "unit": "run"
+  },
+  {
+   "dungeon": "rd_equip",
+   "tier": 377,
+   "ref_stage_id": 37709,
+   "amount": 11,
+   "unit": "cnt"
+  },
+  {
+   "dungeon": "rd_gold",
+   "tier": 378,
+   "ref_stage_id": 37809,
+   "amount": 2,
+   "unit": "run"
+  },
+  {
+   "dungeon": "rd_equip",
+   "tier": 378,
+   "ref_stage_id": 37809,
+   "amount": 11,
+   "unit": "cnt"
+  },
+  {
+   "dungeon": "rd_gold",
+   "tier": 379,
+   "ref_stage_id": 37909,
+   "amount": 2,
+   "unit": "run"
+  },
+  {
+   "dungeon": "rd_equip",
+   "tier": 379,
+   "ref_stage_id": 37909,
+   "amount": 11,
+   "unit": "cnt"
+  },
+  {
+   "dungeon": "rd_gold",
+   "tier": 380,
+   "ref_stage_id": 38009,
+   "amount": 2,
+   "unit": "run"
+  },
+  {
+   "dungeon": "rd_equip",
+   "tier": 380,
+   "ref_stage_id": 38009,
+   "amount": 11,
+   "unit": "cnt"
+  },
+  {
+   "dungeon": "rd_gold",
+   "tier": 381,
+   "ref_stage_id": 38109,
+   "amount": 2,
+   "unit": "run"
+  },
+  {
+   "dungeon": "rd_equip",
+   "tier": 381,
+   "ref_stage_id": 38109,
+   "amount": 11,
+   "unit": "cnt"
+  },
+  {
+   "dungeon": "rd_gold",
+   "tier": 382,
+   "ref_stage_id": 38209,
+   "amount": 2,
+   "unit": "run"
+  },
+  {
+   "dungeon": "rd_equip",
+   "tier": 382,
+   "ref_stage_id": 38209,
+   "amount": 11,
+   "unit": "cnt"
+  },
+  {
+   "dungeon": "rd_gold",
+   "tier": 383,
+   "ref_stage_id": 38309,
+   "amount": 2,
+   "unit": "run"
+  },
+  {
+   "dungeon": "rd_equip",
+   "tier": 383,
+   "ref_stage_id": 38309,
+   "amount": 11,
+   "unit": "cnt"
+  },
+  {
+   "dungeon": "rd_gold",
+   "tier": 384,
+   "ref_stage_id": 38409,
+   "amount": 2,
+   "unit": "run"
+  },
+  {
+   "dungeon": "rd_equip",
+   "tier": 384,
+   "ref_stage_id": 38409,
+   "amount": 11,
+   "unit": "cnt"
+  },
+  {
+   "dungeon": "rd_gold",
+   "tier": 385,
+   "ref_stage_id": 38509,
+   "amount": 2,
+   "unit": "run"
+  },
+  {
+   "dungeon": "rd_equip",
+   "tier": 385,
+   "ref_stage_id": 38509,
+   "amount": 11,
+   "unit": "cnt"
+  },
+  {
+   "dungeon": "rd_gold",
+   "tier": 386,
+   "ref_stage_id": 38609,
+   "amount": 2,
+   "unit": "run"
+  },
+  {
+   "dungeon": "rd_equip",
+   "tier": 386,
+   "ref_stage_id": 38609,
+   "amount": 11,
+   "unit": "cnt"
+  },
+  {
+   "dungeon": "rd_gold",
+   "tier": 387,
+   "ref_stage_id": 38709,
+   "amount": 2,
+   "unit": "run"
+  },
+  {
+   "dungeon": "rd_equip",
+   "tier": 387,
+   "ref_stage_id": 38709,
+   "amount": 11,
+   "unit": "cnt"
+  },
+  {
+   "dungeon": "rd_gold",
+   "tier": 388,
+   "ref_stage_id": 38809,
+   "amount": 2,
+   "unit": "run"
+  },
+  {
+   "dungeon": "rd_equip",
+   "tier": 388,
+   "ref_stage_id": 38809,
+   "amount": 11,
+   "unit": "cnt"
+  },
+  {
+   "dungeon": "rd_gold",
+   "tier": 389,
+   "ref_stage_id": 38909,
+   "amount": 2,
+   "unit": "run"
+  },
+  {
+   "dungeon": "rd_equip",
+   "tier": 389,
+   "ref_stage_id": 38909,
+   "amount": 11,
+   "unit": "cnt"
+  },
+  {
+   "dungeon": "rd_gold",
+   "tier": 390,
+   "ref_stage_id": 39009,
+   "amount": 2,
+   "unit": "run"
+  },
+  {
+   "dungeon": "rd_equip",
+   "tier": 390,
+   "ref_stage_id": 39009,
+   "amount": 11,
+   "unit": "cnt"
+  },
+  {
+   "dungeon": "rd_gold",
+   "tier": 391,
+   "ref_stage_id": 39109,
+   "amount": 2,
+   "unit": "run"
+  },
+  {
+   "dungeon": "rd_equip",
+   "tier": 391,
+   "ref_stage_id": 39109,
+   "amount": 11,
+   "unit": "cnt"
+  },
+  {
+   "dungeon": "rd_gold",
+   "tier": 392,
+   "ref_stage_id": 39209,
+   "amount": 2,
+   "unit": "run"
+  },
+  {
+   "dungeon": "rd_equip",
+   "tier": 392,
+   "ref_stage_id": 39209,
+   "amount": 11,
+   "unit": "cnt"
+  },
+  {
+   "dungeon": "rd_gold",
+   "tier": 393,
+   "ref_stage_id": 39309,
+   "amount": 2,
+   "unit": "run"
+  },
+  {
+   "dungeon": "rd_equip",
+   "tier": 393,
+   "ref_stage_id": 39309,
+   "amount": 11,
+   "unit": "cnt"
+  },
+  {
+   "dungeon": "rd_gold",
+   "tier": 394,
+   "ref_stage_id": 39409,
+   "amount": 2,
+   "unit": "run"
+  },
+  {
+   "dungeon": "rd_equip",
+   "tier": 394,
+   "ref_stage_id": 39409,
+   "amount": 11,
+   "unit": "cnt"
+  },
+  {
+   "dungeon": "rd_gold",
+   "tier": 395,
+   "ref_stage_id": 39509,
+   "amount": 2,
+   "unit": "run"
+  },
+  {
+   "dungeon": "rd_equip",
+   "tier": 395,
+   "ref_stage_id": 39509,
+   "amount": 11,
+   "unit": "cnt"
+  },
+  {
+   "dungeon": "rd_gold",
+   "tier": 396,
+   "ref_stage_id": 39609,
+   "amount": 2,
+   "unit": "run"
+  },
+  {
+   "dungeon": "rd_equip",
+   "tier": 396,
+   "ref_stage_id": 39609,
+   "amount": 11,
+   "unit": "cnt"
+  },
+  {
+   "dungeon": "rd_gold",
+   "tier": 397,
+   "ref_stage_id": 39709,
+   "amount": 2,
+   "unit": "run"
+  },
+  {
+   "dungeon": "rd_equip",
+   "tier": 397,
+   "ref_stage_id": 39709,
+   "amount": 11,
+   "unit": "cnt"
+  },
+  {
+   "dungeon": "rd_gold",
+   "tier": 398,
+   "ref_stage_id": 39809,
+   "amount": 2,
+   "unit": "run"
+  },
+  {
+   "dungeon": "rd_equip",
+   "tier": 398,
+   "ref_stage_id": 39809,
+   "amount": 11,
+   "unit": "cnt"
+  },
+  {
+   "dungeon": "rd_gold",
+   "tier": 399,
+   "ref_stage_id": 39909,
+   "amount": 2,
+   "unit": "run"
+  },
+  {
+   "dungeon": "rd_equip",
+   "tier": 399,
+   "ref_stage_id": 39909,
+   "amount": 11,
+   "unit": "cnt"
+  },
+  {
+   "dungeon": "rd_gold",
+   "tier": 400,
+   "ref_stage_id": 40009,
+   "amount": 2,
+   "unit": "run"
+  },
+  {
+   "dungeon": "rd_equip",
+   "tier": 400,
+   "ref_stage_id": 40009,
+   "amount": 11,
+   "unit": "cnt"
+  },
+  {
+   "dungeon": "rd_gold",
+   "tier": 401,
+   "ref_stage_id": 40109,
+   "amount": 2,
+   "unit": "run"
+  },
+  {
+   "dungeon": "rd_equip",
+   "tier": 401,
+   "ref_stage_id": 40109,
+   "amount": 12,
+   "unit": "cnt"
+  },
+  {
+   "dungeon": "rd_gold",
+   "tier": 402,
+   "ref_stage_id": 40209,
+   "amount": 2,
+   "unit": "run"
+  },
+  {
+   "dungeon": "rd_equip",
+   "tier": 402,
+   "ref_stage_id": 40209,
+   "amount": 12,
+   "unit": "cnt"
+  },
+  {
+   "dungeon": "rd_gold",
+   "tier": 403,
+   "ref_stage_id": 40309,
+   "amount": 2,
+   "unit": "run"
+  },
+  {
+   "dungeon": "rd_equip",
+   "tier": 403,
+   "ref_stage_id": 40309,
+   "amount": 12,
+   "unit": "cnt"
+  },
+  {
+   "dungeon": "rd_gold",
+   "tier": 404,
+   "ref_stage_id": 40409,
+   "amount": 2,
+   "unit": "run"
+  },
+  {
+   "dungeon": "rd_equip",
+   "tier": 404,
+   "ref_stage_id": 40409,
+   "amount": 12,
+   "unit": "cnt"
+  },
+  {
+   "dungeon": "rd_gold",
+   "tier": 405,
+   "ref_stage_id": 40509,
+   "amount": 2,
+   "unit": "run"
+  },
+  {
+   "dungeon": "rd_equip",
+   "tier": 405,
+   "ref_stage_id": 40509,
+   "amount": 12,
+   "unit": "cnt"
+  },
+  {
+   "dungeon": "rd_gold",
+   "tier": 406,
+   "ref_stage_id": 40609,
+   "amount": 2,
+   "unit": "run"
+  },
+  {
+   "dungeon": "rd_equip",
+   "tier": 406,
+   "ref_stage_id": 40609,
+   "amount": 12,
+   "unit": "cnt"
+  },
+  {
+   "dungeon": "rd_gold",
+   "tier": 407,
+   "ref_stage_id": 40709,
+   "amount": 2,
+   "unit": "run"
+  },
+  {
+   "dungeon": "rd_equip",
+   "tier": 407,
+   "ref_stage_id": 40709,
+   "amount": 12,
+   "unit": "cnt"
+  },
+  {
+   "dungeon": "rd_gold",
+   "tier": 408,
+   "ref_stage_id": 40809,
+   "amount": 2,
+   "unit": "run"
+  },
+  {
+   "dungeon": "rd_equip",
+   "tier": 408,
+   "ref_stage_id": 40809,
+   "amount": 12,
+   "unit": "cnt"
+  },
+  {
+   "dungeon": "rd_gold",
+   "tier": 409,
+   "ref_stage_id": 40909,
+   "amount": 2,
+   "unit": "run"
+  },
+  {
+   "dungeon": "rd_equip",
+   "tier": 409,
+   "ref_stage_id": 40909,
+   "amount": 12,
+   "unit": "cnt"
+  },
+  {
+   "dungeon": "rd_gold",
+   "tier": 410,
+   "ref_stage_id": 41009,
+   "amount": 2,
+   "unit": "run"
+  },
+  {
+   "dungeon": "rd_equip",
+   "tier": 410,
+   "ref_stage_id": 41009,
+   "amount": 12,
+   "unit": "cnt"
+  },
+  {
+   "dungeon": "rd_gold",
+   "tier": 411,
+   "ref_stage_id": 41109,
+   "amount": 2,
+   "unit": "run"
+  },
+  {
+   "dungeon": "rd_equip",
+   "tier": 411,
+   "ref_stage_id": 41109,
+   "amount": 12,
+   "unit": "cnt"
+  },
+  {
+   "dungeon": "rd_gold",
+   "tier": 412,
+   "ref_stage_id": 41209,
+   "amount": 2,
+   "unit": "run"
+  },
+  {
+   "dungeon": "rd_equip",
+   "tier": 412,
+   "ref_stage_id": 41209,
+   "amount": 12,
+   "unit": "cnt"
+  },
+  {
+   "dungeon": "rd_gold",
+   "tier": 413,
+   "ref_stage_id": 41309,
+   "amount": 2,
+   "unit": "run"
+  },
+  {
+   "dungeon": "rd_equip",
+   "tier": 413,
+   "ref_stage_id": 41309,
+   "amount": 12,
+   "unit": "cnt"
+  },
+  {
+   "dungeon": "rd_gold",
+   "tier": 414,
+   "ref_stage_id": 41409,
+   "amount": 2,
+   "unit": "run"
+  },
+  {
+   "dungeon": "rd_equip",
+   "tier": 414,
+   "ref_stage_id": 41409,
+   "amount": 12,
+   "unit": "cnt"
+  },
+  {
+   "dungeon": "rd_gold",
+   "tier": 415,
+   "ref_stage_id": 41509,
+   "amount": 2,
+   "unit": "run"
+  },
+  {
+   "dungeon": "rd_equip",
+   "tier": 415,
+   "ref_stage_id": 41509,
+   "amount": 12,
+   "unit": "cnt"
+  },
+  {
+   "dungeon": "rd_gold",
+   "tier": 416,
+   "ref_stage_id": 41609,
+   "amount": 2,
+   "unit": "run"
+  },
+  {
+   "dungeon": "rd_equip",
+   "tier": 416,
+   "ref_stage_id": 41609,
+   "amount": 12,
+   "unit": "cnt"
+  },
+  {
+   "dungeon": "rd_gold",
+   "tier": 417,
+   "ref_stage_id": 41709,
+   "amount": 2,
+   "unit": "run"
+  },
+  {
+   "dungeon": "rd_equip",
+   "tier": 417,
+   "ref_stage_id": 41709,
+   "amount": 12,
+   "unit": "cnt"
+  },
+  {
+   "dungeon": "rd_gold",
+   "tier": 418,
+   "ref_stage_id": 41809,
+   "amount": 2,
+   "unit": "run"
+  },
+  {
+   "dungeon": "rd_equip",
+   "tier": 418,
+   "ref_stage_id": 41809,
+   "amount": 12,
+   "unit": "cnt"
+  },
+  {
+   "dungeon": "rd_gold",
+   "tier": 419,
+   "ref_stage_id": 41909,
+   "amount": 2,
+   "unit": "run"
+  },
+  {
+   "dungeon": "rd_equip",
+   "tier": 419,
+   "ref_stage_id": 41909,
+   "amount": 12,
+   "unit": "cnt"
+  },
+  {
+   "dungeon": "rd_gold",
+   "tier": 420,
+   "ref_stage_id": 42009,
+   "amount": 2,
+   "unit": "run"
+  },
+  {
+   "dungeon": "rd_equip",
+   "tier": 420,
+   "ref_stage_id": 42009,
+   "amount": 12,
+   "unit": "cnt"
+  },
+  {
+   "dungeon": "rd_gold",
+   "tier": 421,
+   "ref_stage_id": 42109,
+   "amount": 2,
+   "unit": "run"
+  },
+  {
+   "dungeon": "rd_equip",
+   "tier": 421,
+   "ref_stage_id": 42109,
+   "amount": 12,
+   "unit": "cnt"
+  },
+  {
+   "dungeon": "rd_gold",
+   "tier": 422,
+   "ref_stage_id": 42209,
+   "amount": 2,
+   "unit": "run"
+  },
+  {
+   "dungeon": "rd_equip",
+   "tier": 422,
+   "ref_stage_id": 42209,
+   "amount": 12,
+   "unit": "cnt"
+  },
+  {
+   "dungeon": "rd_gold",
+   "tier": 423,
+   "ref_stage_id": 42309,
+   "amount": 2,
+   "unit": "run"
+  },
+  {
+   "dungeon": "rd_equip",
+   "tier": 423,
+   "ref_stage_id": 42309,
+   "amount": 12,
+   "unit": "cnt"
+  },
+  {
+   "dungeon": "rd_gold",
+   "tier": 424,
+   "ref_stage_id": 42409,
+   "amount": 2,
+   "unit": "run"
+  },
+  {
+   "dungeon": "rd_equip",
+   "tier": 424,
+   "ref_stage_id": 42409,
+   "amount": 12,
+   "unit": "cnt"
+  },
+  {
+   "dungeon": "rd_gold",
+   "tier": 425,
+   "ref_stage_id": 42509,
+   "amount": 2,
+   "unit": "run"
+  },
+  {
+   "dungeon": "rd_equip",
+   "tier": 425,
+   "ref_stage_id": 42509,
+   "amount": 12,
+   "unit": "cnt"
+  },
+  {
+   "dungeon": "rd_gold",
+   "tier": 426,
+   "ref_stage_id": 42609,
+   "amount": 2,
+   "unit": "run"
+  },
+  {
+   "dungeon": "rd_equip",
+   "tier": 426,
+   "ref_stage_id": 42609,
+   "amount": 12,
+   "unit": "cnt"
+  },
+  {
+   "dungeon": "rd_gold",
+   "tier": 427,
+   "ref_stage_id": 42709,
+   "amount": 2,
+   "unit": "run"
+  },
+  {
+   "dungeon": "rd_equip",
+   "tier": 427,
+   "ref_stage_id": 42709,
+   "amount": 12,
+   "unit": "cnt"
+  },
+  {
+   "dungeon": "rd_gold",
+   "tier": 428,
+   "ref_stage_id": 42809,
+   "amount": 2,
+   "unit": "run"
+  },
+  {
+   "dungeon": "rd_equip",
+   "tier": 428,
+   "ref_stage_id": 42809,
+   "amount": 12,
+   "unit": "cnt"
+  },
+  {
+   "dungeon": "rd_gold",
+   "tier": 429,
+   "ref_stage_id": 42909,
+   "amount": 2,
+   "unit": "run"
+  },
+  {
+   "dungeon": "rd_equip",
+   "tier": 429,
+   "ref_stage_id": 42909,
+   "amount": 12,
+   "unit": "cnt"
+  },
+  {
+   "dungeon": "rd_gold",
+   "tier": 430,
+   "ref_stage_id": 43009,
+   "amount": 2,
+   "unit": "run"
+  },
+  {
+   "dungeon": "rd_equip",
+   "tier": 430,
+   "ref_stage_id": 43009,
+   "amount": 12,
+   "unit": "cnt"
+  },
+  {
+   "dungeon": "rd_gold",
+   "tier": 431,
+   "ref_stage_id": 43109,
+   "amount": 2,
+   "unit": "run"
+  },
+  {
+   "dungeon": "rd_equip",
+   "tier": 431,
+   "ref_stage_id": 43109,
+   "amount": 12,
+   "unit": "cnt"
+  },
+  {
+   "dungeon": "rd_gold",
+   "tier": 432,
+   "ref_stage_id": 43209,
+   "amount": 2,
+   "unit": "run"
+  },
+  {
+   "dungeon": "rd_equip",
+   "tier": 432,
+   "ref_stage_id": 43209,
+   "amount": 12,
+   "unit": "cnt"
+  },
+  {
+   "dungeon": "rd_gold",
+   "tier": 433,
+   "ref_stage_id": 43309,
+   "amount": 2,
+   "unit": "run"
+  },
+  {
+   "dungeon": "rd_equip",
+   "tier": 433,
+   "ref_stage_id": 43309,
+   "amount": 12,
+   "unit": "cnt"
+  },
+  {
+   "dungeon": "rd_gold",
+   "tier": 434,
+   "ref_stage_id": 43409,
+   "amount": 2,
+   "unit": "run"
+  },
+  {
+   "dungeon": "rd_equip",
+   "tier": 434,
+   "ref_stage_id": 43409,
+   "amount": 12,
+   "unit": "cnt"
+  },
+  {
+   "dungeon": "rd_gold",
+   "tier": 435,
+   "ref_stage_id": 43509,
+   "amount": 2,
+   "unit": "run"
+  },
+  {
+   "dungeon": "rd_equip",
+   "tier": 435,
+   "ref_stage_id": 43509,
+   "amount": 12,
+   "unit": "cnt"
+  },
+  {
+   "dungeon": "rd_gold",
+   "tier": 436,
+   "ref_stage_id": 43609,
+   "amount": 2,
+   "unit": "run"
+  },
+  {
+   "dungeon": "rd_equip",
+   "tier": 436,
+   "ref_stage_id": 43609,
+   "amount": 12,
+   "unit": "cnt"
+  },
+  {
+   "dungeon": "rd_gold",
+   "tier": 437,
+   "ref_stage_id": 43709,
+   "amount": 2,
+   "unit": "run"
+  },
+  {
+   "dungeon": "rd_equip",
+   "tier": 437,
+   "ref_stage_id": 43709,
+   "amount": 12,
+   "unit": "cnt"
+  },
+  {
+   "dungeon": "rd_gold",
+   "tier": 438,
+   "ref_stage_id": 43809,
+   "amount": 2,
+   "unit": "run"
+  },
+  {
+   "dungeon": "rd_equip",
+   "tier": 438,
+   "ref_stage_id": 43809,
+   "amount": 12,
+   "unit": "cnt"
+  },
+  {
+   "dungeon": "rd_gold",
+   "tier": 439,
+   "ref_stage_id": 43909,
+   "amount": 2,
+   "unit": "run"
+  },
+  {
+   "dungeon": "rd_equip",
+   "tier": 439,
+   "ref_stage_id": 43909,
+   "amount": 12,
+   "unit": "cnt"
+  },
+  {
+   "dungeon": "rd_gold",
+   "tier": 440,
+   "ref_stage_id": 44009,
+   "amount": 2,
+   "unit": "run"
+  },
+  {
+   "dungeon": "rd_equip",
+   "tier": 440,
+   "ref_stage_id": 44009,
+   "amount": 12,
+   "unit": "cnt"
+  },
+  {
+   "dungeon": "rd_gold",
+   "tier": 441,
+   "ref_stage_id": 44109,
+   "amount": 2,
+   "unit": "run"
+  },
+  {
+   "dungeon": "rd_equip",
+   "tier": 441,
+   "ref_stage_id": 44109,
+   "amount": 12,
+   "unit": "cnt"
+  },
+  {
+   "dungeon": "rd_gold",
+   "tier": 442,
+   "ref_stage_id": 44209,
+   "amount": 2,
+   "unit": "run"
+  },
+  {
+   "dungeon": "rd_equip",
+   "tier": 442,
+   "ref_stage_id": 44209,
+   "amount": 12,
+   "unit": "cnt"
+  },
+  {
+   "dungeon": "rd_gold",
+   "tier": 443,
+   "ref_stage_id": 44309,
+   "amount": 2,
+   "unit": "run"
+  },
+  {
+   "dungeon": "rd_equip",
+   "tier": 443,
+   "ref_stage_id": 44309,
+   "amount": 12,
+   "unit": "cnt"
+  },
+  {
+   "dungeon": "rd_gold",
+   "tier": 444,
+   "ref_stage_id": 44409,
+   "amount": 2,
+   "unit": "run"
+  },
+  {
+   "dungeon": "rd_equip",
+   "tier": 444,
+   "ref_stage_id": 44409,
+   "amount": 12,
+   "unit": "cnt"
+  },
+  {
+   "dungeon": "rd_gold",
+   "tier": 445,
+   "ref_stage_id": 44509,
+   "amount": 2,
+   "unit": "run"
+  },
+  {
+   "dungeon": "rd_equip",
+   "tier": 445,
+   "ref_stage_id": 44509,
+   "amount": 12,
+   "unit": "cnt"
+  },
+  {
+   "dungeon": "rd_gold",
+   "tier": 446,
+   "ref_stage_id": 44609,
+   "amount": 2,
+   "unit": "run"
+  },
+  {
+   "dungeon": "rd_equip",
+   "tier": 446,
+   "ref_stage_id": 44609,
+   "amount": 12,
+   "unit": "cnt"
+  },
+  {
+   "dungeon": "rd_gold",
+   "tier": 447,
+   "ref_stage_id": 44709,
+   "amount": 2,
+   "unit": "run"
+  },
+  {
+   "dungeon": "rd_equip",
+   "tier": 447,
+   "ref_stage_id": 44709,
+   "amount": 12,
+   "unit": "cnt"
+  },
+  {
+   "dungeon": "rd_gold",
+   "tier": 448,
+   "ref_stage_id": 44809,
+   "amount": 2,
+   "unit": "run"
+  },
+  {
+   "dungeon": "rd_equip",
+   "tier": 448,
+   "ref_stage_id": 44809,
+   "amount": 12,
+   "unit": "cnt"
+  },
+  {
+   "dungeon": "rd_gold",
+   "tier": 449,
+   "ref_stage_id": 44909,
+   "amount": 2,
+   "unit": "run"
+  },
+  {
+   "dungeon": "rd_equip",
+   "tier": 449,
+   "ref_stage_id": 44909,
+   "amount": 12,
+   "unit": "cnt"
+  },
+  {
+   "dungeon": "rd_gold",
+   "tier": 450,
+   "ref_stage_id": 45009,
+   "amount": 2,
+   "unit": "run"
+  },
+  {
+   "dungeon": "rd_equip",
+   "tier": 450,
+   "ref_stage_id": 45009,
+   "amount": 12,
+   "unit": "cnt"
+  },
+  {
+   "dungeon": "rd_gold",
+   "tier": 451,
+   "ref_stage_id": 45109,
+   "amount": 2,
+   "unit": "run"
+  },
+  {
+   "dungeon": "rd_equip",
+   "tier": 451,
+   "ref_stage_id": 45109,
+   "amount": 13,
+   "unit": "cnt"
+  },
+  {
+   "dungeon": "rd_gold",
+   "tier": 452,
+   "ref_stage_id": 45209,
+   "amount": 2,
+   "unit": "run"
+  },
+  {
+   "dungeon": "rd_equip",
+   "tier": 452,
+   "ref_stage_id": 45209,
+   "amount": 13,
+   "unit": "cnt"
+  },
+  {
+   "dungeon": "rd_gold",
+   "tier": 453,
+   "ref_stage_id": 45309,
+   "amount": 2,
+   "unit": "run"
+  },
+  {
+   "dungeon": "rd_equip",
+   "tier": 453,
+   "ref_stage_id": 45309,
+   "amount": 13,
+   "unit": "cnt"
+  },
+  {
+   "dungeon": "rd_gold",
+   "tier": 454,
+   "ref_stage_id": 45409,
+   "amount": 2,
+   "unit": "run"
+  },
+  {
+   "dungeon": "rd_equip",
+   "tier": 454,
+   "ref_stage_id": 45409,
+   "amount": 13,
+   "unit": "cnt"
+  },
+  {
+   "dungeon": "rd_gold",
+   "tier": 455,
+   "ref_stage_id": 45509,
+   "amount": 2,
+   "unit": "run"
+  },
+  {
+   "dungeon": "rd_equip",
+   "tier": 455,
+   "ref_stage_id": 45509,
+   "amount": 13,
+   "unit": "cnt"
+  },
+  {
+   "dungeon": "rd_gold",
+   "tier": 456,
+   "ref_stage_id": 45609,
+   "amount": 2,
+   "unit": "run"
+  },
+  {
+   "dungeon": "rd_equip",
+   "tier": 456,
+   "ref_stage_id": 45609,
+   "amount": 13,
+   "unit": "cnt"
+  },
+  {
+   "dungeon": "rd_gold",
+   "tier": 457,
+   "ref_stage_id": 45709,
+   "amount": 2,
+   "unit": "run"
+  },
+  {
+   "dungeon": "rd_equip",
+   "tier": 457,
+   "ref_stage_id": 45709,
+   "amount": 13,
+   "unit": "cnt"
+  },
+  {
+   "dungeon": "rd_gold",
+   "tier": 458,
+   "ref_stage_id": 45809,
+   "amount": 2,
+   "unit": "run"
+  },
+  {
+   "dungeon": "rd_equip",
+   "tier": 458,
+   "ref_stage_id": 45809,
+   "amount": 13,
+   "unit": "cnt"
+  },
+  {
+   "dungeon": "rd_gold",
+   "tier": 459,
+   "ref_stage_id": 45909,
+   "amount": 2,
+   "unit": "run"
+  },
+  {
+   "dungeon": "rd_equip",
+   "tier": 459,
+   "ref_stage_id": 45909,
+   "amount": 13,
+   "unit": "cnt"
+  },
+  {
+   "dungeon": "rd_gold",
+   "tier": 460,
+   "ref_stage_id": 46009,
+   "amount": 2,
+   "unit": "run"
+  },
+  {
+   "dungeon": "rd_equip",
+   "tier": 460,
+   "ref_stage_id": 46009,
+   "amount": 13,
+   "unit": "cnt"
+  },
+  {
+   "dungeon": "rd_gold",
+   "tier": 461,
+   "ref_stage_id": 46109,
+   "amount": 2,
+   "unit": "run"
+  },
+  {
+   "dungeon": "rd_equip",
+   "tier": 461,
+   "ref_stage_id": 46109,
+   "amount": 13,
+   "unit": "cnt"
+  },
+  {
+   "dungeon": "rd_gold",
+   "tier": 462,
+   "ref_stage_id": 46209,
+   "amount": 2,
+   "unit": "run"
+  },
+  {
+   "dungeon": "rd_equip",
+   "tier": 462,
+   "ref_stage_id": 46209,
+   "amount": 13,
+   "unit": "cnt"
+  },
+  {
+   "dungeon": "rd_gold",
+   "tier": 463,
+   "ref_stage_id": 46309,
+   "amount": 2,
+   "unit": "run"
+  },
+  {
+   "dungeon": "rd_equip",
+   "tier": 463,
+   "ref_stage_id": 46309,
+   "amount": 13,
+   "unit": "cnt"
+  },
+  {
+   "dungeon": "rd_gold",
+   "tier": 464,
+   "ref_stage_id": 46409,
+   "amount": 2,
+   "unit": "run"
+  },
+  {
+   "dungeon": "rd_equip",
+   "tier": 464,
+   "ref_stage_id": 46409,
+   "amount": 13,
+   "unit": "cnt"
+  },
+  {
+   "dungeon": "rd_gold",
+   "tier": 465,
+   "ref_stage_id": 46509,
+   "amount": 2,
+   "unit": "run"
+  },
+  {
+   "dungeon": "rd_equip",
+   "tier": 465,
+   "ref_stage_id": 46509,
+   "amount": 13,
+   "unit": "cnt"
+  },
+  {
+   "dungeon": "rd_gold",
+   "tier": 466,
+   "ref_stage_id": 46609,
+   "amount": 2,
+   "unit": "run"
+  },
+  {
+   "dungeon": "rd_equip",
+   "tier": 466,
+   "ref_stage_id": 46609,
+   "amount": 13,
+   "unit": "cnt"
+  },
+  {
+   "dungeon": "rd_gold",
+   "tier": 467,
+   "ref_stage_id": 46709,
+   "amount": 2,
+   "unit": "run"
+  },
+  {
+   "dungeon": "rd_equip",
+   "tier": 467,
+   "ref_stage_id": 46709,
+   "amount": 13,
+   "unit": "cnt"
+  },
+  {
+   "dungeon": "rd_gold",
+   "tier": 468,
+   "ref_stage_id": 46809,
+   "amount": 2,
+   "unit": "run"
+  },
+  {
+   "dungeon": "rd_equip",
+   "tier": 468,
+   "ref_stage_id": 46809,
+   "amount": 13,
+   "unit": "cnt"
+  },
+  {
+   "dungeon": "rd_gold",
+   "tier": 469,
+   "ref_stage_id": 46909,
+   "amount": 2,
+   "unit": "run"
+  },
+  {
+   "dungeon": "rd_equip",
+   "tier": 469,
+   "ref_stage_id": 46909,
+   "amount": 13,
+   "unit": "cnt"
+  },
+  {
+   "dungeon": "rd_gold",
+   "tier": 470,
+   "ref_stage_id": 47009,
+   "amount": 2,
+   "unit": "run"
+  },
+  {
+   "dungeon": "rd_equip",
+   "tier": 470,
+   "ref_stage_id": 47009,
+   "amount": 13,
+   "unit": "cnt"
+  },
+  {
+   "dungeon": "rd_gold",
+   "tier": 471,
+   "ref_stage_id": 47109,
+   "amount": 2,
+   "unit": "run"
+  },
+  {
+   "dungeon": "rd_equip",
+   "tier": 471,
+   "ref_stage_id": 47109,
+   "amount": 13,
+   "unit": "cnt"
+  },
+  {
+   "dungeon": "rd_gold",
+   "tier": 472,
+   "ref_stage_id": 47209,
+   "amount": 2,
+   "unit": "run"
+  },
+  {
+   "dungeon": "rd_equip",
+   "tier": 472,
+   "ref_stage_id": 47209,
+   "amount": 13,
+   "unit": "cnt"
+  },
+  {
+   "dungeon": "rd_gold",
+   "tier": 473,
+   "ref_stage_id": 47309,
+   "amount": 2,
+   "unit": "run"
+  },
+  {
+   "dungeon": "rd_equip",
+   "tier": 473,
+   "ref_stage_id": 47309,
+   "amount": 13,
+   "unit": "cnt"
+  },
+  {
+   "dungeon": "rd_gold",
+   "tier": 474,
+   "ref_stage_id": 47409,
+   "amount": 2,
+   "unit": "run"
+  },
+  {
+   "dungeon": "rd_equip",
+   "tier": 474,
+   "ref_stage_id": 47409,
+   "amount": 13,
+   "unit": "cnt"
+  },
+  {
+   "dungeon": "rd_gold",
+   "tier": 475,
+   "ref_stage_id": 47509,
+   "amount": 2,
+   "unit": "run"
+  },
+  {
+   "dungeon": "rd_equip",
+   "tier": 475,
+   "ref_stage_id": 47509,
+   "amount": 13,
+   "unit": "cnt"
+  },
+  {
+   "dungeon": "rd_gold",
+   "tier": 476,
+   "ref_stage_id": 47609,
+   "amount": 2,
+   "unit": "run"
+  },
+  {
+   "dungeon": "rd_equip",
+   "tier": 476,
+   "ref_stage_id": 47609,
+   "amount": 13,
+   "unit": "cnt"
+  },
+  {
+   "dungeon": "rd_gold",
+   "tier": 477,
+   "ref_stage_id": 47709,
+   "amount": 2,
+   "unit": "run"
+  },
+  {
+   "dungeon": "rd_equip",
+   "tier": 477,
+   "ref_stage_id": 47709,
+   "amount": 13,
+   "unit": "cnt"
+  },
+  {
+   "dungeon": "rd_gold",
+   "tier": 478,
+   "ref_stage_id": 47809,
+   "amount": 2,
+   "unit": "run"
+  },
+  {
+   "dungeon": "rd_equip",
+   "tier": 478,
+   "ref_stage_id": 47809,
+   "amount": 13,
+   "unit": "cnt"
+  },
+  {
+   "dungeon": "rd_gold",
+   "tier": 479,
+   "ref_stage_id": 47909,
+   "amount": 2,
+   "unit": "run"
+  },
+  {
+   "dungeon": "rd_equip",
+   "tier": 479,
+   "ref_stage_id": 47909,
+   "amount": 13,
+   "unit": "cnt"
+  },
+  {
+   "dungeon": "rd_gold",
+   "tier": 480,
+   "ref_stage_id": 48009,
+   "amount": 2,
+   "unit": "run"
+  },
+  {
+   "dungeon": "rd_equip",
+   "tier": 480,
+   "ref_stage_id": 48009,
+   "amount": 13,
+   "unit": "cnt"
+  },
+  {
+   "dungeon": "rd_gold",
+   "tier": 481,
+   "ref_stage_id": 48109,
+   "amount": 2,
+   "unit": "run"
+  },
+  {
+   "dungeon": "rd_equip",
+   "tier": 481,
+   "ref_stage_id": 48109,
+   "amount": 13,
+   "unit": "cnt"
+  },
+  {
+   "dungeon": "rd_gold",
+   "tier": 482,
+   "ref_stage_id": 48209,
+   "amount": 2,
+   "unit": "run"
+  },
+  {
+   "dungeon": "rd_equip",
+   "tier": 482,
+   "ref_stage_id": 48209,
+   "amount": 13,
+   "unit": "cnt"
+  },
+  {
+   "dungeon": "rd_gold",
+   "tier": 483,
+   "ref_stage_id": 48309,
+   "amount": 2,
+   "unit": "run"
+  },
+  {
+   "dungeon": "rd_equip",
+   "tier": 483,
+   "ref_stage_id": 48309,
+   "amount": 13,
+   "unit": "cnt"
+  },
+  {
+   "dungeon": "rd_gold",
+   "tier": 484,
+   "ref_stage_id": 48409,
+   "amount": 2,
+   "unit": "run"
+  },
+  {
+   "dungeon": "rd_equip",
+   "tier": 484,
+   "ref_stage_id": 48409,
+   "amount": 13,
+   "unit": "cnt"
+  },
+  {
+   "dungeon": "rd_gold",
+   "tier": 485,
+   "ref_stage_id": 48509,
+   "amount": 2,
+   "unit": "run"
+  },
+  {
+   "dungeon": "rd_equip",
+   "tier": 485,
+   "ref_stage_id": 48509,
+   "amount": 13,
+   "unit": "cnt"
+  },
+  {
+   "dungeon": "rd_gold",
+   "tier": 486,
+   "ref_stage_id": 48609,
+   "amount": 2,
+   "unit": "run"
+  },
+  {
+   "dungeon": "rd_equip",
+   "tier": 486,
+   "ref_stage_id": 48609,
+   "amount": 13,
+   "unit": "cnt"
+  },
+  {
+   "dungeon": "rd_gold",
+   "tier": 487,
+   "ref_stage_id": 48709,
+   "amount": 2,
+   "unit": "run"
+  },
+  {
+   "dungeon": "rd_equip",
+   "tier": 487,
+   "ref_stage_id": 48709,
+   "amount": 13,
+   "unit": "cnt"
+  },
+  {
+   "dungeon": "rd_gold",
+   "tier": 488,
+   "ref_stage_id": 48809,
+   "amount": 2,
+   "unit": "run"
+  },
+  {
+   "dungeon": "rd_equip",
+   "tier": 488,
+   "ref_stage_id": 48809,
+   "amount": 13,
+   "unit": "cnt"
+  },
+  {
+   "dungeon": "rd_gold",
+   "tier": 489,
+   "ref_stage_id": 48909,
+   "amount": 2,
+   "unit": "run"
+  },
+  {
+   "dungeon": "rd_equip",
+   "tier": 489,
+   "ref_stage_id": 48909,
+   "amount": 13,
+   "unit": "cnt"
+  },
+  {
+   "dungeon": "rd_gold",
+   "tier": 490,
+   "ref_stage_id": 49009,
+   "amount": 2,
+   "unit": "run"
+  },
+  {
+   "dungeon": "rd_equip",
+   "tier": 490,
+   "ref_stage_id": 49009,
+   "amount": 13,
+   "unit": "cnt"
+  },
+  {
+   "dungeon": "rd_gold",
+   "tier": 491,
+   "ref_stage_id": 49109,
+   "amount": 2,
+   "unit": "run"
+  },
+  {
+   "dungeon": "rd_equip",
+   "tier": 491,
+   "ref_stage_id": 49109,
+   "amount": 13,
+   "unit": "cnt"
+  },
+  {
+   "dungeon": "rd_gold",
+   "tier": 492,
+   "ref_stage_id": 49209,
+   "amount": 2,
+   "unit": "run"
+  },
+  {
+   "dungeon": "rd_equip",
+   "tier": 492,
+   "ref_stage_id": 49209,
+   "amount": 13,
+   "unit": "cnt"
+  },
+  {
+   "dungeon": "rd_gold",
+   "tier": 493,
+   "ref_stage_id": 49309,
+   "amount": 2,
+   "unit": "run"
+  },
+  {
+   "dungeon": "rd_equip",
+   "tier": 493,
+   "ref_stage_id": 49309,
+   "amount": 13,
+   "unit": "cnt"
+  },
+  {
+   "dungeon": "rd_gold",
+   "tier": 494,
+   "ref_stage_id": 49409,
+   "amount": 2,
+   "unit": "run"
+  },
+  {
+   "dungeon": "rd_equip",
+   "tier": 494,
+   "ref_stage_id": 49409,
+   "amount": 13,
+   "unit": "cnt"
+  },
+  {
+   "dungeon": "rd_gold",
+   "tier": 495,
+   "ref_stage_id": 49509,
+   "amount": 2,
+   "unit": "run"
+  },
+  {
+   "dungeon": "rd_equip",
+   "tier": 495,
+   "ref_stage_id": 49509,
+   "amount": 13,
+   "unit": "cnt"
+  },
+  {
+   "dungeon": "rd_gold",
+   "tier": 496,
+   "ref_stage_id": 49609,
+   "amount": 2,
+   "unit": "run"
+  },
+  {
+   "dungeon": "rd_equip",
+   "tier": 496,
+   "ref_stage_id": 49609,
+   "amount": 13,
+   "unit": "cnt"
+  },
+  {
+   "dungeon": "rd_gold",
+   "tier": 497,
+   "ref_stage_id": 49709,
+   "amount": 2,
+   "unit": "run"
+  },
+  {
+   "dungeon": "rd_equip",
+   "tier": 497,
+   "ref_stage_id": 49709,
+   "amount": 13,
+   "unit": "cnt"
+  },
+  {
+   "dungeon": "rd_gold",
+   "tier": 498,
+   "ref_stage_id": 49809,
+   "amount": 2,
+   "unit": "run"
+  },
+  {
+   "dungeon": "rd_equip",
+   "tier": 498,
+   "ref_stage_id": 49809,
+   "amount": 13,
+   "unit": "cnt"
+  },
+  {
+   "dungeon": "rd_gold",
+   "tier": 499,
+   "ref_stage_id": 49909,
+   "amount": 2,
+   "unit": "run"
+  },
+  {
+   "dungeon": "rd_equip",
+   "tier": 499,
+   "ref_stage_id": 49909,
+   "amount": 13,
+   "unit": "cnt"
+  },
+  {
+   "dungeon": "rd_gold",
+   "tier": 500,
+   "ref_stage_id": 50009,
+   "amount": 2,
+   "unit": "run"
+  },
+  {
+   "dungeon": "rd_equip",
+   "tier": 500,
+   "ref_stage_id": 50009,
+   "amount": 13,
+   "unit": "cnt"
+  }
+ ]
+}

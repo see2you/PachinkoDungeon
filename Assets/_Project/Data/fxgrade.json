@@ -1,0 +1,287 @@
+{
+  "state": "가정",
+  "note": "등급별_연출_기준.md 3차 (2026-11-24 08시). 컷인은 모든 등급의 큰 스킬, 캐릭터마다 한 판에 첫 번째만 멈춘다 (확정). 그리는 코드는 mockups/02_연출_시안/시안.html",
+  "limits": {
+    "particles": 420,
+    "skill_fx": 4,
+    "cutin_gap_after_effect_sec": 0.2,
+    "max_device_pixel_ratio": 2
+  },
+  "big_skill_scale_mult": 1.1,
+  "cutin_common": {
+    "center_y": 322,
+    "slope": 14,
+    "beats_sec": {
+      "dim_in": 0.08,
+      "open": 0.1,
+      "face_in": 0.2,
+      "name_from": 0.12,
+      "name_to": 0.26,
+      "exit_last": 0.13
+    },
+    "dim": 0.62,
+    "reduced_motion_sec": 0.6,
+    "pauses": [
+      "battle_clock",
+      "cooldowns",
+      "slot_duration"
+    ],
+    "scope": "all_grades_s3",
+    "per_char_per_run": 1
+  },
+  "grades": {
+    "fxgrade_common": {
+      "grade": 1,
+      "s1": {
+        "dur_sec": 0.55,
+        "scale": 1.0,
+        "particles": 24,
+        "layers": 1,
+        "shake_px": 0,
+        "shake_sec": 0,
+        "tint": 0.08,
+        "dim": 0,
+        "clock": "real",
+        "pause": false
+      },
+      "s2": {
+        "dur_sec": 0.6,
+        "ring": false,
+        "clock": "real"
+      },
+      "s3": {
+        "cutin_sec": 0.6,
+        "dur_sec": 0.7,
+        "scale": 0.95,
+        "particles": 60,
+        "layers": 1,
+        "shake_px": 3,
+        "shake_sec": 0.14,
+        "tint": 0.14,
+        "dim": 0.15,
+        "clock": "real",
+        "pause_during_cutin": true
+      },
+      "cutin": {
+        "band_h": 110,
+        "speed_lines": 0,
+        "motes": 0,
+        "emblem": 0,
+        "edge": "theme_2",
+        "name_px": 23.5
+      }
+    },
+    "fxgrade_uncommon": {
+      "grade": 2,
+      "s1": {
+        "dur_sec": 0.6,
+        "scale": 1.08,
+        "particles": 30,
+        "layers": 1,
+        "shake_px": 1,
+        "shake_sec": 0.08,
+        "tint": 0.1,
+        "dim": 0,
+        "clock": "real",
+        "pause": false
+      },
+      "s2": {
+        "dur_sec": 0.6,
+        "ring": false,
+        "clock": "real"
+      },
+      "s3": {
+        "cutin_sec": 0.7,
+        "dur_sec": 0.7,
+        "scale": 1.03,
+        "particles": 72,
+        "layers": 1,
+        "shake_px": 3,
+        "shake_sec": 0.16,
+        "tint": 0.16,
+        "dim": 0.18,
+        "clock": "real",
+        "pause_during_cutin": true
+      },
+      "cutin": {
+        "band_h": 122,
+        "speed_lines": 10,
+        "motes": 0,
+        "emblem": 0,
+        "edge": "theme_2.5",
+        "name_px": 25
+      }
+    },
+    "fxgrade_rare": {
+      "grade": 3,
+      "s1": {
+        "dur_sec": 0.65,
+        "scale": 1.16,
+        "particles": 38,
+        "layers": 2,
+        "shake_px": 2,
+        "shake_sec": 0.1,
+        "tint": 0.12,
+        "dim": 0,
+        "clock": "real",
+        "pause": false
+      },
+      "s2": {
+        "dur_sec": 0.6,
+        "ring": false,
+        "clock": "real"
+      },
+      "s3": {
+        "cutin_sec": 0.8,
+        "dur_sec": 0.8,
+        "scale": 1.12,
+        "particles": 86,
+        "layers": 2,
+        "shake_px": 4,
+        "shake_sec": 0.18,
+        "tint": 0.18,
+        "dim": 0.22,
+        "clock": "real",
+        "pause_during_cutin": true
+      },
+      "cutin": {
+        "band_h": 138,
+        "speed_lines": 13,
+        "motes": 7,
+        "emblem": 0,
+        "edge": "theme_2.5",
+        "name_px": 26.5,
+        "bright_wedge": true
+      }
+    },
+    "fxgrade_epic": {
+      "grade": 4,
+      "s1": {
+        "dur_sec": 0.7,
+        "scale": 1.26,
+        "particles": 48,
+        "layers": 2,
+        "shake_px": 3,
+        "shake_sec": 0.12,
+        "tint": 0.15,
+        "dim": 0.1,
+        "clock": "real",
+        "pause": false
+      },
+      "s2": {
+        "dur_sec": 0.6,
+        "ring": true,
+        "clock": "real"
+      },
+      "s3": {
+        "cutin_sec": 0.9,
+        "dur_sec": 0.8,
+        "scale": 1.22,
+        "particles": 100,
+        "layers": 2,
+        "shake_px": 4,
+        "shake_sec": 0.2,
+        "tint": 0.2,
+        "dim": 0.26,
+        "clock": "real",
+        "pause_during_cutin": true
+      },
+      "cutin": {
+        "band_h": 156,
+        "speed_lines": 16,
+        "motes": 14,
+        "emblem": 1,
+        "edge": "gold_3+white",
+        "name_px": 28,
+        "bright_wedge": true
+      }
+    },
+    "fxgrade_legendary": {
+      "grade": 5,
+      "s1": {
+        "dur_sec": 0.8,
+        "scale": 1.38,
+        "particles": 60,
+        "layers": 3,
+        "shake_px": 3,
+        "shake_sec": 0.14,
+        "tint": 0.18,
+        "dim": 0.2,
+        "clock": "real",
+        "pause": false
+      },
+      "s2": {
+        "dur_sec": 0.6,
+        "ring": true,
+        "clock": "real"
+      },
+      "s3": {
+        "cutin_sec": 1.0,
+        "dur_sec": 0.9,
+        "scale": 1.34,
+        "particles": 120,
+        "layers": 3,
+        "shake_px": 5,
+        "shake_sec": 0.24,
+        "tint": 0.22,
+        "dim": 0.3,
+        "clock": "real",
+        "pause_during_cutin": true
+      },
+      "cutin": {
+        "band_h": 178,
+        "speed_lines": 19,
+        "motes": 21,
+        "emblem": 2,
+        "edge": "gold_4+white+theme",
+        "name_px": 29.5,
+        "full_theme_band": true
+      }
+    },
+    "fxgrade_mythic": {
+      "grade": 6,
+      "s1": {
+        "dur_sec": 0.9,
+        "scale": 1.52,
+        "particles": 76,
+        "layers": 4,
+        "shake_px": 4,
+        "shake_sec": 0.16,
+        "tint": 0.2,
+        "dim": 0.25,
+        "clock": "real",
+        "pause": false
+      },
+      "s2": {
+        "dur_sec": 0.6,
+        "ring": true,
+        "clock": "real"
+      },
+      "s3": {
+        "cutin_sec": 1.2,
+        "dur_sec": 0.8,
+        "scale": 1.48,
+        "particles": 140,
+        "layers": 4,
+        "shake_px": 6,
+        "shake_sec": 0.28,
+        "tint": 0.25,
+        "dim": 0.35,
+        "clock": "real",
+        "pause_during_cutin": true
+      },
+      "cutin": {
+        "band_h": 210,
+        "speed_lines": 22,
+        "motes": 28,
+        "emblem": 2,
+        "edge": "gold_4+white+theme+glint",
+        "name_px": 31,
+        "full_theme_band": true,
+        "backdrop": true,
+        "first_flash_sec": 0.12,
+        "name_echo": true
+      }
+    }
+  }
+}

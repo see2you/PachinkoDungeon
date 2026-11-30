@@ -1,0 +1,43 @@
+{
+ "table": "cur",
+ "state": "확정",
+ "note": "00_ID_규칙 3.4. box는 상자 네 종류(box_helm, box_armor, box_boots, box_weapon. 9차)의 합이다. 저장에는 종류마다의 수가 inv.boxes에 있고 cur.box는 그 합이다 (구현).",
+ "rows": [
+  {
+   "id": "ball",
+   "name": "구슬",
+   "sort": 1,
+   "use": 1
+  },
+  {
+   "id": "gold",
+   "name": "골드",
+   "sort": 2,
+   "use": 1
+  },
+  {
+   "id": "exp",
+   "name": "경험치",
+   "sort": 3,
+   "use": 1
+  },
+  {
+   "id": "box",
+   "name": "랜덤상자",
+   "sort": 4,
+   "use": 1
+  },
+  {
+   "id": "ticket",
+   "name": "뽑기권",
+   "sort": 5,
+   "use": 1
+  },
+  {
+   "id": "xticket",
+   "name": "교환 티켓",
+   "sort": 6,
+   "use": 1
+  }
+ ]
+}

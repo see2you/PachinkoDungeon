@@ -1,0 +1,9 @@
+{
+ "table": "cfg_inventory",
+ "state": "가정",
+ "note": "밸런스 v0.1 4차 (2026-11-25). inv_cap 0은 한도 없음 (현 확정). box_open_bulk는 여러 개 열기의 수 (시스템·콘텐츠의 제안 그대로).",
+ "value": {
+  "inv_cap": 0,
+  "box_open_bulk": 10
+ }
+}

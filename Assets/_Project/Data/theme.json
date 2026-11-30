@@ -1,0 +1,1 @@
+{"table":"theme","version":"v0.4.1","source":"StageTable.xlsx v0.4.1 · 2026-11-28","state":"가정","note":"테마의 목록. sort가 챕터에 돌아가는 순서다.","rows":[{"id":"rowen","name":"로웬","sort":1},{"id":"plains","name":"평원","sort":2},{"id":"lake","name":"호수","sort":3},{"id":"rock","name":"바위","sort":4},{"id":"volcano","name":"화산","sort":5}]}

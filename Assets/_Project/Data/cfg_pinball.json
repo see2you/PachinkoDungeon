@@ -1,0 +1,191 @@
+{
+ "table": "cfg_pinball",
+ "state": "토이",
+ "note": "프로토타입의 CFG를 옮겼다. 키 이름은 프로토타입의 것이다. 판 배치와 보상값은 08_핀볼_판 명세와 밸런스의 표가 나오면 바꾼다. 더한 것 (System/09_한_판과_구슬 표 1, 표 2): fever_ball_cnt 피버 한 번의 발 수, fever_mult 피버 동안 바닥 칸의 배수 (둘 다 밸런스의 가정), fever_keep 핀볼이 끝날 때 남은 발 수 (0 사라진다, 1 저장해 다음 핀볼에 잇는다. 지금은 0: 06의 3장), ball_stuck_sec 구슬 하나가 판에 머물 수 있는 가장 긴 시간 (L-9), leave_show_sec 진행 중이 끝나고 로비로 버튼이 다시 보일 때까지 (L-8). feverSec은 없어졌다. 7차 (Direction/06 1.6): bursts에 60을 더했다 (한 묶음의 수. 10과 20은 확정, 60은 현의 답 전이라 이 목록에서 빼면 꺼진다. 1은 프로토타입의 한 발). fire_lock 발사 잠금 (1 켬. 현 확정 2026-11-25 09 M-1: 한 묶음의 구슬이 판에서 다 사라지고 그 구슬들이 일으킨 추첨이 다 돌 때까지 발사와 묶음 수 버튼을 잠근다. 0은 시험할 때만). bg_frames, bg_fps, bg_dim: 판의 배경으로 도는 사제 그림(sprites/pinball/frame_001 ~ 045.webp, UI의 핀볼_사제_45컷_v2)의 컷 수, 1초의 컷 수(15컷/초, 3초에 한 바퀴), 못과 주머니가 보이게 그 위에 덮는 어둠의 세기 (가정). Direction/06 13차 1.8. shot_mults: 핀볼 발사 배수 (System/09 2.8 W-1, 현 확정 2026-11-28). 배수 k면 판에 나가는 구슬 하나가 가진 구슬 k개를 쓰고 그 구슬의 보상이 모두 k배다. 구현이 이 표에 더한 키다 (판, 못, 주머니, 물리 값은 그대로). 11/29 (UI 핀볼_인게임_미리보기.html, 현 지시): 방해물 높이를 미리보기에 맞췄다 (pin.y0 141, swing.y 79, roof.apexY 377, bowl.endY 466, extraPins, ring.y 488, bumpers y 294). launch: 구슬이 오른쪽 아래에서 관(rail: 아래 → 꺾임 → 곡선의 조절점 → 출구, 판 좌표)을 타고 올라가 상단 가운데의 반원 범퍼(deflector)에 맞아 튕긴 뒤 물리 엔진에 들어간다. t_*는 발사부터의 초(관 꺾임, 관 출구, 범퍼에 닿음), gap은 범퍼 중심에서 튕겨 나가는 자리까지, angle은 튕기는 방향(라디안, 아래 오른쪽), bounce와 keep은 튕길 때의 반사 세기와 남는 빠르기. hold_gap_sec: 발사 버튼을 누르고 있으면 한 발씩 나가는 간격, hold_limit: 한 묶음의 최대 발 수 (닿으면 마지막 구슬과 추첨이 다 끝날 때까지 잠근다). 한 묶음 수(bursts)는 이제 쓰지 않는다. launch.wall (11/29 19:01 현): 떨어지는 구슬이 발사 경로에 들어오지 않게 관의 안쪽 가장자리(중심선에서 gap만큼, 그린 관의 바깥 테두리와 같은 자리)를 따라 물리 벽을 세우고, 관 출구를 cap만큼 더 가로질러 막는다. n은 곡선 부분을 나누는 수. 벽에 가까운 격자 핀은 비운다. slots (현 11/29 19:45): 경험치 두 칸의 자리를 바꿨다. 왼쪽 끝이 경험치 150, 오른쪽에서 둘째가 경험치 30이다 (골드 150 · 물음표 · 골드 30은 그대로).",
+ "value": {
+  "W": 400,
+  "H": 640,
+  "domeR": 200,
+  "gravity": 900,
+  "drag": 1.2,
+  "pin": {
+   "y0": 141,
+   "dy": 63,
+   "rows": 7,
+   "dx": 56,
+   "offA": 32,
+   "offB": 60
+  },
+  "ballR": 6,
+  "pinR": 4,
+  "restPin": 0.5,
+  "restWall": 0.4,
+  "restBall": 0.55,
+  "restDivider": 0.35,
+  "restGuide": 0.55,
+  "entry": {
+   "x": 200,
+   "jitter": 3,
+   "vx": 12,
+   "vy": 40
+  },
+  "railSpeed": 7,
+  "burstGap": 0.11,
+  "swing": {
+   "x": 200,
+   "y": 79,
+   "half": 21,
+   "r": 3.5,
+   "amp": 0.56,
+   "period": 1.7,
+   "rest": 0.3
+  },
+  "roof": {
+   "apexY": 377,
+   "halfW": 80,
+   "sag": 30
+  },
+  "bowl": {
+   "endY": 466,
+   "halfW": 68,
+   "sag": 36
+  },
+  "guideR": 3,
+  "guideN": 10,
+  "extraPins": [
+   [
+    108,
+    438
+   ]
+  ],
+  "ledges": [
+   [
+    0,
+    410,
+    30,
+    432
+   ]
+  ],
+  "ring": {
+   "x": 200,
+   "y": 488,
+   "r": 15,
+   "catchR": 11,
+   "entryGold": 20,
+   "overflowGold": 30
+  },
+  "slotTop": 568,
+  "slotLine": 626,
+  "slots": [
+   {
+    "kind": "exp",
+    "amount": 150
+   },
+   {
+    "kind": "gold",
+    "amount": 150
+   },
+   {
+    "kind": "mystery"
+   },
+   {
+    "kind": "exp",
+    "amount": 30
+   },
+   {
+    "kind": "gold",
+    "amount": 30
+   }
+  ],
+  "mystery": {
+   "boxChance": 0.1,
+   "min": 40,
+   "max": 200,
+   "step": 10
+  },
+  "bumpers": [
+   {
+    "x": 112,
+    "y": 294
+   },
+   {
+    "x": 288,
+    "y": 294
+   }
+  ],
+  "bumperR": 20,
+  "bumperHP": 6,
+  "bumperRespawn": 3.5,
+  "bumperHitGold": 5,
+  "bumperKick": 200,
+  "led": {
+   "ticket": 0.12,
+   "fever": 0.18,
+   "gold": 0.2,
+   "goldAmount": 300,
+   "maxPending": 4
+  },
+  "bursts": [
+   10,
+   20,
+   60,
+   1
+  ],
+  "shot_mults": [
+   1,
+   2,
+   5,
+   10
+  ],
+  "fever_ball_cnt": 15,
+  "fever_mult": 3,
+  "fever_keep": 0,
+  "ball_stuck_sec": 15,
+  "leave_show_sec": 0.5,
+  "fire_lock": 1,
+  "bg_frames": 45,
+  "bg_fps": 15,
+  "bg_dim": 0.3,
+  "launch": {
+   "rail": [
+    [
+     389.1,
+     544.8
+    ],
+    [
+     389.1,
+     196.5
+    ],
+    [
+     390.2,
+     116.8
+    ],
+    [
+     339.9,
+     75.3
+    ]
+   ],
+   "tube": 19,
+   "t_bend": 0.26,
+   "t_exit": 0.468,
+   "t_hit": 0.7,
+   "deflector": {
+    "x": 200,
+    "y": 9.4,
+    "r": 17.3,
+    "gap": 24.4,
+    "angle_min": 0.32,
+    "angle_max": 0.97,
+    "bounce": 1.55,
+    "keep": 0.55
+   },
+   "wall": {
+    "gap": 11.7,
+    "n": 8,
+    "cap": 6
+   }
+  },
+  "hold_gap_sec": 0.145,
+  "hold_limit": 30
+ }
+}

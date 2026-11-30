@@ -1,0 +1,16 @@
+{
+ "table": "cfg_idle",
+ "state": "가정",
+ "note": "밸런스 v0.1 (2026-11-28). 꾸준히 하게 하는 콘텐츠. 표 이름과 열은 System/Balance/지속_콘텐츠.md를 따른다. 값은 가정이고 근거는 Design/Balance/15_지속_콘텐츠.md. 표 2. idle_run_per_hr는 골드와 경험치에 쓰는 한 시간의 판 몫 (0.25판), idle_ball_run_per_hr는 구슬 (0.04판, 한 시간 약 6.9개, 12시간 약 83개). idle_gold_per_ball = 한 판의 골드 ÷ 한 판의 구슬 (보상 배율 1). idle_exp_per_ball은 한 판의 경험치 ÷ 한 판의 구슬에 경험치 빠르기의 비(0.32)를 곱했다 (경험치는 한 시간 0.08판 몫). 한 판 몫의 구슬은 명세대로 그 스테이지 템플릿의 final_ball_avg_cnt (이 부서의 기준 173개).",
+ "value": {
+  "idle_max_sec": 43200,
+  "idle_min_claim_sec": 60,
+  "idle_dot_sec": 3600,
+  "idle_fast_sec": 7200,
+  "idle_fast_per_day": 1,
+  "idle_run_per_hr": 0.25,
+  "idle_ball_run_per_hr": 0.04,
+  "idle_gold_per_ball": 63.38,
+  "idle_exp_per_ball": 19.29
+ }
+}
