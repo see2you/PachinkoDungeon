@@ -1,4 +1,6 @@
 using System;
+using System.Collections;
+using UnityEngine;
 using UnityEngine.UIElements;
 
 namespace PD.Game
@@ -63,6 +65,30 @@ namespace PD.Game
         public static void Gap(VisualElement row)
         {
             Box(row, "pd-gap");
+        }
+
+        /// <summary>
+        /// 화면이 보이지 않을 때의 확인 (임시, 2026-11-30 현의 플레이에서 로비가 보이지 않음): 두 프레임 뒤 패널·테마·크기·색·글꼴을 콘솔에 한 줄로 남긴다.
+        /// 원인을 찾으면 뺀다.
+        /// </summary>
+        public static IEnumerator Probe(UIDocument doc, VisualElement frame, VisualElement box, Label text, string tag)
+        {
+            yield return null;
+            yield return null;
+            PanelSettings ps = doc.panelSettings;
+            string s = "[PD] 화면 확인 " + tag + ": 화면 " + Screen.width + "x" + Screen.height
+                + ", 패널설정 " + (ps != null ? ps.name : "없음")
+                + ", 테마 " + (ps != null && ps.themeStyleSheet != null ? ps.themeStyleSheet.name : "없음")
+                + ", 패널 " + (frame.panel != null ? "붙음" : "안 붙음")
+                + ", 문서 " + doc.rootVisualElement.worldBound
+                + ", 틀 " + frame.worldBound + " 바탕 " + frame.resolvedStyle.backgroundColor;
+            if (box != null) s += ", 판 " + box.worldBound + " 바탕 " + box.resolvedStyle.backgroundColor;
+            if (text != null)
+            {
+                FontDefinition f = text.resolvedStyle.unityFontDefinition;
+                s += ", 글 '" + text.text + "' " + text.worldBound + " 색 " + text.resolvedStyle.color + " 글꼴 " + (f.font != null ? f.font.name : "Font 없음");
+            }
+            Debug.Log(s);
         }
 
         static void AddClasses(VisualElement v, string[] classes)

@@ -31,6 +31,7 @@ namespace UnityEngine
 
     public class MonoBehaviour : Behaviour
     {
+        public Coroutine StartCoroutine(System.Collections.IEnumerator routine) { return null; }
     }
 
     public class ScriptableObject : Object
@@ -149,6 +150,20 @@ namespace UnityEngine
         public CameraClearFlags clearFlags { get; set; }
     }
 
+    public class Font : Object
+    {
+    }
+
+    public class Coroutine
+    {
+    }
+
+    public sealed class Screen
+    {
+        public static int width { get { return 0; } }
+        public static int height { get { return 0; } }
+    }
+
     public sealed class AudioListener : Behaviour
     {
     }
@@ -243,6 +258,24 @@ namespace UnityEngine.UIElements
         public static implicit operator StyleEnum<T>(T v) { return default(StyleEnum<T>); }
     }
 
+    public struct FontDefinition
+    {
+        public Font font { get { return null; } set { } }
+    }
+
+    public interface IResolvedStyle
+    {
+        Color backgroundColor { get; }
+        Color color { get; }
+        float width { get; }
+        float height { get; }
+        FontDefinition unityFontDefinition { get; }
+    }
+
+    public interface IPanel
+    {
+    }
+
     public interface IStyle
     {
         StyleEnum<Position> position { get; set; }
@@ -304,6 +337,9 @@ namespace UnityEngine.UIElements
     {
         public string name { get; set; }
         public IStyle style { get { return null; } }
+        public IResolvedStyle resolvedStyle { get { return null; } }
+        public IPanel panel { get { return null; } }
+        public Rect worldBound { get { return default(Rect); } }
         public PickingMode pickingMode { get; set; }
         public Rect contentRect { get { return default(Rect); } }
         public Action<MeshGenerationContext> generateVisualContent { get; set; }

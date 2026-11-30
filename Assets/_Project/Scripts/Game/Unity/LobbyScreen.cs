@@ -30,7 +30,7 @@ namespace PD.Game
         GameSession _s;
         TileBoard _board;
         LobbyView _v;
-        VisualElement _stage, _bar, _autoBtn, _sideBtn, _fire;
+        VisualElement _main, _stage, _bar, _autoBtn, _sideBtn, _fire;
         Label _gold, _box, _ticket, _lv, _lvTxt, _cp, _recK, _rec, _band, _charsBadge, _gachaBadge, _invBadge;
         Label _autoTxt, _autoMark, _sideSmall, _sideTxt, _fireSub, _fireLabel, _ballTxt, _toast;
         Button _soundBtn, _speedBtn, _benchBtn;
@@ -51,8 +51,11 @@ namespace PD.Game
                 return;
             }
             _board = TileBoard.Lobby(_s.View.LobbyTile, DeckBoxWidth);
-            Build(Ui.Frame(GetComponent<UIDocument>()));
+            UIDocument doc = GetComponent<UIDocument>();
+            VisualElement frame = Ui.Frame(doc);
+            Build(frame);
             Refresh();
+            StartCoroutine(Ui.Probe(doc, frame, _main, _gold, "로비"));   // 임시: 화면이 보이지 않던 것의 확인
         }
 
         void Update()
@@ -100,7 +103,7 @@ namespace PD.Game
         void Build(VisualElement f)
         {
             f.AddToClassList("pd-lobby");
-            Abs(f, "lobby-main");
+            _main = Abs(f, "lobby-main");
 
             // 재화 줄: 골드, 상자, 뽑기권 (경험치는 11-30 결정으로 뺌)
             _gold = Chip(f, "gold");
