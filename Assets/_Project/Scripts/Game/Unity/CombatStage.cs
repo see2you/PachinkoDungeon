@@ -210,6 +210,7 @@ namespace PD.Game
         async void Load(CombatSpritePlayer p, string species)
         {
             try { await p.LoadAsync(species, true); }
+            catch (OperationCanceledException) { }            // 다 불러오기 전에 방이 바뀌어 지웠다
             catch (Exception e) { Debug.LogException(e); }
         }
 
