@@ -1,0 +1,3595 @@
+{
+ "note": "Tools/golden/make_u4f.js가 HTML 빌드의 game.js(toResult, renderMain)를 node로 돌려 만든 기준 결과. 손으로 고치지 않는다.",
+ "node": "v22.23.5",
+ "src": [
+  {
+   "file": "js/game.js",
+   "sha256": "bd66b1fd729daccae25f021ad62dd6125951ddfa6e4044a09b9c483a3aaf4cef"
+  },
+  {
+   "file": "js/rules.js",
+   "sha256": "c74ba0a53907eddb385daf9602db29becf11798666e5110dbf94cb82f4bf74e0"
+  }
+ ],
+ "runs": [
+  {
+   "name": "번 것 없음 → 로비",
+   "case": {
+    "name": "번 것 없음 → 로비",
+    "before": {
+     "gold": 100,
+     "exp": 0,
+     "ticket": 10,
+     "ball": 4
+    },
+    "after": {
+     "ball": 0
+    }
+   },
+   "out": {
+    "log": [
+     [
+      0,
+      "lobby"
+     ]
+    ],
+    "phase": "lobby",
+    "firstShown": null,
+    "settleShown": null,
+    "boxFirst": 0,
+    "feverLeftSaved": 0
+   }
+  },
+  {
+   "name": "골드와 경험치",
+   "case": {
+    "name": "골드와 경험치",
+    "before": {
+     "gold": 21930,
+     "exp": 40,
+     "ticket": 10,
+     "ball": 4
+    },
+    "after": {
+     "gold": 250,
+     "exp": 30,
+     "ball": 0
+    }
+   },
+   "out": {
+    "log": [
+     [
+      0,
+      "text",
+      "resLine",
+      "쏜 구슬 4개 · 구슬 1개의 값 ×1"
+     ],
+     [
+      0,
+      "html",
+      "resTiles",
+      "<div class=\"tile\"><dt>{ico:gold} 골드</dt><dd>+250</dd></div><div class=\"tile\"><dt>{ico:exp} 경험치</dt><dd>+30</dd></div><div class=\"tile\"><dt>{ico:box} 상자</dt><dd>+0</dd></div><div class=\"tile\"><dt>{ico:ticket} 뽑기권</dt><dd>+0</dd></div><div class=\"tile wide\"><dt>{ico:ball} 남은 구슬</dt><dd>0</dd></div>"
+     ],
+     [
+      0,
+      "html",
+      "resBoxes",
+      ""
+     ],
+     [
+      0,
+      "hidden",
+      "resBoxes",
+      1
+     ],
+     [
+      0,
+      "hidden",
+      "resOpen",
+      1
+     ],
+     [
+      0,
+      "text",
+      "resOpen",
+      "상자 열기 (0)"
+     ],
+     [
+      0,
+      "hidden",
+      "resFirst",
+      1
+     ],
+     [
+      0,
+      "html",
+      "resFirst",
+      ""
+     ],
+     [
+      0,
+      "style",
+      "resLvBar",
+      "transition",
+      "none"
+     ],
+     [
+      0,
+      "style",
+      "resLvBar",
+      "width",
+      "0.4%"
+     ],
+     [
+      0,
+      "text",
+      "resLv",
+      "1"
+     ],
+     [
+      0,
+      "text",
+      "resLvMsg",
+      "경험치 +30"
+     ],
+     [
+      0,
+      "hidden",
+      "resHint",
+      1
+     ],
+     [
+      0,
+      "hidden",
+      "resGacha",
+      0
+     ],
+     [
+      0,
+      "text",
+      "resGacha",
+      "뽑기 (10장)"
+     ],
+     [
+      0,
+      "phase",
+      "result"
+     ],
+     [
+      0,
+      "text",
+      "fireLabel",
+      "다음 출격"
+     ],
+     [
+      0,
+      "text",
+      "fireSub",
+      "1-1"
+     ],
+     [
+      0,
+      "class",
+      "fire",
+      "fire long"
+     ],
+     [
+      0,
+      "text",
+      "sideSmall",
+      "돌아가기"
+     ],
+     [
+      0,
+      "text",
+      "sideTxt",
+      "로비"
+     ],
+     [
+      0,
+      "attr",
+      "sideBtn",
+      "aria-label",
+      "로비로"
+     ],
+     [
+      32,
+      "text",
+      "resLv",
+      "1"
+     ],
+     [
+      32,
+      "text",
+      "resLvMsg",
+      "70 / 10,607"
+     ],
+     [
+      32,
+      "style",
+      "resLvBar",
+      "transition",
+      ""
+     ],
+     [
+      32,
+      "style",
+      "resLvBar",
+      "width",
+      "0.7%"
+     ]
+    ],
+    "phase": "result",
+    "firstShown": null,
+    "settleShown": null,
+    "boxFirst": 0,
+    "feverLeftSaved": 0
+   }
+  },
+  {
+   "name": "골드만 (경험치 0)",
+   "case": {
+    "name": "골드만 (경험치 0)",
+    "before": {
+     "gold": 5,
+     "exp": 0,
+     "ticket": 0,
+     "ball": 12
+    },
+    "after": {
+     "gold": 12345,
+     "ball": 3
+    },
+    "ballMult": 1.37
+   },
+   "out": {
+    "log": [
+     [
+      0,
+      "text",
+      "resLine",
+      "쏜 구슬 9개 · 구슬 1개의 값 ×1.4"
+     ],
+     [
+      0,
+      "html",
+      "resTiles",
+      "<div class=\"tile\"><dt>{ico:gold} 골드</dt><dd>+12,345</dd></div><div class=\"tile\"><dt>{ico:exp} 경험치</dt><dd>+0</dd></div><div class=\"tile\"><dt>{ico:box} 상자</dt><dd>+0</dd></div><div class=\"tile\"><dt>{ico:ticket} 뽑기권</dt><dd>+0</dd></div><div class=\"tile wide\"><dt>{ico:ball} 남은 구슬</dt><dd>3</dd></div>"
+     ],
+     [
+      0,
+      "html",
+      "resBoxes",
+      ""
+     ],
+     [
+      0,
+      "hidden",
+      "resBoxes",
+      1
+     ],
+     [
+      0,
+      "hidden",
+      "resOpen",
+      1
+     ],
+     [
+      0,
+      "text",
+      "resOpen",
+      "상자 열기 (0)"
+     ],
+     [
+      0,
+      "hidden",
+      "resFirst",
+      1
+     ],
+     [
+      0,
+      "html",
+      "resFirst",
+      ""
+     ],
+     [
+      0,
+      "style",
+      "resLvBar",
+      "transition",
+      "none"
+     ],
+     [
+      0,
+      "style",
+      "resLvBar",
+      "width",
+      "0.0%"
+     ],
+     [
+      0,
+      "text",
+      "resLv",
+      "1"
+     ],
+     [
+      0,
+      "text",
+      "resLvMsg",
+      "경험치 +0"
+     ],
+     [
+      0,
+      "text",
+      "resLv",
+      "1"
+     ],
+     [
+      0,
+      "text",
+      "resLvMsg",
+      "0 / 10,607"
+     ],
+     [
+      0,
+      "style",
+      "resLvBar",
+      "transition",
+      ""
+     ],
+     [
+      0,
+      "style",
+      "resLvBar",
+      "width",
+      "0.0%"
+     ],
+     [
+      0,
+      "hidden",
+      "resHint",
+      1
+     ],
+     [
+      0,
+      "hidden",
+      "resGacha",
+      1
+     ],
+     [
+      0,
+      "text",
+      "resGacha",
+      "뽑기 (0장)"
+     ],
+     [
+      0,
+      "phase",
+      "result"
+     ],
+     [
+      0,
+      "text",
+      "fireLabel",
+      "다음 출격"
+     ],
+     [
+      0,
+      "text",
+      "fireSub",
+      "1-1"
+     ],
+     [
+      0,
+      "class",
+      "fire",
+      "fire long"
+     ],
+     [
+      0,
+      "text",
+      "sideSmall",
+      "돌아가기"
+     ],
+     [
+      0,
+      "text",
+      "sideTxt",
+      "로비"
+     ],
+     [
+      0,
+      "attr",
+      "sideBtn",
+      "aria-label",
+      "로비로"
+     ]
+    ],
+    "phase": "result",
+    "firstShown": null,
+    "settleShown": null,
+    "boxFirst": 0,
+    "feverLeftSaved": 0
+   }
+  },
+  {
+   "name": "한 레벨 오름",
+   "case": {
+    "name": "한 레벨 오름",
+    "before": {
+     "gold": 0,
+     "exp": 10602,
+     "ticket": 0,
+     "ball": 50
+    },
+    "after": {
+     "gold": 900,
+     "exp": 40,
+     "ball": 0
+    }
+   },
+   "out": {
+    "log": [
+     [
+      0,
+      "text",
+      "resLine",
+      "쏜 구슬 50개 · 구슬 1개의 값 ×1"
+     ],
+     [
+      0,
+      "html",
+      "resTiles",
+      "<div class=\"tile\"><dt>{ico:gold} 골드</dt><dd>+900</dd></div><div class=\"tile\"><dt>{ico:exp} 경험치</dt><dd>+40</dd></div><div class=\"tile\"><dt>{ico:box} 상자</dt><dd>+0</dd></div><div class=\"tile\"><dt>{ico:ticket} 뽑기권</dt><dd>+0</dd></div><div class=\"tile wide\"><dt>{ico:ball} 남은 구슬</dt><dd>0</dd></div>"
+     ],
+     [
+      0,
+      "html",
+      "resBoxes",
+      ""
+     ],
+     [
+      0,
+      "hidden",
+      "resBoxes",
+      1
+     ],
+     [
+      0,
+      "hidden",
+      "resOpen",
+      1
+     ],
+     [
+      0,
+      "text",
+      "resOpen",
+      "상자 열기 (0)"
+     ],
+     [
+      0,
+      "hidden",
+      "resFirst",
+      1
+     ],
+     [
+      0,
+      "html",
+      "resFirst",
+      ""
+     ],
+     [
+      0,
+      "style",
+      "resLvBar",
+      "transition",
+      "none"
+     ],
+     [
+      0,
+      "style",
+      "resLvBar",
+      "width",
+      "100.0%"
+     ],
+     [
+      0,
+      "text",
+      "resLv",
+      "1"
+     ],
+     [
+      0,
+      "text",
+      "resLvMsg",
+      "경험치 +40"
+     ],
+     [
+      0,
+      "hidden",
+      "resHint",
+      1
+     ],
+     [
+      0,
+      "hidden",
+      "resGacha",
+      1
+     ],
+     [
+      0,
+      "text",
+      "resGacha",
+      "뽑기 (0장)"
+     ],
+     [
+      0,
+      "phase",
+      "result"
+     ],
+     [
+      0,
+      "text",
+      "fireLabel",
+      "다음 출격"
+     ],
+     [
+      0,
+      "text",
+      "fireSub",
+      "1-1"
+     ],
+     [
+      0,
+      "class",
+      "fire",
+      "fire long"
+     ],
+     [
+      0,
+      "text",
+      "sideSmall",
+      "돌아가기"
+     ],
+     [
+      0,
+      "text",
+      "sideTxt",
+      "로비"
+     ],
+     [
+      0,
+      "attr",
+      "sideBtn",
+      "aria-label",
+      "로비로"
+     ],
+     [
+      16,
+      "style",
+      "resLvBar",
+      "transition",
+      ""
+     ],
+     [
+      16,
+      "style",
+      "resLvBar",
+      "width",
+      "100%"
+     ],
+     [
+      650,
+      "text",
+      "resLv",
+      "2"
+     ],
+     [
+      650,
+      "text",
+      "resLvMsg",
+      "레벨이 올랐습니다 · 모든 캐릭터 체력과 공격 +1%"
+     ],
+     [
+      650,
+      "style",
+      "resLvBar",
+      "transition",
+      "none"
+     ],
+     [
+      650,
+      "style",
+      "resLvBar",
+      "width",
+      "0.3%"
+     ]
+    ],
+    "phase": "result",
+    "firstShown": null,
+    "settleShown": null,
+    "boxFirst": 0,
+    "feverLeftSaved": 0
+   }
+  },
+  {
+   "name": "여러 레벨 오름",
+   "case": {
+    "name": "여러 레벨 오름",
+    "before": {
+     "gold": 0,
+     "exp": 0,
+     "ticket": 1,
+     "ball": 500
+    },
+    "after": {
+     "gold": 15000,
+     "exp": 56590,
+     "ball": 0
+    }
+   },
+   "out": {
+    "log": [
+     [
+      0,
+      "text",
+      "resLine",
+      "쏜 구슬 500개 · 구슬 1개의 값 ×1"
+     ],
+     [
+      0,
+      "html",
+      "resTiles",
+      "<div class=\"tile\"><dt>{ico:gold} 골드</dt><dd>+15,000</dd></div><div class=\"tile\"><dt>{ico:exp} 경험치</dt><dd>+56,590</dd></div><div class=\"tile\"><dt>{ico:box} 상자</dt><dd>+0</dd></div><div class=\"tile\"><dt>{ico:ticket} 뽑기권</dt><dd>+0</dd></div><div class=\"tile wide\"><dt>{ico:ball} 남은 구슬</dt><dd>0</dd></div>"
+     ],
+     [
+      0,
+      "html",
+      "resBoxes",
+      ""
+     ],
+     [
+      0,
+      "hidden",
+      "resBoxes",
+      1
+     ],
+     [
+      0,
+      "hidden",
+      "resOpen",
+      1
+     ],
+     [
+      0,
+      "text",
+      "resOpen",
+      "상자 열기 (0)"
+     ],
+     [
+      0,
+      "hidden",
+      "resFirst",
+      1
+     ],
+     [
+      0,
+      "html",
+      "resFirst",
+      ""
+     ],
+     [
+      0,
+      "style",
+      "resLvBar",
+      "transition",
+      "none"
+     ],
+     [
+      0,
+      "style",
+      "resLvBar",
+      "width",
+      "0.0%"
+     ],
+     [
+      0,
+      "text",
+      "resLv",
+      "1"
+     ],
+     [
+      0,
+      "text",
+      "resLvMsg",
+      "경험치 +56,590"
+     ],
+     [
+      0,
+      "hidden",
+      "resHint",
+      1
+     ],
+     [
+      0,
+      "hidden",
+      "resGacha",
+      0
+     ],
+     [
+      0,
+      "text",
+      "resGacha",
+      "뽑기 (1장)"
+     ],
+     [
+      0,
+      "phase",
+      "result"
+     ],
+     [
+      0,
+      "text",
+      "fireLabel",
+      "다음 출격"
+     ],
+     [
+      0,
+      "text",
+      "fireSub",
+      "1-1"
+     ],
+     [
+      0,
+      "class",
+      "fire",
+      "fire long"
+     ],
+     [
+      0,
+      "text",
+      "sideSmall",
+      "돌아가기"
+     ],
+     [
+      0,
+      "text",
+      "sideTxt",
+      "로비"
+     ],
+     [
+      0,
+      "attr",
+      "sideBtn",
+      "aria-label",
+      "로비로"
+     ],
+     [
+      16,
+      "style",
+      "resLvBar",
+      "transition",
+      ""
+     ],
+     [
+      16,
+      "style",
+      "resLvBar",
+      "width",
+      "100%"
+     ],
+     [
+      650,
+      "text",
+      "resLv",
+      "6"
+     ],
+     [
+      650,
+      "text",
+      "resLvMsg",
+      "5레벨 올랐습니다 · 모든 캐릭터 체력과 공격 +5.1%"
+     ],
+     [
+      650,
+      "style",
+      "resLvBar",
+      "transition",
+      "none"
+     ],
+     [
+      650,
+      "style",
+      "resLvBar",
+      "width",
+      "0.1%"
+     ]
+    ],
+    "phase": "result",
+    "firstShown": null,
+    "settleShown": null,
+    "boxFirst": 0,
+    "feverLeftSaved": 0
+   }
+  },
+  {
+   "name": "높은 레벨에서 오름 (10% 아래)",
+   "case": {
+    "name": "높은 레벨에서 오름 (10% 아래)",
+    "before": {
+     "gold": 0,
+     "exp": 676456,
+     "ticket": 0,
+     "ball": 9
+    },
+    "after": {
+     "gold": 1,
+     "exp": 10,
+     "ball": 0
+    }
+   },
+   "out": {
+    "log": [
+     [
+      0,
+      "text",
+      "resLine",
+      "쏜 구슬 9개 · 구슬 1개의 값 ×1"
+     ],
+     [
+      0,
+      "html",
+      "resTiles",
+      "<div class=\"tile\"><dt>{ico:gold} 골드</dt><dd>+1</dd></div><div class=\"tile\"><dt>{ico:exp} 경험치</dt><dd>+10</dd></div><div class=\"tile\"><dt>{ico:box} 상자</dt><dd>+0</dd></div><div class=\"tile\"><dt>{ico:ticket} 뽑기권</dt><dd>+0</dd></div><div class=\"tile wide\"><dt>{ico:ball} 남은 구슬</dt><dd>0</dd></div>"
+     ],
+     [
+      0,
+      "html",
+      "resBoxes",
+      ""
+     ],
+     [
+      0,
+      "hidden",
+      "resBoxes",
+      1
+     ],
+     [
+      0,
+      "hidden",
+      "resOpen",
+      1
+     ],
+     [
+      0,
+      "text",
+      "resOpen",
+      "상자 열기 (0)"
+     ],
+     [
+      0,
+      "hidden",
+      "resFirst",
+      1
+     ],
+     [
+      0,
+      "html",
+      "resFirst",
+      ""
+     ],
+     [
+      0,
+      "style",
+      "resLvBar",
+      "transition",
+      "none"
+     ],
+     [
+      0,
+      "style",
+      "resLvBar",
+      "width",
+      "100.0%"
+     ],
+     [
+      0,
+      "text",
+      "resLv",
+      "39"
+     ],
+     [
+      0,
+      "text",
+      "resLvMsg",
+      "경험치 +10"
+     ],
+     [
+      0,
+      "hidden",
+      "resHint",
+      1
+     ],
+     [
+      0,
+      "hidden",
+      "resGacha",
+      1
+     ],
+     [
+      0,
+      "text",
+      "resGacha",
+      "뽑기 (0장)"
+     ],
+     [
+      0,
+      "phase",
+      "result"
+     ],
+     [
+      0,
+      "text",
+      "fireLabel",
+      "다음 출격"
+     ],
+     [
+      0,
+      "text",
+      "fireSub",
+      "1-1"
+     ],
+     [
+      0,
+      "class",
+      "fire",
+      "fire long"
+     ],
+     [
+      0,
+      "text",
+      "sideSmall",
+      "돌아가기"
+     ],
+     [
+      0,
+      "text",
+      "sideTxt",
+      "로비"
+     ],
+     [
+      0,
+      "attr",
+      "sideBtn",
+      "aria-label",
+      "로비로"
+     ],
+     [
+      16,
+      "style",
+      "resLvBar",
+      "transition",
+      ""
+     ],
+     [
+      16,
+      "style",
+      "resLvBar",
+      "width",
+      "100%"
+     ],
+     [
+      650,
+      "text",
+      "resLv",
+      "40"
+     ],
+     [
+      650,
+      "text",
+      "resLvMsg",
+      "레벨이 올랐습니다 · 모든 캐릭터 체력과 공격 +1%"
+     ],
+     [
+      650,
+      "style",
+      "resLvBar",
+      "transition",
+      "none"
+     ],
+     [
+      650,
+      "style",
+      "resLvBar",
+      "width",
+      "0.0%"
+     ]
+    ],
+    "phase": "result",
+    "firstShown": null,
+    "settleShown": null,
+    "boxFirst": 0,
+    "feverLeftSaved": 0
+   }
+  },
+  {
+   "name": "상자 처음 (빛남)",
+   "case": {
+    "name": "상자 처음 (빛남)",
+    "before": {
+     "gold": 0,
+     "exp": 0,
+     "ticket": 0,
+     "ball": 30
+    },
+    "after": {
+     "gold": 300,
+     "ball": 0,
+     "boxes": {
+      "box_helm": 2,
+      "box_weapon": 1
+     }
+    }
+   },
+   "out": {
+    "log": [
+     [
+      0,
+      "text",
+      "resLine",
+      "쏜 구슬 30개 · 구슬 1개의 값 ×1"
+     ],
+     [
+      0,
+      "html",
+      "resTiles",
+      "<div class=\"tile\"><dt>{ico:gold} 골드</dt><dd>+300</dd></div><div class=\"tile\"><dt>{ico:exp} 경험치</dt><dd>+0</dd></div><div class=\"tile\"><dt>{ico:box} 상자</dt><dd>+3</dd></div><div class=\"tile\"><dt>{ico:ticket} 뽑기권</dt><dd>+0</dd></div><div class=\"tile wide\"><dt>{ico:ball} 남은 구슬</dt><dd>0</dd></div>"
+     ],
+     [
+      0,
+      "html",
+      "resBoxes",
+      "<span>{ico:box_helm} 투구 2</span><span>{ico:box_weapon} 무기 1</span>"
+     ],
+     [
+      0,
+      "hidden",
+      "resBoxes",
+      0
+     ],
+     [
+      0,
+      "hidden",
+      "resOpen",
+      0
+     ],
+     [
+      0,
+      "cls",
+      "resOpen",
+      "glow",
+      1
+     ],
+     [
+      0,
+      "text",
+      "resOpen",
+      "상자 열기 (3)"
+     ],
+     [
+      0,
+      "hidden",
+      "resFirst",
+      1
+     ],
+     [
+      0,
+      "html",
+      "resFirst",
+      ""
+     ],
+     [
+      0,
+      "style",
+      "resLvBar",
+      "transition",
+      "none"
+     ],
+     [
+      0,
+      "style",
+      "resLvBar",
+      "width",
+      "0.0%"
+     ],
+     [
+      0,
+      "text",
+      "resLv",
+      "1"
+     ],
+     [
+      0,
+      "text",
+      "resLvMsg",
+      "경험치 +0"
+     ],
+     [
+      0,
+      "text",
+      "resLv",
+      "1"
+     ],
+     [
+      0,
+      "text",
+      "resLvMsg",
+      "0 / 10,607"
+     ],
+     [
+      0,
+      "style",
+      "resLvBar",
+      "transition",
+      ""
+     ],
+     [
+      0,
+      "style",
+      "resLvBar",
+      "width",
+      "0.0%"
+     ],
+     [
+      0,
+      "hidden",
+      "resHint",
+      1
+     ],
+     [
+      0,
+      "hidden",
+      "resGacha",
+      1
+     ],
+     [
+      0,
+      "text",
+      "resGacha",
+      "뽑기 (0장)"
+     ],
+     [
+      0,
+      "phase",
+      "result"
+     ],
+     [
+      0,
+      "text",
+      "fireLabel",
+      "다음 출격"
+     ],
+     [
+      0,
+      "text",
+      "fireSub",
+      "1-1"
+     ],
+     [
+      0,
+      "class",
+      "fire",
+      "fire long"
+     ],
+     [
+      0,
+      "text",
+      "sideSmall",
+      "돌아가기"
+     ],
+     [
+      0,
+      "text",
+      "sideTxt",
+      "로비"
+     ],
+     [
+      0,
+      "attr",
+      "sideBtn",
+      "aria-label",
+      "로비로"
+     ]
+    ],
+    "phase": "result",
+    "firstShown": null,
+    "settleShown": null,
+    "boxFirst": 1,
+    "feverLeftSaved": 0
+   }
+  },
+  {
+   "name": "상자 두 번째",
+   "case": {
+    "name": "상자 두 번째",
+    "before": {
+     "gold": 0,
+     "exp": 0,
+     "ticket": 2,
+     "ball": 30,
+     "boxes": {
+      "box_armor": 3
+     }
+    },
+    "after": {
+     "gold": 300,
+     "ball": 0,
+     "boxes": {
+      "box_armor": 1,
+      "box_boots": 4
+     }
+    },
+    "boxFirst": 1
+   },
+   "out": {
+    "log": [
+     [
+      0,
+      "text",
+      "resLine",
+      "쏜 구슬 30개 · 구슬 1개의 값 ×1"
+     ],
+     [
+      0,
+      "html",
+      "resTiles",
+      "<div class=\"tile\"><dt>{ico:gold} 골드</dt><dd>+300</dd></div><div class=\"tile\"><dt>{ico:exp} 경험치</dt><dd>+0</dd></div><div class=\"tile\"><dt>{ico:box} 상자</dt><dd>+5</dd></div><div class=\"tile\"><dt>{ico:ticket} 뽑기권</dt><dd>+0</dd></div><div class=\"tile wide\"><dt>{ico:ball} 남은 구슬</dt><dd>0</dd></div>"
+     ],
+     [
+      0,
+      "html",
+      "resBoxes",
+      "<span>{ico:box_armor} 갑옷 1</span><span>{ico:box_boots} 신발 4</span>"
+     ],
+     [
+      0,
+      "hidden",
+      "resBoxes",
+      0
+     ],
+     [
+      0,
+      "hidden",
+      "resOpen",
+      0
+     ],
+     [
+      0,
+      "text",
+      "resOpen",
+      "상자 열기 (8)"
+     ],
+     [
+      0,
+      "hidden",
+      "resFirst",
+      1
+     ],
+     [
+      0,
+      "html",
+      "resFirst",
+      ""
+     ],
+     [
+      0,
+      "style",
+      "resLvBar",
+      "transition",
+      "none"
+     ],
+     [
+      0,
+      "style",
+      "resLvBar",
+      "width",
+      "0.0%"
+     ],
+     [
+      0,
+      "text",
+      "resLv",
+      "1"
+     ],
+     [
+      0,
+      "text",
+      "resLvMsg",
+      "경험치 +0"
+     ],
+     [
+      0,
+      "text",
+      "resLv",
+      "1"
+     ],
+     [
+      0,
+      "text",
+      "resLvMsg",
+      "0 / 10,607"
+     ],
+     [
+      0,
+      "style",
+      "resLvBar",
+      "transition",
+      ""
+     ],
+     [
+      0,
+      "style",
+      "resLvBar",
+      "width",
+      "0.0%"
+     ],
+     [
+      0,
+      "hidden",
+      "resHint",
+      1
+     ],
+     [
+      0,
+      "hidden",
+      "resGacha",
+      0
+     ],
+     [
+      0,
+      "text",
+      "resGacha",
+      "뽑기 (2장)"
+     ],
+     [
+      0,
+      "phase",
+      "result"
+     ],
+     [
+      0,
+      "text",
+      "fireLabel",
+      "다음 출격"
+     ],
+     [
+      0,
+      "text",
+      "fireSub",
+      "1-1"
+     ],
+     [
+      0,
+      "class",
+      "fire",
+      "fire long"
+     ],
+     [
+      0,
+      "text",
+      "sideSmall",
+      "돌아가기"
+     ],
+     [
+      0,
+      "text",
+      "sideTxt",
+      "로비"
+     ],
+     [
+      0,
+      "attr",
+      "sideBtn",
+      "aria-label",
+      "로비로"
+     ]
+    ],
+    "phase": "result",
+    "firstShown": null,
+    "settleShown": null,
+    "boxFirst": 1,
+    "feverLeftSaved": 0
+   }
+  },
+  {
+   "name": "첫 클리어 줄 (던전에서 못 봄)",
+   "case": {
+    "name": "첫 클리어 줄 (던전에서 못 봄)",
+    "before": {
+     "gold": 0,
+     "exp": 0,
+     "ticket": 0,
+     "ball": 5
+    },
+    "after": {
+     "ball": 0
+    },
+    "cleared": 101,
+    "lastRun": {
+     "stage": "1-2",
+     "deck": [
+      "hero"
+     ],
+     "cleared": 8,
+     "rooms": 8,
+     "clear": {
+      "first": true,
+      "rewards": {
+       "gold": 26160,
+       "box": 1,
+       "ticket": 0
+      }
+     },
+     "firstShown": false
+    }
+   },
+   "out": {
+    "log": [
+     [
+      0,
+      "text",
+      "resLine",
+      "쏜 구슬 5개 · 구슬 1개의 값 ×1"
+     ],
+     [
+      0,
+      "html",
+      "resTiles",
+      "<div class=\"tile\"><dt>{ico:gold} 골드</dt><dd>+0</dd></div><div class=\"tile\"><dt>{ico:exp} 경험치</dt><dd>+0</dd></div><div class=\"tile\"><dt>{ico:box} 상자</dt><dd>+0</dd></div><div class=\"tile\"><dt>{ico:ticket} 뽑기권</dt><dd>+0</dd></div><div class=\"tile wide\"><dt>{ico:ball} 남은 구슬</dt><dd>0</dd></div>"
+     ],
+     [
+      0,
+      "html",
+      "resBoxes",
+      ""
+     ],
+     [
+      0,
+      "hidden",
+      "resBoxes",
+      1
+     ],
+     [
+      0,
+      "hidden",
+      "resOpen",
+      1
+     ],
+     [
+      0,
+      "text",
+      "resOpen",
+      "상자 열기 (0)"
+     ],
+     [
+      0,
+      "hidden",
+      "resFirst",
+      0
+     ],
+     [
+      0,
+      "html",
+      "resFirst",
+      "<b>첫 클리어</b> 골드 26,160 · 상자 1 <span class=\"tag-first\">처음</span>"
+     ],
+     [
+      0,
+      "style",
+      "resLvBar",
+      "transition",
+      "none"
+     ],
+     [
+      0,
+      "style",
+      "resLvBar",
+      "width",
+      "0.0%"
+     ],
+     [
+      0,
+      "text",
+      "resLv",
+      "1"
+     ],
+     [
+      0,
+      "text",
+      "resLvMsg",
+      "경험치 +0"
+     ],
+     [
+      0,
+      "text",
+      "resLv",
+      "1"
+     ],
+     [
+      0,
+      "text",
+      "resLvMsg",
+      "0 / 10,607"
+     ],
+     [
+      0,
+      "style",
+      "resLvBar",
+      "transition",
+      ""
+     ],
+     [
+      0,
+      "style",
+      "resLvBar",
+      "width",
+      "0.0%"
+     ],
+     [
+      0,
+      "hidden",
+      "resHint",
+      1
+     ],
+     [
+      0,
+      "hidden",
+      "resGacha",
+      1
+     ],
+     [
+      0,
+      "text",
+      "resGacha",
+      "뽑기 (0장)"
+     ],
+     [
+      0,
+      "phase",
+      "result"
+     ],
+     [
+      0,
+      "text",
+      "fireLabel",
+      "다음 출격"
+     ],
+     [
+      0,
+      "text",
+      "fireSub",
+      "1-2"
+     ],
+     [
+      0,
+      "class",
+      "fire",
+      "fire long"
+     ],
+     [
+      0,
+      "text",
+      "sideSmall",
+      "돌아가기"
+     ],
+     [
+      0,
+      "text",
+      "sideTxt",
+      "로비"
+     ],
+     [
+      0,
+      "attr",
+      "sideBtn",
+      "aria-label",
+      "로비로"
+     ]
+    ],
+    "phase": "result",
+    "firstShown": true,
+    "settleShown": null,
+    "boxFirst": 0,
+    "feverLeftSaved": 0
+   }
+  },
+  {
+   "name": "첫 클리어 줄 (이미 봄)",
+   "case": {
+    "name": "첫 클리어 줄 (이미 봄)",
+    "before": {
+     "gold": 0,
+     "exp": 0,
+     "ticket": 0,
+     "ball": 5
+    },
+    "after": {
+     "gold": 10,
+     "ball": 0
+    },
+    "cleared": 101,
+    "lastRun": {
+     "stage": "1-2",
+     "deck": [
+      "hero"
+     ],
+     "cleared": 8,
+     "rooms": 8,
+     "clear": {
+      "first": true,
+      "rewards": {
+       "gold": 26160,
+       "box": 1,
+       "ticket": 0
+      }
+     },
+     "firstShown": true
+    }
+   },
+   "out": {
+    "log": [
+     [
+      0,
+      "text",
+      "resLine",
+      "쏜 구슬 5개 · 구슬 1개의 값 ×1"
+     ],
+     [
+      0,
+      "html",
+      "resTiles",
+      "<div class=\"tile\"><dt>{ico:gold} 골드</dt><dd>+10</dd></div><div class=\"tile\"><dt>{ico:exp} 경험치</dt><dd>+0</dd></div><div class=\"tile\"><dt>{ico:box} 상자</dt><dd>+0</dd></div><div class=\"tile\"><dt>{ico:ticket} 뽑기권</dt><dd>+0</dd></div><div class=\"tile wide\"><dt>{ico:ball} 남은 구슬</dt><dd>0</dd></div>"
+     ],
+     [
+      0,
+      "html",
+      "resBoxes",
+      ""
+     ],
+     [
+      0,
+      "hidden",
+      "resBoxes",
+      1
+     ],
+     [
+      0,
+      "hidden",
+      "resOpen",
+      1
+     ],
+     [
+      0,
+      "text",
+      "resOpen",
+      "상자 열기 (0)"
+     ],
+     [
+      0,
+      "hidden",
+      "resFirst",
+      1
+     ],
+     [
+      0,
+      "html",
+      "resFirst",
+      ""
+     ],
+     [
+      0,
+      "style",
+      "resLvBar",
+      "transition",
+      "none"
+     ],
+     [
+      0,
+      "style",
+      "resLvBar",
+      "width",
+      "0.0%"
+     ],
+     [
+      0,
+      "text",
+      "resLv",
+      "1"
+     ],
+     [
+      0,
+      "text",
+      "resLvMsg",
+      "경험치 +0"
+     ],
+     [
+      0,
+      "text",
+      "resLv",
+      "1"
+     ],
+     [
+      0,
+      "text",
+      "resLvMsg",
+      "0 / 10,607"
+     ],
+     [
+      0,
+      "style",
+      "resLvBar",
+      "transition",
+      ""
+     ],
+     [
+      0,
+      "style",
+      "resLvBar",
+      "width",
+      "0.0%"
+     ],
+     [
+      0,
+      "hidden",
+      "resHint",
+      1
+     ],
+     [
+      0,
+      "hidden",
+      "resGacha",
+      1
+     ],
+     [
+      0,
+      "text",
+      "resGacha",
+      "뽑기 (0장)"
+     ],
+     [
+      0,
+      "phase",
+      "result"
+     ],
+     [
+      0,
+      "text",
+      "fireLabel",
+      "다음 출격"
+     ],
+     [
+      0,
+      "text",
+      "fireSub",
+      "1-2"
+     ],
+     [
+      0,
+      "class",
+      "fire",
+      "fire long"
+     ],
+     [
+      0,
+      "text",
+      "sideSmall",
+      "돌아가기"
+     ],
+     [
+      0,
+      "text",
+      "sideTxt",
+      "로비"
+     ],
+     [
+      0,
+      "attr",
+      "sideBtn",
+      "aria-label",
+      "로비로"
+     ]
+    ],
+    "phase": "result",
+    "firstShown": true,
+    "settleShown": null,
+    "boxFirst": 0,
+    "feverLeftSaved": 0
+   }
+  },
+  {
+   "name": "연속 진행의 첫 클리어 합",
+   "case": {
+    "name": "연속 진행의 첫 클리어 합",
+    "before": {
+     "gold": 0,
+     "exp": 0,
+     "ticket": 0,
+     "ball": 5
+    },
+    "after": {
+     "gold": 10,
+     "ball": 0
+    },
+    "cleared": 104,
+    "auto": 1,
+    "lastRun": {
+     "stage": "1-5",
+     "deck": [
+      "hero",
+      "rian"
+     ],
+     "cleared": 8,
+     "rooms": 8,
+     "clear": {
+      "first": true,
+      "rewards": {
+       "gold": 26160,
+       "box": 1,
+       "ticket": 0
+      }
+     },
+     "firstShown": true
+    },
+    "chain": {
+     "runs": 4,
+     "firstN": 3,
+     "first": {
+      "gold": 81234,
+      "box": 3,
+      "ticket": 1
+     },
+     "settleShown": false
+    }
+   },
+   "out": {
+    "log": [
+     [
+      0,
+      "text",
+      "resLine",
+      "쏜 구슬 5개 · 구슬 1개의 값 ×1"
+     ],
+     [
+      0,
+      "html",
+      "resTiles",
+      "<div class=\"tile\"><dt>{ico:gold} 골드</dt><dd>+10</dd></div><div class=\"tile\"><dt>{ico:exp} 경험치</dt><dd>+0</dd></div><div class=\"tile\"><dt>{ico:box} 상자</dt><dd>+0</dd></div><div class=\"tile\"><dt>{ico:ticket} 뽑기권</dt><dd>+0</dd></div><div class=\"tile wide\"><dt>{ico:ball} 남은 구슬</dt><dd>0</dd></div>"
+     ],
+     [
+      0,
+      "html",
+      "resBoxes",
+      ""
+     ],
+     [
+      0,
+      "hidden",
+      "resBoxes",
+      1
+     ],
+     [
+      0,
+      "hidden",
+      "resOpen",
+      1
+     ],
+     [
+      0,
+      "text",
+      "resOpen",
+      "상자 열기 (0)"
+     ],
+     [
+      0,
+      "hidden",
+      "resFirst",
+      0
+     ],
+     [
+      0,
+      "html",
+      "resFirst",
+      "<b>첫 클리어 3곳</b> 골드 81,234 · 상자 3 · 뽑기권 1"
+     ],
+     [
+      0,
+      "style",
+      "resLvBar",
+      "transition",
+      "none"
+     ],
+     [
+      0,
+      "style",
+      "resLvBar",
+      "width",
+      "0.0%"
+     ],
+     [
+      0,
+      "text",
+      "resLv",
+      "1"
+     ],
+     [
+      0,
+      "text",
+      "resLvMsg",
+      "경험치 +0"
+     ],
+     [
+      0,
+      "text",
+      "resLv",
+      "1"
+     ],
+     [
+      0,
+      "text",
+      "resLvMsg",
+      "0 / 10,607"
+     ],
+     [
+      0,
+      "style",
+      "resLvBar",
+      "transition",
+      ""
+     ],
+     [
+      0,
+      "style",
+      "resLvBar",
+      "width",
+      "0.0%"
+     ],
+     [
+      0,
+      "hidden",
+      "resHint",
+      1
+     ],
+     [
+      0,
+      "hidden",
+      "resGacha",
+      1
+     ],
+     [
+      0,
+      "text",
+      "resGacha",
+      "뽑기 (0장)"
+     ],
+     [
+      0,
+      "phase",
+      "result"
+     ],
+     [
+      0,
+      "text",
+      "fireLabel",
+      "다음 출격"
+     ],
+     [
+      0,
+      "text",
+      "fireSub",
+      "1-5 ▶▶"
+     ],
+     [
+      0,
+      "class",
+      "fire",
+      "fire auto long"
+     ],
+     [
+      0,
+      "text",
+      "sideSmall",
+      "돌아가기"
+     ],
+     [
+      0,
+      "text",
+      "sideTxt",
+      "로비"
+     ],
+     [
+      0,
+      "attr",
+      "sideBtn",
+      "aria-label",
+      "로비로"
+     ]
+    ],
+    "phase": "result",
+    "firstShown": true,
+    "settleShown": true,
+    "boxFirst": 0,
+    "feverLeftSaved": 0
+   }
+  },
+  {
+   "name": "연속 진행 정산은 한 번",
+   "case": {
+    "name": "연속 진행 정산은 한 번",
+    "before": {
+     "gold": 0,
+     "exp": 0,
+     "ticket": 0,
+     "ball": 5
+    },
+    "after": {
+     "gold": 10,
+     "ball": 0
+    },
+    "cleared": 104,
+    "lastRun": {
+     "stage": "1-5",
+     "deck": [
+      "hero"
+     ],
+     "cleared": 8,
+     "rooms": 8,
+     "clear": {
+      "first": true,
+      "rewards": {
+       "gold": 26160,
+       "box": 1,
+       "ticket": 0
+      }
+     },
+     "firstShown": true
+    },
+    "chain": {
+     "runs": 4,
+     "firstN": 3,
+     "first": {
+      "gold": 81234,
+      "box": 3,
+      "ticket": 1
+     },
+     "settleShown": true
+    }
+   },
+   "out": {
+    "log": [
+     [
+      0,
+      "text",
+      "resLine",
+      "쏜 구슬 5개 · 구슬 1개의 값 ×1"
+     ],
+     [
+      0,
+      "html",
+      "resTiles",
+      "<div class=\"tile\"><dt>{ico:gold} 골드</dt><dd>+10</dd></div><div class=\"tile\"><dt>{ico:exp} 경험치</dt><dd>+0</dd></div><div class=\"tile\"><dt>{ico:box} 상자</dt><dd>+0</dd></div><div class=\"tile\"><dt>{ico:ticket} 뽑기권</dt><dd>+0</dd></div><div class=\"tile wide\"><dt>{ico:ball} 남은 구슬</dt><dd>0</dd></div>"
+     ],
+     [
+      0,
+      "html",
+      "resBoxes",
+      ""
+     ],
+     [
+      0,
+      "hidden",
+      "resBoxes",
+      1
+     ],
+     [
+      0,
+      "hidden",
+      "resOpen",
+      1
+     ],
+     [
+      0,
+      "text",
+      "resOpen",
+      "상자 열기 (0)"
+     ],
+     [
+      0,
+      "hidden",
+      "resFirst",
+      1
+     ],
+     [
+      0,
+      "html",
+      "resFirst",
+      ""
+     ],
+     [
+      0,
+      "style",
+      "resLvBar",
+      "transition",
+      "none"
+     ],
+     [
+      0,
+      "style",
+      "resLvBar",
+      "width",
+      "0.0%"
+     ],
+     [
+      0,
+      "text",
+      "resLv",
+      "1"
+     ],
+     [
+      0,
+      "text",
+      "resLvMsg",
+      "경험치 +0"
+     ],
+     [
+      0,
+      "text",
+      "resLv",
+      "1"
+     ],
+     [
+      0,
+      "text",
+      "resLvMsg",
+      "0 / 10,607"
+     ],
+     [
+      0,
+      "style",
+      "resLvBar",
+      "transition",
+      ""
+     ],
+     [
+      0,
+      "style",
+      "resLvBar",
+      "width",
+      "0.0%"
+     ],
+     [
+      0,
+      "hidden",
+      "resHint",
+      1
+     ],
+     [
+      0,
+      "hidden",
+      "resGacha",
+      1
+     ],
+     [
+      0,
+      "text",
+      "resGacha",
+      "뽑기 (0장)"
+     ],
+     [
+      0,
+      "phase",
+      "result"
+     ],
+     [
+      0,
+      "text",
+      "fireLabel",
+      "다음 출격"
+     ],
+     [
+      0,
+      "text",
+      "fireSub",
+      "1-5"
+     ],
+     [
+      0,
+      "class",
+      "fire",
+      "fire long"
+     ],
+     [
+      0,
+      "text",
+      "sideSmall",
+      "돌아가기"
+     ],
+     [
+      0,
+      "text",
+      "sideTxt",
+      "로비"
+     ],
+     [
+      0,
+      "attr",
+      "sideBtn",
+      "aria-label",
+      "로비로"
+     ]
+    ],
+    "phase": "result",
+    "firstShown": true,
+    "settleShown": true,
+    "boxFirst": 0,
+    "feverLeftSaved": 0
+   }
+  },
+  {
+   "name": "막힘: 덱을 키울 길, 뽑기권 0",
+   "case": {
+    "name": "막힘: 덱을 키울 길, 뽑기권 0",
+    "before": {
+     "gold": 0,
+     "exp": 0,
+     "ticket": 0,
+     "ball": 5
+    },
+    "after": {
+     "gold": 10,
+     "ball": 0
+    },
+    "cleared": 105,
+    "fail": 2
+   },
+   "out": {
+    "log": [
+     [
+      0,
+      "text",
+      "resLine",
+      "쏜 구슬 5개 · 구슬 1개의 값 ×1"
+     ],
+     [
+      0,
+      "html",
+      "resTiles",
+      "<div class=\"tile\"><dt>{ico:gold} 골드</dt><dd>+10</dd></div><div class=\"tile\"><dt>{ico:exp} 경험치</dt><dd>+0</dd></div><div class=\"tile\"><dt>{ico:box} 상자</dt><dd>+0</dd></div><div class=\"tile\"><dt>{ico:ticket} 뽑기권</dt><dd>+0</dd></div><div class=\"tile wide\"><dt>{ico:ball} 남은 구슬</dt><dd>0</dd></div>"
+     ],
+     [
+      0,
+      "html",
+      "resBoxes",
+      ""
+     ],
+     [
+      0,
+      "hidden",
+      "resBoxes",
+      1
+     ],
+     [
+      0,
+      "hidden",
+      "resOpen",
+      1
+     ],
+     [
+      0,
+      "text",
+      "resOpen",
+      "상자 열기 (0)"
+     ],
+     [
+      0,
+      "hidden",
+      "resFirst",
+      1
+     ],
+     [
+      0,
+      "html",
+      "resFirst",
+      ""
+     ],
+     [
+      0,
+      "style",
+      "resLvBar",
+      "transition",
+      "none"
+     ],
+     [
+      0,
+      "style",
+      "resLvBar",
+      "width",
+      "0.0%"
+     ],
+     [
+      0,
+      "text",
+      "resLv",
+      "1"
+     ],
+     [
+      0,
+      "text",
+      "resLvMsg",
+      "경험치 +0"
+     ],
+     [
+      0,
+      "text",
+      "resLv",
+      "1"
+     ],
+     [
+      0,
+      "text",
+      "resLvMsg",
+      "0 / 10,607"
+     ],
+     [
+      0,
+      "style",
+      "resLvBar",
+      "transition",
+      ""
+     ],
+     [
+      0,
+      "style",
+      "resLvBar",
+      "width",
+      "0.0%"
+     ],
+     [
+      0,
+      "hidden",
+      "resHint",
+      0
+     ],
+     [
+      0,
+      "hidden",
+      "resGacha",
+      0
+     ],
+     [
+      0,
+      "text",
+      "resGacha",
+      "뽑기 (0장)"
+     ],
+     [
+      0,
+      "phase",
+      "result"
+     ],
+     [
+      0,
+      "text",
+      "fireLabel",
+      "다음 출격"
+     ],
+     [
+      0,
+      "text",
+      "fireSub",
+      "1-6"
+     ],
+     [
+      0,
+      "class",
+      "fire",
+      "fire long"
+     ],
+     [
+      0,
+      "text",
+      "sideSmall",
+      "돌아가기"
+     ],
+     [
+      0,
+      "text",
+      "sideTxt",
+      "로비"
+     ],
+     [
+      0,
+      "attr",
+      "sideBtn",
+      "aria-label",
+      "로비로"
+     ]
+    ],
+    "phase": "result",
+    "firstShown": null,
+    "settleShown": null,
+    "boxFirst": 0,
+    "feverLeftSaved": 0
+   }
+  },
+  {
+   "name": "뽑기권이 생김",
+   "case": {
+    "name": "뽑기권이 생김",
+    "before": {
+     "gold": 0,
+     "exp": 0,
+     "ticket": 0,
+     "ball": 5
+    },
+    "after": {
+     "ticket": 1,
+     "ball": 0
+    },
+    "cleared": 3
+   },
+   "out": {
+    "log": [
+     [
+      0,
+      "text",
+      "resLine",
+      "쏜 구슬 5개 · 구슬 1개의 값 ×1"
+     ],
+     [
+      0,
+      "html",
+      "resTiles",
+      "<div class=\"tile\"><dt>{ico:gold} 골드</dt><dd>+0</dd></div><div class=\"tile\"><dt>{ico:exp} 경험치</dt><dd>+0</dd></div><div class=\"tile\"><dt>{ico:box} 상자</dt><dd>+0</dd></div><div class=\"tile\"><dt>{ico:ticket} 뽑기권</dt><dd>+1</dd></div><div class=\"tile wide\"><dt>{ico:ball} 남은 구슬</dt><dd>0</dd></div>"
+     ],
+     [
+      0,
+      "html",
+      "resBoxes",
+      ""
+     ],
+     [
+      0,
+      "hidden",
+      "resBoxes",
+      1
+     ],
+     [
+      0,
+      "hidden",
+      "resOpen",
+      1
+     ],
+     [
+      0,
+      "text",
+      "resOpen",
+      "상자 열기 (0)"
+     ],
+     [
+      0,
+      "hidden",
+      "resFirst",
+      1
+     ],
+     [
+      0,
+      "html",
+      "resFirst",
+      ""
+     ],
+     [
+      0,
+      "style",
+      "resLvBar",
+      "transition",
+      "none"
+     ],
+     [
+      0,
+      "style",
+      "resLvBar",
+      "width",
+      "0.0%"
+     ],
+     [
+      0,
+      "text",
+      "resLv",
+      "1"
+     ],
+     [
+      0,
+      "text",
+      "resLvMsg",
+      "경험치 +0"
+     ],
+     [
+      0,
+      "text",
+      "resLv",
+      "1"
+     ],
+     [
+      0,
+      "text",
+      "resLvMsg",
+      "0 / 10,607"
+     ],
+     [
+      0,
+      "style",
+      "resLvBar",
+      "transition",
+      ""
+     ],
+     [
+      0,
+      "style",
+      "resLvBar",
+      "width",
+      "0.0%"
+     ],
+     [
+      0,
+      "hidden",
+      "resHint",
+      1
+     ],
+     [
+      0,
+      "hidden",
+      "resGacha",
+      0
+     ],
+     [
+      0,
+      "text",
+      "resGacha",
+      "뽑기 (1장)"
+     ],
+     [
+      0,
+      "phase",
+      "result"
+     ],
+     [
+      0,
+      "text",
+      "fireLabel",
+      "다음 출격"
+     ],
+     [
+      0,
+      "text",
+      "fireSub",
+      "1-1"
+     ],
+     [
+      0,
+      "class",
+      "fire",
+      "fire long"
+     ],
+     [
+      0,
+      "text",
+      "sideSmall",
+      "돌아가기"
+     ],
+     [
+      0,
+      "text",
+      "sideTxt",
+      "로비"
+     ],
+     [
+      0,
+      "attr",
+      "sideBtn",
+      "aria-label",
+      "로비로"
+     ]
+    ],
+    "phase": "result",
+    "firstShown": null,
+    "settleShown": null,
+    "boxFirst": 0,
+    "feverLeftSaved": 0
+   }
+  },
+  {
+   "name": "모두 깸",
+   "case": {
+    "name": "모두 깸",
+    "before": {
+     "gold": 0,
+     "exp": 0,
+     "ticket": 0,
+     "ball": 5
+    },
+    "after": {
+     "gold": 5,
+     "ball": 0
+    },
+    "cleared": 50010
+   },
+   "out": {
+    "log": [
+     [
+      0,
+      "text",
+      "resLine",
+      "쏜 구슬 5개 · 구슬 1개의 값 ×1"
+     ],
+     [
+      0,
+      "html",
+      "resTiles",
+      "<div class=\"tile\"><dt>{ico:gold} 골드</dt><dd>+5</dd></div><div class=\"tile\"><dt>{ico:exp} 경험치</dt><dd>+0</dd></div><div class=\"tile\"><dt>{ico:box} 상자</dt><dd>+0</dd></div><div class=\"tile\"><dt>{ico:ticket} 뽑기권</dt><dd>+0</dd></div><div class=\"tile wide\"><dt>{ico:ball} 남은 구슬</dt><dd>0</dd></div>"
+     ],
+     [
+      0,
+      "html",
+      "resBoxes",
+      ""
+     ],
+     [
+      0,
+      "hidden",
+      "resBoxes",
+      1
+     ],
+     [
+      0,
+      "hidden",
+      "resOpen",
+      1
+     ],
+     [
+      0,
+      "text",
+      "resOpen",
+      "상자 열기 (0)"
+     ],
+     [
+      0,
+      "hidden",
+      "resFirst",
+      1
+     ],
+     [
+      0,
+      "html",
+      "resFirst",
+      ""
+     ],
+     [
+      0,
+      "style",
+      "resLvBar",
+      "transition",
+      "none"
+     ],
+     [
+      0,
+      "style",
+      "resLvBar",
+      "width",
+      "0.0%"
+     ],
+     [
+      0,
+      "text",
+      "resLv",
+      "1"
+     ],
+     [
+      0,
+      "text",
+      "resLvMsg",
+      "경험치 +0"
+     ],
+     [
+      0,
+      "text",
+      "resLv",
+      "1"
+     ],
+     [
+      0,
+      "text",
+      "resLvMsg",
+      "0 / 10,607"
+     ],
+     [
+      0,
+      "style",
+      "resLvBar",
+      "transition",
+      ""
+     ],
+     [
+      0,
+      "style",
+      "resLvBar",
+      "width",
+      "0.0%"
+     ],
+     [
+      0,
+      "hidden",
+      "resHint",
+      1
+     ],
+     [
+      0,
+      "hidden",
+      "resGacha",
+      1
+     ],
+     [
+      0,
+      "text",
+      "resGacha",
+      "뽑기 (0장)"
+     ],
+     [
+      0,
+      "phase",
+      "result"
+     ],
+     [
+      0,
+      "text",
+      "fireLabel",
+      "다음 출격"
+     ],
+     [
+      0,
+      "text",
+      "fireSub",
+      "모두 깸"
+     ],
+     [
+      0,
+      "class",
+      "fire",
+      "fire wait long"
+     ],
+     [
+      0,
+      "text",
+      "sideSmall",
+      "돌아가기"
+     ],
+     [
+      0,
+      "text",
+      "sideTxt",
+      "로비"
+     ],
+     [
+      0,
+      "attr",
+      "sideBtn",
+      "aria-label",
+      "로비로"
+     ]
+    ],
+    "phase": "result",
+    "firstShown": null,
+    "settleShown": null,
+    "boxFirst": 0,
+    "feverLeftSaved": 0
+   }
+  },
+  {
+   "name": "크게 오름 (10% 넘음)",
+   "case": {
+    "name": "크게 오름 (10% 넘음)",
+    "before": {
+     "gold": 0,
+     "exp": 0,
+     "ticket": 0,
+     "ball": 5
+    },
+    "after": {
+     "exp": 451589,
+     "ball": 0
+    },
+    "auto": 1
+   },
+   "out": {
+    "log": [
+     [
+      0,
+      "text",
+      "resLine",
+      "쏜 구슬 5개 · 구슬 1개의 값 ×1"
+     ],
+     [
+      0,
+      "html",
+      "resTiles",
+      "<div class=\"tile\"><dt>{ico:gold} 골드</dt><dd>+0</dd></div><div class=\"tile\"><dt>{ico:exp} 경험치</dt><dd>+45.1만</dd></div><div class=\"tile\"><dt>{ico:box} 상자</dt><dd>+0</dd></div><div class=\"tile\"><dt>{ico:ticket} 뽑기권</dt><dd>+0</dd></div><div class=\"tile wide\"><dt>{ico:ball} 남은 구슬</dt><dd>0</dd></div>"
+     ],
+     [
+      0,
+      "html",
+      "resBoxes",
+      ""
+     ],
+     [
+      0,
+      "hidden",
+      "resBoxes",
+      1
+     ],
+     [
+      0,
+      "hidden",
+      "resOpen",
+      1
+     ],
+     [
+      0,
+      "text",
+      "resOpen",
+      "상자 열기 (0)"
+     ],
+     [
+      0,
+      "hidden",
+      "resFirst",
+      1
+     ],
+     [
+      0,
+      "html",
+      "resFirst",
+      ""
+     ],
+     [
+      0,
+      "style",
+      "resLvBar",
+      "transition",
+      "none"
+     ],
+     [
+      0,
+      "style",
+      "resLvBar",
+      "width",
+      "0.0%"
+     ],
+     [
+      0,
+      "text",
+      "resLv",
+      "1"
+     ],
+     [
+      0,
+      "text",
+      "resLvMsg",
+      "경험치 +45.1만"
+     ],
+     [
+      0,
+      "hidden",
+      "resHint",
+      1
+     ],
+     [
+      0,
+      "hidden",
+      "resGacha",
+      1
+     ],
+     [
+      0,
+      "text",
+      "resGacha",
+      "뽑기 (0장)"
+     ],
+     [
+      0,
+      "phase",
+      "result"
+     ],
+     [
+      0,
+      "text",
+      "fireLabel",
+      "다음 출격"
+     ],
+     [
+      0,
+      "text",
+      "fireSub",
+      "1-1 ▶▶"
+     ],
+     [
+      0,
+      "class",
+      "fire",
+      "fire auto long"
+     ],
+     [
+      0,
+      "text",
+      "sideSmall",
+      "돌아가기"
+     ],
+     [
+      0,
+      "text",
+      "sideTxt",
+      "로비"
+     ],
+     [
+      0,
+      "attr",
+      "sideBtn",
+      "aria-label",
+      "로비로"
+     ],
+     [
+      16,
+      "style",
+      "resLvBar",
+      "transition",
+      ""
+     ],
+     [
+      16,
+      "style",
+      "resLvBar",
+      "width",
+      "100%"
+     ],
+     [
+      650,
+      "text",
+      "resLv",
+      "30"
+     ],
+     [
+      650,
+      "text",
+      "resLvMsg",
+      "29레벨 올랐습니다 · 모든 캐릭터 체력과 공격 +33%"
+     ],
+     [
+      650,
+      "style",
+      "resLvBar",
+      "transition",
+      "none"
+     ],
+     [
+      650,
+      "style",
+      "resLvBar",
+      "width",
+      "0.0%"
+     ]
+    ],
+    "phase": "result",
+    "firstShown": null,
+    "settleShown": null,
+    "boxFirst": 0,
+    "feverLeftSaved": 0
+   }
+  },
+  {
+   "name": "10%를 조금 넘음",
+   "case": {
+    "name": "10%를 조금 넘음",
+    "before": {
+     "gold": 0,
+     "exp": 0,
+     "ticket": 0,
+     "ball": 5
+    },
+    "after": {
+     "exp": 122034,
+     "ball": 0
+    }
+   },
+   "out": {
+    "log": [
+     [
+      0,
+      "text",
+      "resLine",
+      "쏜 구슬 5개 · 구슬 1개의 값 ×1"
+     ],
+     [
+      0,
+      "html",
+      "resTiles",
+      "<div class=\"tile\"><dt>{ico:gold} 골드</dt><dd>+0</dd></div><div class=\"tile\"><dt>{ico:exp} 경험치</dt><dd>+12.2만</dd></div><div class=\"tile\"><dt>{ico:box} 상자</dt><dd>+0</dd></div><div class=\"tile\"><dt>{ico:ticket} 뽑기권</dt><dd>+0</dd></div><div class=\"tile wide\"><dt>{ico:ball} 남은 구슬</dt><dd>0</dd></div>"
+     ],
+     [
+      0,
+      "html",
+      "resBoxes",
+      ""
+     ],
+     [
+      0,
+      "hidden",
+      "resBoxes",
+      1
+     ],
+     [
+      0,
+      "hidden",
+      "resOpen",
+      1
+     ],
+     [
+      0,
+      "text",
+      "resOpen",
+      "상자 열기 (0)"
+     ],
+     [
+      0,
+      "hidden",
+      "resFirst",
+      1
+     ],
+     [
+      0,
+      "html",
+      "resFirst",
+      ""
+     ],
+     [
+      0,
+      "style",
+      "resLvBar",
+      "transition",
+      "none"
+     ],
+     [
+      0,
+      "style",
+      "resLvBar",
+      "width",
+      "0.0%"
+     ],
+     [
+      0,
+      "text",
+      "resLv",
+      "1"
+     ],
+     [
+      0,
+      "text",
+      "resLvMsg",
+      "경험치 +12.2만"
+     ],
+     [
+      0,
+      "hidden",
+      "resHint",
+      1
+     ],
+     [
+      0,
+      "hidden",
+      "resGacha",
+      1
+     ],
+     [
+      0,
+      "text",
+      "resGacha",
+      "뽑기 (0장)"
+     ],
+     [
+      0,
+      "phase",
+      "result"
+     ],
+     [
+      0,
+      "text",
+      "fireLabel",
+      "다음 출격"
+     ],
+     [
+      0,
+      "text",
+      "fireSub",
+      "1-1"
+     ],
+     [
+      0,
+      "class",
+      "fire",
+      "fire long"
+     ],
+     [
+      0,
+      "text",
+      "sideSmall",
+      "돌아가기"
+     ],
+     [
+      0,
+      "text",
+      "sideTxt",
+      "로비"
+     ],
+     [
+      0,
+      "attr",
+      "sideBtn",
+      "aria-label",
+      "로비로"
+     ],
+     [
+      16,
+      "style",
+      "resLvBar",
+      "transition",
+      ""
+     ],
+     [
+      16,
+      "style",
+      "resLvBar",
+      "width",
+      "100%"
+     ],
+     [
+      650,
+      "text",
+      "resLv",
+      "11"
+     ],
+     [
+      650,
+      "text",
+      "resLvMsg",
+      "10레벨 올랐습니다 · 모든 캐릭터 체력과 공격 +10%"
+     ],
+     [
+      650,
+      "style",
+      "resLvBar",
+      "transition",
+      "none"
+     ],
+     [
+      650,
+      "style",
+      "resLvBar",
+      "width",
+      "0.0%"
+     ]
+    ],
+    "phase": "result",
+    "firstShown": null,
+    "settleShown": null,
+    "boxFirst": 0,
+    "feverLeftSaved": 0
+   }
+  },
+  {
+   "name": "연속 진행 한 판 (합이 아님)",
+   "case": {
+    "name": "연속 진행 한 판 (합이 아님)",
+    "before": {
+     "gold": 0,
+     "exp": 0,
+     "ticket": 0,
+     "ball": 5
+    },
+    "after": {
+     "gold": 3,
+     "ball": 0
+    },
+    "cleared": 101,
+    "lastRun": {
+     "stage": "1-2",
+     "deck": [
+      "hero"
+     ],
+     "cleared": 8,
+     "rooms": 8,
+     "clear": {
+      "first": true,
+      "rewards": {
+       "gold": 26160,
+       "box": 1,
+       "ticket": 0
+      }
+     },
+     "firstShown": false
+    },
+    "chain": {
+     "runs": 1,
+     "firstN": 1,
+     "first": {
+      "gold": 26160,
+      "box": 1,
+      "ticket": 0
+     },
+     "settleShown": false
+    }
+   },
+   "out": {
+    "log": [
+     [
+      0,
+      "text",
+      "resLine",
+      "쏜 구슬 5개 · 구슬 1개의 값 ×1"
+     ],
+     [
+      0,
+      "html",
+      "resTiles",
+      "<div class=\"tile\"><dt>{ico:gold} 골드</dt><dd>+3</dd></div><div class=\"tile\"><dt>{ico:exp} 경험치</dt><dd>+0</dd></div><div class=\"tile\"><dt>{ico:box} 상자</dt><dd>+0</dd></div><div class=\"tile\"><dt>{ico:ticket} 뽑기권</dt><dd>+0</dd></div><div class=\"tile wide\"><dt>{ico:ball} 남은 구슬</dt><dd>0</dd></div>"
+     ],
+     [
+      0,
+      "html",
+      "resBoxes",
+      ""
+     ],
+     [
+      0,
+      "hidden",
+      "resBoxes",
+      1
+     ],
+     [
+      0,
+      "hidden",
+      "resOpen",
+      1
+     ],
+     [
+      0,
+      "text",
+      "resOpen",
+      "상자 열기 (0)"
+     ],
+     [
+      0,
+      "hidden",
+      "resFirst",
+      0
+     ],
+     [
+      0,
+      "html",
+      "resFirst",
+      "<b>첫 클리어</b> 골드 26,160 · 상자 1 <span class=\"tag-first\">처음</span>"
+     ],
+     [
+      0,
+      "style",
+      "resLvBar",
+      "transition",
+      "none"
+     ],
+     [
+      0,
+      "style",
+      "resLvBar",
+      "width",
+      "0.0%"
+     ],
+     [
+      0,
+      "text",
+      "resLv",
+      "1"
+     ],
+     [
+      0,
+      "text",
+      "resLvMsg",
+      "경험치 +0"
+     ],
+     [
+      0,
+      "text",
+      "resLv",
+      "1"
+     ],
+     [
+      0,
+      "text",
+      "resLvMsg",
+      "0 / 10,607"
+     ],
+     [
+      0,
+      "style",
+      "resLvBar",
+      "transition",
+      ""
+     ],
+     [
+      0,
+      "style",
+      "resLvBar",
+      "width",
+      "0.0%"
+     ],
+     [
+      0,
+      "hidden",
+      "resHint",
+      1
+     ],
+     [
+      0,
+      "hidden",
+      "resGacha",
+      1
+     ],
+     [
+      0,
+      "text",
+      "resGacha",
+      "뽑기 (0장)"
+     ],
+     [
+      0,
+      "phase",
+      "result"
+     ],
+     [
+      0,
+      "text",
+      "fireLabel",
+      "다음 출격"
+     ],
+     [
+      0,
+      "text",
+      "fireSub",
+      "1-2"
+     ],
+     [
+      0,
+      "class",
+      "fire",
+      "fire long"
+     ],
+     [
+      0,
+      "text",
+      "sideSmall",
+      "돌아가기"
+     ],
+     [
+      0,
+      "text",
+      "sideTxt",
+      "로비"
+     ],
+     [
+      0,
+      "attr",
+      "sideBtn",
+      "aria-label",
+      "로비로"
+     ]
+    ],
+    "phase": "result",
+    "firstShown": true,
+    "settleShown": false,
+    "boxFirst": 0,
+    "feverLeftSaved": 0
+   }
+  },
+  {
+   "name": "남은 구슬 (로비로)",
+   "case": {
+    "name": "남은 구슬 (로비로)",
+    "before": {
+     "gold": 0,
+     "exp": 0,
+     "ticket": 0,
+     "ball": 120000
+    },
+    "after": {
+     "gold": 1234567,
+     "exp": 2,
+     "ball": 118500
+    }
+   },
+   "out": {
+    "log": [
+     [
+      0,
+      "text",
+      "resLine",
+      "쏜 구슬 1,500개 · 구슬 1개의 값 ×1"
+     ],
+     [
+      0,
+      "html",
+      "resTiles",
+      "<div class=\"tile\"><dt>{ico:gold} 골드</dt><dd>+123만</dd></div><div class=\"tile\"><dt>{ico:exp} 경험치</dt><dd>+2</dd></div><div class=\"tile\"><dt>{ico:box} 상자</dt><dd>+0</dd></div><div class=\"tile\"><dt>{ico:ticket} 뽑기권</dt><dd>+0</dd></div><div class=\"tile wide\"><dt>{ico:ball} 남은 구슬</dt><dd>11.8만</dd></div>"
+     ],
+     [
+      0,
+      "html",
+      "resBoxes",
+      ""
+     ],
+     [
+      0,
+      "hidden",
+      "resBoxes",
+      1
+     ],
+     [
+      0,
+      "hidden",
+      "resOpen",
+      1
+     ],
+     [
+      0,
+      "text",
+      "resOpen",
+      "상자 열기 (0)"
+     ],
+     [
+      0,
+      "hidden",
+      "resFirst",
+      1
+     ],
+     [
+      0,
+      "html",
+      "resFirst",
+      ""
+     ],
+     [
+      0,
+      "style",
+      "resLvBar",
+      "transition",
+      "none"
+     ],
+     [
+      0,
+      "style",
+      "resLvBar",
+      "width",
+      "0.0%"
+     ],
+     [
+      0,
+      "text",
+      "resLv",
+      "1"
+     ],
+     [
+      0,
+      "text",
+      "resLvMsg",
+      "경험치 +2"
+     ],
+     [
+      0,
+      "hidden",
+      "resHint",
+      1
+     ],
+     [
+      0,
+      "hidden",
+      "resGacha",
+      1
+     ],
+     [
+      0,
+      "text",
+      "resGacha",
+      "뽑기 (0장)"
+     ],
+     [
+      0,
+      "phase",
+      "result"
+     ],
+     [
+      0,
+      "text",
+      "fireLabel",
+      "다음 출격"
+     ],
+     [
+      0,
+      "text",
+      "fireSub",
+      "1-1"
+     ],
+     [
+      0,
+      "class",
+      "fire",
+      "fire long"
+     ],
+     [
+      0,
+      "text",
+      "sideSmall",
+      "돌아가기"
+     ],
+     [
+      0,
+      "text",
+      "sideTxt",
+      "로비"
+     ],
+     [
+      0,
+      "attr",
+      "sideBtn",
+      "aria-label",
+      "로비로"
+     ],
+     [
+      32,
+      "text",
+      "resLv",
+      "1"
+     ],
+     [
+      32,
+      "text",
+      "resLvMsg",
+      "2 / 10,607"
+     ],
+     [
+      32,
+      "style",
+      "resLvBar",
+      "transition",
+      ""
+     ],
+     [
+      32,
+      "style",
+      "resLvBar",
+      "width",
+      "0.0%"
+     ]
+    ],
+    "phase": "result",
+    "firstShown": null,
+    "settleShown": null,
+    "boxFirst": 0,
+    "feverLeftSaved": 0
+   }
+  }
+ ]
+}

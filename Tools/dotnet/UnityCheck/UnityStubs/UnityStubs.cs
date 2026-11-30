@@ -645,6 +645,11 @@ namespace UnityEngine.UIElements
         public int pointerId { get { return 0; } }
     }
 
+    public static class UQueryExtensions
+    {
+        public static VisualElement Q(this VisualElement e, string name = null, string className = null) { return null; }
+    }
+
     public static class PointerCaptureHelper
     {
         public static void CapturePointer(this VisualElement handler, int pointerId) { }
@@ -683,6 +688,7 @@ namespace UnityEngine.UIElements
     public class TextElement : VisualElement
     {
         public virtual string text { get; set; }
+        public bool enableRichText { get; set; }
     }
 
     public class Label : TextElement

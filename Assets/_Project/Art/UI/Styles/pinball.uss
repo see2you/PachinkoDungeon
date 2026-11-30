@@ -112,3 +112,59 @@
     position: relative; margin: 0; padding: 0; font-size: 20px; color: #0b1024;
     -unity-font-definition: url("/Assets/_Project/Art/UI/Fonts/BlackHanSans-Regular.ttf");
 }
+
+/* ───── 정산 (scn_result, #viewResult): 핀볼 장면 안에서 판을 가리고 보인다. 자리는 HTML 빌드의 정산 화면을 390 × 760으로 켜서 잰 값 ───── */
+#res { left: 32px; top: 63px; width: 326px; height: 545px; flex-direction: column; }
+#res.hidden { display: none; }
+/* .view-title 20px Black Han Sans --torch, .view-sub 13px --cream .88 */
+.pd-frame #res-title { position: relative; margin: 0; padding: 0; height: 24px; font-size: 20px; color: #e6c272; -unity-font-definition: url("/Assets/_Project/Art/UI/Fonts/BlackHanSans-Regular.ttf"); }
+.pd-frame #res-line { position: relative; margin: 7px 0 0 0; padding: 0; height: 18.188px; font-size: 13px; color: rgba(246, 236, 214, 0.88); }
+/* .tiles: 두 칸씩 (159 × 60, 사이 8px), 남은 구슬은 넓게. 바탕 --panel의 가운데 색, 둥근 10px, 안쪽 7px 10px */
+#res-tiles { position: relative; margin-top: 7px; flex-direction: row; flex-wrap: wrap; justify-content: space-between; }
+.pd-tile { position: relative; width: 159px; height: 60px; margin-bottom: 8px; padding: 7px 10px; border-radius: 10px; border-width: 1px; border-color: rgba(184, 138, 58, 0.35); background-color: #121a3a; }
+.pd-tile.wide { width: 326px; margin-bottom: 0; }
+.pd-tile-dt { flex-direction: row; align-items: center; height: 20px; }
+.pd-tile-dt .pd-ico { width: 20px; height: 20px; margin-right: 4px; }
+.pd-frame .pd-tile-dt .unity-text-element { position: relative; margin: 0; padding: 0; font-size: 12px; color: #9aa6cf; }
+.pd-frame .pd-tile-dd { position: relative; margin: 0; padding: 0; height: 26px; font-size: 20px; color: #e6c272; -unity-font-definition: url("/Assets/_Project/Art/UI/Fonts/BlackHanSans-Regular.ttf"); }
+/* 받은 상자의 종류 .resboxes, 첫 클리어 줄 */
+#res-boxes { position: relative; margin-top: 7px; flex-direction: row; flex-wrap: wrap; }
+#res-boxes.hidden { display: none; }
+.pd-resbox { flex-direction: row; align-items: center; margin-right: 10px; }
+.pd-resbox .pd-ico { width: 18px; height: 18px; margin-right: 3px; }
+.pd-frame .pd-resbox .unity-text-element { position: relative; margin: 0; padding: 0; font-size: 13px; color: #f6ecd6; }
+.pd-frame #res-first { position: relative; margin: 7px 0 0 0; padding: 6px 8px; border-radius: 10px; background-color: rgba(255, 200, 58, 0.14); font-size: 13px; color: #f6ecd6; white-space: normal; }
+.pd-frame #res-first.hidden { display: none; }
+/* 계정 레벨 .acct: 326 × 33.5, 바탕 --ink, 둥근 알약. Lv. 14px·레벨 17px #59e3d0, 막대 198 × 10 #3a2a52 (찬 것 #59e3d0), 글 12px --dim */
+#res-acct { position: relative; margin-top: 7px; height: 33.5px; padding: 0 10px; border-radius: 17px; background-color: #0b1024; flex-direction: row; align-items: center; }
+.pd-frame #res-lvbadge { position: relative; margin: 0; padding: 0; width: 34px; font-size: 14px; color: #59e3d0; -unity-font-definition: url("/Assets/_Project/Art/UI/Fonts/BlackHanSans-Regular.ttf"); }
+#res-bar { position: relative; flex-grow: 1; height: 10px; margin: 0 8px 0 4px; border-radius: 5px; background-color: #3a2a52; overflow: hidden; }
+#res-barfill { position: absolute; left: 0; top: 0; height: 10px; background-color: #59e3d0; border-radius: 5px; }
+#res-barfill.anim { transition-property: width; transition-duration: 0.6s; transition-timing-function: ease-out; }
+.pd-frame #res-lvmsg { position: relative; margin: 0; padding: 0; font-size: 12px; color: #9aa6cf; white-space: nowrap; }
+.pd-frame #res-hint { position: relative; margin: 7px 0 0 0; padding: 0; font-size: 13px; color: #b6f09a; }
+.pd-frame #res-hint.hidden { display: none; }
+/* .rowbtns: 높이 40, Black Han Sans 15px. 뽑기는 금색(--metal-gold의 가운데) 테 2px --gold-2, 상자 열기는 남색 */
+#res-btns { position: relative; margin-top: 7px; flex-direction: row; }
+.pd-frame .pd-resbtn { position: relative; height: 40px; margin: 0 8px 0 0; padding: 0 14px; border-width: 2px; border-color: #b88a3a; border-radius: 10px; background-color: #22306a; color: #f6ecd6; font-size: 15px; -unity-font-definition: url("/Assets/_Project/Art/UI/Fonts/BlackHanSans-Regular.ttf"); }
+.pd-frame .pd-resbtn.main { background-color: #d3a95a; color: #0b1024; }
+.pd-frame .pd-resbtn.glow { border-color: #fff1b8; background-color: #3a4a9a; }
+.pd-frame .pd-resbtn.hidden { display: none; }
+/* 아래: 돌아가기·로비 (.knob-side 61.5 동그라미, 하늘색, 테 3px --ink)와 다음 출격 (.fire 153.9 × 66, 빨강, 테 3px --ink, 둥근 17px. 긴 글은 작게, 아래 글이 크다) */
+.pd-frame #res-side {
+    left: 44.5px; top: 619.594px; width: 61.531px; height: 61.531px;
+    border-width: 3px; border-color: #0b1024; border-radius: 31px; background-color: #8fd6f2; padding: 0; margin: 0;
+    align-items: center; justify-content: center;
+}
+.pd-frame #res-side-small { position: relative; margin: 0; padding: 0; font-size: 11px; color: #0b1024; }
+.pd-frame #res-side-txt { position: relative; margin: 0; padding: 0; font-size: 14.8px; color: #0b1024; -unity-font-definition: url("/Assets/_Project/Art/UI/Fonts/BlackHanSans-Regular.ttf"); }
+.pd-frame #res-fire {
+    left: 118.031px; top: 617.359px; width: 153.938px; height: 66px;
+    border-width: 3px; border-color: #0b1024; border-radius: 17px; background-color: #ff5b45; padding: 0; margin: 0;
+    align-items: center; justify-content: center;
+}
+.pd-frame #res-fire.auto { border-color: #5fe3ff; }
+.pd-frame #res-fire.wait { background-color: #c26a5c; }
+.pd-frame #res-fire-label { position: relative; margin: 0; padding: 0; font-size: 10.36px; color: #ffffff; -unity-font-definition: url("/Assets/_Project/Art/UI/Fonts/BlackHanSans-Regular.ttf"); }
+.pd-frame #res-fire-sub { position: relative; margin: 0; padding: 0; font-size: 13.575px; color: #0b1024; -unity-font-definition: url("/Assets/_Project/Art/UI/Fonts/BlackHanSans-Regular.ttf"); }
+.pd-frame .pd-hide { display: none; }

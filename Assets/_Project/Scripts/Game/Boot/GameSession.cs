@@ -40,6 +40,10 @@ namespace PD.Game
         /// <summary>규칙에 넘기는 난수 (HTML <c>Math.random</c>).</summary>
         public IRandom Rand;
 
+        /// <summary>방금 끝난 던전과 연속 진행 (HTML의 전역 <c>lastRun</c>, <c>chain</c>). 던전 화면이 나갈 때 넣고, 정산이 첫 클리어 줄에 쓴다. 저장하지 않는다.</summary>
+        public DungeonSession.LastRunInfo LastRun;
+        public DungeonSession.ChainInfo Chain;
+
         /// <summary>바뀐 것이 있다 (1초 안에 쓴다).</summary>
         public void Touch()
         {

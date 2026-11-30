@@ -38,6 +38,14 @@ namespace PD.Game
         double _toastUntil = -1;
         bool _started, _leaving;
         double _lastSig = double.NaN;
+        // 정산 (scn_result)
+        readonly List<VisualElement> _pinOnly = new List<VisualElement>();
+        ResultView.Before _before;
+        ResultView _res;
+        double _resAt = -1;
+        VisualElement _resBox, _resTiles, _resBoxes, _barFill;
+        Label _resLine, _resFirst, _lvBadge, _lvMsg, _resHint, _resSideSmall, _resSideTxt, _resFireLabel, _resFireSub;
+        Button _resOpen, _resGacha, _resSide, _resFire;
 
         public void SetArt(ArtCatalog catalog)
         {
@@ -70,6 +78,7 @@ namespace PD.Game
                 _v.BgH = first.height;
             }
             _canvas.Bg = BgAt;
+            _before = ResultView.Snapshot(_s.Db, _s.Save);   // HTML goPinball의 pinInfo (정산이 쓴다)
             _v.LastFrame = GameApp.NowMs - 1000.0 / 60;   // HTML은 앞 화면에서 이어 오므로 첫 장도 한 장의 시간이다
             if (!_v.Enter())
             {
@@ -198,7 +207,54 @@ namespace PD.Game
             Button bench = Btn(f, "bench-btn", () => Toast(LobbyActions.Soon().Toast), "pd-mini");
             bench.text = "기록";
 
+            BuildResult(f);
+            foreach (string n in new[] { "pin-sign", "pin-view", "pin-canvas", "pin-mult", "pin-fever", "pin-rule", "pin-leave", "pin-fire", "pin-lockbar", "pin-burst", "pin-multcycle" })
+            {
+                VisualElement e = f.Q(n);
+                if (e != null) _pinOnly.Add(e);
+            }
+
             _toast = Txt(f, "toast", "", "pd-abs", "hidden");
+        }
+
+        // 정산 (#viewResult)
+        void BuildResult(VisualElement f)
+        {
+            _resBox = Abs(f, "res", "hidden");
+            Txt(_resBox, "res-title", "정산");
+            _resLine = Txt(_resBox, "res-line", "");
+            _resTiles = new VisualElement { name = "res-tiles" };
+            _resBox.Add(_resTiles);
+            _resBoxes = new VisualElement { name = "res-boxes" };
+            _resBoxes.AddToClassList("hidden");
+            _resBox.Add(_resBoxes);
+            _resFirst = Txt(_resBox, "res-first", "", "hidden");
+            _resFirst.enableRichText = true;
+            var acct = new VisualElement { name = "res-acct" };
+            _resBox.Add(acct);
+            _lvBadge = Txt(acct, "res-lvbadge", "Lv.1");
+            var bar = new VisualElement { name = "res-bar" };
+            acct.Add(bar);
+            _barFill = new VisualElement { name = "res-barfill" };
+            bar.Add(_barFill);
+            _lvMsg = Txt(acct, "res-lvmsg", "");
+            _resHint = Txt(_resBox, "res-hint", "동료를 늘리면 더 깊이 갈 수 있어요", "hidden");
+            var btns = new VisualElement { name = "res-btns" };
+            _resBox.Add(btns);
+            _resOpen = new Button(() => Toast(LobbyActions.Soon().Toast)) { name = "res-open" };
+            _resOpen.AddToClassList("pd-resbtn");
+            btns.Add(_resOpen);
+            _resGacha = new Button(() => Toast(LobbyActions.Soon().Toast)) { name = "res-gacha" };
+            _resGacha.AddToClassList("pd-resbtn");
+            _resGacha.AddToClassList("main");
+            btns.Add(_resGacha);
+
+            _resSide = Btn(f, "res-side", () => SceneManager.LoadScene(SceneNames.Lobby), "pd-hide");
+            _resSideSmall = Txt(_resSide, "res-side-small", "돌아가기");
+            _resSideTxt = Txt(_resSide, "res-side-txt", "로비");
+            _resFire = Btn(f, "res-fire", OnNextSortie, "pd-hide");
+            _resFireLabel = Txt(_resFire, "res-fire-label", "다음 출격");
+            _resFireSub = Txt(_resFire, "res-fire-sub", "");
         }
 
         Label Chip(VisualElement f, string id)
@@ -231,6 +287,15 @@ namespace PD.Game
             {
                 _toast.EnableInClassList("hidden", true);
                 _toastUntil = -1;
+            }
+            if (_res != null && _resAt >= 0)
+            {
+                if (_res.Pending)
+                {
+                    _res.Advance(now - _resAt);              // 막대가 차고 레벨이 오른다 (HTML의 requestAnimationFrame, setTimeout 650ms)
+                    RefreshLevel();
+                }
+                return;
             }
             if (!_started || _leaving) return;
             _v.Frame(now);
@@ -349,13 +414,98 @@ namespace PD.Game
             Finish();
         }
 
-        // 정산 (HTML toResult → scn_result). 정산 화면은 U4-f: 저장하고 로비로
+        // 정산 (HTML toResult → scn_result). 보여 줄 것이 없으면 로비로 (L-5)
         void Finish()
         {
             if (_leaving) return;
             _leaving = true;
             _s.SaveNow(GameApp.NowMs);
-            SceneManager.LoadScene(SceneNames.Lobby);
+            _res = new ResultView();
+            if (!_res.Open(_s.Db, _s.Save, _before, _s.LastRun, _s.Chain))
+            {
+                SceneManager.LoadScene(SceneNames.Lobby);
+                return;
+            }
+            _s.SaveNow(GameApp.NowMs);                       // 상자를 처음 받은 표시 (flag.box_first)
+            ShowResult();
+        }
+
+        void ShowResult()
+        {
+            foreach (VisualElement e in _pinOnly) e.EnableInClassList("pd-hide", true);
+            _resBox.EnableInClassList("hidden", false);
+            _resSide.EnableInClassList("pd-hide", false);
+            _resFire.EnableInClassList("pd-hide", false);
+            ResultView r = _res;
+            _resLine.text = r.Line;
+            _resTiles.Clear();
+            string[] names = { "골드", "경험치", "상자", "뽑기권" }, icos = { "gold", "exp", "box", "ticket" };
+            double[] vals = { r.Gold, r.Exp, r.Box, r.Ticket };
+            for (int i = 0; i < 4; i++) Tile(icos[i], names[i], "+" + GameRules.FmtNum(vals[i]), false);
+            Tile("ball", "남은 구슬", GameRules.FmtNum(r.Left), true);
+            _resBoxes.Clear();
+            foreach (KeyValuePair<string, double> k in r.Kinds)
+            {
+                var row = new VisualElement();
+                row.AddToClassList("pd-resbox");
+                Paint.Icon(row, k.Key);
+                string part = k.Key.Substring(4), name;
+                Txt(row, null, (r.PartName.TryGetValue(part, out name) ? name : part) + " " + GameRules.FmtNum(k.Value));
+                _resBoxes.Add(row);
+            }
+            _resBoxes.EnableInClassList("hidden", r.Kinds.Count == 0);
+            _resFirst.text = RichOf(r.First);
+            _resFirst.EnableInClassList("hidden", r.First.Length == 0);
+            _resHint.EnableInClassList("hidden", !r.Stuck);
+            _resOpen.text = "상자 열기 (" + GameRules.FmtNum(_s.Save.Cur.Box) + ")";
+            _resOpen.EnableInClassList("hidden", !r.ShowOpen);
+            _resOpen.EnableInClassList("glow", r.FirstBox);
+            _resGacha.text = "뽑기 (" + GameRules.FmtNum(_s.Save.Cur.Ticket) + "장)";
+            _resGacha.EnableInClassList("hidden", !r.ShowGacha);
+            _resFireLabel.text = r.MainLabel;
+            _resFireSub.text = r.MainSub;
+            _resFire.EnableInClassList("auto", r.MainClass == "auto");
+            _resFire.EnableInClassList("wait", r.MainClass == "wait");
+            _resAt = GameApp.NowMs;
+            RefreshLevel();
+        }
+
+        void Tile(string ico, string name, string value, bool wide)
+        {
+            var t = new VisualElement();
+            t.AddToClassList("pd-tile");
+            if (wide) t.AddToClassList("wide");
+            var dt = new VisualElement();
+            dt.AddToClassList("pd-tile-dt");
+            Paint.Icon(dt, ico);
+            Txt(dt, null, name);
+            t.Add(dt);
+            Txt(t, null, value, "pd-tile-dd");
+            _resTiles.Add(t);
+        }
+
+        void RefreshLevel()
+        {
+            _lvBadge.text = "Lv." + _res.LvText;
+            _lvMsg.text = _res.LvMsg;
+            _barFill.EnableInClassList("anim", _res.BarAnimate);
+            _barFill.style.width = new Length((float)Math.Max(0, Math.Min(100, _res.BarPct)), LengthUnit.Percent);
+        }
+
+        // 첫 클리어 줄의 HTML(<b>, <span class="tag-first">) → 글
+        static string RichOf(string html)
+        {
+            if (string.IsNullOrEmpty(html)) return "";
+            string s = html.Replace("<span class=\"tag-first\">", "<color=#ff6fb5>").Replace("</span>", "</color>");
+            return s;
+        }
+
+        // 다음 출격 (HTML mainAction의 정산 갈래: sortie)
+        void OnNextSortie()
+        {
+            LobbyAction a = LobbyActions.Sortie(_s);
+            if (a.Toast != null) Toast(a.Toast);
+            if (a.Scene != null) SceneManager.LoadScene(a.Scene);
         }
 
         void Toast(string text)

@@ -277,6 +277,8 @@ namespace PD.Game
         void OnPhase(string p)
         {
             if (p == "dungeon") return;
+            _s.LastRun = _d.LastRun;                       // 정산이 첫 클리어 줄에 쓴다 (HTML의 전역 lastRun, chain)
+            _s.Chain = _d.Chain;
             if (p == "lobby") SceneManager.LoadScene(SceneNames.Lobby);
             else if (p == "pinball") SceneManager.LoadScene(SceneNames.Pinball);
             else
