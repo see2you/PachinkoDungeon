@@ -1,5 +1,5 @@
 using System.Collections.Generic;
-using System.Globalization;
+using PD.Core;
 using Newtonsoft.Json.Linq;
 using PD.Core.Dungeon;
 
@@ -173,13 +173,7 @@ namespace PD.Data
                 case JTokenType.Boolean: return (bool)t ? 1 : 0;
                 case JTokenType.Integer:
                 case JTokenType.Float: return JsValue.ToNumber(t);
-                case JTokenType.String:
-                {
-                    string s = ((string)t).Trim();
-                    if (s.Length == 0) return 0;
-                    double v;
-                    return double.TryParse(s, NumberStyles.Float, CultureInfo.InvariantCulture, out v) ? v : double.NaN;
-                }
+                case JTokenType.String: return JsNum.Parse((string)t);   // JS Number(글). 런타임의 double.Parse는 Mono에서 끝 비트가 틀린다
                 default: return double.NaN;
             }
         }

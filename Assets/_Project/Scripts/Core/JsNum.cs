@@ -10,7 +10,7 @@ namespace PD.Core
     /// <c>&gt;&gt;&gt; 0</c>, <c>| 0</c>으로 정수로 바꾼다. 유니티 쪽도 같은 글자와 같은 정수가 나와야 한다.
     /// 런타임(.NET, Mono, IL2CPP)마다 다른 <c>double.ToString</c>에 기대지 않으려고 글자 바꾸기는 직접 계산한다.
     /// </summary>
-    public static class JsNum
+    public static partial class JsNum
     {
         const double TwoPow32 = 4294967296.0;
 
