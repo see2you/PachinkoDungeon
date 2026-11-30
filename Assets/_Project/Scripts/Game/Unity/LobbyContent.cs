@@ -19,6 +19,9 @@ namespace PD.Game
         GameSession _s;
         ContentLobby _m;
         ContentPopView _view;
+        ChallengeView _chv;
+        ChallengeScreen _ch;
+        bool _chDirty;
         VisualElement _frame;
         Label _toast;
         double _toastUntil = -1;
@@ -31,7 +34,7 @@ namespace PD.Game
             return c;
         }
 
-        /// <summary>로비의 아이콘·메뉴 버튼: idle, mission, attend, codex.</summary>
+        /// <summary>로비의 아이콘·메뉴 버튼: idle, mission, attend, codex, challenge.</summary>
         public static void Tap(string id)
         {
             if (Current != null) Current.Open(id);
@@ -44,6 +47,11 @@ namespace PD.Game
             _frame = frame;
             if (_m == null) return;
             _toast = frame.Q("toast") as Label;
+            _chv = new ChallengeView(_m, _s.Rand);
+            _ch = new ChallengeScreen(frame, _chv);                             // 도전 화면 (U5-c1). 팝업은 그 위에
+            _chv.Dom = delegate { _chDirty = true; };
+            _chv.OnPhase = delegate (string p) { _ch.OnPhase(p); _chDirty = true; if (p == "lobby") _m.RefreshCc(); };
+            _chv.OnStart = delegate { Toast(LobbyActions.Soon().Toast); };   // 반복 던전·탑의 판은 U5-c2
             _view = new ContentPopView(frame, _m);
             _m.OnPop = _view.Show;
             _m.OnClose = _view.Hide;
@@ -74,6 +82,11 @@ namespace PD.Game
 
         void Update()
         {
+            if (_chDirty && _ch != null)
+            {
+                _chDirty = false;
+                _ch.Redraw();
+            }
             if (_toast != null && _toastUntil >= 0 && GameApp.NowMs > _toastUntil)
             {
                 _toast.EnableInClassList("hidden", true);
@@ -90,6 +103,7 @@ namespace PD.Game
                 case "mission": _m.OpenMission(); break;
                 case "attend": _m.OpenAttend(null); break;
                 case "codex": _m.OpenCodex(); break;
+                case "challenge": _chv.SetPhase("challenge"); break;
             }
         }
 
@@ -98,7 +112,7 @@ namespace PD.Game
         {
             if (_m == null) return;
             _m.RefreshCc();
-            _m.DailyCheck(true);
+            _m.DailyCheck(_ch == null || !_ch.Visible);   // 도전 화면에 있으면 날이 바뀐 것은 로비로 돌아와서 본다 (HTML phase === 'lobby')
         }
 
         void Toast(string text)
@@ -113,6 +127,12 @@ namespace PD.Game
         void Go(string go)
         {
             if (go == "lobby") return;
+            if (go == "challenge" || go == "tower")
+            {
+                if (go == "tower" && !PD.Core.Content.ContentRules.TowerInfo(_m.Db, _m.Save).Open) _chv.SetPhase("challenge");
+                else _chv.SetPhase(go);
+                return;
+            }
             if (go == "pinball")
             {
                 LobbyAction a = LobbyActions.Pinball(_s);

@@ -161,7 +161,7 @@ namespace PD.Game
             _fire = Btn(f, "fire", OnFire);
             _fireSub = Txt(_fire, "fire-sub", "", "pd-disp");
             _fireLabel = Txt(_fire, "fire-label", "", "pd-disp");
-            Button ch = Btn(f, "challenge-btn", Soon);
+            Button ch = Btn(f, "challenge-btn", () => LobbyContent.Tap("challenge"));
             Paint.Icon(ch, "trophy").pickingMode = PickingMode.Ignore;
             Txt(ch, "challenge-txt", "도전", "pd-disp");
 
