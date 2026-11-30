@@ -29,6 +29,8 @@ namespace PD.Data
         public Dictionary<string, string> PartName = new Dictionary<string, string>(System.StringComparer.Ordinal);
         /// <summary>장비 종류마다 아이콘의 모양 번호 0 ~ 3 (game.js <c>eqShape</c>: 표의 icon_shape(1 ~ 4)가 있으면 그것, 없으면 파츠 안의 차례를 4로 돌린 것).</summary>
         public Dictionary<string, int> EquipShape = new Dictionary<string, int>(System.StringComparer.Ordinal);
+        /// <summary>상자를 한 번에 여는 수 (<c>DB.invCfg.box_open_bulk || 10</c>).</summary>
+        public double BoxOpenBulk = 10;
 
         public GradeLook GradeOf(double g)
         {
@@ -61,6 +63,10 @@ namespace PD.Data
                     c.RoleName[id] = r["name"] != null ? JsValue.ToJsString(r["name"]) : "undefined";
                     c.RoleSort[id] = r["sort"] != null ? DungeonJson.Num(r["sort"]) : double.NaN;
                 }
+            JToken ic = tables.TryGet("cfg_inventory");
+            JToken bulk = ic != null && ic["value"] != null && ic["value"].Type == JTokenType.Object ? ic["value"]["box_open_bulk"] : null;
+            double bv = bulk != null && bulk.Type != JTokenType.Null ? DungeonJson.Num(bulk) : double.NaN;
+            c.BoxOpenBulk = bv != 0 && !double.IsNaN(bv) ? bv : 10;   // invCfg.box_open_bulk || 10
             JToken eq = tables.TryGet("equip");
             JToken names = eq != null && eq["value"] != null && eq["value"].Type == JTokenType.Object ? eq["value"]["part_name"] : null;
             if (names != null && names.Type == JTokenType.Object)

@@ -119,6 +119,11 @@ namespace PD.Game
         public string Color;
         /// <summary>"아직 캐릭터가 없습니다" (흐리게).</summary>
         public bool Dim;
+        /// <summary>작은 글 (상자 확률의 "n종").</summary>
+        public string Sub;
+        /// <summary>장비 줄 (상자 결과): 파츠와 아이콘 모양. 아니면 null.</summary>
+        public string Part;
+        public int Shape;
     }
 
     public static class MetaRates

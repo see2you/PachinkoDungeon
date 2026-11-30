@@ -22,6 +22,46 @@ namespace PD.Game
         public List<MetaPopRow> Table = new List<MetaPopRow>();
         /// <summary>표의 글 전부 (HTML table의 textContent).</summary>
         public string TableText = "";
+        /// <summary>표가 여럿일 때 (상자 확률: 상자마다 하나). <see cref="TableMark"/>의 차례대로.</summary>
+        public List<List<MetaPopRow>> Tables = new List<List<MetaPopRow>>();
+        public List<string> TableTexts = new List<string>();
+        /// <summary>장비 상세의 머리 (아이콘, 이름, 작은 글).</summary>
+        public MetaPopHead Head;
+        /// <summary>상자 결과의 가장 높은 등급.</summary>
+        public string TopColor, TopName;
+        /// <summary>장비 상세가 가리키는 것 (하나씩 둔 장비 uid, 쌓인 장비 id)과 팔 수 (쌓인 장비).</summary>
+        public string Uid, StackId;
+        public double K = 1;
+        /// <summary>팔 수 고르기 (－ k ＋ 전부). 없으면 null.</summary>
+        public string Stepper;
+        /// <summary>일괄 판매의 고르기 (등급 g1 ~ g6, 파츠 phelm …).</summary>
+        public List<MetaChip> Chips = new List<MetaChip>();
+        public BulkSellPlan Plan;
+        /// <summary>글 줄 밖의 아이콘 수 (상자 확률: 상자마다 하나).</summary>
+        public int Icons;
+        /// <summary>장비 고르기·옮겨 끼기: 캐릭터, 파츠, 고른 장비의 열쇠. 고르기의 줄.</summary>
+        public string Cid, Part, Sel;
+        public List<EquipOptView> Options = new List<EquipOptView>();
+        /// <summary>가진 장비가 없을 때의 두 줄.</summary>
+        public string[] NoneText;
+        /// <summary>장비 강화: 열쇠(u:uid, s:id), 뒤로 갈 곳(select|캐릭터|파츠, item, stack|id. 없으면 닫기), 비율, 단계, 모자란 골드, 안의 버튼.</summary>
+        public string EnhKey, Back;
+        public string StatWord, StatNow, StatNext, StepText, Lack;
+        public List<EnhBtnView> EnhBtns = new List<EnhBtnView>();
+    }
+
+    public sealed class MetaPopHead
+    {
+        public EquipCellView Icon;
+        public string Name, Small;
+        /// <summary>장비 강화의 "누가 끼고 있는가".</summary>
+        public string Who;
+    }
+
+    public sealed class MetaChip
+    {
+        public string Key, Label, Color;
+        public bool On;
     }
 
     public sealed class MetaPopButton
@@ -59,12 +99,14 @@ namespace PD.Game
         public const string ToastFull = "자리가 찼습니다. 먼저 한 명을 빼 주세요.";
         public const string ToastSameAuto = "지금 덱이 추천 편성과 같습니다.";
         public const string ToastBestEquip = "이미 가장 좋은 장비예요";
+        public const string ToastNoBox = "핀볼의 표적을 맞히면 상자가 나옵니다.";
+        static readonly string[] AutoSellTxt = { "꺼짐", "일반 이하", "고급 이하", "희귀 이하", "영웅 이하", "전설 이하" };
 
         public readonly GameSession Game;
         public readonly MetaCfg Cfg;
         /// <summary>지속 콘텐츠의 표 (미션·업적을 센다).</summary>
         public readonly ContentDb Content;
-        /// <summary>lobby, deck, chars, detail, gacha, gres.</summary>
+        /// <summary>lobby, deck, chars, detail, gacha, gres, inv.</summary>
         public string Phase = "lobby";
         public string DeckSort = "cp";
         public string CharSort = "grade", CharFilter = "";
@@ -78,6 +120,15 @@ namespace PD.Game
         public List<GrantResult> LastDraw;
         /// <summary>뽑기를 처리하고 연출하는 동안 (HTML gachaBusy). 유니티는 결과를 바로 보여 주어 늘 false다.</summary>
         public bool GachaBusy;
+        /// <summary>인벤토리의 탭 (equip, box), 장비 칸을 보았는가(나가면 "새" 표시를 지운다), 걸러 보기, 들어온 곳.</summary>
+        public string InvTab = "equip";
+        public bool InvSeen;
+        public List<string> InvFilterParts = new List<string>();
+        public List<double> InvFilterGrades = new List<double>();
+        public string InvBack = "lobby";
+        /// <summary>일괄 판매에서 고른 등급과 파츠 (팝업을 여는 동안).</summary>
+        public List<double> BulkGrades = new List<double>();
+        public List<string> BulkParts = new List<string>();
         /// <summary>지금 시각 (저장을 쓴 때). 화면이 넣는다.</summary>
         public Func<double> Clock = delegate { return 0; };
         /// <summary>스킬 아이콘 그림이 게임 파일 안에 있는가 (HTML <c>PD_SPRITES['skill/icon_' + id + '.png']</c>). 있으면 정렬하지 않고 차례 그대로 둔다.</summary>
@@ -214,8 +265,11 @@ namespace PD.Game
 
         public void SetPhase(string p)
         {
+            if (p == "inv" && Phase != "inv") InvBack = string.IsNullOrEmpty(Phase) ? "lobby" : Phase;
+            if (Phase == "inv" && p != "inv") LeaveEquipTab();   // 장비 칸을 보고 나가면 "새" 표시가 사라진다 (05 S-4)
             Phase = p;
             Pop = null;
+            if (p == "inv" && InvTab == "equip") InvSeen = true;
             if (p == "gacha" && !(Save.Flag.Get("gacha_tip", 0) != 0 && !double.IsNaN(Save.Flag.Get("gacha_tip", 0))))
             {
                 Save.Flag["gacha_tip"] = 1;                     // 뽑기 화면에 한 번 들어가면 말풍선이 사라진다
@@ -229,6 +283,7 @@ namespace PD.Game
             if (Pop != null) return new MetaResult();
             if (Phase == "detail") SetPhase(DetailBack);
             else if (Phase == "gres") SetPhase("gacha");
+            else if (Phase == "inv") SetPhase(InvBack);
             else SetPhase("lobby");
             return new MetaResult();
         }
@@ -438,7 +493,9 @@ namespace PD.Game
             {
                 EnhBulkPlan r = GameRules.EnhBulk(Db, Save, DetailId);
                 if (r.Ok) return EnhDone(r.Steps);
+                return new MetaResult();
             }
+            if (act != null) return PopAct(pop, act);
             return new MetaResult();
         }
 
@@ -505,6 +562,342 @@ namespace PD.Game
         {
             Pop = MetaRates.Pop(this);
             return new MetaResult();
+        }
+
+        // ───── 인벤토리 ─────
+
+        /// <summary>charColor(id): 캐릭터의 고유색 (다른 캐릭터가 낀 장비의 테두리).</summary>
+        public string CharColor(string id)
+        {
+            string c;
+            return id != null && Game.View.CharColor.TryGetValue(id, out c) ? c : null;
+        }
+
+        public string NameOf(string cid)
+        {
+            CharRow c;
+            return cid != null && Db.CharOf.TryGetValue(cid, out c) ? c.Name : cid;
+        }
+
+        /// <summary>boxName(bx): "투구 상자" 등.</summary>
+        public string BoxName(string bx)
+        {
+            return MetaCards.PartName(Cfg, bx.Length > 4 ? bx.Substring(4) : "") + " 상자";
+        }
+
+        void LeaveEquipTab()
+        {
+            if (!InvSeen) return;
+            GameRules.ClearFresh(Save);
+            InvSeen = false;
+            Game.Touch();
+        }
+
+        public void SetInvTab(string t)
+        {
+            if (InvTab == "equip" && t != "equip") LeaveEquipTab();
+            InvTab = t;
+            if (t == "equip") InvSeen = true;
+        }
+
+        /// <summary>정렬 (grade, part, enh, got). 저장에 남는다 (1초 안에 쓴다).</summary>
+        public void SetInvSort(string v)
+        {
+            Save.Inv.Sort = v;
+            Game.Touch();
+        }
+
+        public void ToggleInvPart(string part)
+        {
+            int i = InvFilterParts.IndexOf(part);
+            if (i >= 0) InvFilterParts.RemoveAt(i);
+            else InvFilterParts.Add(part);
+        }
+
+        public void ToggleInvGrade(double g)
+        {
+            int i = InvFilterGrades.IndexOf(g);
+            if (i >= 0) InvFilterGrades.RemoveAt(i);
+            else InvFilterGrades.Add(g);
+        }
+
+        /// <summary>장비 칸을 누른다: 하나씩 둔 것(u:)은 openItem, 쌓인 것(s:)은 openEquip.</summary>
+        public MetaResult InvSlot(string key)
+        {
+            if (key.StartsWith("u:", StringComparison.Ordinal)) OpenItem(key.Substring(2));
+            else OpenStack(key.Substring(2), 1);
+            return new MetaResult();
+        }
+
+        void OpenItem(string uid)
+        {
+            if (!Save.Inv.Items.ContainsKey(uid)) return;
+            Pop = MetaInvPops.Item(this, uid);
+        }
+
+        void OpenStack(string id, double k)
+        {
+            if (!Save.Inv.Stacks.ContainsKey(id)) return;
+            Pop = MetaInvPops.Stack(this, id, k);
+        }
+
+        /// <summary>상자를 연다 (bx: box_helm … 또는 all, n: "1", "10", "all"). 결과를 먼저 저장하고(X-4) 결과를 띄운다.</summary>
+        public MetaResult OpenBox(string bx, string n, IRandom rand)
+        {
+            var res = new MetaResult();
+            double have = bx == "all" ? Save.Cur.Box : Save.Inv.Boxes.Get(bx, 0);
+            if (!(have > 0))
+            {
+                res.Toast = ToastNoBox;
+                return res;
+            }
+            OpenBoxesResult r = GameRules.OpenBoxes(Db, Save, bx, n == "all" ? have : JsNum.Parse(n), rand);
+            if (!r.Ok) return res;
+            int epic = 0;
+            foreach (OpenedItem it in r.Items) if (it.Grade >= 4) epic++;
+            ContentRules.Bump(Content, Save, "box_open", r.Items.Count);   // 미션과 업적: 연 상자
+            ContentRules.AchAdd(Content, Save, "ach_box_open", r.Items.Count);
+            ContentRules.AchAdd(Content, Save, "ach_equip_epic", epic);
+            Flush();
+            Pop = MetaInvPops.BoxResult(this, r);
+            return res;
+        }
+
+        public MetaResult ShowBoxRates()
+        {
+            Pop = MetaInvPops.BoxRates(this);
+            return new MetaResult();
+        }
+
+        /// <summary>자동 판매 (0 꺼짐, 1 ~ 5 그 등급 이하).</summary>
+        public MetaResult SetAutoSell(double v)
+        {
+            Save.Inv.AutoSell = double.IsNaN(v) ? 0 : v;
+            Flush();
+            double a = Save.Inv.AutoSell;
+            return new MetaResult { Toast = a != 0 ? "상자를 열 때 " + (a >= 0 && a < AutoSellTxt.Length && a == Math.Floor(a) ? AutoSellTxt[(int)a] : "undefined") + " 장비를 바로 팝니다. 잠근 종류는 팔지 않습니다." : "자동 판매를 껐습니다." };
+        }
+
+        /// <summary>일괄 판매 (pop_bulk_sell): 처음 고른 것은 일반과 고급, 모든 파츠.</summary>
+        public MetaResult OpenBulkSell()
+        {
+            BulkGrades = new List<double> { 1, 2 };
+            BulkParts = new List<string>(RulesDb.Parts);
+            Pop = MetaInvPops.BulkSell(this, BulkGrades, BulkParts);
+            return new MetaResult();
+        }
+
+        /// <summary>팝업 안의 고르기 (일괄 판매의 등급 g·, 파츠 p·).</summary>
+        public MetaResult PopChip(string key)
+        {
+            if (Pop == null || Pop.Kind != "bulk") return new MetaResult();
+            if (key[0] == 'g')
+            {
+                double g = JsNum.Parse(key.Substring(1));
+                int i = BulkGrades.IndexOf(g);
+                if (i >= 0) BulkGrades.RemoveAt(i);
+                else BulkGrades.Add(g);
+            }
+            else
+            {
+                string pt = key.Substring(1);
+                int i = BulkParts.IndexOf(pt);
+                if (i >= 0) BulkParts.RemoveAt(i);
+                else BulkParts.Add(pt);
+            }
+            Pop = MetaInvPops.BulkSell(this, BulkGrades, BulkParts);
+            return new MetaResult();
+        }
+
+        /// <summary>쌓인 장비의 팔 수 (－ -1, ＋ 1, 전부 all).</summary>
+        public MetaResult PopStep(string d)
+        {
+            if (Pop == null || Pop.Kind != "stack" || !Save.Inv.Stacks.ContainsKey(Pop.StackId)) return new MetaResult();
+            double n = Save.Inv.Stacks[Pop.StackId].N, k = Pop.K;
+            k = d == "all" ? n : Math.Max(1, Math.Min(n, k + JsNum.Parse(d)));
+            Pop = MetaInvPops.Stack(this, Pop.StackId, k);
+            return new MetaResult();
+        }
+
+        MetaResult PopAct(MetaPop pop, string act)
+        {
+            var res = new MetaResult();
+            switch (act)
+            {
+                case "itemLock":
+                {
+                    EquipItem it = Save.Inv.Items.Get(pop.Uid, null);
+                    if (it == null) break;
+                    GameRules.SetItemLock(Save, pop.Uid, !(it.Lock != 0 && !double.IsNaN(it.Lock)));
+                    Flush();
+                    OpenItem(pop.Uid);
+                    break;
+                }
+                case "itemSell":
+                {
+                    SellResult r = GameRules.SellItem(Db, Save, pop.Uid);
+                    if (r.Ok)
+                    {
+                        Flush();
+                        res.Toast = "팔았습니다. 골드 +" + GameRules.FmtNum(r.Gold);
+                    }
+                    else res.Toast = r.Reason == "worn" ? "낀 장비는 팔 수 없습니다. 먼저 벗겨 주세요." : "잠근 장비는 팔 수 없습니다.";
+                    break;
+                }
+                case "stackLock":
+                {
+                    EquipStack st = Save.Inv.Stacks.Get(pop.StackId, null);
+                    if (st == null) break;
+                    GameRules.SetLock(Save, pop.StackId, !(st.Lock != 0 && !double.IsNaN(st.Lock)));
+                    Flush();
+                    OpenStack(pop.StackId, 1);
+                    break;
+                }
+                case "stackSell":
+                {
+                    EquipStack st = Save.Inv.Stacks.Get(pop.StackId, null);
+                    if (st != null && st.Lock != 0 && !double.IsNaN(st.Lock))
+                    {
+                        res.Toast = "잠근 장비는 팔 수 없습니다.";
+                        break;
+                    }
+                    SellResult r = GameRules.SellEquip(Db, Save, pop.StackId, pop.K);
+                    if (r.Ok)
+                    {
+                        Flush();
+                        res.Toast = pop.Head.Name + " " + JsNum.ToString(r.N) + "개를 팔았습니다. 골드 +" + GameRules.FmtNum(r.Gold);
+                    }
+                    break;
+                }
+                case "bulkSell":
+                    if (pop.Plan == null || pop.Plan.N == 0 || double.IsNaN(pop.Plan.N)) break;
+                    if (pop.Plan.High != 0 && !double.IsNaN(pop.Plan.High)) Pop = MetaInvPops.BulkConfirm(pop.Plan.High);
+                    else res = BulkGo();
+                    break;
+                case "bulkGo":
+                    res = BulkGo();
+                    break;
+                case "itemEnh":
+                    OpenEquipEnh("u:" + pop.Uid, "item");
+                    break;
+                case "stackEnh":
+                    OpenEquipEnh("s:" + pop.StackId, "stack|" + pop.StackId);
+                    break;
+                case "eqOff":
+                    GameRules.EquipOff(Db, Save, pop.Cid, pop.Part);
+                    EqChanged();
+                    break;
+                case "eqSelEnh":
+                    OpenEquipEnh(pop.Sel, "select|" + pop.Cid + "|" + pop.Part);
+                    break;
+                case "eqPut":
+                    TryEquip(pop.Cid, pop.Part, pop.Sel);
+                    break;
+                case "boxGo":
+                    InvTab = "box";                             // HTML: invTab = 'box'; setPhase('inv')
+                    SetPhase("inv");
+                    break;
+                case "moveBack":
+                    Pop = MetaEquipPops.Select(this, pop.Cid, pop.Part, pop.Sel);
+                    break;
+                case "moveGo":
+                    EquipGo(pop.Cid, pop.Sel);
+                    break;
+                case "enhBack":
+                    EnhBack(pop.EnhKey, pop.Back);
+                    break;
+            }
+            return res;
+        }
+
+        // ───── 장비 (고르기, 끼우기, 옮겨 끼기, 강화 +20) ─────
+
+        void EqChanged()
+        {
+            GameRules.DeckRefresh(Db, Save);
+            Flush();
+        }
+
+        /// <summary>캐릭터 상세의 장비 칸을 누른다: 장비 고르기.</summary>
+        public MetaResult EquipCell(string part)
+        {
+            Pop = MetaEquipPops.Select(this, DetailId, part, null);
+            return new MetaResult();
+        }
+
+        /// <summary>장비 고르기에서 한 줄을 고른다.</summary>
+        public MetaResult PopOption(string key)
+        {
+            if (Pop == null || Pop.Kind != "select") return new MetaResult();
+            Pop = MetaEquipPops.Select(this, Pop.Cid, Pop.Part, key);
+            return new MetaResult();
+        }
+
+        void TryEquip(string cid, string part, string key)
+        {
+            EquipOption o = null;
+            foreach (EquipOption x in GameRules.EquipOptions(Db, Save, cid, part)) if (x.Key == key) { o = x; break; }
+            if (o == null) return;
+            if (string.IsNullOrEmpty(o.By) || o.By == cid) EquipGo(cid, key);
+            else Pop = MetaEquipPops.Move(this, cid, part, o);
+        }
+
+        void EquipGo(string cid, string key)
+        {
+            if (GameRules.EquipOn(Db, Save, cid, key).Ok) EqChanged();
+        }
+
+        void OpenEquipEnh(string key, string back)
+        {
+            MetaPop p = MetaEquipPops.Enh(this, key, back);
+            if (p != null) Pop = p;
+        }
+
+        void EnhBack(string key, string back)
+        {
+            if (back == null) return;
+            string[] b = back.Split('|');
+            if (b[0] == "select") Pop = MetaEquipPops.Select(this, b[1], b[2], key);
+            else
+            {
+                ItemRef x = GameRules.KeyItem(Db, Save, key);
+                if (x != null && !string.IsNullOrEmpty(x.Uid)) OpenItem(x.Uid);
+                else if (b[0] == "stack" && Save.Inv.Stacks.ContainsKey(b[1])) OpenStack(b[1], 1);
+            }
+        }
+
+        /// <summary>장비 강화 팝업 안의 버튼 (all: 한꺼번에 강화, one: 강화). 누른 순간에 골드를 빼고 단계를 올리고 저장한다 (04 3.3).</summary>
+        public MetaResult PopEnh(string times)
+        {
+            if (Pop == null || Pop.Kind != "enh") return new MetaResult();
+            EnhBtnView btn = null;
+            foreach (EnhBtnView b in Pop.EnhBtns) if (b.Times == times) btn = b;
+            if (btn == null || btn.Disabled) return new MetaResult();
+            string key = Pop.EnhKey, back = Pop.Back;
+            Pop = null;
+            EquipEnhanceResult r = GameRules.EquipEnhance(Db, Save, key, times == "all" ? double.PositiveInfinity : 1);
+            if (!r.Ok)
+            {
+                OpenEquipEnh(key, back);
+                return new MetaResult();
+            }
+            ContentRules.Bump(Content, Save, "enh", r.Steps);   // 미션: 장비 강화도 센다 (MS-3 enh)
+            ContentRules.AchAdd(Content, Save, "ach_equip_enh_sum", r.Steps);
+            EqChanged();
+            OpenEquipEnh(r.Key, back);
+            return new MetaResult { Enhanced = r.Steps };
+        }
+
+        MetaResult BulkGo()
+        {
+            var res = new MetaResult();
+            BulkSellResult r = GameRules.BulkSell(Db, Save, BulkGrades, BulkParts);
+            if (r.Ok)
+            {
+                Flush();
+                res.Toast = GameRules.FmtNum(r.N) + "개를 팔았습니다. 골드 +" + GameRules.FmtNum(r.Gold);
+            }
+            return res;
         }
 
         /// <summary>상세의 [← 뒤로]: 들어온 곳으로.</summary>

@@ -2,11 +2,13 @@ using System;
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.UIElements;
+using PD.Data;
 
 namespace PD.Game
 {
     /// <summary>
-    /// 판 사이 화면: 덱 편성(scr_deck), 캐릭터 목록(scr_char_list), 캐릭터 상세와 강화(scr_char_detail) (U4-f2), 뽑기(scr_gacha), 뽑기 결과(scr_gacha_result), 확률 보기 (U4-f3).
+    /// 판 사이 화면: 덱 편성(scr_deck), 캐릭터 목록(scr_char_list), 캐릭터 상세와 강화(scr_char_detail) (U4-f2), 뽑기(scr_gacha), 뽑기 결과(scr_gacha_result), 확률 보기 (U4-f3),
+    /// 인벤토리(scr_inventory: 장비·상자 탭, 장비 상세, 상자 열기와 결과, 상자 확률, 일괄 판매) (U4-f4a).
     /// 로비 장면 안에서 로비 위를 덮는다 (HTML도 한 페이지에서 phase만 바꾼다). 로비로 돌아가면 덮개를 지우고 로비를 다시 그린다.
     /// 보이는 글과 버튼의 결과는 <see cref="MetaSession"/>, <see cref="DeckView"/>, <see cref="CharsView"/>, <see cref="DetailView"/>(HTML과 같은 결과, 테스트).
     /// 자리와 색은 <c>Art/UI/Styles/meta.uss</c> (HTML 빌드를 390 × 760으로 켜서 잰 값). 로비(LobbyScreen)가 메뉴를 누르면 붙인다.
@@ -141,9 +143,9 @@ namespace PD.Game
             string[] main = _ms.MainText();
             _fireLabel.text = main[0];
             _fireSub.text = main[1];
-            bool detail = _ms.Phase == "detail", gacha = _ms.Phase == "gacha" || _ms.Phase == "gres";
-            _fire.EnableInClassList("hidden", detail || gacha);
-            _dock.EnableInClassList("hidden", !detail && !gacha);
+            bool detail = _ms.Phase == "detail", gacha = _ms.Phase == "gacha" || _ms.Phase == "gres", inv = _ms.Phase == "inv";
+            _fire.EnableInClassList("hidden", detail || gacha || inv);
+            _dock.EnableInClassList("hidden", !detail && !gacha && !inv);
             _view.Clear();
             _dock.Clear();
             if (_ms.Phase == "deck") RenderDeck();
@@ -151,6 +153,7 @@ namespace PD.Game
             else if (detail) RenderDetail();
             else if (_ms.Phase == "gacha") RenderGacha();
             else if (_ms.Phase == "gres") RenderGres();
+            else if (inv) RenderInv();
             RenderPop();
         }
 
@@ -380,7 +383,8 @@ namespace PD.Game
             VisualElement eqrow = MetaUi.Box(_view, "", "pd-eqrow");
             foreach (EquipCellView e in v.Equip)
             {
-                Button cell = MetaUi.Btn(eqrow, "", () => Toast(LobbyActions.ToastSoon), "pd-eqcell");   // 장비 고르기는 U4-f4
+                string part = e.Part;
+                Button cell = MetaUi.Btn(eqrow, "", () => Do(_ms.EquipCell(part)), "pd-eqcell");
                 if (_chg.Contains(e.Part)) cell.AddToClassList("chg");
                 MetaUi.EquipIcon(cell, e);
                 if (e.Better) MetaUi.Text(cell, "▲", "pd-better");
@@ -513,6 +517,97 @@ namespace PD.Game
             MetaUi.Text(c, n, "pd-draw-n");
         }
 
+        // 인벤토리
+        static readonly string[] InvSorts = { "grade", "part", "enh", "got" };
+        static readonly string[] InvSortNames = { "등급", "파츠", "강화 단계", "얻은 순" };
+        static readonly string[] AutoSellNames = { "꺼짐", "일반 이하", "고급 이하", "희귀 이하", "영웅 이하", "전설 이하" };
+
+        void RenderInv()
+        {
+            InvView v = InvView.From(_ms);
+            Title("인벤토리");
+            VisualElement tabs = MetaUi.Box(_view, "", "pd-invtabs");
+            MetaUi.Btn(tabs, "장비", () => { _ms.SetInvTab("equip"); Refresh(); }, "pd-invtab").EnableInClassList("on", v.Tab == "equip");
+            MetaUi.Btn(tabs, "상자" + (v.TabBoxN.Length > 0 ? " " + v.TabBoxN : ""), () => { _ms.SetInvTab("box"); Refresh(); }, "pd-invtab").EnableInClassList("on", v.Tab == "box");
+            if (v.Tab == "equip")
+            {
+                VisualElement row = MetaUi.Box(_view, "", "pd-sortrow");
+                MetaUi.Text(row, v.Count, "pd-meta-sub");
+                MetaUi.Box(row, "", "pd-grow");
+                int si = Array.IndexOf(InvSorts, v.Sort);
+                MetaUi.Btn(row, "정렬 " + (si >= 0 ? InvSortNames[si] : v.Sort) + " ▾", () => { _ms.SetInvSort(InvSorts[(si + 1) % InvSorts.Length]); Refresh(); }, "pd-sortsel");
+                VisualElement chips = MetaUi.Box(_view, "", "pd-chips");
+                foreach (string pt in new[] { "helm", "armor", "boots", "weapon" })
+                {
+                    string part = pt;
+                    MetaUi.Btn(chips, MetaCards.PartName(_ms.Cfg, pt), () => { _ms.ToggleInvPart(part); Refresh(); }, "pd-chipbtn").EnableInClassList("on", v.FilterParts.Contains(pt));
+                }
+                for (int g = 1; g <= 6; g++)
+                {
+                    double grade = g;
+                    GradeLook gl = _ms.Cfg.GradeOf(g);
+                    Button b = MetaUi.Btn(chips, gl != null ? gl.Name : g.ToString(), () => { _ms.ToggleInvGrade(grade); Refresh(); }, "pd-chipbtn");
+                    b.EnableInClassList("on", v.FilterGrades.Contains(g));
+                }
+                VisualElement grid = MetaUi.Box(_view, "", "pd-eqgrid");
+                foreach (InvSlotView x in v.Slots)
+                {
+                    string key = x.Key;
+                    Button b = MetaUi.Btn(grid, "", () => Do(_ms.InvSlot(key)), "pd-eqslot");
+                    Color col = Paint.Hex(x.GradeColor);
+                    b.style.borderTopColor = col;
+                    b.style.borderBottomColor = col;
+                    b.style.borderLeftColor = col;
+                    b.style.borderRightColor = col;
+                    MetaUi.EquipIcon(b, new EquipCellView { Part = x.Part, PartName = MetaCards.PartName(_ms.Cfg, x.Part), GradeColor = x.GradeColor, Gems = 0, Shape = x.Shape });
+                    MetaUi.Text(b, x.Name, "pd-eqslot-name");
+                    if (x.Count != null) MetaUi.Text(b, x.Count, "pd-eqslot-cnt", "pd-disp");
+                    if (x.By != null) MetaUi.Face(MetaUi.Box(b, "", "pd-wface"), _art, x.By, _ms.NameOf(x.By), CharColor(_s, x.By), 20f, 20f);
+                    if (x.Lock) MetaUi.Text(b, "잠금", "pd-eqslot-lock");
+                    if (x.Fresh) MetaUi.Text(b, "새", "pd-eqslot-new");
+                }
+                if (v.Empty != null) MetaUi.Text(_view, v.Empty, "pd-gacha-msg");
+                InvDock("일괄 판매", () => Do(_ms.OpenBulkSell()), false, "bulk");
+            }
+            else
+            {
+                foreach (BoxRowView r in v.Boxes)
+                {
+                    VisualElement row = MetaUi.Box(_view, "", "pd-boxrow", r.N != 0 ? "full" : "empty");
+                    Paint.Icon(row, "box");
+                    VisualElement nm = MetaUi.Box(row, "", "pd-bname");
+                    MetaUi.Text(nm, r.Name, "pd-bname-b", "pd-disp");
+                    MetaUi.Text(nm, r.Count, "pd-bname-s");
+                    MetaUi.Box(row, "", "pd-grow");
+                    for (int i = 0; i < 3; i++)
+                    {
+                        string bx = r.Box, n = r.Ns[i];
+                        Button b = MetaUi.Btn(row, r.Labels[i], () => Do(_ms.OpenBox(bx, n, _s.Rand)), "pd-meta-mini", "pd-boxbtn");
+                        b.SetEnabled(r.N != 0);
+                    }
+                }
+                if (v.BoxNote.Length > 0) MetaUi.Text(_view, v.BoxNote, "pd-gacha-msg");
+                VisualElement rb = MetaUi.Box(_view, "", "pd-rowbtns");
+                MetaUi.Btn(rb, "확률 보기", () => Do(_ms.ShowBoxRates()), "pd-meta-mini");
+                VisualElement auto = MetaUi.Box(_view, "", "pd-sortrow");
+                MetaUi.Text(auto, "자동 판매", "pd-sortlbl");
+                double cur = PD.Core.JsNum.Parse(v.AutoSell);
+                int ai = cur >= 0 && cur < AutoSellNames.Length ? (int)cur : 0;
+                MetaUi.Btn(auto, AutoSellNames[ai] + " ▾", () => Do(_ms.SetAutoSell((ai + 1) % AutoSellNames.Length)), "pd-sortsel");
+                MetaUi.Text(_view, "자동 판매를 켜면 상자를 열 때 고른 등급 이하의 장비를 넣지 않고 바로 팝니다. 잠근 종류는 팔지 않습니다.", "pd-gacha-msg");
+                InvDock("일괄 개봉", () => Do(_ms.OpenBox("all", "all", _s.Rand)), v.OpenAllDisabled, "openall");
+            }
+        }
+
+        /// <summary>인벤토리의 아래 줄: ← 뒤로, ⌂ 로비, [일괄 판매] 또는 [일괄 개봉].</summary>
+        void InvDock(string label, Action act, bool disabled, string cls)
+        {
+            MetaUi.Btn(_dock, "← 뒤로", () => Do(_ms.Main()), "pd-dock-nav", "gback");
+            MetaUi.Btn(_dock, "⌂ 로비", () => { _ms.SetPhase("lobby"); Refresh(); }, "pd-dock-nav", "globby");
+            Button b = MetaUi.Btn(_dock, label, act, "pd-invact", cls, "pd-disp");
+            b.SetEnabled(!disabled);
+        }
+
         // 팝업
         void RenderPop()
         {
@@ -522,18 +617,100 @@ namespace PD.Game
             if (p == null) return;
             VisualElement box = MetaUi.Box(_popLayer, "", "pd-pop");
             MetaUi.Text(box, p.Title, "pd-pop-title", "pd-disp");
+            int ti = 0;
+            bool first = true;
             foreach (string line in p.Lines)
             {
+                if (first && p.Head != null)
+                {
+                    first = false;                                  // 장비 머리 (아이콘, 이름, 작은 글)
+                    VisualElement head = MetaUi.Box(box, "", "pd-eqhead");
+                    MetaUi.EquipIcon(head, p.Head.Icon);
+                    VisualElement hx = MetaUi.Box(head, "", "pd-eqhead-tx");
+                    MetaUi.Text(hx, p.Head.Name, "pd-eqhead-name", "pd-disp");
+                    MetaUi.Text(hx, p.Head.Small, "pd-eqhead-small");
+                    if (p.Head.Who != null) MetaUi.Text(hx, p.Head.Who, "pd-eqhead-small");
+                    continue;
+                }
+                first = false;
+                if (p.Chips.Count > 0 && (line.StartsWith(p.Chips[0].Label, StringComparison.Ordinal) || (p.Chips.Count > 6 && line.StartsWith(p.Chips[6].Label, StringComparison.Ordinal))))
+                {
+                    bool grades = line.StartsWith(p.Chips[0].Label, StringComparison.Ordinal);
+                    VisualElement chips = MetaUi.Box(box, "", "pd-chips");
+                    foreach (MetaChip c in p.Chips)
+                    {
+                        if ((c.Key[0] == 'g') != grades) continue;
+                        string key = c.Key;
+                        Button cb = MetaUi.Btn(chips, c.Label, () => Do(_ms.PopChip(key)), "pd-chipbtn");
+                        cb.EnableInClassList("on", c.On);
+                    }
+                    continue;
+                }
+                if (p.Stepper != null && line == "－" + p.Stepper + "＋전부")
+                {
+                    VisualElement stp = MetaUi.Box(box, "", "pd-stepper");
+                    MetaUi.Btn(stp, "－", () => Do(_ms.PopStep("-1")), "pd-meta-mini");
+                    MetaUi.Text(stp, p.Stepper, "pd-step-k", "pd-disp");
+                    MetaUi.Btn(stp, "＋", () => Do(_ms.PopStep("1")), "pd-meta-mini");
+                    MetaUi.Btn(stp, "전부", () => Do(_ms.PopStep("all")), "pd-meta-mini");
+                    continue;
+                }
+                if (line == MetaPop.TableMark && p.Options.Count > 0)
+                {
+                    var olist = new ScrollView();                   // 장비 고르기의 줄
+                    olist.AddToClassList("pd-eqpick");
+                    box.Add(olist);
+                    foreach (EquipOptView o in p.Options)
+                    {
+                        string key = o.Key;
+                        Button ob = MetaUi.Btn(olist, "", () => Do(_ms.PopOption(key)), "pd-eqopt");
+                        ob.EnableInClassList("cur", o.Cur);
+                        ob.EnableInClassList("sel", o.Sel);
+                        if (o.WornColor != null)
+                        {
+                            Color wc = Paint.Hex(o.WornColor);
+                            ob.style.borderLeftColor = wc;
+                            ob.style.borderRightColor = wc;
+                            ob.style.borderTopColor = wc;
+                            ob.style.borderBottomColor = wc;
+                        }
+                        MetaUi.EquipIcon(ob, o.Icon);
+                        VisualElement tx = MetaUi.Box(ob, "", "pd-eqtx");
+                        tx.pickingMode = PickingMode.Ignore;
+                        MetaUi.Text(tx, o.Name, "pd-eqtx-b");
+                        MetaUi.Text(tx, o.Line, "pd-eqtx-s");
+                        if (o.Owner != null) MetaUi.Text(tx, o.Owner, "pd-eqtx-owner");
+                        MetaUi.Text(ob, o.Diff, "pd-eqdf", o.DiffKind);
+                    }
+                    continue;
+                }
+                if (p.EnhBtns.Count > 0 && line == p.Lines[p.Lines.Count - 1])
+                {
+                    VisualElement eb = MetaUi.Box(box, "", "pd-eqenh");    // 한꺼번에 강화 · 강화 (또는 최대 단계예요)
+                    foreach (EnhBtnView b in p.EnhBtns)
+                    {
+                        string t = b.Times;
+                        Button bb = MetaUi.Btn(eb, "", () => Do(_ms.PopEnh(t)), "pd-pop-btn", "pd-eqenh-btn");
+                        bb.EnableInClassList("main", b.Main);
+                        MetaUi.Text(bb, b.Label, "pd-dock-b", "pd-disp");
+                        if (b.Small != null) MetaUi.Text(bb, b.Small, "pd-dock-s");
+                        bb.SetEnabled(!b.Disabled);
+                    }
+                    continue;
+                }
                 if (line == MetaPop.TableMark)
                 {
+                    List<MetaPopRow> rows = p.Tables.Count > 0 ? p.Tables[ti++] : p.Table;
                     var table = new ScrollView();
                     table.AddToClassList("pd-pop-table");
                     box.Add(table);
-                    foreach (MetaPopRow r in p.Table)
+                    foreach (MetaPopRow r in rows)
                     {
                         VisualElement tr = MetaUi.Box(table, "", "pd-pop-tr", r.GradeRow ? "grade" : "char");
+                        if (r.Part != null) MetaUi.EquipIcon(tr, new EquipCellView { Part = r.Part, PartName = MetaCards.PartName(_ms.Cfg, r.Part), GradeColor = r.Color, Shape = r.Shape });
                         Label th = MetaUi.Text(tr, r.Label, r.GradeRow ? "pd-gtag" : "pd-pop-th", r.Dim ? "dim" : "plain");
                         if (r.GradeRow) th.style.backgroundColor = Paint.Hex(r.Color);
+                        if (r.Sub != null) MetaUi.Text(tr, r.Sub, "pd-pop-sub");
                         MetaUi.Box(tr, "", "pd-grow");
                         MetaUi.Text(tr, r.Value, "pd-pop-td");
                     }

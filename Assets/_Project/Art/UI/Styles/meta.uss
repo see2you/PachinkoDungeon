@@ -298,3 +298,68 @@
 .pd-frame .pd-pop-th { font-size: 12px; }
 .pd-frame .pd-pop-th.dim { color: #9aa6cf; }
 .pd-frame .pd-pop-td { font-size: 12px; }
+
+/* 인벤토리 (scr_inventory): 탭 둘, 정렬과 수, 고르기 칩, 장비 칸(3열), 상자 줄, 장비 상세의 머리와 팔 수 */
+.pd-frame .pd-invtabs { flex-direction: row; height: 34px; margin-bottom: 7px; }
+.pd-frame .pd-invtab {
+    flex-grow: 1; height: 34px; margin: 0 4px 0 0; border-width: 2px; border-color: #33427e; border-radius: 10px;
+    background-color: #121a3a; color: #9aa6cf; font-size: 14px;
+}
+.pd-frame .pd-invtab.on { border-color: #b88a3a; background-color: #22306a; color: #f6ecd6; }
+.pd-frame .pd-chips { flex-direction: row; flex-wrap: wrap; margin-bottom: 7px; }
+.pd-frame .pd-chipbtn {
+    height: 26px; padding: 0 8px; margin: 0 4px 4px 0; border-width: 2px; border-color: #33427e; border-radius: 13px;
+    background-color: #121a3a; color: #9aa6cf; font-size: 12px;
+}
+.pd-frame .pd-chipbtn.on { border-color: #e6c272; background-color: #e6c272; color: #0b1024; }
+.pd-frame .pd-eqgrid { flex-direction: row; flex-wrap: wrap; justify-content: space-between; }
+.pd-frame .pd-eqslot {
+    width: 104px; height: 92px; margin: 0 0 6px 0; padding: 6px 2px 0 2px; border-width: 2px; border-radius: 12px;
+    background-color: #121a3a; align-items: center;
+}
+.pd-frame .pd-eqslot-name { font-size: 11px; margin-top: 3px; -unity-text-align: middle-center; white-space: normal; }
+.pd-frame .pd-eqslot-cnt { position: absolute; right: 5px; top: 3px; font-size: 12px; color: #f6ecd6; }
+.pd-frame .pd-wface { position: absolute; left: 4px; top: 4px; width: 20px; height: 20px; border-radius: 10px; overflow: hidden; border-width: 1px; border-color: #5fe3ff; }
+.pd-frame .pd-eqslot-lock { position: absolute; left: 4px; bottom: 3px; padding: 0 4px; border-radius: 6px; background-color: #0b1024; color: #e6c272; font-size: 9px; }
+.pd-frame .pd-eqslot-new { position: absolute; right: 4px; bottom: 3px; padding: 0 4px; border-radius: 6px; background-color: #ff5b45; color: #ffffff; font-size: 9px; }
+.pd-frame .pd-boxrow { flex-direction: row; align-items: center; height: 52px; padding: 0 8px; margin-bottom: 6px; border-radius: 12px; background-color: #121a3a; }
+.pd-frame .pd-boxrow.empty { opacity: 0.6; }
+.pd-frame .pd-boxrow .pd-ico { width: 30px; height: 30px; margin-right: 6px; }
+.pd-frame .pd-bname-b { font-size: 14px; }
+.pd-frame .pd-bname-s { font-size: 11px; color: #9aa6cf; }
+.pd-frame .pd-boxbtn { height: 28px; padding: 0 8px; margin: 0 0 0 4px; font-size: 12px; }
+.pd-frame .pd-invact {
+    position: absolute; left: 122px; top: -6px; width: 210px; height: 76px; margin: 0; border-width: 2px; border-color: #b88a3a; border-radius: 11px;
+    background-color: #e6c272; color: #0b1024; font-size: 19px;
+}
+.pd-frame .pd-invact.bulk { background-color: #22306a; color: #f6ecd6; }
+.pd-frame .pd-invact:disabled { opacity: 0.45; }
+.pd-frame .pd-eqhead { flex-direction: row; align-items: center; margin-bottom: 8px; }
+.pd-frame .pd-eqhead-tx { margin-left: 10px; flex-shrink: 1; }
+.pd-frame .pd-eqhead-name { font-size: 16px; }
+.pd-frame .pd-eqhead-small { font-size: 11px; color: #9aa6cf; white-space: normal; }
+.pd-frame .pd-stepper { flex-direction: row; justify-content: center; align-items: center; margin-bottom: 6px; }
+.pd-frame .pd-step-k { font-size: 16px; margin: 0 10px; min-width: 24px; -unity-text-align: middle-center; }
+.pd-frame .pd-pop-sub { font-size: 10px; color: #9aa6cf; margin-left: 4px; }
+.pd-frame .pd-pop-tr .pd-eqi { width: 22px; height: 22px; border-width: 2px; border-radius: 6px; margin-right: 6px; }
+.pd-frame .pd-pop-tr .pd-eqglyph { font-size: 10px; }
+
+/* 장비 고르기 (scr_equip_select)와 장비 강화 */
+.pd-frame .pd-eqpick { max-height: 300px; margin-bottom: 6px; }
+.pd-frame .pd-eqopt {
+    flex-direction: row; align-items: center; min-height: 54px; padding: 4px 6px; margin: 0 0 4px 0;
+    border-width: 2px; border-color: #33427e; border-radius: 10px; background-color: #121a3a;
+}
+.pd-frame .pd-eqopt.cur { border-color: #5fe3ff; }
+.pd-frame .pd-eqopt.sel { background-color: #22306a; }
+.pd-frame .pd-eqtx { flex-grow: 1; flex-shrink: 1; margin-left: 8px; }
+.pd-frame .pd-eqtx-b { font-size: 13px; }
+.pd-frame .pd-eqtx-s { font-size: 10.5px; color: #9aa6cf; }
+.pd-frame .pd-eqtx-owner { font-size: 10px; color: #5fe3ff; }
+.pd-frame .pd-eqdf { font-size: 11px; margin-left: 4px; }
+.pd-frame .pd-eqdf.up { color: #6fdc8c; }
+.pd-frame .pd-eqdf.down { color: #ff7a6a; }
+.pd-frame .pd-eqdf.same, .pd-frame .pd-eqdf.cur { color: #9aa6cf; }
+.pd-frame .pd-eqenh { flex-direction: row; justify-content: center; margin-top: 4px; }
+.pd-frame .pd-eqenh-btn { height: 52px; align-items: center; justify-content: center; }
+.pd-frame .pd-eqenh-btn:disabled { opacity: 0.45; }

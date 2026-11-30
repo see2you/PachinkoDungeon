@@ -79,6 +79,10 @@ namespace PD.Tests
         }
 
         /// <summary>JSON.stringify({ prog: cc.ms.prog, ach: { enh, gacha, equip } }): 강화·뽑기·장비 강화가 세는 미션의 진행과 업적의 수.</summary>
+        static readonly string[][] DefaultCcKeys = { new[] { "enh", "ach_char_enh_sum" }, new[] { "gacha", "ach_gacha" }, new[] { "equip", "ach_equip_enh_sum" } };
+        static string[][] _ccKeys = DefaultCcKeys;
+        static bool _richPop, _popEquip;
+
         internal static string CcCount(GameSession s)
         {
             JsNode cc = s.Save.Cc, o = JsNode.NewObject();
@@ -89,7 +93,7 @@ namespace PD.Tests
             if (!ach.IsUndefined)
             {
                 var pick = JsNode.NewObject();   // 화면의 버튼이 세는 업적만 (나머지는 1초마다의 ccTick: U5)
-                foreach (var kv in new[] { new[] { "enh", "ach_char_enh_sum" }, new[] { "gacha", "ach_gacha" }, new[] { "equip", "ach_equip_enh_sum" } })
+                foreach (var kv in _ccKeys)
                 {
                     JsNode v = ach.IsObjectLike ? ach.Get(kv[1]) : JsNode.Undefined;
                     if (!v.IsUndefined) pick.Set(kv[0], v);
@@ -201,15 +205,75 @@ namespace PD.Tests
         {
             if (p == null) return JValue.CreateNull();
             var lines = new JArray();
-            int ico = 0;
+            int ico = p.Icons, ti = 0;
             foreach (string l in p.Lines)
             {
                 if (l.Contains(MetaPop.GoldIcon)) ico++;
-                lines.Add(l == MetaPop.TableMark ? p.TableText : l.Replace(MetaPop.GoldIcon, ""));
+                lines.Add(l == MetaPop.TableMark ? (p.TableTexts.Count > 0 ? p.TableTexts[ti++] : p.TableText) : l.Replace(MetaPop.GoldIcon, ""));
             }
             var btns = new JArray();
             foreach (MetaPopButton b in p.Buttons) btns.Add(new JArray(b.Label, b.Main, b.Disabled));
-            return new JObject { ["title"] = p.Title, ["lines"] = lines, ["ico"] = ico, ["btns"] = btns };
+            var o = new JObject { ["title"] = p.Title, ["lines"] = lines, ["ico"] = ico, ["btns"] = btns };
+            if (_richPop)
+            {
+                // head.name: HTML은 머리의 첫 b를 읽는다 (아이콘의 "+n"이 있으면 그것)
+                o["head"] = p.Head != null ? new JObject { ["g"] = S(p.Head.Icon.GradeColor), ["name"] = p.Head.Icon.Enh ?? p.Head.Name, ["small"] = p.Head.Small } : null;
+                var chips = new JArray();
+                foreach (MetaChip c in p.Chips) chips.Add(c.Key + "|" + c.Label + "|" + (c.On ? "true" : "false"));
+                o["chips"] = chips;
+                o["step"] = S(p.Stepper);
+            }
+            if (_popEquip)
+            {
+                var opts = new JArray();
+                foreach (EquipOptView x in p.Options)
+                    opts.Add(new JObject
+                    {
+                        ["key"] = x.Key, ["cls"] = "eqopt" + (x.Cur ? " cur" : "") + (x.Worn != null ? " worn" : "") + (x.Sel ? " sel" : ""), ["pressed"] = x.Sel ? "true" : "false",
+                        ["wc"] = S(x.WornColor), ["name"] = x.Name, ["line"] = x.Line, ["owner"] = S(x.Owner), ["df"] = x.Diff,
+                        ["dcls"] = x.DiffKind == "cur" ? "dcur" : x.DiffKind == "up" ? "dup" : x.DiffKind == "down" ? "ddown" : "dsame",
+                    });
+                o["opts"] = opts;
+                var eb = new JArray();
+                foreach (EnhBtnView b in p.EnhBtns) eb.Add(b.Label + (b.Small ?? "") + "|" + (b.Disabled ? "true" : "false") + "|" + (b.Times == "all" ? "eqAll" : b.Times == "one" ? "eqOne" : ""));
+                o["enhBtns"] = eb;
+            }
+            return o;
+        }
+
+        static JObject Inv(MetaSession ms)
+        {
+            InvView v = InvView.From(ms);
+            var o = new JObject { ["tab"] = v.Tab, ["tabBoxN"] = v.TabBoxN, ["equipHidden"] = v.Tab != "equip", ["boxHidden"] = v.Tab != "box" };
+            if (v.Tab == "equip")
+            {
+                o["sort"] = v.Sort;
+                var f = new JArray();
+                foreach (string pt in new[] { "helm", "armor", "boots", "weapon" }) f.Add(pt + "|" + (v.FilterParts.Contains(pt) ? "true" : "false"));
+                for (int g = 1; g <= 6; g++) f.Add(g + "|" + (v.FilterGrades.Contains(g) ? "true" : "false"));
+                o["filter"] = f;
+                o["count"] = v.Count;
+                var grid = new JArray();
+                foreach (InvSlotView x in v.Slots)
+                    grid.Add(new JObject { ["key"] = x.Key, ["cls"] = "eqslot gcard" + (x.Lock ? " has-lock" : ""), ["g"] = S(x.GradeColor), ["name"] = x.Name, ["cnt"] = S(x.Count), ["by"] = x.By != null, ["lock"] = x.Lock, ["fresh"] = x.Fresh, ["aria"] = x.Aria });
+                if (v.Empty != null) grid.Add(new JObject { ["note"] = v.Empty });
+                o["grid"] = grid;
+            }
+            else
+            {
+                var boxes = new JArray();
+                foreach (BoxRowView b in v.Boxes)
+                {
+                    var btns = new JArray();
+                    for (int i = 0; i < 3; i++) btns.Add(b.Box + "|" + b.Ns[i] + "|" + b.Labels[i] + "|" + (b.N == 0 ? "true" : "false"));
+                    boxes.Add(new JObject { ["cls"] = "boxrow" + (b.N != 0 ? "" : " empty"), ["name"] = b.Name, ["n"] = b.Count, ["btns"] = btns });
+                }
+                o["boxes"] = boxes;
+                o["openAllDis"] = v.OpenAllDisabled;
+                o["note"] = v.BoxNote;
+                o["autoSell"] = v.AutoSell;
+            }
+            return o;
         }
 
         internal static JArray Main(MetaSession ms)
@@ -259,6 +323,7 @@ namespace PD.Tests
             else if (ms.Phase == "detail") o["detail"] = Detail(ms);
             else if (ms.Phase == "gacha") o["gacha"] = Gacha(ms);
             else if (ms.Phase == "gres") o["gres"] = Gres(ms);
+            else if (ms.Phase == "inv") o["inv"] = Inv(ms);
             o["save"] = Sha16(SaveNoCc(ms.Game));
             o["cc"] = CcCount(ms.Game);
             return o;
@@ -300,6 +365,33 @@ namespace PD.Tests
                 case "navBack": return ms.Main();
                 case "gresDeck": ms.SetPhase("deck"); return new MetaResult();
                 case "goGacha": ms.SetPhase("gacha"); return new MetaResult();
+                case "openInv": ms.SetPhase("inv"); return new MetaResult();
+                case "tabBox": ms.SetInvTab("box"); return new MetaResult();
+                case "tabEquip": ms.SetInvTab("equip"); return new MetaResult();
+                case "invSort": ms.SetInvSort((string)st["v"]); return new MetaResult();
+                case "invFilter":
+                {
+                    string f = (string)st["f"];
+                    if (f.Length == 1 && f[0] >= '0' && f[0] <= '9') ms.ToggleInvGrade(f[0] - '0');
+                    else ms.ToggleInvPart(f);
+                    return new MetaResult();
+                }
+                case "invSlot": return ms.InvSlot((string)st["key"]);
+                case "bulk": return ms.OpenBulkSell();
+                case "openBox": return ms.OpenBox((string)st["bx"], (string)st["n"], new Lcg((uint)st["seed"]));
+                case "boxRates": return ms.ShowBoxRates();
+                case "autoSell": return ms.SetAutoSell(JsNum.Parse((string)st["v"]));
+                case "popBtn":
+                {
+                    string label = (string)st["label"];
+                    for (int i = 0; ms.Pop != null && i < ms.Pop.Buttons.Count; i++) if (ms.Pop.Buttons[i].Label == label) return ms.PopPress(i);
+                    return new MetaResult();
+                }
+                case "popChip": return ms.PopChip((string)st["key"]);
+                case "eqCell": return ms.EquipCell((string)st["part"]);
+                case "popOpt": return ms.PopOption((string)st["key"]);
+                case "popEnh": return ms.PopEnh((string)st["t"]);
+                case "popStep": return ms.PopStep((string)st["k"]);
                 case "none": return new MetaResult();
             }
             throw new Exception("모르는 누름: " + a);
@@ -344,6 +436,15 @@ namespace PD.Tests
         /// <summary>기준 결과의 판마다 저장으로 켜고 같은 버튼을 눌러 누를 때마다 견준다.</summary>
         internal static void RunGolden(JObject golden, int minSteps)
         {
+            _richPop = golden["ccKeys"] != null;
+            _popEquip = golden["popEquip"] != null;
+            _ccKeys = DefaultCcKeys;
+            if (golden["ccKeys"] != null)
+            {
+                var keys = new List<string[]>();
+                foreach (JArray k in (JArray)golden["ccKeys"]) keys.Add(new[] { (string)k[0], (string)k[1] });
+                _ccKeys = keys.ToArray();
+            }
             int steps = 0, bad = 0, runs = 0;
             var acts = new SortedDictionary<string, int>(StringComparer.Ordinal);
             foreach (JObject run in (JArray)golden["runs"])
