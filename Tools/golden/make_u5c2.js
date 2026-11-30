@@ -9,6 +9,7 @@
    make_u4d.js에 더해 잘라 오는 것: drawContentHead, rdStart, openRdEnd, towerStart, openTowerEnd, gotRows, CUR_NAME, rdNow.
    make_u4d.js와 다른 것: 지속 콘텐츠(Content)는 content.js 그대로 (시각은 판마다 고정, 시간대 Asia/Seoul). 판은 sortie 대신 rdStart·towerStart로 시작하는 것이 있다.
      화면이 바뀌면(phase) 가짜 setPhase가 적는다 (rd·tower로 돌아가면 rdNow도). touchSave도 적는다.
+   프레임마다 game.js의 ccTick(now)도 돌린다 (U5-d3: 던전에서의 1초마다 업적, 연속 진행의 최고 ach_auto_run, 배수가 최대에 닿음 ach_mult_max).
    만드는 것: Assets/_Project/Tests/Golden/u5c2_content_run.json (꼴은 u4d_dungeon.json과 같고, 판마다 start(cx 또는 sortie), now, tz가 더 있다) */
 'use strict';
 const fs = require('fs');
@@ -71,6 +72,9 @@ body += lineText('  let chain = null;');
 body += lineText('  let autoNote = null;');
 body += lineText("  const CUR_NAME = { gold: '골드', exp: '경험치', ball: '구슬', ticket: '뽑기권' };");
 body += lineText("  let rdNow = { dungeon: 'gold', tier: 1 };");
+// 1초마다의 지속 콘텐츠 (ccTick): 던전에서는 시간을 쌓지 않고 업적의 가장 컸던 값, 연속 진행의 최고(ach_auto_run), 배수가 최대에 닿음(ach_mult_max)을 센다 (U5-d3)
+body += lineText('  const NOBATTLE = { lobby: 1, deck: 1, chars: 1, detail: 1, gacha: 1, gres: 1, inv: 1, challenge: 1, rd: 1, tower: 1, result: 0 };   // 시간이 쌓이는 화면 (IR-1. 정산은 핀볼의 끝이라 넣지 않았다: 구현의 해석)');
+body += lineText('  let ccTickAt = 0, lastGold = null, lastXt = null;') + fnText('ccTick');
 const frameHead = '    const el = Math.min(0.05, (now - lastFrame) / 1000 || 0); lastFrame = now;\n';
 lineText(frameHead.slice(0, -1));
 const frameBody = between("    if (phase === 'dungeon' && run) {\n", "    } else if (phase === 'pinball') {");
@@ -115,14 +119,15 @@ const factory = new Function('env', "'use strict';\n" +
   'let popOpen = false, mainShown = "", lastFrame = 0, fightWas = false, dirty = false;\n' +
   'const toast = function (s) { env.log("toast", s); };\n' +
   'const flushSave = function () { env.log("save", env.sha(JSON.stringify(save))); }, touchSave = function () { env.log("touch"); };\n' +
-  'const PART_NAME = env.PART_NAME;\n' +
+  'const PART_NAME = env.PART_NAME, nowTs = function () { return env.now; };\n' +
+  'const refreshCc = function () { throw new Error("로비가 아니다"); }, dailyCheck = refreshCc, jackpotFxCheck = refreshCc, renderJackpot = refreshCc;\n' +
   'const openPop = function (title, html, btns, sticky) { popOpen = true; env.pop = btns; env.log("pop", title, html, btns.map(function (b) { return (b.main ? "*" : "") + (b.disabled ? "-" : "") + b.label; }).join("|")); };\n' +
   'const closePop = function () { popOpen = false; env.pop = null; };\n' +
   'const setPhase = function (p) { phase = p; if (p !== "dungeon" && autoNote) { autoNote = null; } if (p === "rd") env.log("phase", p, rdNow.dungeon, rdNow.tier); else env.log("phase", p); };\n' +
   'const toLobby = function () { run = null; setPhase("lobby"); };\n' +
   'const goPinball = function () { if (save.cur.ball <= 0) { toast("던전에서 구슬을 벌어 오자"); return; } run = null; setPhase("pinball"); };\n' +
     body +
-  'return { sortie: sortie, rdStart: function (d, t) { rdNow = { dungeon: d, tier: t }; rdStart(); }, towerStart: towerStart, frame: frameDungeon, setAuto: setAuto, openPause: openPause, endAutoNote: endAutoNote, closePop: closePop,\n' +
+  'return { ccTick: ccTick, sortie: sortie, rdStart: function (d, t) { rdNow = { dungeon: d, tier: t }; rdStart(); }, towerStart: towerStart, frame: frameDungeon, setAuto: setAuto, openPause: openPause, endAutoNote: endAutoNote, closePop: closePop,\n' +
   '  get run() { return run; }, get phase() { return phase; }, get popOpen() { return popOpen; }, get autoNote() { return autoNote; }, get lastRun() { return lastRun; }, get chain() { return chain; },\n' +
   '  tapAutoNote: function () { if (autoNote) autoNote.left = 0; } };');
 
@@ -189,7 +194,7 @@ function runCase(c) {
   const log = [], draws = [], full = [];
   let frameNo = -1, nowMs = 0;
   const env = {
-    DB: DB, Rules: Rules, createRun: Dungeon.createRun, COL: COL, save: save, lead: c.lead || {}, WALK_PX: 110,
+    DB: DB, Rules: Rules, createRun: Dungeon.createRun, COL: COL, save: save, lead: c.lead || {}, WALK_PX: 110, now: NOW,
     Content: Content,
     PART_NAME: (DB.tables.equip && DB.tables.equip.value && DB.tables.equip.value.part_name) || { helm: '투구', armor: '갑옷', boots: '신발', weapon: '무기' },
     Fx: { reset: function () {}, sync: function () {}, clearAttacks: function () {}, attack: function () {}, enemyAttack: function () {}, startCut: function () {}, endCut: function () {},
@@ -237,6 +242,7 @@ function runCase(c) {
     if (g.popOpen && !acts.length) break;          // 팝업이 떠 있고 더 누를 것이 없으면 (판은 멈춰 있다)
     frameOut.length = 0;
     g.frame(nowMs);
+    g.ccTick(nowMs);                               // HTML frame(): 던전을 돌리고 그린 뒤 ccTick(now)
     const text = frameOut.join('\n');
     block.push(sha256(text).slice(0, 16));
     if (frameNo % 600 === 0 || (c.fullAt && c.fullAt.indexOf(frameNo) >= 0)) full.push([frameNo, text]);

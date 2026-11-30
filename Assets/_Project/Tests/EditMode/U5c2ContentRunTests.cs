@@ -16,8 +16,9 @@ using PD.Save;
 namespace PD.Tests
 {
     /// <summary>
-    /// U5-c2: 반복 던전·끝없는 탑의 판 (<see cref="DungeonSession"/>의 <c>RdStart</c>·<c>TowerStart</c>, 이긴 판의 횟수와 보상, 결과의 팝업, "다음 단계"·"다음 층"(컷인 수를 넘김),
-    /// "닫기"로 반복 던전·탑 화면에, 구슬 판 대신 던전 이름)과 본 진행의 미션·업적 세기(dungeon_run, ach_mon_kill, ach_roulette_max, ach_dungeon_run).
+    /// U5-c2·U5-d3: 반복 던전·끝없는 탑의 판 (<see cref="DungeonSession"/>의 <c>RdStart</c>·<c>TowerStart</c>, 이긴 판의 횟수와 보상, 결과의 팝업, "다음 단계"·"다음 층"(컷인 수를 넘김),
+    /// "닫기"로 반복 던전·탑 화면에, 구슬 판 대신 던전 이름)과 던전의 미션·업적 세기(dungeon_run, ach_mon_kill, ach_roulette_max, ach_dungeon_run,
+    /// 1초마다의 ccTick: ach_auto_run 연속 진행의 최고, ach_mult_max 배수가 최대에 닿음).
     /// 기준은 Tests/Golden/u5c2_content_run.json (Tools/golden/make_u5c2.js가 game.js의 같은 함수를 content.js 그대로 node로 돌린 것). 틀은 U4dDungeonTests와 같다.
     /// </summary>
     public class U5c2ContentRunTests
@@ -126,10 +127,14 @@ namespace PD.Tests
                 var leads = (JObject)r["lead"];
                 var session = new DungeonSession(db, dcfg, view, save, rand, new Lcg(seed + 1), new FakeGeometry(),
                     id => leads[id] != null ? (double)leads[id] : 0);
-                session.Content = new ContentLobby(cdb, save, rand, () => now, ContentJson.PartNames(Tables) ?? ResultView.DefaultPartName);
+                var lobby = new ContentLobby(cdb, save, rand, () => now, ContentJson.PartNames(Tables) ?? ResultView.DefaultPartName);
+                session.Content = lobby;
                 var log = new List<string>();
                 int frameNo = -1;
                 Action<string[]> L = parts => log.Add(JsNum.ToString(frameNo) + "|" + string.Join("|", parts));
+                lobby.OnTouchSave = () => L(new[] { "touch" });
+                lobby.ChainCleared = () => session.Chain != null ? session.Chain.Cleared.Count : double.NaN;
+                lobby.DungeonTick = session.MultMaxTick;
                 session.Flush += () => L(new[] { "save", Sha16(SaveJson.Stringify(save)) });
                 session.TouchSave += () => L(new[] { "touch" });
                 session.PopOpened += (title, html, btns) =>
@@ -194,6 +199,7 @@ namespace PD.Tests
                     if (session.Phase != "dungeon" || session.Run == null) break;
                     if (session.PopOpen && ai >= acts.Count) break;
                     session.Frame(t);
+                    lobby.CcTick(t, false);                       // HTML frame(): 던전 뒤 ccTick(now). 던전은 시간이 쌓이지 않는 화면
                     string text = session.Canvas.Log();
                     block.Add(Sha16(text));
                     if (frameNo % 600 == 0 || fullAt.Contains(frameNo)) full[frameNo] = text;

@@ -33,6 +33,12 @@ namespace PD.Game
                 GameSession ss = s;
                 _lobby.OnFlush = delegate { ss.Touch(); };          // 로비 화면이 있으면 그쪽이 바로 쓰기로 바꾼다
                 _lobby.OnTouchSave = delegate { ss.Touch(); };
+                _lobby.ChainCleared = delegate                     // HTML의 전역 chain: 던전 장면에서는 그 판의 것, 밖에서는 방금 끝난 것
+                {
+                    DungeonSession.ChainInfo c = ss.ActiveDungeon != null ? ss.ActiveDungeon.Chain : ss.Chain;
+                    return c != null ? c.Cleared.Count : double.NaN;
+                };
+                _lobby.DungeonTick = delegate { if (ss.ActiveDungeon != null) ss.ActiveDungeon.MultMaxTick(); };
                 _lobby.Boot();
                 s.Touch();
             }

@@ -44,6 +44,9 @@ namespace PD.Game
         public DungeonSession.LastRunInfo LastRun;
         public DungeonSession.ChainInfo Chain;
 
+        /// <summary>지금 켜진 던전 장면의 한 판 (없으면 null). 1초마다의 지속 콘텐츠(연속 진행의 최고, 배수 최대)가 본다.</summary>
+        public DungeonSession ActiveDungeon;
+
         /// <summary>던전 장면이 켜지면 들어갈 반복 던전·탑의 판 (도전 화면의 출격·도전, U5-c2). null이면 본 진행의 출격. 던전 장면이 받으면 비운다.</summary>
         public ContentRunReq ContentRun;
         /// <summary>반복 던전·탑의 결과에서 "닫기": 로비 장면이 켜지면 열 도전 화면 (rd 또는 tower, HTML setPhase). 로비가 받으면 비운다.</summary>

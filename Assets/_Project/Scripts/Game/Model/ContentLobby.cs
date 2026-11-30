@@ -67,6 +67,10 @@ namespace PD.Game
         double _ccTickAt;                                   // HTML의 ccTickAt = 0 (프레임 시각은 0부터)
         string _jpShown = "";
         double _lastGold = double.NaN, _lastXt = double.NaN;
+        /// <summary>HTML ccTick의 <c>chain.cleared.length</c>: 연속 진행에서 깬 스테이지 수 (chain이 없으면 NaN). 게임이 잇는다 (U5-d3).</summary>
+        public Func<double> ChainCleared;
+        /// <summary>HTML ccTick의 던전 갈래 (<c>phase === 'dungeon' &amp;&amp; run</c>: 배수가 최대에 닿음 ach_mult_max). 게임이 잇는다 (U5-d3).</summary>
+        public Action DungeonTick;
 
         static readonly Dictionary<string, string> CurName = new Dictionary<string, string> { { "gold", "골드" }, { "exp", "경험치" }, { "ball", "구슬" }, { "ticket", "뽑기권" } };
         static readonly Dictionary<string, string> MsGo = new Dictionary<string, string>
@@ -727,6 +731,9 @@ namespace PD.Game
             if (!double.IsNaN(_lastXt) && Or0(Save.Cur.Xticket) > _lastXt) ContentRules.AchAdd(Db, Save, "ach_xticket", Or0(Save.Cur.Xticket) - _lastXt);
             _lastGold = Save.Cur.Gold;
             _lastXt = Or0(Save.Cur.Xticket);
+            double chain = ChainCleared != null ? ChainCleared() : double.NaN;
+            if (!double.IsNaN(chain)) ContentRules.AchMax(Db, Save, "ach_auto_run", chain);   // 연속 진행의 최고
+            if (DungeonTick != null) DungeonTick();                                          // 배수가 최대에 닿음
             return true;
         }
 

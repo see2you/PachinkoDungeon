@@ -73,6 +73,7 @@ namespace PD.Game
             _d.RunStarted += run => _stage.Attach(run);
             _d.Flush += () => _s.SaveNow(GameApp.NowMs);
             _d.Content = ContentGame.Of(_s);                     // 지속 콘텐츠: 미션·업적 세기, 반복 던전·탑의 판 (U5-c2)
+            _s.ActiveDungeon = _d;                               // 1초마다의 업적: 연속 진행의 최고, 배수 최대 (U5-d3)
             _d.TouchSave += () => _s.Touch();
             _d.Toast += Toast;
             _d.PhaseChanged += OnPhase;
@@ -102,6 +103,11 @@ namespace PD.Game
             else _d.Sortie();                              // HTML sortie(): 다음에 깰 스테이지로
             _started = true;
             if (_d.Phase != "dungeon") SceneManager.LoadScene(SceneNames.Lobby);   // 모두 깼거나 안 열렸으면 (로비가 먼저 막는다)
+        }
+
+        void OnDestroy()
+        {
+            if (_s != null && ReferenceEquals(_s.ActiveDungeon, _d)) _s.ActiveDungeon = null;
         }
 
         // ───── 짓기 ─────

@@ -102,6 +102,26 @@ namespace PD.Game
             return Content != null && ContentRules.Bump(Content.Db, _save, type, n);
         }
 
+        DungeonRun _multRun;
+        bool _multMaxSeen;
+
+        /// <summary>
+        /// HTML ccTick의 <c>if (phase === 'dungeon' &amp;&amp; run &amp;&amp; run.multRaw &amp;&amp; DCFG.mult_sum_cap &gt; 0)</c>: 더한 배수가 상한에 닿은 순간마다 ach_mult_max 하나 (U5-d3).
+        /// 닿아 있는지는 판마다 (HTML run.multMaxSeen). 1초마다 <see cref="ContentLobby.CcTick"/>가 부른다.
+        /// </summary>
+        public void MultMaxTick()
+        {
+            if (Phase != "dungeon" || Run == null || !(_dcfg.MultSumCap > 0)) return;
+            if (!ReferenceEquals(_multRun, Run))
+            {
+                _multRun = Run;
+                _multMaxSeen = false;
+            }
+            bool at = Run.MultRaw() >= _dcfg.MultSumCap;
+            if (at && !_multMaxSeen) ContentAch("ach_mult_max", 1);
+            _multMaxSeen = at;
+        }
+
         /// <summary>HTML <c>Math.max.apply(null, DCFG.roulette.segs)</c>.</summary>
         double RouletteMax()
         {
