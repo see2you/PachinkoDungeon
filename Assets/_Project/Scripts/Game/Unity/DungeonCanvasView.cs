@@ -11,7 +11,7 @@ namespace PD.Game
     /// HTML의 던전 캔버스(<c>#dun</c>, 판 좌표 432 × 674에서 가장자리 13을 뺀 406 × 648)를 이 요소의 크기에 늘려 그린다 (HTML도 가로세로를 따로 늘린다).
     /// <see cref="CanvasRec"/>의 목록을 그대로 따라: 길(사각형, 둥근 사각형, 원, 부채꼴)은 Painter2D, 글은 Label, 얼굴은 Image, 구슬 아이콘은 Painter2D.
     /// 근사: clip은 잘라 낼 상자(둘레의 사각형)로만 자른다. 글의 테두리(strokeText)는 USS의 글자 바깥선(lineWidth / 2)이다.
-    /// 층 0만 그린다 (<see cref="CanvasRec.Layer"/>): 장면의 바닥 층(1)은 DungeonBackLayer가 스프라이트 뒤에 메시로 그린다.
+    /// 층 0만 그린다 (<see cref="CanvasRec.Layer"/>): 장면의 바닥 층(1)과 컷인의 띠(2)는 DungeonMeshLayer가 스프라이트의 뒤와 위에 메시로 그린다 (상태(변환·save·restore)는 모든 층에서 따른다).
     /// </summary>
     public sealed class DungeonCanvasView : VisualElement
     {
@@ -105,7 +105,7 @@ namespace PD.Game
             foreach (CanvasCmd c in _cmds)
             {
                 if (c.Op == "layer") { layer = (int)c.A[0]; continue; }
-                if (layer != 0 && Drawing(c.Op)) continue;          // 장면의 바닥 층은 DungeonBackLayer가 스프라이트 뒤에 그린다
+                if (layer != 0 && Drawing(c.Op)) continue;          // 바닥 층(1)과 컷인의 띠(2)는 DungeonMeshLayer가 그린다
                 switch (c.Op)
                 {
                     case "set": Set(ref st, c); break;
@@ -400,13 +400,17 @@ namespace PD.Game
             bool disp = true;
             string f = st.Font ?? "";
             int px = f.IndexOf("px", StringComparison.Ordinal);
-            if (px > 0) size = (float)JsNum.Parse(f.Substring(0, px));
+            if (px > 0)
+            {
+                int sp = f.LastIndexOf(' ', px - 1);              // '900 23.5px disp'처럼 굵기가 앞에 있으면 건너뛴다
+                size = (float)JsNum.Parse(f.Substring(sp + 1, px - sp - 1));
+            }
             disp = !f.EndsWith("body", StringComparison.Ordinal);
             float sy = Sy * st.S, sx = Sx * st.S;
             float fs = size * sy;
             float asc = (disp ? DispAscent : BodyAscent) * fs, h = ((disp ? DispAscent + DispDescent : BodyAscent + BodyDescent)) * fs;
             Vector2 at = P(st, c.A[0], c.A[1]);
-            bool left = st.Align == "left" || st.Align == "start";
+            bool left = st.Align == "left" || st.Align == "start", right = st.Align == "right" || st.Align == "end";
             const float Wide = 1000;
             l.text = c.S;
             l.EnableInClassList("disp", disp);
@@ -420,7 +424,8 @@ namespace PD.Game
             l.style.left = at.x - Wide;
             l.style.width = Wide * 2;
             l.style.paddingLeft = left ? Wide : 0;
-            l.style.unityTextAlign = left ? TextAnchor.MiddleLeft : TextAnchor.MiddleCenter;
+            l.style.paddingRight = right ? Wide : 0;
+            l.style.unityTextAlign = left ? TextAnchor.MiddleLeft : right ? TextAnchor.MiddleRight : TextAnchor.MiddleCenter;
             l.style.scale = new Scale(new Vector2(sy > 0 ? sx / sy : 1, 1));
             l.style.unityTextOutlineWidth = outline > 0 ? outline / 2 * sy : 0;
             l.style.unityTextOutlineColor = outlineColor;

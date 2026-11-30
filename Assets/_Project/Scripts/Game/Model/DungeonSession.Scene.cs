@@ -44,7 +44,7 @@ namespace PD.Game
     /// 캔버스에 적는 것은 HTML과 같고(확인: Tests/Golden/u4d2_scene.json), 캐릭터와 적의 그림은 <c>art|…</c>, <c>drawImage|codex:…</c>로 적힐 뿐
     /// 유니티는 <see cref="HeroMarks"/>·<see cref="MobMarks"/>를 따라 스프라이트로 그린다. 바닥(층 1)과 위(층 0)는 <see cref="CanvasRec.Layer"/>로 나눈다:
     /// 스프라이트보다 뒤에 그리는 것(벽, 타일, 횃불, 배수 방의 기운, 슬롯 테두리, 발밑의 그림자와 등급 고리, 적의 그림자)이 층 1.
-    /// 이펙트(Fx.sceneTransform·drawBack·drawFront·sync), 등급의 빛(Art.light는 'light|…'로 적기만), 스킬 아트의 상태 표시(FxStatus)는 U4-d3.
+    /// 등급의 빛(Art.light)과 큰 스킬의 컷인은 <see cref="DungeonFx"/> (U4-d3a). 나머지 이펙트(Fx.attack·playSkill·sceneTransform·drawBack·drawFront·sync)와 스킬 아트의 상태 표시(FxStatus)는 U4-d3b.
     /// </summary>
     public sealed partial class DungeonSession
     {
@@ -124,6 +124,32 @@ namespace PD.Game
                     ResolveMobArt(StageNow);
                 }
             }
+        }
+
+        /// <summary>던전의 이펙트 (HTML js/fx.js: 지금은 컷인과 시계. U4-d3a). 없으면 컷인을 그리지 않는다 (U4-d 기준 결과).</summary>
+        public DungeonFx Effects;
+
+        /// <summary>HTML onCutin의 <c>Fx.startCut(q)</c>: q = meta(h) + 이름, 스킬 이름, 길이, 글꼴, 얼굴(Art.draw: 발 (x − 4k, yb + 168k), 배율 k, 대기 0.7초).</summary>
+        void StartCut(HeroUnit h, SkillDef sk, double sec)
+        {
+            if (Effects == null) return;
+            string id = h.Def.Id;
+            PD.Core.Rules.CharRow cr;
+            _db.CharOf.TryGetValue(id, out cr);
+            var q = new CutQ
+            {
+                I = h.Idx, Grade = (int)h.Def.Grade, Id = id, Role = h.Def.Role ?? "", Color = HeroColorRaw(id), Ranged = cr != null && cr.AtkType == "ranged",
+                Name = h.Def.Name ?? "", Skill = sk.Name ?? "", Dur = sec, Font = FontDisp,
+                Face = (c, x, yb, k) => c.Mark("art", id, x - 4 * k, yb + 168 * k, k, 0.7, -1, false),
+            };
+            Effects.StartCut(q, _fxRand);
+        }
+
+        /// <summary>HTML <c>DB.charOf[id].color</c> (없으면 undefined: themeFromColor가 기본 색을 쓴다).</summary>
+        string HeroColorRaw(string id)
+        {
+            string col;
+            return _view.CharColor.TryGetValue(id, out col) ? col : null;
         }
 
         /// <summary>Codex 시트를 가진 종 (HTML <c>c16Imgs</c>: 불러온 그림). 없으면 표의 종 모두.</summary>
@@ -525,11 +551,11 @@ namespace PD.Game
                 c.StrokeRect(13, top, DW - 26, bottom - top);
             }
             List<double> xs = MobXs();
-            // 등급의 빛 (Art.light: 영웅부터. 그리기는 U4-d3)
+            // 등급의 빛 (Art.light: 전설부터. kit.js Kit.light)
             for (int i = Run.Heroes.Count - 1; i >= 0; i--)
             {
                 HeroUnit h = Run.Heroes[i];
-                if (h.Alive) c.Mark("light", HeroX(i), HeroY(i), HeroSc, t, h.Def.Grade, HeroCol(h.Def.Id), 1);
+                if (h.Alive) DungeonFx.ArtLight(c, HeroX(i), HeroY(i), HeroSc, t, h.Def.Grade, HeroCol(h.Def.Id), 1);
             }
             // 뒤 줄을 먼저, 공격하고 있는 캐릭터를 나중에 (공격_동작 5장)
             var order = new List<HeroUnit>(Run.Heroes);

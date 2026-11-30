@@ -10,6 +10,7 @@ namespace UnityEngine
     public class Object
     {
         public string name { get; set; }
+        public int GetInstanceID() { return 0; }
         public static void DontDestroyOnLoad(Object target) { }
         public static void DestroyImmediate(Object obj) { }
         public static void Destroy(Object obj) { }
@@ -49,6 +50,7 @@ namespace UnityEngine
         public Material(Shader shader) { }
         public Material(Material source) { }
         public Texture mainTexture { get; set; }
+        public void SetFloat(string name, float value) { }
     }
 
     public sealed class Mesh : Object
@@ -116,6 +118,7 @@ namespace UnityEngine
         public Rect rect { get { return default(Rect); } }
         public Vector2 pivot { get { return default(Vector2); } }
         public Texture2D texture { get { return null; } }
+        public Rect textureRect { get { return default(Rect); } }
         public float pixelsPerUnit { get { return 0; } }
         public static Sprite Create(Texture2D texture, Rect rect, Vector2 pivot) { return null; }
         public static Sprite Create(Texture2D texture, Rect rect, Vector2 pivot, float pixelsPerUnit) { return null; }
@@ -426,6 +429,21 @@ namespace UnityEngine.Rendering
         UInt16 = 0,
         UInt32 = 1,
     }
+
+    public enum BlendMode
+    {
+        Zero = 0,
+        One = 1,
+        DstColor = 2,
+        SrcColor = 3,
+        OneMinusDstColor = 4,
+        SrcAlpha = 5,
+        OneMinusSrcColor = 6,
+        DstAlpha = 7,
+        OneMinusDstAlpha = 8,
+        SrcAlphaSaturate = 9,
+        OneMinusSrcAlpha = 10,
+    }
 }
 
 namespace UnityEngine.SceneManagement
@@ -589,6 +607,7 @@ namespace UnityEngine.UIElements
         StyleLength height { get; set; }
         StyleLength marginRight { get; set; }
         StyleLength paddingLeft { get; set; }
+        StyleLength paddingRight { get; set; }
         StyleLength fontSize { get; set; }
         StyleEnum<TextAnchor> unityTextAlign { get; set; }
         StyleScale scale { get; set; }

@@ -42,7 +42,6 @@ namespace PD.Game
 
         public DungeonRun Run { get; private set; }
         public readonly DungeonHooks Hooks;
-        public event Action<HeroUnit, SkillDef, double, Sprite> Cutin;
 
         readonly Dictionary<string, CombatSpritePlayer> heroOf = new Dictionary<string, CombatSpritePlayer>(StringComparer.Ordinal);
         readonly List<CombatSpritePlayer> heroes = new List<CombatSpritePlayer>();
@@ -99,6 +98,17 @@ namespace PD.Game
         {
             CombatSpritePlayer p;
             return heroOf.TryGetValue(id, out p) && p != null && p.Loaded ? p.GetFacePortrait() : null;
+        }
+
+        /// <summary>
+        /// 컷인의 얼굴 (HTML q.face: Art.draw(…, t 0.7, 공격 아님) = cast_img.js의 대기 칸 floor(((0.7 / 2.4 + ph) mod 1) × 8), ph = (첫 글자 코드 × 7 + 길이 × 13) mod 10 / 10).
+        /// </summary>
+        public Sprite CutinFrame(string id)
+        {
+            CombatSpritePlayer p;
+            if (!heroOf.TryGetValue(id, out p) || p == null || !p.Loaded || string.IsNullOrEmpty(id)) return null;
+            double ph = ((id[0] * 7 + id.Length * 13) % 10) / 10.0, q = ((0.7 / 2.4 + ph) % 1 + 1) % 1;
+            return p.Frame("idle", (int)Math.Floor(q * 8) % 8);
         }
 
         /// <summary>새 판: 덱의 그림을 세우고 몬스터를 지운다.</summary>
@@ -316,11 +326,6 @@ namespace PD.Game
                     p.GetComponent<SpriteRenderer>().enabled = true;
                     p.PlayIdle();
                 }
-            }
-
-            public override void OnCutin(HeroUnit hero, SkillDef skill, double sec)
-            {
-                s.Cutin?.Invoke(hero, skill, sec, s.Face(hero.Def.Id));
             }
 
             public override void OnEnd(string kind)

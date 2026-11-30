@@ -93,6 +93,7 @@ namespace PD.Tests
             DungeonSession session = null;
             session = new DungeonSession(db, dcfg, view, save, new Lcg(seed), new Lcg(seed + 1), null, id => session.AtkLead(id));
             session.Art = art;
+            session.Effects = new DungeonFx(FxJson.CfgFromTables(Tables));   // 큰 스킬의 컷인 (U4-d3a)
             var sc = (JArray)r["screen"];
             session.SetScreen((double)sc[0], (double)sc[1]);
             return session;
@@ -142,6 +143,8 @@ namespace PD.Tests
                 var blocks = new List<string>();
                 var block = new List<string>();
                 var full = new Dictionary<int, string>();
+                var wantFull = new HashSet<int>();   // 900프레임마다와 컷인 몇 프레임 (make_u4d2.js)
+                foreach (JArray f in (JArray)r["out"]["full"]) wantFull.Add((int)(double)f[0]);
                 var scroll = new Dictionary<int, double>();
                 for (frameNo = 0; frameNo < times.Count; frameNo++)
                 {
@@ -168,11 +171,8 @@ namespace PD.Tests
                     session.Frame(now);
                     string text = session.Canvas.Log();
                     block.Add(Sha16(text));
-                    if (frameNo % 900 == 0)
-                    {
-                        full[frameNo] = text;
-                        scroll[frameNo] = session.WallScroll;
-                    }
+                    if (frameNo % 900 == 0) scroll[frameNo] = session.WallScroll;
+                    if (wantFull.Contains(frameNo)) full[frameNo] = text;
                     if (block.Count == 30)
                     {
                         blocks.Add(Sha16(string.Join(",", block)));

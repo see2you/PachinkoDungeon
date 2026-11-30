@@ -168,6 +168,7 @@ namespace PD.Game
         public void Restore() { Op("restore"); }
         public void Translate(double x, double y) { Op("translate", x, y); }
         public void Scale(double x, double y) { Op("scale", x, y); }
+        public void Rotate(double a) { Op("rotate", a); }
 
         // ───── 글과 그림 ─────
 
@@ -191,6 +192,12 @@ namespace PD.Game
         public void DrawImage(string img, double sx, double sy, double sw, double sh, double dx, double dy, double dw, double dh)
         {
             Cmds.Add(new CanvasCmd { Op = "drawImage", S = img, A = new[] { sx, sy, sw, sh, dx, dy, dw, dh } });
+        }
+
+        /// <summary>그림 (HTML <c>ctx.drawImage(img, dx, dy, dw, dh)</c>: 그림 전체). 'glow:r,g,b'(빛 알갱이), 'motif:…'(속성 문양).</summary>
+        public void DrawImage(string img, double dx, double dy, double dw, double dh)
+        {
+            Cmds.Add(new CanvasCmd { Op = "drawImage", S = img, A = new[] { dx, dy, dw, dh } });
         }
 
         /// <summary>재화 아이콘 (HTML <c>drawIcon(c, kind, x, y, s)</c>).</summary>

@@ -5,13 +5,20 @@ using PD.Core;
 
 namespace PD.Game
 {
+    /// <summary>캐릭터 그림 한 칸의 크기 (화소)와 발 자리, 배율 1에서 화소 하나의 판 길이 (<see cref="SceneMesh.ArtOf"/>).</summary>
+    public struct ArtFrame
+    {
+        public double W, H, PivotX, PivotY, UnitPerPx;
+    }
+
     /// <summary>
-    /// 캔버스에 적은 것(<see cref="CanvasRec"/>) 가운데 한 층을 삼각형으로 바꾼다 (UnityEngine을 쓰지 않는다. 유니티는 DungeonBackLayer가 세계의 메시로 그린다).
-    /// 던전 장면의 바닥 층(벽, 타일 판, 횃불, 배수 방의 기운, 슬롯 테두리, 발밑의 그림자와 등급 고리, 적의 그림자)을 스프라이트 뒤에 그리려고 둔다.
-    /// 좌표는 판 좌표(캔버스의 설계 좌표), 색은 sRGB 0 ~ 1과 알파 (곱하지 않은 알파).
-    /// <para>되는 것: save·restore, translate·scale(회전 없음), globalAlpha, fillStyle·strokeStyle(#rrggbb, #rgb, rgb(), rgba(), 그라데이션 grad:번호),
-    /// 길(moveTo, lineTo, closePath, rect, arc, ellipse, quadraticCurveTo), fill, stroke, fillRect, strokeRect, clip(볼록한 길만),
-    /// 선형 그라데이션(멈춤 사이를 넷으로 더 나눠 sRGB의 섞기에 가깝게), 같은 가운데의 원형 그라데이션(고리를 64조각), 그림 'img:shadow'·'up:img:shadow…'(그림자 28 × 10).</para>
+    /// 캔버스에 적은 것(<see cref="CanvasRec"/>) 가운데 한 층을 삼각형으로 바꾼다 (UnityEngine을 쓰지 않는다. 유니티는 DungeonMeshLayer가 세계의 메시로 그린다).
+    /// 던전 장면의 바닥 층(1: 벽, 타일 판, 횃불, 기운, 테두리, 그림자, 등급 고리와 빛)과 장면 위 층(2: 컷인의 띠)을 스프라이트의 뒤·앞에 그리려고 둔다.
+    /// 좌표는 판 좌표(캔버스의 설계 좌표), 색은 sRGB 0 ~ 1과 알파 (곱하지 않은 알파). 섞는 법(보통·lighter)과 그림이 같은 것끼리 이어 <see cref="Runs"/>로 낸다 (차례대로 그린다).
+    /// <para>되는 것: save·restore, translate·scale·rotate, globalAlpha, globalCompositeOperation(source-over, lighter), fillStyle·strokeStyle(#rgb, #rrggbb, #rrggbbaa, rgb(), rgba(),
+    /// 그라데이션 grad:번호), 길(moveTo, lineTo, closePath, rect, arc, ellipse, quadraticCurveTo), fill, stroke, fillRect, strokeRect, clip(볼록한 길만),
+    /// 선형 그라데이션(멈춤 사이를 넷으로 더 나눠 sRGB의 섞기에 가깝게), 같은 가운데의 원형 그라데이션(고리 64조각), 그림(drawImage: 그림자, 빛 알갱이 glow:, 속성 문양 motif:),
+    /// 캐릭터 그림('art|…', <see cref="ArtOf"/>가 있으면).</para>
     /// <para>근사: 칠하는 길은 볼록하다고 보고 부채꼴로 나눈다. 선의 이음은 뾰족(miter, 4배까지), 끝은 자른 끝(butt): HTML은 둥근 이음과 끝이다.
     /// 반투명한 선이 겹치는 곳은 두 번 칠해진다 (캔버스는 한 번). shadowBlur는 가우스 흐림의 진하기를 넓이가 다른 옅은 띠 다섯으로 맞춘다 (<see cref="DevicePerUnit"/>). 안티에일리어싱 없음.</para>
     /// </summary>
@@ -24,10 +31,20 @@ namespace PD.Game
             public float U, V;
         }
 
-        /// <summary>색 삼각형 (세 꼭짓점씩).</summary>
-        public readonly List<Vtx> Tris = new List<Vtx>();
-        /// <summary>그림자 그림의 삼각형 (U, V는 그림의 0 ~ 1, V는 위가 0).</summary>
-        public readonly List<Vtx> ImgTris = new List<Vtx>();
+        /// <summary>같은 섞는 법과 그림으로 잇달아 그리는 삼각형 (세 꼭짓점씩). Tex: ""(흰 그림), "img:shadow", "glow:r,g,b", "motif:…", "art:캐릭터".</summary>
+        public sealed class Run
+        {
+            public bool Add;
+            public string Tex = "";
+            public readonly List<Vtx> Tris = new List<Vtx>();
+        }
+
+        public readonly List<Run> Runs = new List<Run>();
+
+        /// <summary>판 좌표 1의 기기 화소 (shadowBlur는 기기 화소라 판 좌표로 바꿀 때 쓴다. HTML: 캔버스의 setTransform 배율).</summary>
+        public double DevicePerUnit = 2;
+        /// <summary>캐릭터 그림('art|id|x|y|배율|…')의 칸 (없으면 그리지 않는다: 바닥 층의 캐릭터는 스프라이트가 그린다).</summary>
+        public Func<string, ArtFrame?> ArtOf;
 
         struct P
         {
@@ -55,12 +72,18 @@ namespace PD.Game
             public readonly List<KeyValuePair<double, Col>> Stops = new List<KeyValuePair<double, Col>>();
         }
 
+        struct M
+        {
+            public double A, B, C, D, E, F;   // x' = A x + C y + E, y' = B x + D y + F
+        }
+
         struct State
         {
-            public double Sx, Sy, Tx, Ty;
+            public M T;
             public Col Fill, Stroke, ShadowColor;
             public int FillGrad, StrokeGrad;
             public double LineWidth, Alpha, ShadowBlur;
+            public bool Add;
             public List<P> Clip;
         }
 
@@ -69,18 +92,25 @@ namespace PD.Game
         readonly List<bool> _closed = new List<bool>();
         State _st;
 
-        /// <summary>판 좌표 1의 기기 화소 (shadowBlur는 기기 화소라 판 좌표로 바꿀 때 쓴다. HTML: 캔버스의 setTransform 배율).</summary>
-        public double DevicePerUnit = 2;
+        /// <summary>모든 삼각형의 수 (확인용).</summary>
+        public int TriangleCount
+        {
+            get
+            {
+                int n = 0;
+                foreach (Run r in Runs) n += r.Tris.Count / 3;
+                return n;
+            }
+        }
 
         /// <summary>목록에서 <paramref name="layer"/> 층의 그리기만 삼각형으로 (상태는 모든 층에서 따른다).</summary>
         public void Build(List<CanvasCmd> cmds, int layer)
         {
-            Tris.Clear();
-            ImgTris.Clear();
+            Runs.Clear();
             _grads.Clear();
             _path.Clear();
             _closed.Clear();
-            _st = new State { Sx = 1, Sy = 1, Fill = Black, Stroke = Black, LineWidth = 1, Alpha = 1 };
+            _st = new State { T = new M { A = 1, D = 1 }, Fill = Black, Stroke = Black, LineWidth = 1, Alpha = 1 };
             var stack = new Stack<State>();
             int cur = 0, grads = 0;
             foreach (CanvasCmd c in cmds)
@@ -92,8 +122,9 @@ namespace PD.Game
                     case "layer": cur = (int)a[0]; break;
                     case "save": stack.Push(_st); break;
                     case "restore": if (stack.Count > 0) _st = stack.Pop(); break;
-                    case "translate": _st.Tx += a[0] * _st.Sx; _st.Ty += a[1] * _st.Sy; break;
-                    case "scale": _st.Sx *= a[0]; _st.Sy *= a[1]; break;
+                    case "translate": Translate(a[0], a[1]); break;
+                    case "scale": ScaleT(a[0], a[1]); break;
+                    case "rotate": Rotate(a[0]); break;
                     case "set": SetProp(c); break;
                     case "createLinearGradient": _grads[++grads] = new Grad { X0 = a[0], Y0 = a[1], X1 = a[2], Y1 = a[3] }; break;
                     case "createRadialGradient": _grads[++grads] = new Grad { Radial = true, X0 = a[0], Y0 = a[1], R0 = a[2], X1 = a[3], Y1 = a[4], R1 = a[5] }; break;
@@ -124,11 +155,59 @@ namespace PD.Game
                     case "fillRect": if (on) FillPoly(RectPoly(a[0], a[1], a[2], a[3])); break;
                     case "strokeRect": if (on) StrokePoly(RectPoly(a[0], a[1], a[2], a[3]), true); break;
                     case "drawImage": if (on) Image(c.S, a); break;
+                    case "art": if (on && ArtOf != null) Art(c.S); break;
                 }
             }
         }
 
         static readonly Col Black = new Col { A = 1 };
+
+        // ───── 변환 ─────
+
+        void Translate(double x, double y)
+        {
+            _st.T.E += _st.T.A * x + _st.T.C * y;
+            _st.T.F += _st.T.B * x + _st.T.D * y;
+        }
+
+        void ScaleT(double x, double y)
+        {
+            _st.T.A *= x;
+            _st.T.B *= x;
+            _st.T.C *= y;
+            _st.T.D *= y;
+        }
+
+        void Rotate(double r)
+        {
+            double cs = Math.Cos(r), sn = Math.Sin(r);
+            M t = _st.T;
+            _st.T.A = t.A * cs + t.C * sn;
+            _st.T.B = t.B * cs + t.D * sn;
+            _st.T.C = -t.A * sn + t.C * cs;
+            _st.T.D = -t.B * sn + t.D * cs;
+        }
+
+        P Tp(double x, double y)
+        {
+            M t = _st.T;
+            return new P(t.A * x + t.C * y + t.E, t.B * x + t.D * y + t.F);
+        }
+
+        /// <summary>기기 좌표 → 지금 변환의 사용자 좌표.</summary>
+        static void Inv(M t, double x, double y, out double ux, out double uy)
+        {
+            double det = t.A * t.D - t.B * t.C;
+            if (Math.Abs(det) < 1e-18) { ux = x; uy = y; return; }
+            double dx = x - t.E, dy = y - t.F;
+            ux = (t.D * dx - t.C * dy) / det;
+            uy = (-t.B * dx + t.A * dy) / det;
+        }
+
+        double LineScale
+        {
+            get { return Math.Sqrt(Math.Abs(_st.T.A * _st.T.D - _st.T.B * _st.T.C)); }
+        }
 
         // ───── 상태 ─────
 
@@ -142,6 +221,10 @@ namespace PD.Game
                 case "globalAlpha": if (c.A != null && c.A[0] >= 0 && c.A[0] <= 1) _st.Alpha = c.A[0]; break;
                 case "shadowBlur": _st.ShadowBlur = c.A != null ? c.A[0] : 0; break;
                 case "shadowColor": _st.ShadowColor = ParseColor(c.V); break;
+                case "globalCompositeOperation":
+                    if (c.V == "lighter") _st.Add = true;
+                    else if (c.V == "source-over") _st.Add = false;
+                    break;
             }
         }
 
@@ -153,7 +236,7 @@ namespace PD.Game
             else col = ParseColor(v);
         }
 
-        /// <summary>CSS 색 (#rgb, #rrggbb, rgb(), rgba()). 모르는 글이면 검정.</summary>
+        /// <summary>CSS 색 (#rgb, #rrggbb, #rrggbbaa, rgb(), rgba()). 모르는 글이면 검정.</summary>
         static Col ParseColor(string s)
         {
             if (string.IsNullOrEmpty(s)) return Black;
@@ -188,11 +271,6 @@ namespace PD.Game
             return double.IsNaN(v) ? lo : v < lo ? lo : v > hi ? hi : v;
         }
 
-        P Tp(double x, double y)
-        {
-            return new P(x * _st.Sx + _st.Tx, y * _st.Sy + _st.Ty);
-        }
-
         // ───── 길 ─────
 
         void NewSub(P p)
@@ -217,7 +295,7 @@ namespace PD.Game
             double span = a1 - a0;
             bool full = Math.Abs(span) >= Math.PI * 2 - 1e-9;
             if (full) span = Math.PI * 2;
-            double rDev = Math.Max(Math.Abs(rx * _st.Sx), Math.Abs(ry * _st.Sy));
+            double rDev = Math.Max(Math.Abs(rx), Math.Abs(ry)) * Math.Max(LineScale, Math.Max(Math.Abs(_st.T.A) + Math.Abs(_st.T.C), Math.Abs(_st.T.B) + Math.Abs(_st.T.D)));
             int n = (int)Math.Max(8, Math.Min(96, Math.Ceiling(Math.Abs(span) / (Math.PI * 2) * Math.Max(16, rDev * 1.6))));
             for (int i = 0; i <= n; i++)
             {
@@ -264,13 +342,32 @@ namespace PD.Game
             _st.Clip = _st.Clip == null ? poly : ClipConvex(poly, _st.Clip);
         }
 
-        static List<P> Dedup(List<P> sp)
+        /// <summary>잇달아 같은 점을 뺀다. <paramref name="closed"/>면 끝이 처음과 같을 때 끝도 뺀다 (열린 선은 처음으로 돌아오는 조각을 남긴다).</summary>
+        static List<P> Dedup(List<P> sp, bool closed = true)
         {
             var o = new List<P>();
             foreach (P p in sp)
                 if (o.Count == 0 || Math.Abs(o[o.Count - 1].X - p.X) > 1e-9 || Math.Abs(o[o.Count - 1].Y - p.Y) > 1e-9) o.Add(p);
-            if (o.Count > 1 && Math.Abs(o[0].X - o[o.Count - 1].X) <= 1e-9 && Math.Abs(o[0].Y - o[o.Count - 1].Y) <= 1e-9) o.RemoveAt(o.Count - 1);
+            if (closed && o.Count > 1 && Math.Abs(o[0].X - o[o.Count - 1].X) <= 1e-9 && Math.Abs(o[0].Y - o[o.Count - 1].Y) <= 1e-9) o.RemoveAt(o.Count - 1);
             return o;
+        }
+
+        // ───── 내보내기 ─────
+
+        List<Vtx> Out(string tex)
+        {
+            Run last = Runs.Count > 0 ? Runs[Runs.Count - 1] : null;
+            if (last == null || last.Add != _st.Add || last.Tex != tex)
+            {
+                last = new Run { Add = _st.Add, Tex = tex };
+                Runs.Add(last);
+            }
+            return last.Tris;
+        }
+
+        static void Add(List<Vtx> list, P p, Col c)
+        {
+            list.Add(new Vtx { X = p.X, Y = p.Y, R = c.R, G = c.G, B = c.B, A = c.A, U = p.U, V = p.V });
         }
 
         // ───── 칠하기 ─────
@@ -300,27 +397,22 @@ namespace PD.Game
         void Fan(List<P> poly, Col col, double alpha)
         {
             var c = new Col { R = col.R, G = col.G, B = col.B, A = (float)(col.A * alpha) };
-            if (c.A <= 0) return;
+            if (c.A <= 0 || poly.Count < 3) return;
+            List<Vtx> o = Out("");
             for (int i = 1; i + 1 < poly.Count; i++)
             {
-                Add(Tris, poly[0], c);
-                Add(Tris, poly[i], c);
-                Add(Tris, poly[i + 1], c);
+                Add(o, poly[0], c);
+                Add(o, poly[i], c);
+                Add(o, poly[i + 1], c);
             }
-        }
-
-        static void Add(List<Vtx> list, P p, Col c)
-        {
-            list.Add(new Vtx { X = p.X, Y = p.Y, R = c.R, G = c.G, B = c.B, A = c.A, U = p.U, V = p.V });
         }
 
         static List<KeyValuePair<double, Col>> Sorted(Grad g)
         {
             var s = new List<KeyValuePair<double, Col>>(g.Stops);
-            // 같은 자리의 멈춤은 넣은 차례 (캔버스와 같다)
             var idx = new List<int>();
             for (int i = 0; i < s.Count; i++) idx.Add(i);
-            idx.Sort((a, b) => s[a].Key != s[b].Key ? s[a].Key.CompareTo(s[b].Key) : a - b);
+            idx.Sort((a, b) => s[a].Key != s[b].Key ? s[a].Key.CompareTo(s[b].Key) : a - b);   // 같은 자리의 멈춤은 넣은 차례 (캔버스와 같다)
             var o = new List<KeyValuePair<double, Col>>();
             foreach (int i in idx) o.Add(s[i]);
             return o;
@@ -343,14 +435,19 @@ namespace PD.Game
             return s[s.Count - 1].Value;
         }
 
-        /// <summary>선형 그라데이션: 길을 멈춤의 줄(넷으로 더 나눔)로 잘라 조각마다 꼭짓점의 색을 준다.</summary>
+        /// <summary>선형 그라데이션 (사용자 좌표에서 정한 것): 길을 멈춤의 줄(넷으로 더 나눔)로 잘라 조각마다 꼭짓점의 색을 준다.</summary>
         void FillLinear(List<P> poly, Grad g)
         {
             List<KeyValuePair<double, Col>> s = Sorted(g);
-            P a = Tp(g.X0, g.Y0), b = Tp(g.X1, g.Y1);
-            double dx = b.X - a.X, dy = b.Y - a.Y, dd = dx * dx + dy * dy;
+            double dx = g.X1 - g.X0, dy = g.Y1 - g.Y0, dd = dx * dx + dy * dy;
             if (dd <= 0) return;                     // 캔버스: 길이가 0인 선형 그라데이션은 칠하지 않는다
-            Func<P, double> tOf = p => ((p.X - a.X) * dx + (p.Y - a.Y) * dy) / dd;
+            M t = _st.T;
+            Func<P, double> tOf = p =>
+            {
+                double ux, uy;
+                Inv(t, p.X, p.Y, out ux, out uy);
+                return ((ux - g.X0) * dx + (uy - g.Y0) * dy) / dd;
+            };
             var cuts = new List<double>();
             for (int i = 0; i < s.Count; i++)
             {
@@ -358,49 +455,61 @@ namespace PD.Game
                 if (i + 1 < s.Count)
                     for (int k = 1; k < 4; k++) cuts.Add(s[i].Key + (s[i + 1].Key - s[i].Key) * k / 4);
             }
+            List<Vtx> o = Out("");
             double lo = double.NegativeInfinity;
             for (int i = 0; i <= cuts.Count; i++)
             {
                 double hi = i < cuts.Count ? cuts[i] : double.PositiveInfinity;
                 if (hi <= lo) { lo = hi; continue; }
                 List<P> piece = poly;
-                if (!double.IsNegativeInfinity(lo)) piece = HalfPlane(piece, p => tOf(p) - lo);
-                if (!double.IsPositiveInfinity(hi)) piece = HalfPlane(piece, p => hi - tOf(p));
+                double l0 = lo, h0 = hi;
+                if (!double.IsNegativeInfinity(lo)) piece = HalfPlane(piece, p => tOf(p) - l0);
+                if (!double.IsPositiveInfinity(hi)) piece = HalfPlane(piece, p => h0 - tOf(p));
                 if (piece.Count >= 3)
                     for (int j = 1; j + 1 < piece.Count; j++)
                     {
-                        AddG(piece[0], At(s, tOf(piece[0])));
-                        AddG(piece[j], At(s, tOf(piece[j])));
-                        AddG(piece[j + 1], At(s, tOf(piece[j + 1])));
+                        AddG(o, piece[0], At(s, tOf(piece[0])));
+                        AddG(o, piece[j], At(s, tOf(piece[j])));
+                        AddG(o, piece[j + 1], At(s, tOf(piece[j + 1])));
                     }
                 lo = hi;
             }
         }
 
-        void AddG(P p, Col c)
+        void AddG(List<Vtx> o, P p, Col c)
         {
             c.A = (float)(c.A * _st.Alpha);
-            Add(Tris, p, c);
+            Add(o, p, c);
         }
 
-        /// <summary>같은 가운데의 원형 그라데이션 (가운데가 다르면 바깥 원의 가운데로 근사): 안쪽 원판, 고리(64조각), 바깥(마지막 색, 투명이면 그리지 않는다).</summary>
+        /// <summary>
+        /// 원형 그라데이션 (사용자 좌표, 가운데가 다르면 바깥 원의 가운데로 근사): 안쪽 원판(첫 색), 고리(멈춤 사이, 64조각), 바깥(마지막 색, 투명이면 그리지 않는다).
+        /// 사용자 좌표에서 만들어 지금 변환으로 옮긴다 (scale(1, 0.24)이면 납작한 타원).
+        /// </summary>
         void FillRadial(List<P> poly, Grad g)
         {
             List<KeyValuePair<double, Col>> s = Sorted(g);
-            P c = Tp(g.X1, g.Y1);
-            double k = Math.Max(Math.Abs(_st.Sx), Math.Abs(_st.Sy)), r0 = g.R0 * k, r1 = g.R1 * k;
+            double cx = g.X1, cy = g.Y1, r0 = g.R0, r1 = g.R1;
             if (r1 <= r0) return;
             const int N = 64;
+            M t = _st.T;
             Func<double, Col> colAt = r => At(s, (r - r0) / (r1 - r0));
-            // 안쪽 원판 (반지름 r0까지 첫 색)
+            Func<P, double> rOf = p =>
+            {
+                double ux, uy;
+                Inv(t, p.X, p.Y, out ux, out uy);
+                return Math.Sqrt((ux - cx) * (ux - cx) + (uy - cy) * (uy - cy));
+            };
+            List<Vtx> o = Out("");
             if (r0 > 0)
             {
                 var disc = new List<P>();
-                for (int i = 0; i < N; i++) disc.Add(new P(c.X + Math.Cos(i * Math.PI * 2 / N) * r0, c.Y + Math.Sin(i * Math.PI * 2 / N) * r0));
+                for (int i = 0; i < N; i++) disc.Add(Tp(cx + Math.Cos(i * Math.PI * 2 / N) * r0, cy + Math.Sin(i * Math.PI * 2 / N) * r0));
+                if (Area(disc) < 0) disc.Reverse();
                 List<P> d = ClipConvex(disc, poly);
                 Fan(d, s[0].Value, _st.Alpha);
+                o = Out("");
             }
-            // 고리: 멈춤 사이를 반지름으로 나눈다
             var radii = new List<double> { r0 };
             for (int i = 0; i < s.Count; i++)
             {
@@ -416,25 +525,30 @@ namespace PD.Game
                     double t0 = i * Math.PI * 2 / N, t1 = (i + 1) * Math.PI * 2 / N;
                     var quad = new List<P>
                     {
-                        new P(c.X + Math.Cos(t0) * ra, c.Y + Math.Sin(t0) * ra), new P(c.X + Math.Cos(t0) * rb, c.Y + Math.Sin(t0) * rb),
-                        new P(c.X + Math.Cos(t1) * rb, c.Y + Math.Sin(t1) * rb), new P(c.X + Math.Cos(t1) * ra, c.Y + Math.Sin(t1) * ra),
+                        Tp(cx + Math.Cos(t0) * ra, cy + Math.Sin(t0) * ra), Tp(cx + Math.Cos(t0) * rb, cy + Math.Sin(t0) * rb),
+                        Tp(cx + Math.Cos(t1) * rb, cy + Math.Sin(t1) * rb), Tp(cx + Math.Cos(t1) * ra, cy + Math.Sin(t1) * ra),
                     };
                     List<P> q = ClipConvex(quad, poly);
                     if (q.Count < 3) continue;
                     for (int j = 1; j + 1 < q.Count; j++)
                     {
-                        AddG(q[0], colAt(Dist(q[0], c)));
-                        AddG(q[j], colAt(Dist(q[j], c)));
-                        AddG(q[j + 1], colAt(Dist(q[j + 1], c)));
+                        AddG(o, q[0], colAt(rOf(q[0])));
+                        AddG(o, q[j], colAt(rOf(q[j])));
+                        AddG(o, q[j + 1], colAt(rOf(q[j + 1])));
                     }
                 }
             }
-            // 바깥은 마지막 색: 투명이 아니면 근사로 길 전체를 먼저 깔지 않고 그리지 않는다 (지금 쓰는 그라데이션은 바깥이 투명하다)
         }
 
-        static double Dist(P p, P c)
+        static double Area(List<P> p)
         {
-            return Math.Sqrt((p.X - c.X) * (p.X - c.X) + (p.Y - c.Y) * (p.Y - c.Y));
+            double a = 0;
+            for (int i = 0; i < p.Count; i++)
+            {
+                P u = p[i], v = p[(i + 1) % p.Count];
+                a += u.X * v.Y - v.X * u.Y;
+            }
+            return a / 2;
         }
 
         // ───── 선 ─────
@@ -443,20 +557,19 @@ namespace PD.Game
         {
             for (int i = 0; i < _path.Count; i++)
             {
-                List<P> sp = Dedup(_path[i]);
                 bool closed = _closed[i];
+                List<P> sp = Dedup(_path[i], closed);
                 if (sp.Count >= 2) StrokePoly(sp, closed);
             }
         }
 
         void StrokePoly(List<P> pts, bool closed)
         {
-            pts = Dedup(pts);
+            pts = Dedup(pts, closed);
             if (pts.Count < 2) return;
-            double lw = _st.LineWidth * Math.Max(Math.Abs(_st.Sx), Math.Abs(_st.Sy));
-            Col col = _st.Stroke;
+            double lw = _st.LineWidth * LineScale;
             if (_st.ShadowBlur > 0 && _st.ShadowColor.A > 0) Glow(pts, closed, lw);
-            Ribbon(pts, closed, lw, col, _st.Alpha);
+            Ribbon(pts, closed, lw, _st.Stroke, _st.Alpha);
         }
 
         /// <summary>
@@ -502,8 +615,28 @@ namespace PD.Game
         /// <summary>폭 <paramref name="w"/>의 띠: 꼭짓점마다 두 옆을 뾰족하게 이어(4배까지) 조각이 겹치지 않게.</summary>
         void Ribbon(List<P> pts, bool closed, double w, Col col, double alpha)
         {
+            var c = new Col { R = col.R, G = col.G, B = col.B, A = (float)(col.A * alpha) };
+            if (c.A <= 0) return;
+            List<Vtx> o = Out("");
+            foreach (List<P> quad in RibbonQuads(pts, closed, w))
+            {
+                List<P> q = _st.Clip != null ? ClipConvex(quad, _st.Clip) : quad;
+                if (q.Count < 3) continue;
+                for (int k = 1; k + 1 < q.Count; k++)
+                {
+                    Add(o, q[0], c);
+                    Add(o, q[k], c);
+                    Add(o, q[k + 1], c);
+                }
+            }
+        }
+
+        /// <summary>선의 조각마다의 사각형 (뾰족한 이음).</summary>
+        static List<List<P>> RibbonQuads(List<P> pts, bool closed, double w)
+        {
+            var outp = new List<List<P>>();
             int n = pts.Count;
-            if (n < 2) return;
+            if (n < 2) return outp;
             int segs = closed ? n : n - 1;
             var left = new P[n];
             var right = new P[n];
@@ -512,18 +645,9 @@ namespace PD.Game
             {
                 bool hasPrev = closed || i > 0, hasNext = closed || i < n - 1;
                 P cur = pts[i];
-                double nx = 0, ny = 0;
-                double px = 0, py = 0, qx = 0, qy = 0;
-                if (hasPrev)
-                {
-                    P prev = pts[(i - 1 + n) % n];
-                    Normal(prev, cur, out px, out py);
-                }
-                if (hasNext)
-                {
-                    P next = pts[(i + 1) % n];
-                    Normal(cur, next, out qx, out qy);
-                }
+                double nx = 0, ny = 0, px = 0, py = 0, qx = 0, qy = 0;
+                if (hasPrev) Normal(pts[(i - 1 + n) % n], cur, out px, out py);
+                if (hasNext) Normal(cur, pts[(i + 1) % n], out qx, out qy);
                 if (hasPrev && hasNext)
                 {
                     nx = px + qx;
@@ -544,21 +668,12 @@ namespace PD.Game
                 left[i] = new P(cur.X + nx * hw, cur.Y + ny * hw);
                 right[i] = new P(cur.X - nx * hw, cur.Y - ny * hw);
             }
-            var c = new Col { R = col.R, G = col.G, B = col.B, A = (float)(col.A * alpha) };
-            if (c.A <= 0) return;
             for (int s = 0; s < segs; s++)
             {
                 int i = s, j = (s + 1) % n;
-                var quad = new List<P> { left[i], left[j], right[j], right[i] };
-                if (_st.Clip != null) quad = ClipConvex(quad, _st.Clip);
-                if (quad.Count < 3) continue;
-                for (int k = 1; k + 1 < quad.Count; k++)
-                {
-                    Add(Tris, quad[0], c);
-                    Add(Tris, quad[k], c);
-                    Add(Tris, quad[k + 1], c);
-                }
+                outp.Add(new List<P> { left[i], left[j], right[j], right[i] });
             }
+            return outp;
         }
 
         static void Normal(P a, P b, out double nx, out double ny)
@@ -571,26 +686,52 @@ namespace PD.Game
 
         // ───── 그림 ─────
 
-        /// <summary>그림자 그림만 (28 × 10. 'up:'은 4배로 키운 112 × 40의 자리). 나머지(몸)는 스프라이트가 그린다.</summary>
+        /// <summary>
+        /// 그림: 그림자('img:shadow' 28 × 10, 'up:img:shadow…' 4배로 키운 112 × 40의 자리), 빛 알갱이('glow:…'), 속성 문양('motif:…'). 인자가 넷이면 그림 전체.
+        /// 몬스터의 몸('codex:…', 'c16:…')과 얼굴('face:…')은 그리지 않는다 (스프라이트와 UI가 그린다).
+        /// </summary>
         void Image(string src, double[] a)
         {
             if (src == null) return;
-            double iw = 28, ih = 10;
-            if (src.StartsWith("up:img:shadow", StringComparison.Ordinal)) { iw = 112; ih = 40; }
-            else if (src != "img:shadow") return;
-            double sx = a[0], sy = a[1], sw = a[2], sh = a[3], dx = a[4], dy = a[5], dw = a[6], dh = a[7];
+            string tex;
+            double iw = 1, ih = 1;
+            if (src == "img:shadow") { tex = "img:shadow"; iw = 28; ih = 10; }
+            else if (src.StartsWith("up:img:shadow", StringComparison.Ordinal)) { tex = "img:shadow"; iw = 112; ih = 40; }
+            else if (src.StartsWith("glow:", StringComparison.Ordinal) || src.StartsWith("motif:", StringComparison.Ordinal)) tex = src;
+            else return;
+            double sx, sy, sw, sh, dx, dy, dw, dh;
+            if (a.Length >= 8) { sx = a[0]; sy = a[1]; sw = a[2]; sh = a[3]; dx = a[4]; dy = a[5]; dw = a[6]; dh = a[7]; }
+            else { sx = 0; sy = 0; sw = iw; sh = ih; dx = a[0]; dy = a[1]; dw = a[2]; dh = a[3]; }
+            Quad(tex, dx, dy, dw, dh, (float)(sx / iw), (float)(sy / ih), (float)((sx + sw) / iw), (float)((sy + sh) / ih));
+        }
+
+        void Quad(string tex, double dx, double dy, double dw, double dh, float u0, float v0, float u1, float v1)
+        {
             Func<double, double, float, float, P> V = (x, y, u, v) => { P p = Tp(x, y); p.U = u; p.V = v; return p; };
-            float u0 = (float)(sx / iw), u1 = (float)((sx + sw) / iw), v0 = (float)(sy / ih), v1 = (float)((sy + sh) / ih);
             var quad = new List<P> { V(dx, dy, u0, v0), V(dx + dw, dy, u1, v0), V(dx + dw, dy + dh, u1, v1), V(dx, dy + dh, u0, v1) };
+            if (Area(quad) < 0) quad.Reverse();
             if (_st.Clip != null) quad = ClipConvex(quad, _st.Clip);
             var c = new Col { R = 1, G = 1, B = 1, A = (float)_st.Alpha };
             if (quad.Count < 3 || c.A <= 0) return;
+            List<Vtx> o = Out(tex);
             for (int k = 1; k + 1 < quad.Count; k++)
             {
-                Add(ImgTris, quad[0], c);
-                Add(ImgTris, quad[k], c);
-                Add(ImgTris, quad[k + 1], c);
+                Add(o, quad[0], c);
+                Add(o, quad[k], c);
+                Add(o, quad[k + 1], c);
             }
+        }
+
+        /// <summary>캐릭터 그림 ('art|id|발 x|발 y|배율|…'): 칸의 발 자리를 (x, y)에 두고 화소 하나를 배율 × UnitPerPx로. U, V는 칸 안의 0 ~ 1 (위가 0).</summary>
+        void Art(string args)
+        {
+            string[] p = (args ?? "").Split('|');
+            if (p.Length < 4) return;
+            ArtFrame? f = ArtOf(p[0]);
+            if (f == null) return;
+            ArtFrame fr = f.Value;
+            double x = JsNum.Parse(p[1]), y = JsNum.Parse(p[2]), k = JsNum.Parse(p[3]) * fr.UnitPerPx;
+            Quad("art:" + p[0], x - fr.PivotX * k, y - fr.PivotY * k, fr.W * k, fr.H * k, 0, 0, 1, 1);
         }
 
         // ───── 볼록 자르기 (Sutherland–Hodgman) ─────

@@ -177,6 +177,13 @@ namespace PD.SpriteArt
             view.sprite = frames[Mathf.Clamp(index, 0, frames.Length - 1)];
         }
 
+        /// <summary>동작의 i번째 칸 (없으면 null).</summary>
+        public Sprite Frame(string anim, int index)
+        {
+            if (metadata == null || !sprites.TryGetValue(anim, out var frames) || frames.Length == 0) return null;
+            return frames[Mathf.Clamp(index, 0, frames.Length - 1)];
+        }
+
         /// <summary>색 (곱하기)과 알파를 바로 정한다 (ShowFrame과 같이 쓴다).</summary>
         public void SetTint(Color c)
         {

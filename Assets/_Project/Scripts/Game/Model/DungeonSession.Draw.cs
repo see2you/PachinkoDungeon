@@ -7,7 +7,7 @@ namespace PD.Game
 {
     /// <summary>
     /// 던전 화면의 그리기 (HTML game.js의 drawRoomStrip, drawBallPanel, drawGauge, drawScene(DungeonSession.Scene.cs), drawParty, drawFlies, drawOverlays, drawRoulette, veil, rr, dText, dot을 글 그대로).
-    /// <see cref="Canvas"/>에 적고 화면(DungeonCanvasView, 장면의 바닥은 DungeonBackLayer)이 그린다. 캐릭터와 적은 스프라이트(CombatStage), 이펙트와 컷인은 U4-d3.
+    /// <see cref="Canvas"/>에 적고 화면(DungeonCanvasView, 장면의 바닥과 컷인의 띠는 DungeonMeshLayer)이 그린다. 캐릭터와 적은 스프라이트(CombatStage), 컷인과 등급의 빛은 DungeonFx (U4-d3a), 나머지 이펙트는 U4-d3b.
     /// </summary>
     public sealed partial class DungeonSession
     {
@@ -35,6 +35,7 @@ namespace PD.Game
             else DrawScenePopups(t);
             DrawParty();
             DrawFlies(t);
+            if (SceneArt && Effects != null) Effects.DrawCutin(c);   // 컷인은 장면 위, 위쪽 정보(y 0 ~ 200) 아래 (띠는 층 2: 스프라이트 위의 메시, 이름은 층 0)
             DrawOverlays(t);
             c.Restore();
         }

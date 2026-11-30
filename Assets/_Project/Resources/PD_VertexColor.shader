@@ -1,10 +1,12 @@
-// 던전 장면의 바닥 층(DungeonBackLayer)의 메시: 그림 × 꼭짓점 색, 알파로 겹침. 빛을 받지 않는다 (U4-d2).
-// URP(2D Renderer)에서 LightMode가 없는 패스는 SRPDefaultUnlit으로 그린다. Resources에 두어 빌드에 들어간다 (DungeonBackLayer가 Resources.Load로 부른다).
+// 던전 캔버스의 층을 그리는 메시(DungeonMeshLayer): 그림 × 꼭짓점 색. 빛을 받지 않는다 (U4-d2, U4-d3a).
+// _DstBlend: 10(OneMinusSrcAlpha)이면 보통 섞기, 1(One)이면 캔버스의 'lighter'(더하기).
+// URP(2D Renderer)에서 LightMode가 없는 패스는 SRPDefaultUnlit으로 그린다. Resources에 두어 빌드에 들어간다 (DungeonMeshLayer가 Resources.Load로 부른다).
 Shader "PD/VertexColor"
 {
     Properties
     {
         _MainTex ("Texture", 2D) = "white" {}
+        _DstBlend ("Dst Blend", Float) = 10
     }
     SubShader
     {
@@ -12,7 +14,7 @@ Shader "PD/VertexColor"
         Cull Off
         Lighting Off
         ZWrite Off
-        Blend SrcAlpha OneMinusSrcAlpha
+        Blend SrcAlpha [_DstBlend]
 
         Pass
         {

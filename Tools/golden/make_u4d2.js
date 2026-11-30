@@ -10,15 +10,17 @@
    잘라 오는 것: make_u4d.js의 것 + heroStep, heroFront, seatOf, heroX, heroY, heroTopY, mobGeo, mobUp, mobTopY, mobXs, mobOrder, codexOf, resolveMobArt,
      zinfo, zk, blit, blitSpr, atkSpec, atkSince, drawHero, drawDunTiles, drawMobCodex, drawMob, drawScene. 상수 줄(TILE_D, HERO_H, HERO_SC, WALK_PX, SPR_WANT,
      C16, MOB_SLOT, MOB_STAGGER, SCENE, MOB_FADE 등)과 resize()의 스프라이트 배율 줄도 글 그대로인지 본다.
-   가짜로 두는 것: 화면(DOM), 소리, 이펙트(Fx: sceneTransform, drawBack, drawFront, sync는 아무것도 안 함, casting은 거짓, atkCfg는 표 fx_{id}_atk),
-     캐릭터 그림(Art.draw와 Art.light는 부른 인자를 'art|…', 'light|…'로 적는다: 유니티는 스프라이트로 그린다), 스킬 아트의 상태 표시(window.FxStatus 없음: U4-d3),
+   이펙트(js/fx.js)는 진짜 (fx_loader.js): reset, tick, theme, startCut, endCut, drawCutin (U4-d3a: 큰 스킬의 컷인). 등급의 빛 Art.light도 진짜 (art.js + kit.js).
+   가짜로 두는 것: 화면(DOM), 소리, 나머지 이펙트(Fx: attack, enemyAttack, playSkill, sceneTransform, drawBack, drawFront, sync, clearAttacks, releaseBattle은 아무것도 안 함,
+     casting은 거짓, atkCfg는 표 fx_{id}_atk: U4-d3b), 캐릭터 그림(Art.draw는 부른 인자를 'art|…'로 적는다: 유니티는 스프라이트로 그린다),
+     스킬 아트의 상태 표시(window.FxStatus 없음: U4-d3b),
      그림(몬스터 Codex 시트는 'codex:종', 그림자 'img:shadow'. 빛깔을 입히는 작은 캔버스 c16Cv와 키우는 캔버스 upCv는 그 위에 한 일을 이름에 붙인다),
      Codex 시트는 모두 불러와 있다 (유니티는 넷 모두 그림이 있다). 지속 콘텐츠(Content: U5).
    화면 배율(devicePixelRatio, 캔버스 폭)은 판마다 준다 (sprK와 blit의 정수 맞춤이 바뀐다).
-   난수: 규칙은 Math.random 하나 = makeRand(씨앗). 화면만 쓰는 난수(onHit의 소리 높이, onKill의 날아가는 구슬, drawScene의 흔들림)는
-     글의 Math.random()을 fxRandom()으로 바꿔 makeRand(씨앗 + 1) (유니티도 따로 둔다).
+   난수: 규칙은 Math.random 하나 = makeRand(씨앗). 화면만 쓰는 난수(onHit의 소리 높이, onKill의 날아가는 구슬, drawScene의 흔들림, fx.js의 startCut)는
+     글의 Math.random()을 fxRandom()으로 바꿔 makeRand(씨앗 + 1) 하나를 같이 쓴다 (유니티도 따로 둔다).
    그리기는 가짜 캔버스가 부른 것을 한 줄씩 적는다 (make_u4d.js와 같다. 그라데이션은 'createLinearGradient|…', 'addColorStop|번호|자리|색', 'set|fillStyle|grad:번호').
-   프레임마다 그 글의 SHA-256 앞 16자리를 30프레임씩 묶어 적고, 900프레임마다 글 전체를 적는다.
+   프레임마다 그 글의 SHA-256 앞 16자리를 30프레임씩 묶어 적고, 900프레임마다와 판의 첫 컷인의 4·30프레임 뒤에 글 전체를 적는다.
 
    바닥 층의 화소: 몇 프레임(싸움, 슬롯 테두리, 배수 방, 흔들림, 4배로 키운 그림자, 쓰러진 캐릭터)의 글을 Chromium의 캔버스에 바닥 층만 다시 그려
    8 × 8 화소의 평균 색을 적는다 (유니티가 메시로 그리는 SceneMesh와 견준다). 층의 표시는 잘라 온 글의 네 곳에 넣는다 (지문에서는 뺀다).
@@ -28,6 +30,7 @@
 const fs = require('fs');
 const path = require('path');
 const crypto = require('crypto');
+const L = require('./fx_loader.js');
 
 const build = path.resolve(process.argv[2] || '');
 if (!process.argv[2] || !fs.existsSync(path.join(build, 'js', 'game.js'))) {
@@ -129,12 +132,12 @@ const frameBody = between("    if (phase === 'dungeon' && run) {\n", "    } else
 if (frameBody.indexOf('drawDungeon(); renderSignDungeon();') < 0) fail('frame의 던전 갈래가 바뀌었다');
 body += '  function frameDungeon(now) {\n' + frameHead + frameBody.replace('drawDungeon(); renderSignDungeon();', 'drawDungeon();') + '    }\n  }\n';
 const shownLine = lineText("    if (fxD.shown !== run.balls) { const gap = run.balls - fxD.shown; fxD.shown += reduceMotion || Math.abs(gap) < 3 ? gap : Math.sign(gap) * Math.ceil(Math.abs(gap) * 0.14); }");
-// drawDungeon: 바탕(그라데이션)과 컷인(Fx.drawCutin, U4-d3)은 빼고 같은 차례로
+// drawDungeon: 바탕(그라데이션)은 빼고 같은 차례로 (컷인 Fx.drawCutin은 drawFlies와 drawOverlays 사이)
 const drawSrc = fnText('drawDungeon');
 for (const s of ["drawRoomStrip(); if (stageNow.noBalls) drawContentHead(); else { drawBallPanel(t); drawGauge(t); } drawScene(t); drawParty(); drawFlies(t);", 'Fx.drawCutin(c);', 'drawOverlays(t);'])
   if (drawSrc.indexOf(s) < 0) fail('drawDungeon의 차례가 바뀌었다: ' + s);
 body += '  function drawDungeon() {\n    const t = dnow(), c = dctx;\n' + shownLine +
-  '    c.save();\n    drawRoomStrip(); if (stageNow.noBalls) drawContentHead(); else { drawBallPanel(t); drawGauge(t); } drawScene(t); drawParty(); drawFlies(t);\n    drawOverlays(t);\n    c.restore();\n  }\n';
+  '    c.save();\n    drawRoomStrip(); if (stageNow.noBalls) drawContentHead(); else { drawBallPanel(t); drawGauge(t); } drawScene(t); drawParty(); drawFlies(t);\n    Fx.drawCutin(c);\n    drawOverlays(t);\n    c.restore();\n  }\n';
 
 /* 색과 글꼴 */
 const rootVars = {};
@@ -217,6 +220,7 @@ function makeSmallCanvas(prefix) {
   return { cv: cv, ctx: ctx };
 }
 const env0 = { measure: null };
+const ArtReal = L.loadArt(build);
 const measured = {};
 for (const s of ['0', '1', '2', '3', '4', '5', '6', '7', '8', '9', ',', '1,000', '9,999', '10,000', '12,345', '100,000', '1,234,567', '88,888']) measured['30px disp|' + s] = null;
 env0.measure = function (s, font) { const k = font + '|' + s; if (!(k in measured)) measured[k] = null; return measured[k] === null ? 50 : measured[k]; };
@@ -253,22 +257,23 @@ function runCase(c) {
   let frameNo = -1, nowMs = 0;
   const frameOut = [];
   const c16 = makeSmallCanvas('c16:'), up = makeSmallCanvas('up:');
+  const fxRandom = makeRand(c.seed + 1), FxR = L.loadFx(build, tables, fxRandom), cutAt = [];   // 컷인이 시작한 프레임 (그 몇 프레임 뒤의 글 전체도 적는다)
   const env = {
     DB: DB, Rules: Rules, createRun: Dungeon.createRun, COL: COL, save: save, wCss: c.screen[0], dpr: c.screen[1],
     Content: { bump: function () { return false; }, achAdd: function () {} },
-    Fx: { reset: function () {}, sync: function () {}, clearAttacks: function () {}, attack: function () {}, enemyAttack: function () {}, startCut: function () {}, endCut: function () {},
-      playSkill: function () {}, releaseBattle: function () {}, tick: function () {}, theme: function () { return {}; }, atkCfg: function (id) { return tables['fx_' + id + '_atk'] || null; },
-      sceneTransform: function () {}, drawBack: function () {}, drawFront: function () {}, casting: function () { return false; } },
+    Fx: { reset: FxR.reset, tick: FxR.tick, theme: FxR.theme, startCut: function (q) { cutAt.push(frameNo); FxR.startCut(q); }, endCut: FxR.endCut, drawCutin: FxR.drawCutin,
+      sync: function () {}, clearAttacks: function () {}, attack: function () {}, enemyAttack: function () {}, playSkill: function () {}, releaseBattle: function () {},
+      atkCfg: function (id) { return tables['fx_' + id + '_atk'] || null; }, sceneTransform: function () {}, drawBack: function () {}, drawFront: function () {}, casting: function () { return false; } },
     Art: { has: function () { return true; }, tipOf: function () { return null; }, boxOf: function () { return null; },
       draw: function () { frameOut.push(['art'].concat([].slice.call(arguments, 1).map(S)).join('|')); return true; },
-      light: function () { frameOut.push(['light'].concat([].slice.call(arguments, 1).map(S)).join('|')); } },
+      light: ArtReal.light },
     $: function (id) {
       return { classList: { toggle: function () {}, add: function () {}, remove: function () {} }, set hidden(v) { if (id === 'autoNote' || id === 'autoBtn') log.push([frameNo, 'hidden', id, v ? 1 : 0]); },
         set textContent(v) { log.push([frameNo, 'text', id, v]); }, querySelectorAll: function () { return []; } };
     },
     state: { get speed() { return save.set.speed; } },
     performance: { now: function () { return nowMs; } },
-    fxRandom: makeRand(c.seed + 1),
+    fxRandom: fxRandom,
     icoHtml: function (k) { return '{ico:' + k + '}'; },
     faceCanvas: function (id) { return { face: id }; },
     drawIcon: function (cx, kind, x, y, s) { cx.icon(kind, x, y, s); },
@@ -310,6 +315,7 @@ function runCase(c) {
     samplePix(c, frameNo, frameOut);
     block.push(sha256(text).slice(0, 16));
     if (frameNo % 900 === 0) { full.push([frameNo, text]); scroll.push([frameNo, g.wallScroll]); }
+    else if (cutAt.length && (frameNo === cutAt[0] + 4 || frameNo === cutAt[0] + 30)) full.push([frameNo, text]);
     if (block.length === 30) { draws.push(sha256(block.join(',')).slice(0, 16)); block = []; }
   }
   if (block.length) draws.push(sha256(block.join(',')).slice(0, 16));
@@ -322,7 +328,7 @@ function runCase(c) {
 const PIX = [];
 const pixSeen = {};
 function samplePix(c, frameNo, lines) {
-  if (PIX.length >= 14 || frameNo < 60) return;
+  if (PIX.length >= 18 || frameNo < 60) return;
   const t = lines.join('\n'), kinds = [];
   if (/^drawImage\|codex:/m.test(t)) kinds.push('fight');
   if (/^strokeRect\|13\|206/m.test(t)) kinds.push('slot');
@@ -330,9 +336,10 @@ function samplePix(c, frameNo, lines) {
   if (/^clip\ntranslate\|/m.test(t)) kinds.push('shake');
   if (t.indexOf('drawImage|up:img:shadow') >= 0) kinds.push('up');
   if (/^art\|[a-z]+\|[^|]+\|[^|]+\|[^|]+\|[^|]+\|-1\|false/m.test(t)) kinds.push('dead');
+  if (/^createRadialGradient\|4\|0\|4\|4\|0\|70$/m.test(t)) kinds.push('light');
   for (const k of kinds) {
     const key = c.name + '|' + k;
-    if (pixSeen[key] || pixSeen['k|' + k] >= 3) continue;
+    if (pixSeen[key] || pixSeen['k|' + k] >= (k === 'light' ? 2 : 3) || (k !== 'light' && PIX.length >= 16)) continue;
     pixSeen[key] = 1; pixSeen['k|' + k] = (pixSeen['k|' + k] || 0) + 1;
     PIX.push({ run: c.name, frame: frameNo, kind: k, log: sceneOnly(lines) });
     return;
@@ -383,7 +390,7 @@ async function renderPix() {
         else if (op === 'createRadialGradient') grads[++gn] = c.createRadialGradient(n[0], n[1], n[2], n[3], n[4], n[5]);
         else if (op === 'addColorStop') grads[p[1]].addColorStop(Number(p[2]), p.slice(3).join('|'));
         else if (['save', 'restore', 'beginPath', 'closePath', 'clip'].indexOf(op) >= 0) c[op]();
-        else if (['moveTo', 'lineTo', 'rect', 'arc', 'ellipse', 'quadraticCurveTo', 'translate', 'scale'].indexOf(op) >= 0) c[op].apply(c, n);
+        else if (['moveTo', 'lineTo', 'rect', 'arc', 'ellipse', 'quadraticCurveTo', 'translate', 'scale', 'rotate'].indexOf(op) >= 0) c[op].apply(c, n);
         else if (['fill', 'stroke'].indexOf(op) >= 0) { if (on) c[op](); }
         else if (['fillRect', 'strokeRect'].indexOf(op) >= 0) { if (on) c[op](n[0], n[1], n[2], n[3]); }
         else if (op === 'drawImage' && on) {
@@ -466,6 +473,7 @@ const CASES = [
   { name: '2-5 강한 덱 흔들림', seed: 23, screen: [352, 2], chars: 'hero:20,rian:20,fin:20,orvin:20,sena:20', deck: 'rian,hero,fin,orvin', cleared: 204, level: 30, fspec: [23, 6000, 'jitter'], acts: [] },
   { name: '연속 진행 3배속', seed: 17, screen: [352, 3], chars: 'hero:5,rian:5,fin:5,sena:5', deck: 'rian,hero,fin,sena', auto: 1, speed: 3, fspec: [17, 6000, 'even'], acts: [] },
   { name: '5-1 화산 (대신 그림)', seed: 51, screen: [352, 2], chars: 'hero:40,rian:40,fin:40,orvin:40,sena:40', deck: 'rian,hero,fin,orvin', cleared: 410, level: 60, speed: 3, fspec: [51, 4000, 'slow'], acts: [] },
+  { name: '2-5 높은 등급 (컷인과 빛)', seed: 25, screen: [352, 2], chars: 'hero:20,kiki:20,mira:20,mora:20,aila:20', deck: 'kiki,mira,mora,aila', cleared: 204, level: 30, fspec: [25, 4800, 'even'], acts: [] },
 ];
 
 (async function () {

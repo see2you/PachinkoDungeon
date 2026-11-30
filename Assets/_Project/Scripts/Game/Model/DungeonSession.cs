@@ -244,6 +244,7 @@ namespace PD.Game
             ClearInfo = null;
             ResolveMobArt(StageNow);
             _walk.Clear();
+            Effects?.Reset();
             List<PartyMemberDef> party = PartyOverride != null ? PartyOverride() : GameRules.PartyOf(_db, _save);
             foreach (PartyMemberDef p in party) p.Lead = _lead(p.Id);
             LastRun = new LastRunInfo
@@ -323,6 +324,7 @@ namespace PD.Game
             {
                 double speed = _save.Set.Speed;
                 double left = el * speed;
+                double bt0 = Run.Bt;
                 while (left > 1e-6)
                 {
                     double d = JsMath.Min(1.0 / 60, left);
@@ -334,6 +336,7 @@ namespace PD.Game
                         Run.Step(d, d / speed);
                     }
                 }
+                Effects?.Tick(el, Run.Bt, Run.Bt - bt0);
                 if (Run.Phase == DungeonPhase.Done && LastRun != null && !LastRun.Popped)
                 {
                     if (AutoNote != null)
@@ -659,11 +662,13 @@ namespace PD.Game
 
             public override void OnCutin(HeroUnit hero, SkillDef skill, double sec)
             {
+                s.StartCut(hero, skill, sec);
                 P?.OnCutin(hero, skill, sec);
             }
 
             public override void OnCutinEnd(HeroUnit hero, SkillDef skill)
             {
+                s.Effects?.EndCut();
                 P?.OnCutinEnd(hero, skill);
             }
 
