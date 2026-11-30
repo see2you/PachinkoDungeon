@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# 유니티와 같은 Mono 런타임(BCL)으로 PD.Core, PD.Data, PD.Save, PD.Game의 Boot/와 EditMode 테스트를 돌린다.
+# 유니티와 같은 Mono 런타임(BCL)으로 PD.Core, PD.Data, PD.Save, PD.Game의 Boot/·Model/과 EditMode 테스트를 돌린다.
 #   쓰는 법 (어디서든): Tools/dotnet/test_mono.sh            모두
 #                       Tools/dotnet/test_mono.sh --where "class == PD.Tests.U2aTableTests"
 # 왜: .NET 8(test.sh)과 Mono는 BCL이 다르다. 예를 들어 Mono의 double.Parse는 정확히 반올림하지 않아 유니티에서만 틀리는 일이 있었다
@@ -34,7 +34,7 @@ if [ ! -f "$deps/Newtonsoft.Json.dll" ]; then
 fi
 
 p="$root/Assets/_Project"
-mapfile -t srcs < <(find "$p/Scripts/Core" "$p/Scripts/Data" "$p/Scripts/Save" "$p/Scripts/Game/Boot" "$p/Tests/EditMode" -name '*.cs' | sort)
+mapfile -t srcs < <(find "$p/Scripts/Core" "$p/Scripts/Data" "$p/Scripts/Save" "$p/Scripts/Game/Boot" "$p/Scripts/Game/Model" "$p/Tests/EditMode" -name '*.cs' | sort)
 mcs -nologo -langversion:experimental -warnaserror -target:library -out:"$out/PD.All.dll" \
     -r:System.Numerics.dll -r:"$deps/Newtonsoft.Json.dll" -r:"$deps/nunit.framework.dll" "${srcs[@]}"
 mcs -nologo -out:"$out/PD.MonoRunner.exe" -r:"$out/PD.All.dll" -r:"$deps/nunitlite.dll" -r:"$deps/nunit.framework.dll" \

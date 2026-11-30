@@ -11,6 +11,7 @@ namespace UnityEngine
     {
         public string name { get; set; }
         public static void DontDestroyOnLoad(Object target) { }
+        public static void DestroyImmediate(Object obj) { }
         public static bool operator ==(Object x, Object y) { return ReferenceEquals(x, y); }
         public static bool operator !=(Object x, Object y) { return !ReferenceEquals(x, y); }
         public static implicit operator bool(Object exists) { return !ReferenceEquals(exists, null); }
@@ -68,7 +69,67 @@ namespace UnityEngine
 
     public struct Color
     {
-        public Color(float r, float g, float b, float a) { }
+        public float r, g, b, a;
+        public Color(float r, float g, float b, float a) { this.r = r; this.g = g; this.b = b; this.a = a; }
+        public static Color white { get { return new Color(1, 1, 1, 1); } }
+    }
+
+    public struct Color32
+    {
+        public byte r, g, b, a;
+        public Color32(byte r, byte g, byte b, byte a) { this.r = r; this.g = g; this.b = b; this.a = a; }
+    }
+
+    public struct Vector2
+    {
+        public float x, y;
+        public Vector2(float x, float y) { this.x = x; this.y = y; }
+    }
+
+    public struct Rect
+    {
+        public float x { get { return 0; } set { } }
+        public float y { get { return 0; } set { } }
+        public float width { get { return 0; } set { } }
+        public float height { get { return 0; } set { } }
+    }
+
+    public struct Mathf
+    {
+        public static float Min(float a, float b) { return a < b ? a : b; }
+        public static float Max(float a, float b) { return a > b ? a : b; }
+    }
+
+    public enum ScaleMode
+    {
+        StretchToFill = 0,
+        ScaleAndCrop = 1,
+        ScaleToFit = 2,
+    }
+
+    public enum TextureFormat
+    {
+        RGBA32 = 4,
+    }
+
+    public class Texture : Object
+    {
+        public virtual int width { get { return 0; } set { } }
+        public virtual int height { get { return 0; } set { } }
+    }
+
+    public sealed class Texture2D : Texture
+    {
+        public Texture2D(int width, int height, TextureFormat textureFormat, bool mipChain) { }
+        public Color32[] GetPixels32() { return null; }
+        public void SetPixels32(Color32[] colors) { }
+        public void Apply() { }
+    }
+
+    public static class ImageConversion
+    {
+        public static bool LoadImage(this Texture2D tex, byte[] data) { return true; }
+        public static byte[] EncodeToPNG(this Texture2D tex) { return null; }
     }
 
     public enum CameraClearFlags
@@ -160,9 +221,93 @@ namespace UnityEngine.SceneManagement
 
 namespace UnityEngine.UIElements
 {
+    public enum Position
+    {
+        Relative,
+        Absolute,
+    }
+
+    public enum PickingMode
+    {
+        Position,
+        Ignore,
+    }
+
+    public struct StyleLength
+    {
+        public static implicit operator StyleLength(float v) { return default(StyleLength); }
+    }
+
+    public struct StyleEnum<T> where T : struct, IConvertible
+    {
+        public static implicit operator StyleEnum<T>(T v) { return default(StyleEnum<T>); }
+    }
+
+    public interface IStyle
+    {
+        StyleEnum<Position> position { get; set; }
+        StyleLength left { get; set; }
+        StyleLength top { get; set; }
+        StyleLength width { get; set; }
+        StyleLength height { get; set; }
+    }
+
+    public enum FillRule
+    {
+        NonZero,
+        OddEven,
+    }
+
+    public enum ArcDirection
+    {
+        Clockwise,
+        CounterClockwise,
+    }
+
+    public struct Angle
+    {
+        public Angle(float value) { }
+        public static Angle Degrees(float value) { return default(Angle); }
+    }
+
+    public class Painter2D : IDisposable
+    {
+        public float lineWidth { get; set; }
+        public Color strokeColor { get; set; }
+        public Color fillColor { get; set; }
+        public void BeginPath() { }
+        public void ClosePath() { }
+        public void MoveTo(Vector2 pos) { }
+        public void LineTo(Vector2 pos) { }
+        public void Arc(Vector2 center, float radius, Angle startAngle, Angle endAngle, ArcDirection direction = ArcDirection.Clockwise) { }
+        public void BezierCurveTo(Vector2 p1, Vector2 p2, Vector2 p3) { }
+        public void QuadraticCurveTo(Vector2 p1, Vector2 p2) { }
+        public void Stroke() { }
+        public void Fill(FillRule fillRule = FillRule.NonZero) { }
+        public void Dispose() { }
+    }
+
+    public class MeshGenerationContext
+    {
+        public VisualElement visualElement { get { return null; } }
+        public Painter2D painter2D { get { return null; } }
+    }
+
+    public class Image : VisualElement
+    {
+        public Image() { }
+        public Texture image { get; set; }
+        public ScaleMode scaleMode { get; set; }
+    }
+
     public class VisualElement
     {
         public string name { get; set; }
+        public IStyle style { get { return null; } }
+        public PickingMode pickingMode { get; set; }
+        public Rect contentRect { get { return default(Rect); } }
+        public Action<MeshGenerationContext> generateVisualContent { get; set; }
+        public void MarkDirtyRepaint() { }
         public void Add(VisualElement child) { }
         public void Clear() { }
         public void AddToClassList(string className) { }
@@ -259,9 +404,37 @@ namespace UnityEditor
         public static string GUIDToAssetPath(string guid) { return null; }
     }
 
+    public class AssetImporter : UnityEngine.Object
+    {
+        public static AssetImporter GetAtPath(string path) { return null; }
+        public void SaveAndReimport() { }
+    }
+
+    public enum TextureImporterType
+    {
+        Default = 0,
+        NormalMap = 1,
+        GUI = 2,
+        Sprite = 8,
+    }
+
+    public sealed class TextureImporter : AssetImporter
+    {
+        public TextureImporterType textureType { get; set; }
+        public bool alphaIsTransparency { get; set; }
+        public bool mipmapEnabled { get; set; }
+    }
+
+    public sealed class EditorPrefs
+    {
+        public static string GetString(string key, string defaultValue) { return defaultValue; }
+        public static void SetString(string key, string value) { }
+    }
+
     public sealed class EditorUtility
     {
         public static void SetDirty(UnityEngine.Object target) { }
+        public static string OpenFolderPanel(string title, string folder, string defaultName) { return null; }
         public static bool DisplayDialog(string title, string message, string ok) { return true; }
         public static bool DisplayDialog(string title, string message, string ok, string cancel) { return true; }
     }

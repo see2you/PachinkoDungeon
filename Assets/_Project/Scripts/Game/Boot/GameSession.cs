@@ -27,6 +27,8 @@ namespace PD.Game
         public DungeonCfg Dungeon;
         /// <summary>핀볼의 설정 (HTML <c>CFG = DB.pinball</c>).</summary>
         public PinballCfg Pinball;
+        /// <summary>화면의 설정 (HTML <c>VIEW = DB.view</c>의 덱 무대와 자리, 등급·캐릭터의 색, 시험 모드).</summary>
+        public ViewCfg View;
         /// <summary>저장되는 것 전부 (HTML <c>save</c>).</summary>
         public SaveState Save;
         /// <summary>저장 파일.</summary>

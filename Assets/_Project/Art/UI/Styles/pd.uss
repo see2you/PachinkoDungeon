@@ -164,3 +164,8 @@
 .pd-frame .pd-gap {
     width: 8px;
 }
+
+/* 숨김 (클래스로 켜고 끈다) */
+.pd-frame .hidden {
+    display: none;
+}

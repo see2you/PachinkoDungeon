@@ -107,6 +107,7 @@ namespace PD.Game
                 s.Db = RulesJson.DbFromTables(choice.Tables);
                 s.Dungeon = DungeonJson.CfgFromTables(choice.Tables);
                 s.Pinball = PinballJson.CfgFromTables(choice.Tables);
+                s.View = ViewJson.CfgFromTables(choice.Tables);
             }
             catch (Exception e)
             {

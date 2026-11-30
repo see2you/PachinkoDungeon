@@ -1,0 +1,91 @@
+using System.Collections.Generic;
+using Newtonsoft.Json.Linq;
+
+namespace PD.Data
+{
+    /// <summary>로비 덱 무대의 타일 판 (HTML <c>TILE.lobby</c>: UI의 BL, 설계 366 × 300).</summary>
+    public sealed class LobbyTileCfg
+    {
+        public double W, H, X0, Y0, TileW, TileH, Shear, Key, StageH;
+    }
+
+    /// <summary>
+    /// 화면의 설정 (<c>cfg_view.value</c> = HTML <c>DB.view</c>) 가운데 화면이 쓰는 것. 지금은 로비의 덱 무대(<c>tile.lobby</c>)와 자리(<c>tile.seats</c>).
+    /// HTML: <c>TILE = { lobby: (VIEW.tile &amp;&amp; VIEW.tile.lobby) || { W: 366, … }, seats: (VIEW.tile &amp;&amp; VIEW.tile.seats) || [[2, 2], [0, 2], [2, 0], [0, 0]] }</c>.
+    /// </summary>
+    public sealed class ViewCfg
+    {
+        public LobbyTileCfg LobbyTile;
+        /// <summary>덱 자리 i(0이 맨 앞)의 [줄, 칸]. 줄 0이 뒤, 2가 앞. 칸 0이 왼쪽, 2가 오른쪽.</summary>
+        public List<int[]> Seats = new List<int[]>();
+        /// <summary>등급의 색 (HTML <c>DB.gradeOf[등급].color</c>, 열쇠는 String(등급)). 타일 테두리와 빛.</summary>
+        public Dictionary<string, string> GradeColor = new Dictionary<string, string>(System.StringComparer.Ordinal);
+        /// <summary>캐릭터의 고유색 (HTML <c>DB.charOf[id].color</c> = char_add의 color). 그림이 없을 때의 동그라미.</summary>
+        public Dictionary<string, string> CharColor = new Dictionary<string, string>(System.StringComparer.Ordinal);
+        /// <summary>시험 모드 (HTML <c>TEST = RCFG.test_mode === 1</c>): 기록 버튼(벤치)이 보인다.</summary>
+        public bool TestMode;
+    }
+
+    public static class ViewJson
+    {
+        public static ViewCfg CfgFromTables(TableSet tables)
+        {
+            JToken t = tables.TryGet("cfg_view");
+            ViewCfg c = Cfg(t != null ? t["value"] : null);
+            foreach (JToken r in tables.Rows("grade"))
+            {
+                JToken col = r["color"];
+                if (col != null && col.Type == JTokenType.String) c.GradeColor[JsValue.ToJsString(r["grade"])] = (string)col;
+            }
+            var colorOf = new Dictionary<string, string>(System.StringComparer.Ordinal);
+            foreach (string table in new[] { "char", "char_add" })
+            {
+                if (!tables.Has(table)) continue;
+                foreach (JToken r in tables.Rows(table))
+                {
+                    JToken col = r["color"];
+                    if (col != null && col.Type == JTokenType.String) colorOf[JsValue.ToJsString(r["id"])] = (string)col;   // char_add가 char를 덮는다 (buildChars)
+                }
+            }
+            foreach (var kv in colorOf) c.CharColor[kv.Key] = kv.Value;
+            JToken run = tables.TryGet("cfg_run");
+            JToken tm = run != null && run["value"] != null ? run["value"]["test_mode"] : null;
+            c.TestMode = tm != null && (tm.Type == JTokenType.Integer || tm.Type == JTokenType.Float) && DungeonJson.Num(tm) == 1;   // === 1 (글 "1"은 아니다)
+            return c;
+        }
+
+        public static ViewCfg Cfg(JToken view)
+        {
+            var c = new ViewCfg();
+            JToken tile = view != null && view.Type == JTokenType.Object ? view["tile"] : null;
+            JToken lobby = DungeonJson.Truthy(tile) && tile.Type == JTokenType.Object ? tile["lobby"] : null;
+            if (DungeonJson.Truthy(lobby))
+            {
+                c.LobbyTile = new LobbyTileCfg
+                {
+                    W = DungeonJson.NumRaw(lobby, "W"), H = DungeonJson.NumRaw(lobby, "H"), X0 = DungeonJson.NumRaw(lobby, "x0"), Y0 = DungeonJson.NumRaw(lobby, "y0"),
+                    TileW = DungeonJson.NumRaw(lobby, "w"), TileH = DungeonJson.NumRaw(lobby, "h"), Shear = DungeonJson.NumRaw(lobby, "sh"),
+                    Key = DungeonJson.NumRaw(lobby, "key"), StageH = DungeonJson.NumRaw(lobby, "stage_h"),
+                };
+            }
+            else c.LobbyTile = new LobbyTileCfg { W = 366, H = 300, X0 = 28, Y0 = 150, TileW = 95, TileH = 38, Shear = 25, Key = 142, StageH = 176 };
+            JToken seats = DungeonJson.Truthy(tile) && tile.Type == JTokenType.Object ? tile["seats"] : null;
+            if (DungeonJson.Truthy(seats) && seats is JArray)
+            {
+                foreach (JToken s in (JArray)seats)
+                {
+                    var a = s as JArray;
+                    c.Seats.Add(a != null && a.Count >= 2 ? new[] { (int)DungeonJson.Num(a[0]), (int)DungeonJson.Num(a[1]) } : null);
+                }
+            }
+            else
+            {
+                c.Seats.Add(new[] { 2, 2 });
+                c.Seats.Add(new[] { 0, 2 });
+                c.Seats.Add(new[] { 2, 0 });
+                c.Seats.Add(new[] { 0, 0 });
+            }
+            return c;
+        }
+    }
+}

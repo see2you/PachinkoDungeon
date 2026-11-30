@@ -1,5 +1,5 @@
 <Project Sdk="Microsoft.NET.Sdk">
-  <!-- Assets/_Project/Scripts/Game (asmdef PD.Game)의 UnityEngine을 쓰지 않는 부분만: Boot/ (켜기, 저장을 쓰는 때, 장면 이름).
+  <!-- Assets/_Project/Scripts/Game (asmdef PD.Game)의 UnityEngine을 쓰지 않는 부분만: Boot/ (켜기, 저장을 쓰는 때, 장면 이름), Model/ (화면에 보일 것과 버튼의 결과).
        UnityEngine을 쓰는 Unity/ 폴더와 에디터 메뉴는 UnityCheck/에서 컴파일만 본다 (check_unity.sh) -->
   <PropertyGroup>
     <TargetFramework>netstandard2.1</TargetFramework>
@@ -8,6 +8,7 @@
   </PropertyGroup>
   <ItemGroup>
     <Compile Include="$(ProjRoot)Assets\_Project\Scripts\Game\Boot\**\*.cs" />
+    <Compile Include="$(ProjRoot)Assets\_Project\Scripts\Game\Model\**\*.cs" />
   </ItemGroup>
   <ItemGroup>
     <ProjectReference Include="..\PD.Core\PD.Core.csproj" />
