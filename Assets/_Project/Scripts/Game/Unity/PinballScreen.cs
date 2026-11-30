@@ -64,7 +64,8 @@ namespace PD.Game
             Build(_frame);
 
             // 판의 난수는 규칙의 난수 하나 (HTML Math.random 하나), 화면만 쓰는 것(불티, 소리의 높이)은 따로
-            _v = new PinballView(_s.Db, _s.Save, _s.Pinball, _s.Rand, GameRandom.FromClock(), null);
+            _v = new PinballView(_s.Db, _s.Save, _s.Pinball, _s.Rand, GameRandom.FromClock(), ContentHooks.Jackpot(_s));
+            ContentHooks.Pinball(_s, _v.Wallet);   // 미션(쏜 구슬)과 업적(쏜 구슬, 한 묶음, 고리, 피버, 뽑기권) (U5-d)
             _v.Dom = OnDom;
             _v.Toast = Toast;
             _v.Settled = keep => Finish();
