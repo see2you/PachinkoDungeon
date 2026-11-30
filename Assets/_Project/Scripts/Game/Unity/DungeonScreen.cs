@@ -1,5 +1,10 @@
+using System;
 using System.Collections.Generic;
+using System.Text.RegularExpressions;
+using PD.Core;
 using PD.Core.Dungeon;
+using PD.Core.Rules;
+using PD.Save;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 using UnityEngine.UIElements;
@@ -7,136 +12,371 @@ using UnityEngine.UIElements;
 namespace PD.Game
 {
     /// <summary>
-    /// Dungeon 장면 (U4-d 진행 중): 다음 스테이지 한 판을 <see cref="CombatStage"/>로 돌리며 캐릭터·몬스터 스프라이트를 보여 준다.
-    /// 지금 있는 것: 스프라이트(대기, 달리기, 공격, 쓰러지기, 몬스터의 대기와 공격), 덱의 얼굴 카드, 컷인의 얼굴, 끝 알림.
-    /// 아직 없는 것 (HTML의 던전 화면에서 옮길 것): 타일 판 배경, 체력 막대, 피해 숫자, 슬롯 게이지, 룰렛, 종료 팝업과 보상 저장.
-    /// 이 화면은 판의 결과를 저장하지 않는다 (클리어·전멸의 처리는 U4-d의 남은 몫).
+    /// Dungeon 장면 (scn_dungeon): HTML 던전 화면의 틀 (재화 줄, 던전 캔버스 352 × 628, 일시 정지, 연속 진행, 소리·배속·구슬·기록)과 한 판의 흐름.
+    /// 한 판은 <see cref="DungeonSession"/>(HTML의 sortie·startRun·hooks·frame·종료의 알림, 저장)이 돌리고, 위아래 정보와 덮개는 session이 적은 캔버스를
+    /// <see cref="DungeonCanvasView"/>가 그린다. 캐릭터와 몬스터는 <see cref="CombatStage"/>의 스프라이트 (세계 좌표, 카메라가 UI 뒤에 그린다).
+    /// 장면의 벽·타일 판·횃불·이펙트·HTML의 컷인 연출은 다음 조각 (지금 컷인은 얼굴과 스킬 이름의 띠).
     /// </summary>
     [RequireComponent(typeof(UIDocument))]
     [DisallowMultipleComponent]
     public sealed class DungeonScreen : MonoBehaviour
     {
-        CombatStage stage;
-        Label title, info, cutText;
-        VisualElement cards, cut, endBox;
-        Image cutFace;
-        readonly List<VisualElement> faces = new List<VisualElement>();
-        float cutLeft;
+        /// <summary>HTML #dun (캔버스)의 자리: 390 × 760 틀에서 (19, 57.172)부터 352 × 628 (dungeon.uss #dun-canvas).</summary>
+        const float CanvasX = 19, CanvasY = 57.172f, CanvasW = 352, CanvasH = 628;
+        const float FrameW = 390, FrameH = 760;
+        const double ToastMs = 2200;
+
+        GameSession _s;
+        DungeonSession _d;
+        CombatStage _stage;
+        Camera _cam;
+        DungeonCanvasView _canvas;
+        VisualElement _frame, _pop, _popBody, _popBtns, _cut, _autoBtn, _note;
+        Label _gold, _box, _ticket, _popTitle, _cutText, _autoTxt, _autoMark, _noteA, _noteB, _ballTxt, _toast;
+        Button _pause, _soundBtn, _speedBtn;
+        Image _cutFace;
+        float _cutLeft;
+        double _toastUntil = -1;
+        bool _started;
 
         async void Start()
         {
-            if (GameApp.Session == null)
+            _s = GameApp.Session;
+            if (_s == null)
             {
                 SceneManager.LoadScene(SceneNames.Boot);   // 에디터에서 이 장면부터 켰을 때: 켜기부터
                 return;
             }
-            VisualElement frame = Ui.Frame(GetComponent<UIDocument>());
-            // 월드의 스프라이트가 보이도록 틀과 화면의 바탕을 비운다 (바탕색은 카메라가 칠한다).
-            frame.style.backgroundColor = Color.clear;
-            if (frame.parent != null) frame.parent.style.backgroundColor = Color.clear;
-            frame.pickingMode = PickingMode.Ignore;
-
-            title = Ui.Text(frame, "던전", "pd-disp", "pd-title");
-            info = Ui.Text(frame, "불러오는 중…", "pd-dim");
-            Ui.Box(frame, "pd-grow").pickingMode = PickingMode.Ignore;
-
-            cut = new VisualElement();
-            cut.style.position = Position.Absolute;
-            cut.style.left = 0; cut.style.right = 0; cut.style.top = 220; cut.style.height = 150;
-            cut.style.backgroundColor = new Color(0, 0, 0, .55f);
-            cut.style.flexDirection = FlexDirection.Row;
-            cut.style.alignItems = Align.Center;
-            cut.style.display = DisplayStyle.None;
-            cutFace = new Image { scaleMode = ScaleMode.ScaleToFit };
-            cutFace.style.width = 140; cutFace.style.height = 140;
-            cut.Add(cutFace);
-            cutText = Ui.Text(cut, "", "pd-disp", "pd-title");
-            frame.Add(cut);
-
-            endBox = Ui.Box(frame);
-            endBox.style.display = DisplayStyle.None;
-
-            cards = Ui.Row(frame);
-            cards.style.justifyContent = Justify.FlexStart;   // 덱 순서대로 왼쪽부터
-            VisualElement row = Ui.Row(frame);
-            Ui.Btn(row, "로비로", delegate { SceneManager.LoadScene(SceneNames.Lobby); }, "pd-button--large");
+            _cam = Camera.main;
+            if (_cam != null) _cam.backgroundColor = new Color(23 / 255f, 28 / 255f, 62 / 255f, 1);   // 장면 자리의 바탕 (HTML: 캔버스 바탕 위에 rgba(19,12,30,.35)). 벽·타일은 다음 조각
+            _frame = Ui.Frame(GetComponent<UIDocument>());
+            Build(_frame);
+            RefreshHud();
 
             var go = new GameObject("CombatStage");
-            stage = go.AddComponent<CombatStage>();
-            stage.Ended += OnEnded;
-            stage.Cutin += OnCutin;
-            stage.Changed += RefreshCards;
+            _stage = go.AddComponent<CombatStage>();
+            _stage.View = _s.View;
+            _stage.Cutin += OnCutin;
+            PlaceStage();
+            _d = new DungeonSession(_s.Db, _s.Dungeon, _s.View, _s.Save, _s.Rand, GameRandom.FromClock(), _stage, id => _stage.LeadOf(id));
+            _d.Presentation = _stage.Hooks;
+            _d.WalkPx = WalkPx();
+            _d.RunStarted += run => _stage.Attach(run);
+            _d.Flush += () => _s.SaveNow(GameApp.NowMs);
+            _d.Toast += Toast;
+            _d.PhaseChanged += OnPhase;
+            _d.PopOpened += OnPop;
+            _canvas.Face = id => _stage.Face(id);
+#if UNITY_EDITOR
+            if (CombatStage.EditorTestDeck != null && CombatStage.EditorTestDeck.Length > 0) _d.PartyOverride = EditorParty;
+#endif
+            var ids = new List<string>(_s.Save.Deck);
+#if UNITY_EDITOR
+            if (CombatStage.EditorTestDeck != null) ids.AddRange(CombatStage.EditorTestDeck);
+#endif
+            if (ids.Count == 0) GameRules.DeckAuto(_s.Db, _s.Save);
+            ids.AddRange(_s.Save.Deck);
             try
             {
-                await stage.StartRun(GameApp.Session);
+                await _stage.Preload(ids);                // 공격 동작의 맞는 때(lead)를 그림에서 읽는다
             }
-            catch (System.Exception e)
+            catch (Exception e)
             {
                 Debug.LogException(e);
-                info.text = "그림이나 스테이지를 불러오지 못했다: " + e.Message;
-                return;
             }
             if (this == null) return;
-            title.text = stage.Stage.Label + "  " + stage.Stage.ChapterName;
-            BuildCards();
+            _d.Sortie();                                   // HTML sortie(): 다음에 깰 스테이지로
+            _started = true;
+            if (_d.Phase != "dungeon") SceneManager.LoadScene(SceneNames.Lobby);   // 모두 깼거나 안 열렸으면 (로비가 먼저 막는다)
         }
 
-        void BuildCards()
+        /// <summary>HTML WALK_PX: walk_design_sec(300) × (키 / 설계 단위의 키). 설계 단위의 키는 HTML HEIGHT 330으로 둔다 (가정, spr_char.unit_h). 바닥을 그릴 때 쓴다 (다음 조각).</summary>
+        double WalkPx()
         {
-            cards.Clear();
-            faces.Clear();
-            foreach (Transform t in stage.transform)
+            double key = _s.View.DungeonTile != null ? _s.View.DungeonTile.Key : 115;
+            return 300 * key / 330;
+        }
+
+        // ───── 짓기 ─────
+
+        static VisualElement Abs(VisualElement parent, string name, params string[] classes)
+        {
+            var v = new VisualElement();
+            v.name = name;
+            v.AddToClassList("pd-abs");
+            foreach (string c in classes) v.AddToClassList(c);
+            parent.Add(v);
+            return v;
+        }
+
+        static Label Txt(VisualElement parent, string name, string text, params string[] classes)
+        {
+            var l = new Label(text);
+            if (name != null) l.name = name;
+            foreach (string c in classes) l.AddToClassList(c);
+            l.pickingMode = PickingMode.Ignore;
+            parent.Add(l);
+            return l;
+        }
+
+        static Button Btn(VisualElement parent, string name, Action onClick, params string[] classes)
+        {
+            var b = new Button(onClick);
+            b.name = name;
+            b.text = "";
+            b.AddToClassList("pd-abs");
+            foreach (string c in classes) b.AddToClassList(c);
+            parent.Add(b);
+            return b;
+        }
+
+        void Build(VisualElement f)
+        {
+            f.AddToClassList("pd-lobby");
+            f.AddToClassList("pd-dungeon");
+            if (f.parent != null) f.parent.AddToClassList("pd-dungeon");
+            Abs(f, "lobby-main");
+            _gold = Chip(f, "gold");
+            _box = Chip(f, "box");
+            _ticket = Chip(f, "ticket");
+
+            _canvas = new DungeonCanvasView();
+            _canvas.name = "dun-canvas";
+            _canvas.AddToClassList("pd-abs");
+            f.Add(_canvas);
+
+            _pause = Btn(f, "dun-pause", () => _d?.OpenPause());
+            _pause.text = "Ⅱ";
+            _autoBtn = Btn(f, "dun-auto", () => { _d?.ToggleAuto(); });
+            _autoTxt = Txt(_autoBtn, "dun-auto-txt", "연속 진행");
+            VisualElement sw = Abs(_autoBtn, "dun-auto-sw");
+            sw.pickingMode = PickingMode.Ignore;
+            _autoMark = Txt(sw, "dun-auto-mark", "○");
+
+            // 연속 진행의 스테이지 사이 알림 (누르면 바로 넘어간다)
+            _note = Btn(f, "dun-note", () => _d?.TapAutoNote(), "hidden");
+            _noteA = Txt(_note, "dun-note-a", "", "pd-disp");
+            _noteB = Txt(_note, "dun-note-b", "", "pd-disp");
+            Txt(_note, "dun-note-c", "누르면 바로 넘어갑니다");
+
+            // 컷인 (임시: 얼굴과 스킬 이름의 띠. HTML의 Fx.startCut 연출은 다음 조각)
+            _cut = Abs(f, "dun-cut", "hidden");
+            _cut.pickingMode = PickingMode.Ignore;
+            _cutFace = new Image { scaleMode = ScaleMode.ScaleToFit };
+            _cutFace.name = "dun-cut-face";
+            _cutFace.pickingMode = PickingMode.Ignore;
+            _cut.Add(_cutFace);
+            _cutText = Txt(_cut, "dun-cut-text", "", "pd-disp");
+
+            // 아래 줄: 소리, 배속, 구슬, 기록 (로비와 같은 자리)
+            _soundBtn = Btn(f, "sound-btn", () => { LobbyActions.ToggleSound(_s); RefreshHud(); }, "pd-mini");
+            _speedBtn = Btn(f, "speed-btn", () => { LobbyActions.CycleSpeed(_s); RefreshHud(); }, "pd-mini", "pd-disp");
+            VisualElement pill = Abs(f, "ball-pill");
+            Paint.Icon(pill, "ball");
+            _ballTxt = Txt(pill, "ball-txt", "", "pd-disp");
+            Button bench = Btn(f, "bench-btn", () => Toast(LobbyActions.Soon().Toast), "pd-mini");
+            bench.text = "기록";
+            bench.EnableInClassList("hidden", !_s.View.TestMode);
+
+            // 팝업 (일시 정지, 던전 종료)
+            _pop = Abs(f, "dun-pop", "hidden");
+            VisualElement box = Abs(_pop, "dun-pop-box");
+            box.style.position = Position.Relative;
+            _popTitle = Txt(box, "dun-pop-title", "", "pd-disp");
+            _popBody = new VisualElement();
+            _popBody.name = "dun-pop-body";
+            box.Add(_popBody);
+            _popBtns = new VisualElement();
+            _popBtns.name = "dun-pop-btns";
+            box.Add(_popBtns);
+
+            _toast = Txt(f, "toast", "", "pd-abs", "hidden");
+        }
+
+        Label Chip(VisualElement f, string id)
+        {
+            VisualElement c = Abs(f, "chip-" + id, "pd-chip");
+            Paint.Icon(c, id);
+            return Txt(c, "", "", "pd-chip-val");
+        }
+
+        // ───── 매 프레임 ─────
+
+        void Update()
+        {
+            double now = GameApp.NowMs;
+            if (_toast != null && _toastUntil >= 0 && now > _toastUntil)
             {
-                var p = t.GetComponent<PD.SpriteArt.CombatSpritePlayer>();
-                if (p == null || !t.name.StartsWith("hero_")) continue;
-                var img = new Image { sprite = p.GetFacePortrait(), scaleMode = ScaleMode.ScaleToFit };
-                img.style.width = 58; img.style.height = 58;   // 카드 S (UI 표시 체계 3장)
-                img.style.marginRight = 6;
-                img.style.borderTopWidth = img.style.borderBottomWidth = img.style.borderLeftWidth = img.style.borderRightWidth = 2;
-                img.style.borderTopColor = img.style.borderBottomColor = img.style.borderLeftColor = img.style.borderRightColor = new Color(.9f, .8f, .5f);
-                img.style.backgroundColor = new Color(0, 0, 0, .35f);
-                cards.Add(img);
-                faces.Add(img);
+                _toast.EnableInClassList("hidden", true);
+                _toastUntil = -1;
             }
-            RefreshCards();
+            if (_cutLeft > 0)
+            {
+                _cutLeft -= Time.unscaledDeltaTime;          // 컷인은 실제 시간
+                if (_cutLeft <= 0) _cut.EnableInClassList("hidden", true);
+            }
+            if (!_started || _d == null) return;
+            PlaceStage();
+            _stage.GameSpeed = _s.Save.Set.Speed;
+            _stage.Paused = _d.PopOpen;
+            _d.Frame(now);
+            if (_d.Run != null && _d.Phase == "dungeon") _canvas.Show(_d.Canvas.Cmds);
+            bool done = _d.Run != null && _d.Run.Phase == DungeonPhase.Done;
+            _pause.EnableInClassList("hidden", done || _d.PopOpen);      // #viewDungeon.is-done #pauseBtn: 끝나면 숨긴다
+            _note.EnableInClassList("hidden", !_d.AutoNoteShown);
+            _noteA.text = _d.AutoNoteA;
+            _noteB.text = _d.AutoNoteB;
+            if (Time.frameCount % 15 == 0) RefreshHud();
         }
 
-        void RefreshCards()
+        void RefreshHud()
         {
-            if (stage == null || stage.Run == null) return;
-            DungeonRun r = stage.Run;
-            for (int i = 0; i < faces.Count && i < r.Heroes.Count; i++)
-                faces[i].style.opacity = r.Heroes[i].Alive ? 1f : .3f;
-            int alive = r.Mobs.FindAll(m => m.Alive).Count;
-            info.text = "방 " + (r.Room + 1) + " / " + r.Rooms.Count + "   적 " + alive + "   배속 ×" + stage.GameSpeed;
+            LobbyView v = LobbyView.From(_s);
+            SetChip(_gold, v.Gold, v.GoldTight);
+            SetChip(_box, v.Box, v.BoxTight);
+            SetChip(_ticket, v.Ticket, v.TicketTight);
+            _soundBtn.text = v.SoundText;
+            _speedBtn.text = v.SpeedText;
+            _ballTxt.text = v.SideText;
+            _autoTxt.text = v.AutoText;
+            _autoMark.text = v.AutoMark;
+            _autoBtn.EnableInClassList("on", v.AutoOn);
+        }
+
+        static void SetChip(Label l, string text, bool tight)
+        {
+            if (l.text != text) l.text = text;
+            l.EnableInClassList("tight", tight);
+        }
+
+        /// <summary>
+        /// 판 좌표 → 세계 좌표: 패널은 390 × 760을 화면 안에 맞춘다 (Scale With Screen Size, Expand: 배율 = min(가로 / 390, 세로 / 760), 틀은 가운데).
+        /// 카메라는 원점, 세로 크기 orthographicSize × 2. 캔버스는 틀의 (19, 57.172) 352 × 628에 판 좌표 (13, 13) ~ (419, 661)을 늘려 놓는다.
+        /// </summary>
+        void PlaceStage()
+        {
+            if (_cam == null || _stage == null) return;
+            float sw = Screen.width, sh = Screen.height;
+            if (sw <= 0 || sh <= 0) return;
+            float scale = Mathf.Min(sw / FrameW, sh / FrameH);
+            float panelW = sw / scale, panelH = sh / scale;
+            float fx0 = (panelW - FrameW) / 2, fy0 = (panelH - FrameH) / 2;
+            float worldPerPanel = _cam.orthographicSize * 2 / panelH;
+            float sx = CanvasW / 406f, sy = CanvasH / 648f;
+            Vector3 c = _cam.transform.position;
+            _stage.WorldPerDesign = sy * worldPerPanel;
+            _stage.DesignToWorld = (x, y) =>
+            {
+                float px = fx0 + CanvasX + ((float)x - 13) * sx, py = fy0 + CanvasY + ((float)y - 13) * sy;
+                return new Vector3(c.x + (px - panelW / 2) * worldPerPanel, c.y + (panelH / 2 - py) * worldPerPanel, 0);
+            };
+        }
+
+        // ───── session의 일 ─────
+
+        void OnPhase(string p)
+        {
+            if (p == "dungeon") return;
+            if (p == "lobby") SceneManager.LoadScene(SceneNames.Lobby);
+            else if (p == "pinball") SceneManager.LoadScene(SceneNames.Pinball);
+            else
+            {
+                // 덱을 키워 보자 (뽑기, 강화, 장비): 그 화면은 U4-f. 지금은 로비로
+                Toast(LobbyActions.Soon().Toast);
+                SceneManager.LoadScene(SceneNames.Lobby);
+            }
         }
 
         void OnCutin(HeroUnit hero, SkillDef skill, double sec, Sprite face)
         {
-            cutFace.sprite = face;
-            cutText.text = skill.Name;
-            cut.style.display = DisplayStyle.Flex;
-            cutLeft = (float)sec;
+            _cutFace.sprite = face;
+            _cutText.text = skill.Name;
+            _cut.EnableInClassList("hidden", false);
+            _cutLeft = (float)sec;
         }
 
-        void OnEnded(string kind)
+        void Toast(string text)
         {
-            RefreshCards();
-            endBox.Clear();
-            endBox.style.display = DisplayStyle.Flex;
-            string msg = kind == "clear" ? "클리어" : kind == "wipe" ? "전멸" : "끝냄";
-            Ui.Text(endBox, msg, "pd-disp", "pd-title");
-            Ui.Text(endBox, "이 화면은 아직 결과를 저장하지 않는다 (U4-d).", "pd-dim");
+            if (string.IsNullOrEmpty(text)) return;
+            _toast.text = text;
+            _toast.EnableInClassList("hidden", false);
+            _toastUntil = GameApp.NowMs + ToastMs;
         }
 
-        void Update()
+        // ───── 팝업 (HTML openPop: 제목, 몸, 버튼) ─────
+
+        void OnPop(string title, string html, List<PopButton> btns)
         {
-            if (cutLeft > 0)
+            _popTitle.text = title;
+            _popBody.Clear();
+            foreach (PopBlock b in PopHtml.Blocks(html)) AddBlock(b);
+            _popBtns.Clear();
+            bool next = btns.Count == 3 && btns[1].Label == "다음 단계";   // dungeon-next-actions: 가운데가 넓고 높다
+            _popBtns.EnableInClassList("next-actions", next);
+            foreach (PopButton b in btns)
             {
-                cutLeft -= Time.deltaTime;   // 컷인은 실제 시간 (배속과 상관없다)
-                if (cutLeft <= 0) cut.style.display = DisplayStyle.None;
+                PopButton btn = b;
+                var el = new Button(() => { _pop.EnableInClassList("hidden", true); _d.Press(btn); });
+                el.text = b.Label;
+                el.AddToClassList("pd-pop-btn");
+                el.AddToClassList("pd-disp");
+                el.EnableInClassList("main", b.Main);
+                el.SetEnabled(!b.Disabled);
+                _popBtns.Add(el);
             }
-            if (stage != null && stage.Ready && Time.frameCount % 10 == 0) RefreshCards();
+            _pop.EnableInClassList("hidden", false);
         }
+
+        void AddBlock(PopBlock b)
+        {
+            if (b.Kind == "endballs")
+            {
+                VisualElement row = new VisualElement();
+                row.AddToClassList("pd-endballs");
+                for (int i = 0; i + 1 < b.Cells.Count; i += 2)
+                {
+                    VisualElement cell = new VisualElement();
+                    cell.AddToClassList("pd-endballs-cell");
+                    Txt(cell, null, b.Cells[i], "pd-endballs-small");
+                    VisualElement val = new VisualElement();
+                    val.AddToClassList("pd-endballs-val");
+                    Paint.Icon(val, "ball");
+                    Txt(val, null, b.Cells[i + 1], "pd-disp");
+                    cell.Add(val);
+                    row.Add(cell);
+                }
+                _popBody.Add(row);
+                return;
+            }
+            VisualElement line = new VisualElement();
+            line.AddToClassList("pd-popblock");
+            line.AddToClassList("pd-" + b.Kind);
+            Txt(line, null, b.Rich, "pd-popblock-text");
+            for (int i = 0; i < b.Grow.Count; i++)
+            {
+                string phase = b.Grow[i];
+                var gb = new Button(() => { _pop.EnableInClassList("hidden", true); _d.Grow(phase); });
+                gb.text = b.GrowLabel[i];
+                gb.AddToClassList("pd-mini");
+                gb.AddToClassList("pd-grow-btn");
+                line.Add(gb);
+            }
+            _popBody.Add(line);
+        }
+
+#if UNITY_EDITOR
+        /// <summary>PD/Test 메뉴의 덱: 저장을 베낀 것에서 덱과 캐릭터를 바꿔 partyOf (저장은 그대로).</summary>
+        List<PartyMemberDef> EditorParty()
+        {
+            SaveState copy = GameRules.LoadSave(_s.Db, SaveJson.Stringify(_s.Save), new GameRandom(1));
+            foreach (string id in CombatStage.EditorTestDeck)
+                if (!copy.Chars.ContainsKey(id)) copy.Chars[id] = new OwnedChar();
+            copy.Deck.Clear();
+            copy.Deck.AddRange(CombatStage.EditorTestDeck);
+            List<PartyMemberDef> list = GameRules.PartyOf(_s.Db, copy);
+            if (CombatStage.EditorTestHpMul < 1) foreach (var d in list) d.Hp *= CombatStage.EditorTestHpMul;
+            return list;
+        }
+#endif
     }
 }

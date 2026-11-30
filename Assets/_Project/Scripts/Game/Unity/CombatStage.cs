@@ -2,37 +2,44 @@ using System;
 using System.Collections.Generic;
 using System.Threading.Tasks;
 using PD.Core.Dungeon;
-using PD.Core.Rules;
+using PD.Data;
 using PD.SpriteArt;
 using UnityEngine;
 
 namespace PD.Game
 {
     /// <summary>
-    /// 던전 한 판을 돌리며 캐릭터·몬스터 스프라이트를 세운다 (U4-d 전투 화면의 스프라이트 몫).
-    /// 피해, 쓰러짐, 방, 걷기는 모두 <see cref="DungeonRun"/>(PD.Core)이 정한다. 이 클래스는 규칙이 알린 것(hooks)과
-    /// 규칙의 상태를 보고 동작만 바꾼다. 스프라이트의 맞는 칸 콜백은 연출(번쩍임, 발사체)에만 쓰고 피해를 다시 주지 않는다.
+    /// 던전의 전투 그림 (U4-d, 현의 맥에서 시작): 캐릭터와 몬스터의 스프라이트를 규칙의 판(<see cref="DungeonRun"/>)을 따라 움직인다.
+    /// 판은 <see cref="DungeonSession"/>이 돌리고(HTML의 frame), 이것은 hooks(<see cref="Hooks"/>, session.Presentation)와 판의 상태로 그림만 바꾼다. 피해는 규칙만 정한다.
+    /// 자리는 HTML의 판 좌표(432 × 674)로 셈해 <see cref="DesignToWorld"/>로 옮긴다: 캐릭터는 타일 판의 자리(heroX, heroY: 1번 앞 줄 오른쪽, 2번 뒤 줄 오른쪽,
+    /// 3번 앞 줄 왼쪽, 4번 뒤 줄 왼쪽), 몬스터는 HTML mobXs의 식(적의 그림 폭은 아직 <see cref="MobW"/>로 둔다).
+    /// <see cref="IDungeonGeometry"/>로 피해 글자의 자리를 session에 준다.
     /// </summary>
     [DisallowMultipleComponent]
-    public sealed class CombatStage : MonoBehaviour
+    public sealed class CombatStage : MonoBehaviour, IDungeonGeometry
     {
-        // 화면에서의 자리 (월드 단위, 카메라 orthographicSize 5 = 세로 10). 가정: UI 부서의 던전 화면 시안이 오면 맞춘다.
-        public float Scale = .5f;          // 스프라이트 PPU 100에서 키 약 2.4 → 약 1.2
-        public float GroundY = -.6f;
-        public float HeroFrontX = -.45f, HeroGap = .62f;
-        public float MobFrontX = .55f, MobGap = .62f;
-        public float EnterSlide = 2.4f;    // 방에 들어올 때 몬스터가 오른쪽에서 밀려 들어오는 거리
+        const double Floor = 468;
+        /// <summary>몬스터 그림의 판 좌표 폭과 높이 (가정: HTML은 종마다 그림의 크기 mobGeo. U4-d 다음 조각에서 옮긴다).</summary>
+        public const double MobW = 70, MobH = 80;
+        /// <summary>스프라이트의 키 (PPU 100, 대기 그림의 높이 약 2.4)를 판 좌표의 키(HERO_H = tile.dungeon.key)에 맞춘다.</summary>
+        const float SpriteHeight = 2.4f;
+        const double EnterSlide = 120;     // 방에 들어올 때 몬스터가 오른쪽에서 밀려 들어오는 거리 (판 좌표)
 
         static readonly HashSet<string> MonsterArt = new HashSet<string>(StringComparer.Ordinal) { "waterslime", "crystalbat", "oregolem", "g_rock" };
 
-        public DungeonRun Run { get; private set; }
-        public StageDef Stage { get; private set; }
-        public double GameSpeed { get; set; } = 1;
-        public bool Ready { get; private set; }
-        public event Action<string> Ended;
-        public event Action<HeroUnit, SkillDef, double, Sprite> Cutin;
-        public event Action Changed;
+        /// <summary>판 좌표 → 세계 좌표 (DungeonScreen이 화면의 캔버스 자리로 정한다).</summary>
+        public Func<double, double, Vector3> DesignToWorld = (x, y) => Vector3.zero;
+        /// <summary>판 좌표 1의 세계 길이.</summary>
+        public float WorldPerDesign = 0.01f;
+        public ViewCfg View;
+        public double GameSpeed = 1;
+        public bool Paused;
 
+        public DungeonRun Run { get; private set; }
+        public readonly DungeonHooks Hooks;
+        public event Action<HeroUnit, SkillDef, double, Sprite> Cutin;
+
+        readonly Dictionary<string, CombatSpritePlayer> heroOf = new Dictionary<string, CombatSpritePlayer>(StringComparer.Ordinal);
         readonly List<CombatSpritePlayer> heroes = new List<CombatSpritePlayer>();
         readonly Dictionary<MobUnit, CombatSpritePlayer> mobs = new Dictionary<MobUnit, CombatSpritePlayer>();
         readonly Dictionary<MobUnit, bool> mobSwing = new Dictionary<MobUnit, bool>();
@@ -40,117 +47,167 @@ namespace PD.Game
         Sprite dot;
         DungeonPhase lastPhase = DungeonPhase.Done;
 
-        /// <summary>그림을 불러오고 판을 만든다. 덱의 공격 동작 길이(맞는 때)를 <c>Lead</c>로 넘긴다 (겉모습, 계산은 같다).</summary>
-        public async Task StartRun(GameSession s)
+        public CombatStage()
         {
-            Stage = GameRules.StageDef(s.Db, GameRules.NextStageId(s.Db, s.Save));
-            if (Stage == null) throw new InvalidOperationException("스테이지가 없다");
-            List<PartyMemberDef> party = PartyForRun(s);
-            for (int i = 0; i < party.Count; i++)
+            Hooks = new StageHooks(this);
+        }
+
+        double HeroH
+        {
+            get { return View != null && View.DungeonTile != null ? View.DungeonTile.Key : 115; }
+        }
+
+        float SpriteScale
+        {
+            get { return (float)(HeroH * WorldPerDesign / SpriteHeight); }
+        }
+
+        // ───── 자리 (판 좌표, HTML heroX·heroY·heroTopY·mobXs·mobTopY) ─────
+
+        int[] SeatOf(int i)
+        {
+            return View != null && i < View.Seats.Count ? View.Seats[i] : null;
+        }
+
+        public double HeroX(int i)
+        {
+            DungeonTileCfg T = View != null ? View.DungeonTile : null;
+            int[] s = T != null ? SeatOf(i) : null;
+            if (s == null) return 40 + 3 * 54 - i * 54;          // heroFront() - i * heroStep()
+            return T.X0 + s[1] * T.W + (2 - s[0]) * T.Sh + T.W / 2 - T.Sh / 2;
+        }
+
+        public double HeroY(int i)
+        {
+            DungeonTileCfg T = View != null ? View.DungeonTile : null;
+            int[] s = T != null ? SeatOf(i) : null;
+            return s != null ? T.YMid + (s[0] - 1) * T.H : Floor;
+        }
+
+        /// <summary>머리 위 (HTML: 발 + 그림 상자의 위 × 배율 − 6. 그림 상자를 모르면 키만큼).</summary>
+        public double HeroTopY(int i)
+        {
+            return HeroY(i) - HeroH - 6;
+        }
+
+        public double MobX(DungeonRun run, int idx)
+        {
+            int n = run != null ? run.Mobs.Count : 0;
+            if (n == 0) return 0;
+            double first = 40 + 3 * 54 + 44 + MobW / 2, last = Math.Max(first, (432 - 20) - MobW / 2), gap = MobW * 0.86 + 4, total = gap * (n - 1);
+            double k = Math.Min(1, (last - first) / (total != 0 ? total : 1));
+            return first + gap * k * idx;
+        }
+
+        public double MobTopY(MobUnit m)
+        {
+            return Floor - MobH;
+        }
+
+        // ───── 그림 ─────
+
+        /// <summary>덱의 캐릭터 그림을 미리 부른다 (공격 동작의 맞는 때가 판의 lead가 된다).</summary>
+        public async Task Preload(IEnumerable<string> ids)
+        {
+            foreach (string id in ids)
             {
-                var p = MakePlayer("hero_" + party[i].Id, 30 - i);
-                await p.LoadAsync(party[i].Id, false);
-                party[i].Lead = p.AttackHitSec;   // HTML: 동작을 맞는 때만큼 먼저 시작 (일반 0.24, fin 0.16)
-                heroes.Add(p);
+                if (heroOf.ContainsKey(id)) continue;
+                CombatSpritePlayer p = MakePlayer("hero_" + id, 30);
+                heroOf[id] = p;
+                try { await p.LoadAsync(id, false); }
+                catch (Exception e) { Debug.LogException(e); }
+                if (p != null) p.gameObject.SetActive(false);
             }
-            double sp = s.Save.Set.Speed;
-            GameSpeed = double.IsNaN(sp) || sp <= 0 ? 1 : sp;
-            Run = DungeonRun.Create(s.Dungeon, party, Stage, s.Rand, new Hooks(this));
-            for (int i = 0; i < heroes.Count; i++) heroes[i].transform.localPosition = HeroPos(i);
-            Ready = true;
-            Changed?.Invoke();
+        }
+
+        /// <summary>캐릭터의 공격 lead (그림의 맞는 때 hit_sec. 그림이 없으면 HTML 기본 0.24).</summary>
+        public double LeadOf(string id)
+        {
+            CombatSpritePlayer p;
+            if (heroOf.TryGetValue(id, out p) && p != null && p.Loaded && p.AttackHitSec > 0) return p.AttackHitSec;
+            return 0.24;
+        }
+
+        /// <summary>얼굴 (카드와 컷인).</summary>
+        public Sprite Face(string id)
+        {
+            CombatSpritePlayer p;
+            return heroOf.TryGetValue(id, out p) && p != null && p.Loaded ? p.GetFacePortrait() : null;
+        }
+
+        /// <summary>새 판: 덱의 그림을 자리에 세우고 몬스터를 지운다.</summary>
+        public void Attach(DungeonRun run)
+        {
+            Run = run;
+            foreach (var p in mobs.Values) if (p != null) Destroy(p.gameObject);
+            mobs.Clear();
+            mobSwing.Clear();
+            mobLastCd.Clear();
+            foreach (var p in heroOf.Values) if (p != null) p.gameObject.SetActive(false);
+            heroes.Clear();
+            for (int i = 0; i < run.Heroes.Count; i++)
+            {
+                CombatSpritePlayer p;
+                heroOf.TryGetValue(run.Heroes[i].Def.Id, out p);
+                heroes.Add(p);
+                if (p == null) continue;
+                p.gameObject.SetActive(true);
+                p.transform.localScale = Vector3.one * SpriteScale;
+                p.GetComponent<SpriteRenderer>().sortingOrder = 30 + (int)HeroY(i) / 10;   // 앞 줄(아래)이 위에
+                p.transform.position = DesignToWorld(HeroX(i), HeroY(i));
+                if (p.Loaded) p.PlayIdle();
+            }
+            lastPhase = DungeonPhase.Done;
         }
 
         void Update()
         {
-            if (!Ready || Run == null) return;
-            // HTML: Step(min(1/60, 남은 시간), 그것 / 배속). 컷인 중에는 전투가 서고 컷인의 실제 시간만 간다.
-            double left = Time.deltaTime * GameSpeed;
-            while (left > 1e-9 && Run.Phase != DungeonPhase.Done)
-            {
-                double d = Math.Min(1.0 / 60, left);
-                Run.Step(d, d / GameSpeed);
-                left -= d;
-            }
-            float speed = Run.Cut != null ? 0f : (float)GameSpeed;
-            foreach (var h in heroes) h.Speed = speed;
-            foreach (var m in mobs.Values) m.Speed = speed;
+            if (Run == null) return;
+            float speed = Paused || Run.Cut != null ? 0f : (float)GameSpeed;
+            foreach (var h in heroes) if (h != null) h.Speed = speed;
+            foreach (var m in mobs.Values) if (m != null) m.Speed = speed;
             if (Run.Phase != lastPhase)
             {
                 if (Run.Phase == DungeonPhase.Walk) SetHeroes(p => p.PlayRun());
                 else if (lastPhase == DungeonPhase.Walk) SetHeroes(p => p.PlayIdle());
                 lastPhase = Run.Phase;
             }
-            if (Run.Phase == DungeonPhase.Enter) SlideMobs(1 - (float)(Run.PhaseT / Math.Max(1e-6, Session().Dungeon.EnterSec)));
-            else if (Run.Phase == DungeonPhase.Fight) SlideMobs(1);
-            if (Run.Phase == DungeonPhase.Fight && Run.Cut == null) MobSwings();
-            AdvanceHeroes();
-        }
-
-        // 살아 있는 덱을 앞에서부터 자리 순으로 (앞 캐릭터가 쓰러지면 뒤가 다가온다). 쓰러진 캐릭터는 제자리에서 쓰러지고 사라진다.
-        void AdvanceHeroes()
-        {
-            int r = 0;
             for (int i = 0; i < heroes.Count; i++)
-            {
-                if (!Run.Heroes[i].Alive) continue;
-                Transform t = heroes[i].transform;
-                t.localPosition = Vector3.MoveTowards(t.localPosition, HeroPos(r++), Time.deltaTime * 2.5f * (float)GameSpeed);
-            }
-        }
-
-        static GameSession Session() => GameApp.Session;
-
-#if UNITY_EDITOR
-        /// <summary>에디터 시험 전용: 비어 있지 않으면 이 덱으로 판을 연다. 저장은 바꾸지 않는다 (같은 프레임 안에서 덱을 바꿔 계산하고 되돌린다).</summary>
-        public static string[] EditorTestDeck;
-        /// <summary>에디터 시험 전용: 1보다 작으면 덱의 체력에 곱한다 (쓰러짐 확인용).</summary>
-        public static double EditorTestHpMul = 1;
-#endif
-
-        static List<PartyMemberDef> PartyForRun(GameSession s)
-        {
-#if UNITY_EDITOR
-            if (EditorTestDeck != null && EditorTestDeck.Length > 0)
-            {
-                var deck = new List<string>(s.Save.Deck);
-                var added = new List<string>();
-                try
-                {
-                    foreach (string id in EditorTestDeck)
-                        if (!s.Save.Chars.ContainsKey(id)) { s.Save.Chars[id] = new OwnedChar(); added.Add(id); }
-                    s.Save.Deck.Clear();
-                    s.Save.Deck.AddRange(EditorTestDeck);
-                    List<PartyMemberDef> list = GameRules.PartyOf(s.Db, s.Save);
-                    if (EditorTestHpMul < 1) foreach (var d in list) d.Hp *= EditorTestHpMul;
-                    return list;
-                }
-                finally
-                {
-                    s.Save.Deck.Clear();
-                    s.Save.Deck.AddRange(deck);
-                    foreach (string id in added) s.Save.Chars.Remove(id);
-                }
-            }
-#endif
-            return GameRules.PartyOf(s.Db, s.Save);
+                if (heroes[i] != null) heroes[i].transform.position = DesignToWorld(HeroX(i), HeroY(i));
+            PlaceMobs();
+            if (Run.Phase == DungeonPhase.Fight && Run.Cut == null && !Paused) MobSwings();
         }
 
         void SetHeroes(Action<CombatSpritePlayer> f)
         {
             for (int i = 0; i < heroes.Count; i++)
-                if (Run.Heroes[i].Alive && heroes[i].Loaded) f(heroes[i]);
+                if (heroes[i] != null && Run.Heroes[i].Alive && heroes[i].Loaded) f(heroes[i]);
         }
 
-        // 몬스터의 공격은 규칙에 미리 시작하는 때가 없다. 다음 공격까지 남은 전투 시간(m.Cd)이 맞는 때보다 짧아지면 동작을 시작해
-        // 5번째 칸이 규칙의 공격 순간(OnHurt)에 오게 한다. 맞는 때와 길이는 규칙의 공격 간격(MobDef.Cd)에서 정한다 (가정).
+        void PlaceMobs()
+        {
+            double k = 1;
+            if (Run.Phase == DungeonPhase.Enter)
+            {
+                double enter = GameApp.Session != null ? GameApp.Session.Dungeon.EnterSec : 0.5;
+                double q = Math.Max(0, Math.Min(1, 1 - Run.PhaseT / Math.Max(1e-6, enter)));
+                k = 1 - (1 - q) * (1 - q);
+            }
+            foreach (var kv in mobs)
+            {
+                if (kv.Value == null) continue;
+                MobUnit m = kv.Key;
+                kv.Value.transform.position = DesignToWorld(MobX(Run, m.Idx) + EnterSlide * (1 - k), Floor);
+            }
+        }
+
         void MobSwings()
         {
             foreach (var kv in mobs)
             {
                 MobUnit m = kv.Key;
                 CombatSpritePlayer p = kv.Value;
-                if (!m.Alive || !p.Loaded) continue;
+                if (p == null || !m.Alive || !p.Loaded) continue;
                 double last;
                 if (mobLastCd.TryGetValue(m, out last) && m.Cd > last + 1e-6) mobSwing[m] = false;   // 공격 뒤 간격이 다시 찼다
                 mobLastCd[m] = m.Cd;
@@ -165,40 +222,26 @@ namespace PD.Game
             }
         }
 
-        void SlideMobs(float k)
-        {
-            k = Mathf.Clamp01(k);
-            float ease = 1 - (1 - k) * (1 - k);
-            // 살아 있는 몬스터를 앞에서부터 자리 순으로 채운다 (앞 몬스터가 쓰러지면 뒤가 한 칸씩 다가온다). 쓰러진 몬스터는 제자리에서 사라진다.
-            var alive = new List<MobUnit>();
-            foreach (var kv in mobs) if (kv.Key.Alive) alive.Add(kv.Key);
-            alive.Sort((a, b) => a.Idx.CompareTo(b.Idx));
-            for (int r = 0; r < alive.Count; r++)
-            {
-                Transform t = mobs[alive[r]].transform;
-                Vector3 goal = MobPos(r) + new Vector3(EnterSlide * (1 - ease), 0, 0);
-                t.localPosition = k < 1 ? goal : Vector3.MoveTowards(t.localPosition, goal, Time.deltaTime * 2.5f * (float)GameSpeed);
-            }
-        }
-
-        Vector3 HeroPos(int i) => new Vector3(HeroFrontX - i * HeroGap, GroundY, 0);
-        Vector3 MobPos(int i) => new Vector3(MobFrontX + (i % 3) * MobGap + (i / 3) * MobGap * .5f, GroundY + (i / 3) * .35f, 0);   // 한 줄에 셋 (화면 폭 390 기준)
-
         CombatSpritePlayer MakePlayer(string name, int order)
         {
             var go = new GameObject(name);
             go.transform.SetParent(transform, false);
-            go.transform.localScale = Vector3.one * Scale;
+            go.transform.localScale = Vector3.one * SpriteScale;
             var r = go.AddComponent<SpriteRenderer>();
             r.sortingOrder = order;
             return go.AddComponent<CombatSpritePlayer>();
         }
 
-        CombatSpritePlayer HeroOf(HeroUnit h) => h.Idx >= 0 && h.Idx < heroes.Count ? heroes[h.Idx] : null;
+        CombatSpritePlayer HeroOf(HeroUnit h)
+        {
+            return h.Idx >= 0 && h.Idx < heroes.Count ? heroes[h.Idx] : null;
+        }
 
-        CombatSpritePlayer MobOf(DungeonUnit u) => u is MobUnit m && mobs.TryGetValue(m, out var p) ? p : null;
+        CombatSpritePlayer MobOf(DungeonUnit u)
+        {
+            return u is MobUnit m && mobs.TryGetValue(m, out var p) ? p : null;
+        }
 
-        /// <summary>몬스터 그림 (가정): 챕터 표의 종 ID에 그림이 있으면 그것, 없으면 자리로 고른다 (졸개 A 물방울슬라임, B 수정박쥐, 정예 광석골렘, 그 밖 반석).</summary>
         static string MonsterArtOf(MobUnit m)
         {
             string sp = m.Def != null ? m.Def.Species : "";
@@ -215,11 +258,14 @@ namespace PD.Game
         async void SpawnMobs()
         {
             foreach (var p in mobs.Values) if (p != null) Destroy(p.gameObject);
-            mobs.Clear(); mobSwing.Clear(); mobLastCd.Clear();
-            foreach (MobUnit m in Run.Mobs)
+            mobs.Clear();
+            mobSwing.Clear();
+            mobLastCd.Clear();
+            DungeonRun run = Run;
+            foreach (MobUnit m in run.Mobs)
             {
                 var p = MakePlayer("mob_" + m.Idx + "_" + m.Type, 20 - m.Idx);
-                p.transform.localPosition = MobPos(m.Idx) + new Vector3(EnterSlide, 0, 0);
+                p.transform.position = DesignToWorld(MobX(run, m.Idx) + EnterSlide, Floor);
                 mobs[m] = p;
                 try { await p.LoadAsync(MonsterArtOf(m), true); }
                 catch (Exception e) { Debug.LogException(e); }
@@ -227,7 +273,6 @@ namespace PD.Game
             }
         }
 
-        // 발사체 (연출만): 무기 끝의 월드 좌표에서 맨 앞 몬스터로. 피해는 이미 규칙이 주었다.
         void Shoot(Vector3 from, Vector3 to, Color c)
         {
             if (dot == null)
@@ -245,9 +290,11 @@ namespace PD.Game
             var go = new GameObject("shot");
             go.transform.SetParent(transform, true);
             go.transform.position = from;
-            go.transform.localScale = Vector3.one * 1.6f;
+            go.transform.localScale = Vector3.one * 1.6f * SpriteScale * 2;
             var r = go.AddComponent<SpriteRenderer>();
-            r.sprite = dot; r.color = c; r.sortingOrder = 50;
+            r.sprite = dot;
+            r.color = c;
+            r.sortingOrder = 80;
             StartCoroutine(Fly(go.transform, from, to, .12f));
         }
 
@@ -263,22 +310,25 @@ namespace PD.Game
             if (t != null) Destroy(t.gameObject);
         }
 
-        Vector3 MobChest(CombatSpritePlayer p) => p.transform.position + new Vector3(0, .5f * Scale * 2f, 0);
+        Vector3 MobChest(MobUnit m)
+        {
+            return DesignToWorld(MobX(Run, m.Idx), Floor - MobH * 0.55);
+        }
 
-        sealed class Hooks : DungeonHooks
+        sealed class StageHooks : DungeonHooks
         {
             readonly CombatStage s;
-            public Hooks(CombatStage stage) { s = stage; }
 
-            // 걷기(달리기)는 Update에서 판의 단계(Walk)를 보고 바꾼다. 첫 방으로 가는 걷기에는 OnWalk가 오지 않는다.
+            public StageHooks(CombatStage stage)
+            {
+                s = stage;
+            }
 
             public override void OnRoom(int room, string kind, double roomMult)
             {
                 s.SpawnMobs();
-                s.Changed?.Invoke();
             }
 
-            // 공격 동작의 시작 (맞는 때만큼 먼저). 맞는 칸의 콜백은 연출만 한다.
             public override void OnWindup(HeroUnit hero)
             {
                 CombatSpritePlayer p = s.HeroOf(hero);
@@ -286,9 +336,8 @@ namespace PD.Game
                 bool ranged = hero.Def.AtkType == "ranged";
                 p.PlayAttack(() =>
                 {
-                    MobUnit front = s.Run.Mobs.Find(m => m.Alive);
-                    CombatSpritePlayer mp = front != null ? s.MobOf(front) : null;
-                    if (ranged && mp != null) s.Shoot(p.WeaponTipWorld(), s.MobChest(mp), new Color(1f, .92f, .6f));
+                    MobUnit front = s.Run != null ? s.Run.Mobs.Find(m => m.Alive) : null;
+                    if (ranged && front != null) s.Shoot(p.WeaponTipWorld(), s.MobChest(front), new Color(1f, .92f, .6f));
                 });
             }
 
@@ -301,31 +350,33 @@ namespace PD.Game
             public override void OnKill(DungeonUnit target, double gain, double baseBalls, double mult)
             {
                 s.MobOf(target)?.Vanish(.3f);
-                s.Changed?.Invoke();
             }
 
             public override void OnFall(HeroUnit hero)
             {
                 s.HeroOf(hero)?.PlayDeath();   // 1 ~ 7칸 0.8초, 8칸에서 0.3초 흐려지고 숨는다
-                s.Changed?.Invoke();
             }
 
             public override void OnRevive(HeroUnit hero, DungeonUnit target)
             {
                 if (target is HeroUnit h) s.HeroOf(h)?.PlayIdle();
-                s.Changed?.Invoke();
             }
 
             public override void OnCutin(HeroUnit hero, SkillDef skill, double sec)
             {
-                s.Cutin?.Invoke(hero, skill, sec, s.HeroOf(hero)?.GetFacePortrait());
+                s.Cutin?.Invoke(hero, skill, sec, s.Face(hero.Def.Id));
             }
 
             public override void OnEnd(string kind)
             {
                 s.SetHeroes(p => p.PlayIdle());
-                s.Ended?.Invoke(kind);
             }
         }
+
+#if UNITY_EDITOR
+        /// <summary>에디터 시험 메뉴(PD/Test)가 정하는 덱과 체력 배율 (저장은 바꾸지 않는다). DungeonScreen이 판을 시작할 때 쓴다.</summary>
+        public static string[] EditorTestDeck;
+        public static double EditorTestHpMul = 1;
+#endif
     }
 }

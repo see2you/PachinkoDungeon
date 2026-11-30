@@ -1,0 +1,133 @@
+/* 던전 화면 (scn_dungeon). 자리는 HTML 빌드의 던전 화면을 390 × 760으로 켜서 잰 값 (모여라_용자들_샘플.html, 2026-12-01).
+   재화 줄, 틀(#lobby-main), 아래 줄(소리·배속·구슬·기록), 한 줄 알림은 lobby.uss와 같은 자리다. 캔버스 안(위 정보, 덱 카드, 덮개)은 DungeonCanvasView가 그린다.
+   캐릭터와 몬스터는 카메라가 UI 뒤에 그리므로 캔버스의 장면 자리는 비워 둔다. */
+
+/* 틀의 바탕: 장면 자리(캔버스 y 206 ~ 522)는 비워 카메라의 그림이 보이게 하고, 나머지는 HTML 캔버스의 바탕(--cave-2 → --cave)의 가운데 색 */
+.pd-screen.pd-dungeon {
+    background-color: rgba(0, 0, 0, 0);
+}
+.pd-frame.pd-dungeon {
+    background-color: rgba(0, 0, 0, 0);
+}
+.pd-frame.pd-dungeon #lobby-main {
+    background-color: rgba(0, 0, 0, 0);
+}
+
+/* HTML #dun: (19, 57.172) 352 × 628. 판 좌표 (13, 13) ~ (419, 661)을 가로세로 따로 늘린다 */
+#dun-canvas {
+    left: 19px; top: 57.172px; width: 352px; height: 628px;
+}
+.pd-frame .pd-dtext {
+    position: absolute;
+    margin: 0; padding: 0;
+    white-space: nowrap;
+    overflow: visible;
+}
+.pd-frame .pd-dtext.disp {
+    -unity-font-definition: url("/Assets/_Project/Art/UI/Fonts/BlackHanSans-Regular.ttf");
+}
+.pd-frame .pd-dtext.body {
+    -unity-font-definition: url("/Assets/_Project/Art/UI/Fonts/NotoSansKR-Regular.otf");
+}
+
+/* .overbtn.right #pauseBtn: 34 × 30, border 2px --ink, 둥근 999px, 바탕 rgba(27,18,38,.88), 글 700 13px --cream */
+#dun-pause {
+    left: 322.922px; top: 101.125px; width: 34px; height: 30px;
+    margin: 0; padding: 0;
+    border-width: 2px; border-color: #0b1024; border-radius: 15px;
+    background-color: rgba(27, 18, 38, 0.88);
+    color: #f6ecd6; font-size: 13px; -unity-font-style: bold;
+    -unity-text-align: middle-center;
+}
+#dun-pause.hidden { display: none; }
+
+/* #dungeonControls .cont: 94.563 × 32, 글 700 11px #8f97c4, 바탕 rgba(5,8,22,.7), 테 2px #526394, 둥근 999px. 켜짐(.on)은 테 #5fe3ff */
+#dun-auto {
+    left: 147.719px; top: 146.688px; width: 94.563px; height: 32px;
+    margin: 0; padding: 0 3px 0 7px;
+    border-width: 2px; border-color: #526394; border-radius: 16px;
+    background-color: rgba(5, 8, 22, 0.7);
+    flex-direction: row; align-items: center; justify-content: space-between;
+}
+#dun-auto.on { border-color: #5fe3ff; }
+#dun-auto-txt { position: relative; margin: 0; padding: 0; font-size: 11px; color: #8f97c4; -unity-font-style: bold; }
+#dun-auto.on #dun-auto-txt { color: #5fe3ff; }
+#dun-auto-sw {
+    position: relative; width: 32px; height: 19px; margin: 0;
+    border-width: 1.5px; border-color: #33427e; border-radius: 10px; background-color: #0a0f26;
+    align-items: center; justify-content: center;
+}
+#dun-auto-mark { position: relative; margin: 0; padding: 0; font-size: 10px; color: #9aa6cf; }
+#dun-auto.on #dun-auto-mark { color: #5fe3ff; }
+
+/* .autonote: left 0, right 0, top 44% (가운데), 위아래 3px #5fe3ff, 바탕 rgba(10,30,44,.92). b 24px --torch, span 19px, small 11px --muted */
+#dun-note {
+    left: 19px; top: 300px; width: 352px; height: 96px;
+    margin: 0; padding: 12px 18px;
+    border-width: 0; border-top-width: 3px; border-bottom-width: 3px; border-color: #5fe3ff; border-radius: 0;
+    background-color: rgba(10, 30, 44, 0.92);
+    flex-direction: column; align-items: center; justify-content: center;
+}
+#dun-note.hidden { display: none; }
+#dun-note-a { position: relative; margin: 0; padding: 0; font-size: 24px; color: #e6c272; }
+#dun-note-b { position: relative; margin: 0; padding: 0; font-size: 19px; color: #f6ecd6; }
+#dun-note-c { position: relative; margin: 0; padding: 0; font-size: 11px; color: #9aa6cf; }
+
+/* 컷인 (임시): 장면 가운데의 띠 */
+#dun-cut {
+    left: 19px; top: 250px; width: 352px; height: 150px;
+    background-color: rgba(0, 0, 0, 0.55);
+    flex-direction: row; align-items: center;
+}
+#dun-cut.hidden { display: none; }
+#dun-cut-face { width: 140px; height: 140px; }
+#dun-cut-text { position: relative; font-size: 28px; color: #e6c272; }
+
+/* .pop: 화면 전체 rgba(12,8,20,.72), 가운데. 상자 354 폭, 테 3px --gold-2, 둥근 18px, 바탕 --panel-surface(가운데 색), 안쪽 17px */
+#dun-pop {
+    left: 0; top: 0; width: 390px; height: 760px;
+    background-color: rgba(12, 8, 20, 0.72);
+    align-items: center; justify-content: center;
+}
+#dun-pop.hidden { display: none; }
+#dun-pop-box {
+    width: 354px;
+    padding: 14px 17px 17px 17px;
+    border-width: 3px; border-color: #b88a3a; border-radius: 18px;
+    background-color: #1a2550;
+}
+#dun-pop-title { position: relative; margin: 0 0 8px 0; font-size: 20px; color: #e6c272; }
+#dun-pop-body { flex-direction: column; }
+.pd-popblock { margin-bottom: 8px; flex-direction: row; justify-content: center; align-items: center; flex-wrap: wrap; }
+.pd-frame .pd-popblock-text { position: relative; margin: 0; padding: 0; font-size: 13px; color: #f6ecd6; -unity-text-align: middle-center; white-space: normal; }
+.pd-endline .pd-popblock-text { font-size: 22px; -unity-font-definition: url("/Assets/_Project/Art/UI/Fonts/BlackHanSans-Regular.ttf"); }
+.pd-popline .pd-popblock-text { font-size: 15px; }
+.pd-popnote .pd-popblock-text { font-size: 12.5px; color: #9aa6cf; }
+.pd-endcp .pd-popblock-text { color: #9aa6cf; }
+.pd-firstline { padding: 6px 8px; border-radius: 10px; background-color: rgba(255, 200, 58, 0.14); }
+.pd-chainline { padding: 6px 8px; border-radius: 10px; background-color: rgba(182, 240, 154, 0.16); }
+.pd-growline { padding: 8px 10px; border-radius: 10px; background-color: #151d45; border-width: 2px; border-color: #7fd0ff; }
+.pd-frame .pd-grow-btn { position: relative; margin-left: 6px; height: 30px; font-size: 13px; }
+.pd-endballs { flex-direction: row; margin-bottom: 8px; }
+.pd-endballs-cell {
+    flex-grow: 1; flex-basis: 0; margin: 0 4px; padding: 8px 4px;
+    border-radius: 12px; background-color: rgba(27, 18, 38, 0.55);
+    align-items: center;
+}
+.pd-frame .pd-endballs-small { position: relative; margin: 0; padding: 0; font-size: 12px; color: #9aa6cf; }
+.pd-endballs-val { flex-direction: row; align-items: center; }
+.pd-endballs-val .pd-ico { width: 20px; height: 20px; margin-right: 4px; }
+.pd-endballs-val .unity-text-element { position: relative; margin: 0; padding: 0; font-size: 24px; color: #e6c272; }
+
+/* .pop-btns: 버튼 사이 8px. 던전 종료(다음 단계): 1 : 1.7 : 1, 가운데가 높다 (54px, 18px) */
+#dun-pop-btns { flex-direction: row; justify-content: flex-end; margin-top: 4px; }
+.pd-frame .pd-pop-btn {
+    position: relative; margin: 0 0 0 8px; min-height: 44px; padding: 0 12px;
+    border-width: 2px; border-color: #b88a3a; border-radius: 12px;
+    background-color: #22306a; color: #f6ecd6; font-size: 15px;
+}
+.pd-frame .pd-pop-btn.main { background-color: #e6c272; color: #0b1024; }
+.pd-frame .pd-pop-btn:disabled { opacity: 0.55; }
+#dun-pop-btns.next-actions { justify-content: space-between; align-items: center; }
+#dun-pop-btns.next-actions .pd-pop-btn { flex-grow: 1; flex-basis: 0; margin: 0 4px; padding: 0 4px; }
+#dun-pop-btns.next-actions .pd-pop-btn.main { flex-grow: 1.7; min-height: 54px; font-size: 18px; }

@@ -101,6 +101,8 @@ namespace UnityEngine
         public Transform transform { get { return null; } }
         public T AddComponent<T>() where T : Component { return null; }
         public T GetComponent<T>() { return default(T); }
+        public void SetActive(bool value) { }
+        public bool activeSelf { get { return true; } }
     }
 
     public class Transform : Component, System.Collections.IEnumerable
@@ -160,6 +162,7 @@ namespace UnityEngine
     {
         public Rect(float x, float y, float width, float height) { }
         public static Rect MinMaxRect(float xmin, float ymin, float xmax, float ymax) { return default(Rect); }
+        public static Rect zero { get { return default(Rect); } }
         public Vector2 min { get { return default(Vector2); } set { } }
         public float xMin { get { return 0; } set { } }
         public float yMin { get { return 0; } set { } }
@@ -179,6 +182,19 @@ namespace UnityEngine
         public static float Clamp(float value, float min, float max) { return value; }
         public static float Clamp01(float value) { return value; }
         public static int NextPowerOfTwo(int value) { return value; }
+    }
+
+    public enum TextAnchor
+    {
+        UpperLeft = 0,
+        UpperCenter = 1,
+        UpperRight = 2,
+        MiddleLeft = 3,
+        MiddleCenter = 4,
+        MiddleRight = 5,
+        LowerLeft = 6,
+        LowerCenter = 7,
+        LowerRight = 8,
     }
 
     public enum TextureWrapMode
@@ -236,6 +252,7 @@ namespace UnityEngine
 
     public sealed class Camera : Behaviour
     {
+        public static Camera main { get { return null; } }
         public float orthographicSize { get; set; }
         public bool orthographic { get; set; }
         public Color backgroundColor { get; set; }
@@ -378,6 +395,18 @@ namespace UnityEngine.UIElements
         public static implicit operator StyleColor(Color v) { return default(StyleColor); }
     }
 
+    public struct Scale
+    {
+        public Scale(Vector2 scale) { }
+        public Scale(Vector3 scale) { }
+    }
+
+    public struct StyleScale
+    {
+        public StyleScale(Scale v) { }
+        public static implicit operator StyleScale(Scale v) { return default(StyleScale); }
+    }
+
     public struct StyleBackground
     {
         public StyleBackground(Background v) { }
@@ -482,6 +511,12 @@ namespace UnityEngine.UIElements
         StyleLength width { get; set; }
         StyleLength height { get; set; }
         StyleLength marginRight { get; set; }
+        StyleLength paddingLeft { get; set; }
+        StyleLength fontSize { get; set; }
+        StyleEnum<TextAnchor> unityTextAlign { get; set; }
+        StyleScale scale { get; set; }
+        StyleFloat unityTextOutlineWidth { get; set; }
+        StyleColor unityTextOutlineColor { get; set; }
         StyleColor backgroundColor { get; set; }
         StyleBackground backgroundImage { get; set; }
         StyleColor color { get; set; }

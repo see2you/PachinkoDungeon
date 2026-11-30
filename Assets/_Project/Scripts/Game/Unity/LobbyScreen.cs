@@ -55,7 +55,6 @@ namespace PD.Game
             VisualElement frame = Ui.Frame(doc);
             Build(frame);
             Refresh();
-            StartCoroutine(Ui.Probe(doc, frame, _main, _gold, "로비"));   // 임시: 화면이 보이지 않던 것의 확인
         }
 
         void Update()
