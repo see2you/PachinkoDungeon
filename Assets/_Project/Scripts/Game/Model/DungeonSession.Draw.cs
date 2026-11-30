@@ -6,14 +6,17 @@ using PD.Core.Rules;
 namespace PD.Game
 {
     /// <summary>
-    /// 던전 화면의 그리기 (HTML game.js의 drawRoomStrip, drawBallPanel, drawGauge, drawScene의 피해 글자, drawParty, drawFlies, drawOverlays, drawRoulette, veil, rr, dText, dot을 글 그대로).
-    /// <see cref="Canvas"/>에 적고 화면(DungeonCanvasView)이 그린다. 장면(벽, 타일 판, 횃불, 캐릭터와 적, 이펙트, 컷인)은 그림으로 따로 그린다.
+    /// 던전 화면의 그리기 (HTML game.js의 drawRoomStrip, drawBallPanel, drawGauge, drawScene(DungeonSession.Scene.cs), drawParty, drawFlies, drawOverlays, drawRoulette, veil, rr, dText, dot을 글 그대로).
+    /// <see cref="Canvas"/>에 적고 화면(DungeonCanvasView, 장면의 바닥은 DungeonBackLayer)이 그린다. 캐릭터와 적은 스프라이트(CombatStage), 이펙트와 컷인은 U4-d3.
     /// </summary>
     public sealed partial class DungeonSession
     {
         const double TAU = Math.PI * 2;
 
-        /// <summary>HTML <c>drawDungeon()</c>에서 장면과 컷인을 뺀 것: 구슬 수를 따라가고 위 정보, 피해 글자, 아래 덱 카드, 날아가는 구슬, 덮개.</summary>
+        /// <summary>
+        /// HTML <c>drawDungeon()</c>에서 바탕의 그라데이션과 컷인을 뺀 것: 구슬 수를 따라가고 위 정보, 장면(<see cref="Art"/>가 있으면 drawScene 전체, 없으면 피해 글자만),
+        /// 아래 덱 카드, 날아가는 구슬, 덮개.
+        /// </summary>
         void Draw()
         {
             double t = DNow();
@@ -24,10 +27,12 @@ namespace PD.Game
             }
             CanvasRec c = Canvas;
             c.Save();
+            c.Layer(0);
             DrawRoomStrip();
             DrawBallPanel(t);
             DrawGauge(t);
-            DrawScenePopups(t);
+            if (SceneArt) DrawScene(t);
+            else DrawScenePopups(t);
             DrawParty();
             DrawFlies(t);
             DrawOverlays(t);

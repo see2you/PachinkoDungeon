@@ -30,6 +30,65 @@ namespace UnityEngine
     {
         public bool enabled { get; set; }
         public int sortingOrder { get; set; }
+        public Material sharedMaterial { get; set; }
+        public Material[] sharedMaterials { get; set; }
+    }
+
+    public class Shader : Object
+    {
+        public static Shader Find(string name) { return null; }
+    }
+
+    public sealed class Resources
+    {
+        public static T Load<T>(string path) where T : Object { return null; }
+    }
+
+    public class Material : Object
+    {
+        public Material(Shader shader) { }
+        public Material(Material source) { }
+        public Texture mainTexture { get; set; }
+    }
+
+    public sealed class Mesh : Object
+    {
+        public Mesh() { }
+        public UnityEngine.Rendering.IndexFormat indexFormat { get; set; }
+        public int subMeshCount { get; set; }
+        public void MarkDynamic() { }
+        public void Clear() { }
+        public void SetVertices(System.Collections.Generic.List<Vector3> inVertices) { }
+        public void SetColors(System.Collections.Generic.List<Color> inColors) { }
+        public void SetUVs(int channel, System.Collections.Generic.List<Vector2> uvs) { }
+        public void SetTriangles(System.Collections.Generic.List<int> triangles, int submesh) { }
+        public void RecalculateBounds() { }
+    }
+
+    public sealed class MeshFilter : Component
+    {
+        public Mesh sharedMesh { get; set; }
+    }
+
+    public sealed class MeshRenderer : Renderer
+    {
+    }
+
+    public enum ColorSpace
+    {
+        Uninitialized = -1,
+        Gamma = 0,
+        Linear = 1,
+    }
+
+    public sealed class QualitySettings : Object
+    {
+        public static ColorSpace activeColorSpace { get { return ColorSpace.Linear; } }
+    }
+
+    public class ColorUtility
+    {
+        public static bool TryParseHtmlString(string htmlString, out Color color) { color = default(Color); return false; }
     }
 
     public enum SpriteMeshType
@@ -186,8 +245,10 @@ namespace UnityEngine
         public static float Max(float a, float b) { return a > b ? a : b; }
         public static int Max(int a, int b) { return a > b ? a : b; }
         public static float Clamp(float value, float min, float max) { return value; }
+        public static int Clamp(int value, int min, int max) { return value; }
         public static float Clamp01(float value) { return value; }
         public static int NextPowerOfTwo(int value) { return value; }
+        public static float GammaToLinearSpace(float value) { return value; }
     }
 
     public enum TextAnchor
@@ -355,6 +416,15 @@ namespace UnityEngine
     {
         public RuntimeInitializeOnLoadMethodAttribute() { }
         public RuntimeInitializeOnLoadMethodAttribute(RuntimeInitializeLoadType loadType) { }
+    }
+}
+
+namespace UnityEngine.Rendering
+{
+    public enum IndexFormat
+    {
+        UInt16 = 0,
+        UInt32 = 1,
     }
 }
 

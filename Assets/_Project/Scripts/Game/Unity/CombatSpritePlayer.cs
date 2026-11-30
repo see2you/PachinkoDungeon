@@ -165,6 +165,24 @@ namespace PD.SpriteArt
             if (!loop && elapsed >= length) PlayIdle();
         }
 
+        /// <summary>
+        /// 정한 칸 하나를 보인다 (U4-d2: 몬스터의 칸은 session이 HTML drawMobCodex대로 정한다). 스스로 돌던 동작은 멈춘다.
+        /// </summary>
+        public void ShowFrame(string anim, int index)
+        {
+            if (metadata == null || !sprites.TryGetValue(anim, out var frames) || frames.Length == 0) return;
+            action = null;
+            vanishLeft = -1;
+            view.enabled = true;
+            view.sprite = frames[Mathf.Clamp(index, 0, frames.Length - 1)];
+        }
+
+        /// <summary>색 (곱하기)과 알파를 바로 정한다 (ShowFrame과 같이 쓴다).</summary>
+        public void SetTint(Color c)
+        {
+            if (view != null) view.color = c;
+        }
+
         /// <summary>쓰러지는 그림이 없는 것(몬스터)을 지금 칸에서 흐리며 숨긴다.</summary>
         public void Vanish(float sec = .3f)
         {

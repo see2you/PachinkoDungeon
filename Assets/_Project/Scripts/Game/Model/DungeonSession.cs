@@ -161,6 +161,7 @@ namespace PD.Game
 
         /// <param name="rand">규칙의 난수 (HTML <c>Math.random</c>: 던전과 첫 클리어 상자).</param>
         /// <param name="fxRand">화면만 쓰는 난수 (소리의 높이, 날아가는 구슬).</param>
+        /// <param name="geo">캐릭터와 적의 자리 (U4-d의 기준 결과가 쓰는 가짜). null이면 HTML의 자리(<see cref="HeroX"/> 등). <see cref="Art"/>가 있으면 늘 HTML의 자리.</param>
         /// <param name="lead">캐릭터마다 공격 동작을 미리 시작하는 시간 (HTML <c>atkSpec(id).lead</c>. 유니티는 그림의 맞는 때).</param>
         public DungeonSession(RulesDb db, DungeonCfg dcfg, ViewCfg view, SaveState save, IRandom rand, IRandom fxRand, IDungeonGeometry geo, Func<string, double> lead)
         {
@@ -241,6 +242,8 @@ namespace PD.Game
             StageNowId = GameRules.NextStageId(_db, _save);
             StageNow = GameRules.StageDef(_db, StageNowId);
             ClearInfo = null;
+            ResolveMobArt(StageNow);
+            _walk.Clear();
             List<PartyMemberDef> party = PartyOverride != null ? PartyOverride() : GameRules.PartyOf(_db, _save);
             foreach (PartyMemberDef p in party) p.Lead = _lead(p.Id);
             LastRun = new LastRunInfo
@@ -584,7 +587,7 @@ namespace PD.Game
                 if (crit || bySkill)
                 {
                     var mob = (MobUnit)m;
-                    s.Pop(s._geo.MobX(s.Run, mob.Idx), s._geo.MobTopY(mob) - 12, FmtS(dmg), bySkill ? "#ffe27a" : Torch, bySkill ? 19 : 17);
+                    s.Pop(s.GeoMobX(mob), s.GeoMobTopY(mob) - 12, FmtS(dmg), bySkill ? "#ffe27a" : Torch, bySkill ? 19 : 17);
                 }
                 if (s._now - s._lastBlipAt > 70)
                 {
@@ -597,7 +600,7 @@ namespace PD.Game
             public override void OnKill(DungeonUnit target, double gain, double baseBalls, double mult)
             {
                 var m = (MobUnit)target;
-                double x = s._geo.MobX(s.Run, m.Idx), y = s._geo.MobTopY(m) + 10;
+                double x = s.GeoMobX(m), y = s.GeoMobTopY(m) + 10;
                 s.Pop(x, y - 22, "+" + N(gain), mult > 1 ? Torch : Cream, mult > 1 ? 20 : 16);
                 double n = JsMath.Min(gain, 8);
                 for (int i = 0; i < n; i++)
@@ -615,25 +618,25 @@ namespace PD.Game
                 P?.OnHurt(mob, h, dmg, heavy);
                 if (!heavy) return;
                 s.Fx.ShakeUntil = s.DNow() + 0.18;
-                s.Pop(s._geo.HeroX(h.Idx), s._geo.HeroTopY(h.Idx), "-" + FmtS(dmg), Ember, 17);
+                s.Pop(s.GeoHeroX(h.Idx), s.GeoHeroTopY(h.Idx), "-" + FmtS(dmg), Ember, 17);
             }
 
             public override void OnFall(HeroUnit h)
             {
-                s.Pop(s._geo.HeroX(h.Idx), s._geo.HeroTopY(h.Idx), "쓰러짐", Dim, 14);
+                s.Pop(s.GeoHeroX(h.Idx), s.GeoHeroTopY(h.Idx), "쓰러짐", Dim, 14);
                 P?.OnFall(h);
             }
 
             public override void OnHeal(HeroUnit h, DungeonUnit target, double v)
             {
-                s.Pop(s._geo.HeroX(target.Idx), s._geo.HeroTopY(target.Idx), "+" + FmtS(v), "#8fe6a8", 14);
+                s.Pop(s.GeoHeroX(target.Idx), s.GeoHeroTopY(target.Idx), "+" + FmtS(v), "#8fe6a8", 14);
                 P?.OnHeal(h, target, v);
             }
 
             public override void OnBuff(HeroUnit h, DungeonUnit target, string kind, double v)
             {
                 bool hasDef = target is HeroUnit th ? th.Def != null : ((MobUnit)target).Def != null;   // HTML target.def (적도 def가 있다)
-                if (kind == "shield" && hasDef) s.Pop(s._geo.HeroX(target.Idx), s._geo.HeroTopY(target.Idx) + 16, "보호막 " + FmtS(v), "#9fd0ff", 12);
+                if (kind == "shield" && hasDef) s.Pop(s.GeoHeroX(target.Idx), s.GeoHeroTopY(target.Idx) + 16, "보호막 " + FmtS(v), "#9fd0ff", 12);
                 P?.OnBuff(h, target, kind, v);
             }
 

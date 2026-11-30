@@ -11,6 +11,7 @@ namespace PD.Game
     /// HTML의 던전 캔버스(<c>#dun</c>, 판 좌표 432 × 674에서 가장자리 13을 뺀 406 × 648)를 이 요소의 크기에 늘려 그린다 (HTML도 가로세로를 따로 늘린다).
     /// <see cref="CanvasRec"/>의 목록을 그대로 따라: 길(사각형, 둥근 사각형, 원, 부채꼴)은 Painter2D, 글은 Label, 얼굴은 Image, 구슬 아이콘은 Painter2D.
     /// 근사: clip은 잘라 낼 상자(둘레의 사각형)로만 자른다. 글의 테두리(strokeText)는 USS의 글자 바깥선(lineWidth / 2)이다.
+    /// 층 0만 그린다 (<see cref="CanvasRec.Layer"/>): 장면의 바닥 층(1)은 DungeonBackLayer가 스프라이트 뒤에 메시로 그린다.
     /// </summary>
     public sealed class DungeonCanvasView : VisualElement
     {
@@ -100,8 +101,11 @@ namespace PD.Game
             var path = new List<CanvasCmd>();
             Rect pathBox = Rect.zero;
             bool boxSet = false;
+            int layer = 0;
             foreach (CanvasCmd c in _cmds)
             {
+                if (c.Op == "layer") { layer = (int)c.A[0]; continue; }
+                if (layer != 0 && Drawing(c.Op)) continue;          // 장면의 바닥 층은 DungeonBackLayer가 스프라이트 뒤에 그린다
                 switch (c.Op)
                 {
                     case "set": Set(ref st, c); break;
@@ -129,6 +133,25 @@ namespace PD.Game
                     case "strokeRect": StrokeRect(p, c, st); break;
                     case "icon": Ball(p, c, st); break;
                 }
+            }
+        }
+
+        /// <summary>그리는 일 (층을 가린다). 상태(save, restore, translate, set, 길, clip)는 모든 층에서 따른다.</summary>
+        static bool Drawing(string op)
+        {
+            switch (op)
+            {
+                case "fill":
+                case "stroke":
+                case "fillRect":
+                case "strokeRect":
+                case "fillText":
+                case "strokeText":
+                case "drawImage":
+                case "icon":
+                    return true;
+                default:
+                    return false;
             }
         }
 
@@ -317,8 +340,11 @@ namespace PD.Game
             string pendingStroke = null;
             float pendingWidth = 0;
             Color pendingColor = Color.clear;
+            int layer = 0;
             foreach (CanvasCmd c in _cmds)
             {
+                if (c.Op == "layer") { layer = (int)c.A[0]; continue; }
+                if (layer != 0 && Drawing(c.Op)) continue;
                 switch (c.Op)
                 {
                     case "set": Set(ref st, c); break;

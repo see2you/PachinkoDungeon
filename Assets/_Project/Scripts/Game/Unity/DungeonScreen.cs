@@ -4,6 +4,7 @@ using System.Text.RegularExpressions;
 using PD.Core;
 using PD.Core.Dungeon;
 using PD.Core.Rules;
+using PD.Data;
 using PD.Save;
 using UnityEngine;
 using UnityEngine.SceneManagement;
@@ -15,7 +16,8 @@ namespace PD.Game
     /// Dungeon 장면 (scn_dungeon): HTML 던전 화면의 틀 (재화 줄, 던전 캔버스 352 × 628, 일시 정지, 연속 진행, 소리·배속·구슬·기록)과 한 판의 흐름.
     /// 한 판은 <see cref="DungeonSession"/>(HTML의 sortie·startRun·hooks·frame·종료의 알림, 저장)이 돌리고, 위아래 정보와 덮개는 session이 적은 캔버스를
     /// <see cref="DungeonCanvasView"/>가 그린다. 캐릭터와 몬스터는 <see cref="CombatStage"/>의 스프라이트 (세계 좌표, 카메라가 UI 뒤에 그린다).
-    /// 장면의 벽·타일 판·횃불·이펙트·HTML의 컷인 연출은 다음 조각 (지금 컷인은 얼굴과 스킬 이름의 띠).
+    /// 장면의 바닥(벽, 타일 판, 횃불, 그림자, 등급 고리)은 <see cref="DungeonBackLayer"/>가 스프라이트 뒤에 그린다 (U4-d2).
+    /// 이펙트와 HTML의 컷인 연출은 다음 조각 U4-d3 (지금 컷인은 얼굴과 스킬 이름의 띠).
     /// </summary>
     [RequireComponent(typeof(UIDocument))]
     [DisallowMultipleComponent]
@@ -29,6 +31,7 @@ namespace PD.Game
         GameSession _s;
         DungeonSession _d;
         CombatStage _stage;
+        DungeonBackLayer _back;
         Camera _cam;
         DungeonCanvasView _canvas;
         VisualElement _frame, _pop, _popBody, _popBtns, _cut, _autoBtn, _note;
@@ -48,7 +51,7 @@ namespace PD.Game
                 return;
             }
             _cam = Camera.main;
-            if (_cam != null) _cam.backgroundColor = new Color(23 / 255f, 28 / 255f, 62 / 255f, 1);   // 장면 자리의 바탕 (HTML: 캔버스 바탕 위에 rgba(19,12,30,.35)). 벽·타일은 다음 조각
+            if (_cam != null) _cam.backgroundColor = new Color(23 / 255f, 28 / 255f, 62 / 255f, 1);   // 캔버스 밖 (장면 자리는 DungeonBackLayer가 HTML의 바탕부터 그린다)
             _frame = Ui.Frame(GetComponent<UIDocument>());
             Build(_frame);
             RefreshHud();
@@ -57,10 +60,13 @@ namespace PD.Game
             _stage = go.AddComponent<CombatStage>();
             _stage.View = _s.View;
             _stage.Cutin += OnCutin;
+            _back = new GameObject("DungeonBack").AddComponent<DungeonBackLayer>();
+            _d = new DungeonSession(_s.Db, _s.Dungeon, _s.View, _s.Save, _s.Rand, GameRandom.FromClock(), null, id => _stage.LeadOf(id));
+            _d.CodexLoaded = CombatStage.HasMonsterArt;           // HTML c16Imgs: 그림이 있는 종 (없으면 슬롯의 기본 그림)
+            _d.Art = SceneArtJson.CfgFromTables(_s.Tables.Tables);  // 장면의 그림 설정과 HTML의 자리 (WALK_PX도 여기서)
+            _stage.Session = _d;
             PlaceStage();
-            _d = new DungeonSession(_s.Db, _s.Dungeon, _s.View, _s.Save, _s.Rand, GameRandom.FromClock(), _stage, id => _stage.LeadOf(id));
             _d.Presentation = _stage.Hooks;
-            _d.WalkPx = WalkPx();
             _d.RunStarted += run => _stage.Attach(run);
             _d.Flush += () => _s.SaveNow(GameApp.NowMs);
             _d.Toast += Toast;
@@ -88,13 +94,6 @@ namespace PD.Game
             _d.Sortie();                                   // HTML sortie(): 다음에 깰 스테이지로
             _started = true;
             if (_d.Phase != "dungeon") SceneManager.LoadScene(SceneNames.Lobby);   // 모두 깼거나 안 열렸으면 (로비가 먼저 막는다)
-        }
-
-        /// <summary>HTML WALK_PX: walk_design_sec(300) × (키 / 설계 단위의 키). 설계 단위의 키는 HTML HEIGHT 330으로 둔다 (가정, spr_char.unit_h). 바닥을 그릴 때 쓴다 (다음 조각).</summary>
-        double WalkPx()
-        {
-            double key = _s.View.DungeonTile != null ? _s.View.DungeonTile.Key : 115;
-            return 300 * key / 330;
         }
 
         // ───── 짓기 ─────
@@ -220,7 +219,11 @@ namespace PD.Game
             _stage.GameSpeed = _s.Save.Set.Speed;
             _stage.Paused = _d.PopOpen;
             _d.Frame(now);
-            if (_d.Run != null && _d.Phase == "dungeon") _canvas.Show(_d.Canvas.Cmds);
+            if (_d.Run != null && _d.Phase == "dungeon")
+            {
+                _canvas.Show(_d.Canvas.Cmds);                  // 층 0: 위 정보, 체력 막대, 피해 글자, 덱 카드, 덮개
+                _back.Show(_d.Canvas.Cmds);                    // 층 1: 장면의 바닥 (스프라이트 뒤)
+            }
             bool done = _d.Run != null && _d.Run.Phase == DungeonPhase.Done;
             _pause.EnableInClassList("hidden", done || _d.PopOpen);      // #viewDungeon.is-done #pauseBtn: 끝나면 숨긴다
             _note.EnableInClassList("hidden", !_d.AutoNoteShown);
@@ -265,11 +268,19 @@ namespace PD.Game
             float sx = CanvasW / 406f, sy = CanvasH / 648f;
             Vector3 c = _cam.transform.position;
             _stage.WorldPerDesign = sy * worldPerPanel;
-            _stage.DesignToWorld = (x, y) =>
+            _stage.WorldPerDesignX = sx * worldPerPanel;       // HTML의 캔버스는 가로세로를 따로 늘린다 (352 / 406, 628 / 648)
+            Func<double, double, Vector3> toWorld = (x, y) =>
             {
                 float px = fx0 + CanvasX + ((float)x - 13) * sx, py = fy0 + CanvasY + ((float)y - 13) * sy;
                 return new Vector3(c.x + (px - panelW / 2) * worldPerPanel, c.y + (panelH / 2 - py) * worldPerPanel, 0);
             };
+            _stage.DesignToWorld = toWorld;
+            if (_back != null)
+            {
+                _back.DesignToWorld = toWorld;
+                _back.DevicePerUnit = CanvasW * scale / 406.0;        // HTML perUnit: 캔버스의 기기 화소 폭 / (DW − 26)
+            }
+            if (_d != null) _d.SetScreen(CanvasW, scale);         // HTML resize(): wCss × dpr = 캔버스의 화면 화소 폭
         }
 
         // ───── session의 일 ─────

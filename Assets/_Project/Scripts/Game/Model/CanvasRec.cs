@@ -32,9 +32,13 @@ namespace PD.Game
         /// <summary>글의 폭 (글꼴, 글). 없으면 <see cref="DefaultMeasure"/>.</summary>
         public Func<string, string, double> Measure = DefaultMeasure;
 
+        int _grads;
+
+        /// <summary>새 프레임: 적은 것과 그라데이션의 번호를 비운다 (HTML의 가짜 캔버스도 프레임마다 1부터 센다).</summary>
         public void Clear()
         {
             Cmds.Clear();
+            _grads = 0;
         }
 
         // ───── 속성 ─────
@@ -80,6 +84,71 @@ namespace PD.Game
             Cmds.Add(new CanvasCmd { Op = "set", S = name, V = v });
         }
 
+        /// <summary>그 밖의 속성 (shadowBlur, shadowColor, imageSmoothingEnabled 등). 글 값.</summary>
+        public void Set(string name, string v)
+        {
+            SetS(name, v);
+        }
+
+        /// <summary>그 밖의 속성. 수 값.</summary>
+        public void Set(string name, double v)
+        {
+            Cmds.Add(new CanvasCmd { Op = "set", S = name, A = new[] { v } });
+        }
+
+        /// <summary>그라데이션 칠하기 (HTML <c>c.fillStyle = g</c>): 'set|fillStyle|grad:번호'.</summary>
+        public void FillGradient(int id)
+        {
+            _fill = "grad:" + id;
+            SetS("fillStyle", _fill);
+        }
+
+        /// <summary><c>ctx.createLinearGradient(x0, y0, x1, y1)</c>. 돌려준 번호로 <see cref="AddColorStop"/>, <see cref="FillGradient"/>.</summary>
+        public int CreateLinearGradient(double x0, double y0, double x1, double y1)
+        {
+            Op("createLinearGradient", x0, y0, x1, y1);
+            return ++_grads;
+        }
+
+        /// <summary><c>ctx.createRadialGradient(x0, y0, r0, x1, y1, r1)</c>.</summary>
+        public int CreateRadialGradient(double x0, double y0, double r0, double x1, double y1, double r1)
+        {
+            Op("createRadialGradient", x0, y0, r0, x1, y1, r1);
+            return ++_grads;
+        }
+
+        public void AddColorStop(int id, double offset, string color)
+        {
+            Cmds.Add(new CanvasCmd { Op = "addColorStop", A = new[] { (double)id, offset }, V = color });
+        }
+
+        /// <summary>
+        /// 그리는 층 (적지 않는다): 0 위(UI가 그린다), 1 장면의 바닥(스프라이트보다 뒤. 유니티는 세계의 메시로 그린다). 처음은 0.
+        /// </summary>
+        public void Layer(int layer)
+        {
+            Cmds.Add(new CanvasCmd { Op = "layer", A = new[] { (double)layer } });
+        }
+
+        /// <summary>
+        /// 캔버스 밖의 그림을 부른 자리 (HTML의 <c>Art.draw(c, …)</c>, <c>Art.light(c, …)</c>): 'art|인자…'. 수는 String(수), 참거짓은 true·false.
+        /// 화면은 그리지 않는다 (유니티의 스프라이트가 따로 그린다).
+        /// </summary>
+        public void Mark(string name, params object[] args)
+        {
+            var sb = new StringBuilder();
+            for (int i = 0; i < args.Length; i++)
+            {
+                if (i > 0) sb.Append('|');
+                object a = args[i];
+                if (a is double d) sb.Append(JsNum.ToString(d));
+                else if (a is int n) sb.Append(JsNum.ToString(n));
+                else if (a is bool b) sb.Append(b ? "true" : "false");
+                else sb.Append(Convert.ToString(a, System.Globalization.CultureInfo.InvariantCulture));
+            }
+            Cmds.Add(new CanvasCmd { Op = name, S = sb.ToString() });
+        }
+
         // ───── 길 ─────
 
         public void BeginPath() { Op("beginPath"); }
@@ -88,6 +157,7 @@ namespace PD.Game
         public void LineTo(double x, double y) { Op("lineTo", x, y); }
         public void QuadraticCurveTo(double cpx, double cpy, double x, double y) { Op("quadraticCurveTo", cpx, cpy, x, y); }
         public void Arc(double x, double y, double r, double a0, double a1) { Op("arc", x, y, r, a0, a1); }
+        public void Ellipse(double x, double y, double rx, double ry, double rot, double a0, double a1) { Op("ellipse", x, y, rx, ry, rot, a0, a1); }
         public void Rect(double x, double y, double w, double h) { Op("rect", x, y, w, h); }
         public void Fill() { Op("fill"); }
         public void Stroke() { Op("stroke"); }
@@ -117,6 +187,12 @@ namespace PD.Game
             Cmds.Add(new CanvasCmd { Op = "drawImage", S = "face:" + id, A = new[] { x, y, w, h } });
         }
 
+        /// <summary>그림 (HTML <c>ctx.drawImage(img, sx, sy, sw, sh, dx, dy, dw, dh)</c>). 그림의 이름: 'img:shadow', 'codex:종', 'c16:…'(빛깔을 입힌 칸), 'up:…'(4배로 키운 것).</summary>
+        public void DrawImage(string img, double sx, double sy, double sw, double sh, double dx, double dy, double dw, double dh)
+        {
+            Cmds.Add(new CanvasCmd { Op = "drawImage", S = img, A = new[] { sx, sy, sw, sh, dx, dy, dw, dh } });
+        }
+
         /// <summary>재화 아이콘 (HTML <c>drawIcon(c, kind, x, y, s)</c>).</summary>
         public void Icon(string kind, double x, double y, double s)
         {
@@ -132,10 +208,13 @@ namespace PD.Game
         public string Log()
         {
             var sb = new StringBuilder();
+            bool first = true;
             for (int i = 0; i < Cmds.Count; i++)
             {
-                if (i > 0) sb.Append('\n');
                 CanvasCmd c = Cmds[i];
+                if (c.Op == "layer") continue;          // 층은 유니티의 나눔이라 HTML에 없다
+                if (!first) sb.Append('\n');
+                first = false;
                 if (c.Op == "set")
                 {
                     sb.Append("set|").Append(c.S).Append('|');
@@ -147,6 +226,11 @@ namespace PD.Game
                 if (c.Op == "measureText")
                 {
                     sb.Append('|').Append(c.S).Append('|').Append(c.V);
+                    continue;
+                }
+                if (c.Op == "addColorStop")
+                {
+                    sb.Append('|').Append(JsNum.ToString(c.A[0])).Append('|').Append(JsNum.ToString(c.A[1])).Append('|').Append(c.V);
                     continue;
                 }
                 if (c.S != null) sb.Append('|').Append(c.S);
