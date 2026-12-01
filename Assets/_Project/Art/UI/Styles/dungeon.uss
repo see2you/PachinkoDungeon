@@ -44,21 +44,15 @@
 /* #dungeonControls .cont: 94.563 × 32, 글 700 11px #8f97c4, 바탕 rgba(5,8,22,.7), 테 2px #526394, 둥근 999px. 켜짐(.on)은 테 #5fe3ff */
 #dun-auto {
     left: 147.719px; top: 146.688px; width: 94.563px; height: 32px;
-    margin: 0; padding: 0 3px 0 7px;
+    margin: 0; padding: 0 4px 0 7px;
     border-width: 2px; border-color: #526394; border-radius: 16px;
     background-color: rgba(5, 8, 22, 0.7);
     flex-direction: row; align-items: center; justify-content: space-between;
 }
 #dun-auto.on { border-color: #5fe3ff; }
-#dun-auto-txt { position: relative; margin: 0; padding: 0; font-size: 11px; color: #8f97c4; -unity-font-style: bold; }
+#dun-auto-txt { position: relative; margin: 0 4px 0 0; padding: 0; font-size: 11px; color: #8f97c4; -unity-font-style: bold; flex-shrink: 1; white-space: nowrap; }
 #dun-auto.on #dun-auto-txt { color: #5fe3ff; }
-#dun-auto-sw {
-    position: relative; width: 32px; height: 19px; margin: 0;
-    border-width: 1.5px; border-color: #33427e; border-radius: 10px; background-color: #0a0f26;
-    align-items: center; justify-content: center;
-}
-#dun-auto-mark { position: relative; margin: 0; padding: 0; font-size: 10px; color: #9aa6cf; }
-#dun-auto.on #dun-auto-mark { color: #5fe3ff; }
+/* 스위치(트랙·손잡이·표식)는 pd.uss의 .pd-sw.narrow (HTML #dungeonControls .cont .sw 32 × 20) */
 
 /* .autonote: left 0, right 0, top 44% (가운데), 위아래 3px #5fe3ff, 바탕 rgba(10,30,44,.92). b 24px --torch, span 19px, small 11px --muted */
 #dun-note {

@@ -167,6 +167,115 @@
     width: 8px;
 }
 
+/* 연속 진행 토글의 스위치 (HTML index.html .cont .sw · .cont .sw i, 던전은 #dungeonControls .cont .sw { width: 32px }):
+   트랙 38 × 20 (던전 32 × 20), 테 1.5px #3c4680, 바탕 #0a0f26, 줄지 않는다 (flex: none).
+   손잡이 15 × 15 동그라미 #8f97c4: 트랙의 테 안쪽에서 위 1px · 왼쪽 1px (꺼짐), 켜지면 오른쪽 1px = 왼쪽 19px (던전 13px) #5fe3ff.
+   세로 가운데: (20 − 1.5 × 2 − 15) / 2 = 1. 손잡이 안의 표식(○, ✓)은 10px #0a0f26 가운데.
+   2026-12-01 현의 폰 확인(고칠 것 2): 손잡이가 트랙 왼쪽 밖으로 비어져 나왔다 → 손잡이를 따로 두고 트랙이 줄지 않게 */
+.pd-frame .pd-sw {
+    position: relative;
+    flex-shrink: 0;
+    flex-grow: 0;
+    width: 38px;
+    height: 20px;
+    margin: 0;
+    padding: 0;
+    border-width: 1.5px;
+    border-color: #3c4680;
+    border-radius: 10px;
+    background-color: #0a0f26;
+}
+.pd-frame .pd-sw.narrow { width: 32px; }
+.pd-frame .on .pd-sw { background-color: #0a3a4a; border-color: #5fe3ff; }
+.pd-frame .pd-sw-knob {
+    position: absolute;
+    left: 1px;
+    top: 1px;
+    width: 15px;
+    height: 15px;
+    margin: 0;
+    padding: 0;
+    border-width: 0;
+    border-radius: 7.5px;
+    background-color: #8f97c4;
+    transition-property: left;
+    transition-duration: 0.15s;
+}
+.pd-frame .on .pd-sw-knob { left: 19px; background-color: #5fe3ff; }
+.pd-frame .on .pd-sw.narrow .pd-sw-knob { left: 13px; }
+.pd-frame .pd-sw-mark {
+    position: absolute;
+    left: 0;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    margin: 0;
+    padding: 0;
+    font-size: 10px;
+    color: #0a0f26;
+    -unity-text-align: middle-center;
+    white-space: nowrap;
+}
+
+/* 모바일 스크롤 (2026-12-01 현의 폰 확인, 고칠 것 3. Ui.Scroll이 모든 ScrollView에 .pd-scroll을 붙인다. 값은 ScrollFeel):
+   화살표 단추 없음, 가로 막대 없음, 세로 막대는 4px 둥근 끝 반투명으로 내용 위에 겹쳐(자리를 차지하지 않게) 넘기는 동안(.pd-scrolling)만 보인다 */
+.pd-frame .pd-scroll .unity-scroller--horizontal {
+    display: none;
+}
+.pd-frame .pd-scroll .unity-scroller--vertical {
+    position: absolute;
+    top: 3px;
+    bottom: 3px;
+    right: 1px;
+    width: 4px;
+    min-width: 0;
+    margin: 0;
+    padding: 0;
+    border-width: 0;
+    background-color: rgba(0, 0, 0, 0);
+    opacity: 0;
+    transition-property: opacity;
+    transition-duration: 0.35s;
+}
+.pd-frame .pd-scroll.pd-scrolling .unity-scroller--vertical {
+    opacity: 1;
+    transition-duration: 0.08s;
+}
+.pd-frame .pd-scroll .unity-scroller__low-button,
+.pd-frame .pd-scroll .unity-scroller__high-button {
+    display: none;
+}
+.pd-frame .pd-scroll .unity-scroller--vertical .unity-scroller__slider {
+    flex-grow: 1;
+    width: 4px;
+    min-width: 0;
+    margin: 0;
+    padding: 0;
+}
+.pd-frame .pd-scroll .unity-scroller--vertical .unity-base-slider__drag-container {
+    margin: 0;
+    padding: 0;
+}
+.pd-frame .pd-scroll .unity-scroller--vertical .unity-base-slider__tracker {
+    left: 0;
+    right: 0;
+    margin: 0;
+    border-width: 0;
+    background-color: rgba(0, 0, 0, 0);
+}
+.pd-frame .pd-scroll .unity-scroller--vertical .unity-base-slider__dragger {
+    left: 0;
+    width: 4px;
+    min-height: 24px;
+    margin: 0;
+    border-width: 0;
+    border-radius: 2px;
+    background-color: rgba(246, 236, 214, 0.45);
+}
+.pd-frame .pd-scroll .unity-scroller--vertical .unity-base-slider__dragger-border {
+    display: none;
+}
+
 /* 숨김 (클래스로 켜고 끈다) */
 .pd-frame .hidden {
     display: none;

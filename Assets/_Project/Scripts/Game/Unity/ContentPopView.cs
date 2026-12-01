@@ -23,7 +23,7 @@ namespace PD.Game
             _root = Box(frame, "cc-pop", "pd-abs", "hidden");
             _box = Box(_root, "cc-pop-box");
             _title = Text(_box, "", "cc-pop-title", "pd-disp");
-            _scroll = new ScrollView();
+            _scroll = Ui.Scroll();
             _scroll.name = "cc-pop-body";
             _box.Add(_scroll);
             _btns = Box(_box, "cc-pop-btns");

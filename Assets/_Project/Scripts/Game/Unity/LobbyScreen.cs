@@ -154,11 +154,7 @@ namespace PD.Game
             // 연속 진행
             _autoBtn = Btn(f, "auto-btn", OnAuto);
             _autoTxt = Txt(_autoBtn, "auto-txt", "");
-            VisualElement sw = new VisualElement();
-            sw.name = "auto-sw";
-            sw.pickingMode = PickingMode.Ignore;
-            _autoBtn.Add(sw);
-            _autoMark = Txt(sw, "auto-mark", "");
+            _autoMark = Ui.Switch(_autoBtn, "auto-sw", "auto-mark", false);   // HTML .cont .sw: 트랙 38 × 20과 손잡이 (pd.uss .pd-sw)
 
             // 아래 조작부: 핀볼, 출격, 도전
             Abs(f, "ctrl-line");

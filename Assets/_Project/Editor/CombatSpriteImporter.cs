@@ -17,6 +17,12 @@ namespace PD.SpriteArt
         private const string Root = "Assets/_Project/Art/";
         private const string GroupName = "Combat Sprites Remote";
         private const string Marker = "PD.CombatSpriteImporter.InitialImport";
+        /// <summary>
+        /// 전투 그림을 둘 곳 (2026-12-01 현의 폰 확인: 원격 주소(Remote.LoadPath)가 비어 있어 빌드에서 그림을 받지 못했다).
+        /// 원격 주소가 정해질 때까지 앱 안(Local)에 넣는다. 원격 카탈로그(BuildRemoteCatalog)는 그대로 켜 둔다.
+        /// 원격으로 돌리려면 이 둘을 "Remote.BuildPath", "Remote.LoadPath"로 바꾸고 Import를 다시 누른다 (그룹 이름은 그대로).
+        /// </summary>
+        internal const string BuildPathVar = "Local.BuildPath", LoadPathVar = "Local.LoadPath";
         static CombatSpriteImporter()
         {
             if (Application.isBatchMode || SessionState.GetBool(Marker, false)) return;
@@ -35,8 +41,8 @@ namespace PD.SpriteArt
             var group = settings.FindGroup(GroupName) ?? settings.CreateGroup(GroupName, false, false, true,
                 null, typeof(BundledAssetGroupSchema), typeof(ContentUpdateGroupSchema));
             var schema = group.GetSchema<BundledAssetGroupSchema>();
-            schema.BuildPath.SetVariableByName(settings, "Remote.BuildPath");
-            schema.LoadPath.SetVariableByName(settings, "Remote.LoadPath");
+            schema.BuildPath.SetVariableByName(settings, BuildPathVar);
+            schema.LoadPath.SetVariableByName(settings, LoadPathVar);
             schema.BundleMode = BundledAssetGroupSchema.BundlePackingMode.PackTogetherByLabel;
             group.GetSchema<ContentUpdateGroupSchema>().StaticContent = false;
             settings.BuildRemoteCatalog = true;
@@ -59,6 +65,25 @@ namespace PD.SpriteArt
             EditorUtility.SetDirty(settings);
             AssetDatabase.SaveAssets();
             Debug.Log($"[CombatSpriteImporter] Verified {count} sheets, {count * 8} sprites, remote Addressables group.");
+        }
+
+        /// <summary>
+        /// 전투 그림의 그룹이 있으면 그 빌드·불러올 곳을 <see cref="BuildPathVar"/>·<see cref="LoadPathVar"/>로 맞춘다 (메뉴 PD/Build Scenes가 부른다).
+        /// 그룹의 항목과 원격 카탈로그 설정은 건드리지 않는다. 바꾸었으면 true.
+        /// </summary>
+        internal static bool EnsureInApp()
+        {
+            var settings = AddressableAssetSettingsDefaultObject.Settings;
+            var group = settings != null ? settings.FindGroup(GroupName) : null;
+            var schema = group != null ? group.GetSchema<BundledAssetGroupSchema>() : null;
+            if (schema == null) return false;
+            if (schema.BuildPath.GetName(settings) == BuildPathVar && schema.LoadPath.GetName(settings) == LoadPathVar) return false;
+            schema.BuildPath.SetVariableByName(settings, BuildPathVar);
+            schema.LoadPath.SetVariableByName(settings, LoadPathVar);
+            EditorUtility.SetDirty(schema);
+            AssetDatabase.SaveAssets();
+            Debug.Log("[PD] 전투 그림의 Addressables 그룹 '" + GroupName + "'을 앱 안(" + BuildPathVar + ", " + LoadPathVar + ")으로 옮겼다. 원격 카탈로그는 그대로 켜 둔다. 빌드할 때 Addressables를 다시 굽는다 (PD/Build Android는 스스로 굽는다).");
+            return true;
         }
 
         private static int ImportActor(AddressableAssetSettings settings, AddressableAssetGroup group,

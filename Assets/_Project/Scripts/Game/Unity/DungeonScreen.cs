@@ -30,6 +30,9 @@ namespace PD.Game
         const float FrameW = 390, FrameH = 760;
         const double ToastMs = 2200;
 
+        /// <summary>로비와 같은 캐릭터 그림 (전투 그림을 불러오지 못했을 때의 대신 그림). 메뉴 PD/Build Scenes가 넣는다.</summary>
+        [SerializeField] ArtCatalog art;
+
         GameSession _s;
         DungeonSession _d;
         CombatStage _stage;
@@ -59,6 +62,9 @@ namespace PD.Game
             var go = new GameObject("CombatStage");
             _stage = go.AddComponent<CombatStage>();
             _stage.View = _s.View;
+            ArtCatalog a = art;
+            _stage.StillArt = id => a != null ? a.Character(id) : null;
+            if (a == null) Debug.Log("[PD] 던전 장면에 캐릭터 그림 목록(ArtCatalog)이 없다: 전투 그림을 못 불러오면 대신할 그림이 없다 (메뉴 PD/Build Scenes를 다시 누른다).");
             _back = new GameObject("DungeonBack").AddComponent<DungeonMeshLayer>();
             _back.Init(1, -100, true);                             // 층 1: 장면의 바닥 (스프라이트 뒤)
             _fx = new GameObject("DungeonFx").AddComponent<DungeonMeshLayer>();
@@ -106,6 +112,12 @@ namespace PD.Game
             else _d.Sortie();                              // HTML sortie(): 다음에 깰 스테이지로
             _started = true;
             if (_d.Phase != "dungeon") SceneManager.LoadScene(SceneNames.Lobby);   // 모두 깼거나 안 열렸으면 (로비가 먼저 막는다)
+        }
+
+        /// <summary>에디터 메뉴(PD/Build Scenes)가 장면을 만들 때 넣는다.</summary>
+        public void SetArt(ArtCatalog catalog)
+        {
+            art = catalog;
         }
 
         void OnDestroy()
@@ -165,9 +177,8 @@ namespace PD.Game
             _pause.text = "Ⅱ";
             _autoBtn = Btn(f, "dun-auto", () => { _d?.ToggleAuto(); });
             _autoTxt = Txt(_autoBtn, "dun-auto-txt", "연속 진행");
-            VisualElement sw = Abs(_autoBtn, "dun-auto-sw");
-            sw.pickingMode = PickingMode.Ignore;
-            _autoMark = Txt(sw, "dun-auto-mark", "○");
+            _autoMark = Ui.Switch(_autoBtn, "dun-auto-sw", "dun-auto-mark", true);   // HTML #dungeonControls .cont .sw: 트랙 32 × 20과 손잡이 (pd.uss .pd-sw.narrow)
+            _autoMark.text = "○";
 
             // 연속 진행의 스테이지 사이 알림 (누르면 바로 넘어간다)
             _note = Btn(f, "dun-note", () => _d?.TapAutoNote(), "hidden");

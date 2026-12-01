@@ -28,7 +28,7 @@ namespace PD.Game
             _head.Add(_back);
             _title = Text(_head, "", "ch-title", "pd-disp");
             _right = Text(_head, "", "ch-right");
-            var scroll = new ScrollView();
+            var scroll = Ui.Scroll();
             scroll.name = "ch-body";
             _root.Add(scroll);
             _body = scroll;
@@ -139,7 +139,7 @@ namespace PD.Game
                     if (_v.RdPart == p) b.AddToClassList("on");
                 }
             }
-            var list = new ScrollView();
+            var list = Ui.Scroll();
             list.AddToClassList("ch-tiers");
             _body.Add(list);
             foreach (RdTierItem t in _v.Tiers)

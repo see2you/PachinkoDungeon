@@ -10,19 +10,21 @@ namespace PD.Game
     /// <summary>
     /// HTML의 던전 캔버스(<c>#dun</c>, 판 좌표 432 × 674에서 가장자리 13을 뺀 406 × 648)를 이 요소의 크기에 늘려 그린다 (HTML도 가로세로를 따로 늘린다).
     /// <see cref="CanvasRec"/>의 목록을 그대로 따라: 길(사각형, 둥근 사각형, 원, 부채꼴)은 Painter2D, 글은 Label, 얼굴은 Image, 구슬 아이콘은 Painter2D.
-    /// 근사: clip은 잘라 낼 상자(둘레의 사각형)로만 자른다. 글의 테두리(strokeText)는 USS의 글자 바깥선(lineWidth / 2)이다.
+    /// 근사: clip은 잘라 낼 상자(둘레의 사각형)로만 자른다. 글의 테두리(strokeText)는 같은 글을 여덟 방향에 비껴 놓는다 (<see cref="CanvasLabels"/>).
+    /// HTML과 다른 것 (2026-12-01 현의 폰 확인, 고칠 것 4. <see cref="CanvasMap"/>): 원은 가로세로 같은 배율로 둥글게, 룰렛의 바퀴(같은 배율 구역)는 통째로 같은 배율로.
     /// 층 0만 그린다 (<see cref="CanvasRec.Layer"/>): 장면의 바닥 층(1)과 컷인의 띠(2)는 DungeonMeshLayer가 스프라이트의 뒤와 위에 메시로 그린다 (상태(변환·save·restore)는 모든 층에서 따른다).
     /// </summary>
     public sealed class DungeonCanvasView : VisualElement
     {
-        const float Edge = 13, DesignW = 432 - Edge * 2, DesignH = 674 - Edge * 2;
+        const float Edge = (float)CanvasMap.Edge, DesignW = (float)CanvasMap.DesignW, DesignH = (float)CanvasMap.DesignH;
         // 글꼴의 위아래 (hhea, 1000 단위): Black Han Sans 790 / −210, Noto Sans KR 1160 / −288. 글의 기준선을 맞춘다
         const float DispAscent = 0.79f, DispDescent = 0.21f, BodyAscent = 1.16f, BodyDescent = 0.288f;
 
-        readonly List<Label> _labels = new List<Label>();
+        readonly CanvasLabels _texts;
+        readonly CanvasMap _map = new CanvasMap(DesignW, DesignH);
         readonly List<Image> _faces = new List<Image>();
         List<CanvasCmd> _cmds = new List<CanvasCmd>();
-        int _labelUsed, _faceUsed;
+        int _faceUsed;
 
         /// <summary>얼굴 그림 (캐릭터 ID → 그림). 없으면 빈 칸.</summary>
         public Func<string, Sprite> Face;
@@ -30,7 +32,16 @@ namespace PD.Game
         public DungeonCanvasView()
         {
             pickingMode = PickingMode.Ignore;
+            _texts = new CanvasLabels(this);
             generateVisualContent += Paint;
+        }
+
+        /// <summary>그리기 한 번의 시작: 요소의 크기와 같은 배율 구역을 처음으로.</summary>
+        void ResetMap()
+        {
+            _map.Width = contentRect.width;
+            _map.Height = contentRect.height;
+            _map.End();
         }
 
         float Sx
@@ -95,6 +106,7 @@ namespace PD.Game
         void Paint(MeshGenerationContext mgc)
         {
             Painter2D p = mgc.painter2D;
+            ResetMap();
             Background(p);
             var st = Initial();
             var stack = new Stack<State>();
@@ -105,6 +117,7 @@ namespace PD.Game
             foreach (CanvasCmd c in _cmds)
             {
                 if (c.Op == "layer") { layer = (int)c.A[0]; continue; }
+                if (Uniform(c, st)) continue;
                 if (layer != 0 && Drawing(c.Op)) continue;          // 바닥 층(1)과 컷인의 띠(2)는 DungeonMeshLayer가 그린다
                 switch (c.Op)
                 {
@@ -134,6 +147,22 @@ namespace PD.Game
                     case "icon": Ball(p, c, st); break;
                 }
             }
+        }
+
+        /// <summary>같은 배율 구역의 시작과 끝 (<see cref="CanvasRec.UniformBegin"/>). 맞으면 true.</summary>
+        bool Uniform(CanvasCmd c, State st)
+        {
+            if (c.Op == "uniform")
+            {
+                _map.Begin(st.Tx + c.A[0] * st.S, st.Ty + c.A[1] * st.S);
+                return true;
+            }
+            if (c.Op == "uniformEnd")
+            {
+                _map.End();
+                return true;
+            }
+            return false;
         }
 
         /// <summary>그리는 일 (층을 가린다). 상태(save, restore, translate, set, 길, clip)는 모든 층에서 따른다.</summary>
@@ -170,7 +199,22 @@ namespace PD.Game
 
         Vector2 P(State st, double x, double y)
         {
-            return ToLocal(st.Tx + x * st.S, st.Ty + y * st.S);
+            double px, py;
+            _map.Map(st.Tx + x * st.S, st.Ty + y * st.S, out px, out py);
+            return new Vector2((float)px, (float)py);
+        }
+
+        /// <summary>원 위의 점 (가운데·반지름은 판 좌표): 화면에서 둥글다 (<see cref="CanvasMap.ArcPoint"/>).</summary>
+        Vector2 ArcP(State st, double cx, double cy, double r, double a)
+        {
+            double px, py;
+            _map.ArcPoint(st.Tx + cx * st.S, st.Ty + cy * st.S, r * st.S, a, out px, out py);
+            return new Vector2((float)px, (float)py);
+        }
+
+        float LineScale(State st)
+        {
+            return (float)_map.LineScale * st.S;
         }
 
         void Grow(ref Rect box, ref bool set, CanvasCmd c, State st)
@@ -180,8 +224,8 @@ namespace PD.Game
             if (c.Op == "arc")
             {
                 double r = c.A[2];
-                a = P(st, c.A[0] - r, c.A[1] - r);
-                b = P(st, c.A[0] + r, c.A[1] + r);
+                a = ArcP(st, c.A[0], c.A[1], r, Math.PI) + ArcP(st, c.A[0], c.A[1], r, -Math.PI / 2) - P(st, c.A[0], c.A[1]);
+                b = ArcP(st, c.A[0], c.A[1], r, 0) + ArcP(st, c.A[0], c.A[1], r, Math.PI / 2) - P(st, c.A[0], c.A[1]);
             }
             else if (c.Op == "rect")
             {
@@ -214,7 +258,7 @@ namespace PD.Game
             Color col = CssColor(fill ? st.Fill : st.Stroke, st.Alpha);
             if (col.a <= 0) return;
             p.BeginPath();
-            float sAvg = (Sx + Sy) / 2 * st.S;
+            float sAvg = LineScale(st);
             bool started = false;
             foreach (CanvasCmd c in path)
             {
@@ -237,13 +281,13 @@ namespace PD.Game
                         p.ClosePath();
                         break;
                     case "arc":
-                        // 가로세로 배율이 달라 원은 타원이 된다: 둘레를 짧은 선으로 (HTML도 늘린다)
+                        // 둘레를 짧은 선으로. 반지름은 가로세로 같은 배율이라 원은 둥글다 (HTML은 가로세로를 따로 늘려 타원: CanvasMap)
                         double a0 = c.A[3], a1 = c.A[4];
                         int n = Mathf.Max(8, (int)(Math.Abs(a1 - a0) / (Math.PI * 2) * 48));
                         for (int i = 0; i <= n; i++)
                         {
                             double a = a0 + (a1 - a0) * i / n;
-                            Vector2 q = P(st, c.A[0] + Math.Cos(a) * c.A[2], c.A[1] + Math.Sin(a) * c.A[2]);
+                            Vector2 q = ArcP(st, c.A[0], c.A[1], c.A[2], a);
                             if (!started) p.MoveTo(q);
                             else p.LineTo(q);
                             started = true;
@@ -292,7 +336,7 @@ namespace PD.Game
             p.LineTo(new Vector2(a.x, b.y));
             p.ClosePath();
             p.strokeColor = CssColor(st.Stroke, st.Alpha);
-            p.lineWidth = st.LineWidth * (Sx + Sy) / 2 * st.S;
+            p.lineWidth = st.LineWidth * LineScale(st);
             p.Stroke();
         }
 
@@ -312,7 +356,7 @@ namespace PD.Game
             for (int i = 0; i <= 32; i++)
             {
                 double a = Math.PI * 2 * i / 32;
-                Vector2 q = P(st, x + Math.Cos(a) * r, y + Math.Sin(a) * r);
+                Vector2 q = ArcP(st, x, y, r, a);
                 if (i == 0) p.MoveTo(q);
                 else p.LineTo(q);
             }
@@ -322,7 +366,7 @@ namespace PD.Game
             if (width > 0)
             {
                 p.strokeColor = stroke;
-                p.lineWidth = width * (Sx + Sy) / 2 * st.S;
+                p.lineWidth = width * LineScale(st);
                 p.Stroke();
             }
         }
@@ -331,7 +375,8 @@ namespace PD.Game
 
         void PlaceTexts()
         {
-            _labelUsed = 0;
+            ResetMap();
+            _texts.Begin();
             _faceUsed = 0;
             var st = Initial();
             var stack = new Stack<State>();
@@ -340,10 +385,12 @@ namespace PD.Game
             string pendingStroke = null;
             float pendingWidth = 0;
             Color pendingColor = Color.clear;
+            if (contentRect.width <= 0 || contentRect.height <= 0) { _texts.End(); return; }   // 아직 배치 전 (다음 프레임에 놓는다)
             int layer = 0;
             foreach (CanvasCmd c in _cmds)
             {
                 if (c.Op == "layer") { layer = (int)c.A[0]; continue; }
+                if (Uniform(c, st)) continue;
                 if (layer != 0 && Drawing(c.Op)) continue;
                 switch (c.Op)
                 {
@@ -379,25 +426,14 @@ namespace PD.Game
                         break;
                 }
             }
-            for (int i = _labelUsed; i < _labels.Count; i++) _labels[i].style.display = DisplayStyle.None;
+            _texts.End();
+            _map.End();
             for (int i = _faceUsed; i < _faces.Count; i++) _faces[i].style.display = DisplayStyle.None;
         }
 
         void Text(CanvasCmd c, State st, float outline, Color outlineColor)
         {
-            Label l;
-            if (_labelUsed < _labels.Count) l = _labels[_labelUsed];
-            else
-            {
-                l = new Label();
-                l.AddToClassList("pd-dtext");
-                l.pickingMode = PickingMode.Ignore;
-                _labels.Add(l);
-                Add(l);
-            }
-            _labelUsed++;
             float size = 10;
-            bool disp = true;
             string f = st.Font ?? "";
             int px = f.IndexOf("px", StringComparison.Ordinal);
             if (px > 0)
@@ -405,32 +441,18 @@ namespace PD.Game
                 int sp = f.LastIndexOf(' ', px - 1);              // '900 23.5px disp'처럼 굵기가 앞에 있으면 건너뛴다
                 size = (float)JsNum.Parse(f.Substring(sp + 1, px - sp - 1));
             }
-            disp = !f.EndsWith("body", StringComparison.Ordinal);
-            float sy = Sy * st.S, sx = Sx * st.S;
+            bool disp = !f.EndsWith("body", StringComparison.Ordinal);
+            float sy = Sy * st.S;
             float fs = size * sy;
             float asc = (disp ? DispAscent : BodyAscent) * fs, h = ((disp ? DispAscent + DispDescent : BodyAscent + BodyDescent)) * fs;
             Vector2 at = P(st, c.A[0], c.A[1]);
             bool left = st.Align == "left" || st.Align == "start", right = st.Align == "right" || st.Align == "end";
             const float Wide = 1000;
-            l.text = c.S;
-            l.EnableInClassList("disp", disp);
-            l.EnableInClassList("body", !disp);
-            l.style.display = DisplayStyle.Flex;
-            l.style.fontSize = fs;
-            l.style.color = CssColor(st.Fill, st.Alpha);
-            l.style.top = at.y - asc;
-            l.style.height = h;
-            // 가운데 맞춤은 글의 가운데가, 왼쪽 맞춤은 글의 시작이 상자의 가운데에 오게 두어 가로 배율(HTML의 늘림)을 그 자리에서 건다
-            l.style.left = at.x - Wide;
-            l.style.width = Wide * 2;
-            l.style.paddingLeft = left ? Wide : 0;
-            l.style.paddingRight = right ? Wide : 0;
-            l.style.unityTextAlign = left ? TextAnchor.MiddleLeft : right ? TextAnchor.MiddleRight : TextAnchor.MiddleCenter;
-            l.style.scale = new Scale(new Vector2(sy > 0 ? sx / sy : 1, 1));
-            l.style.unityTextOutlineWidth = outline > 0 ? outline / 2 * sy : 0;
-            l.style.unityTextOutlineColor = outlineColor;
             bool hidden = st.HasClip && (at.y < st.Clip.yMin - fs || at.y > st.Clip.yMax + fs);
-            if (hidden) l.style.display = DisplayStyle.None;
+            // 가운데 맞춤은 글의 가운데가, 왼쪽 맞춤은 글의 시작이 상자의 가운데에 오게 두어 가로 배율(HTML의 늘림, 같은 배율 구역은 1)을 그 자리에서 건다
+            _texts.Place(c.S, disp, fs, CssColor(st.Fill, st.Alpha), at.x - Wide, at.y - asc, Wide * 2, h, left ? Wide : 0, right ? Wide : 0,
+                left ? TextAnchor.MiddleLeft : right ? TextAnchor.MiddleRight : TextAnchor.MiddleCenter, (float)_map.TextScaleX,
+                outline, sy, outlineColor, !hidden);
         }
 
         void FaceAt(CanvasCmd c, State st)

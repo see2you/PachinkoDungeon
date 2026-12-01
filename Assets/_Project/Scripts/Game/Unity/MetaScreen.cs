@@ -87,7 +87,7 @@ namespace PD.Game
             _gold = Chip("gold");
             _box = Chip("box");
             _ticket = Chip("ticket");
-            _view = new ScrollView();
+            _view = Ui.Scroll();
             _view.name = "meta-view";
             _view.AddToClassList("pd-abs");
             _root.Add(_view);

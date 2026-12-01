@@ -302,6 +302,7 @@ namespace PD.Game
             double final = -Math.PI / 2 - (rl.Idx + 0.5) * a, ang = final - (1 - e) * TAU * 4;
             Veil(0.84);
             if (AutoNote == null) DText(spinning ? "클리어 룰렛" : "던전 종료", cx, 191, 32, Cream, 7);
+            c.UniformBegin(cx, cy);                    // 유니티: 바퀴(칸, 칸의 글, 테, 가운데, 바늘)는 가로세로 같은 배율로 (둥글게. 고칠 것 4)
             for (int i = 0; i < n; i++)
             {
                 bool hit = !spinning && i == rl.Idx;
@@ -345,6 +346,7 @@ namespace PD.Game
             c.LineWidth = 2.5;
             c.StrokeStyle = Ink;
             c.Stroke();
+            c.UniformEnd();
             if (spinning)
             {
                 double seg = ((Math.Floor((-Math.PI / 2 - ang) / a) % n) + n) % n;   // 바늘 아래를 지나는 칸이 바뀔 때마다 딸깍 (소리는 아직 없다)

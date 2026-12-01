@@ -136,15 +136,9 @@
     flex-direction: row; align-items: center; justify-content: center; padding: 0; margin: 0;
 }
 .pd-frame #auto-btn.on { border-color: #5fe3ff; background-color: #127188; }
-.pd-frame #auto-txt { font-size: 14px; -unity-font-style: bold; color: #8f97c4; margin-right: 8px; }
+.pd-frame #auto-txt { font-size: 14px; -unity-font-style: bold; color: #8f97c4; margin: 0 8px 0 0; padding: 0; flex-shrink: 1; white-space: nowrap; }
 .pd-frame #auto-btn.on #auto-txt { color: #eafcff; }
-#auto-sw { width: 38px; height: 20px; border-radius: 10px; border-width: 1.5px; border-color: #3c4680; background-color: #0a0f26; }
-#auto-btn.on #auto-sw { background-color: #0a3a4a; border-color: #5fe3ff; }
-.pd-frame #auto-mark {
-    position: absolute; left: 1px; top: 1px; width: 15px; height: 15px; border-radius: 8px;
-    background-color: #8f97c4; color: #0a0f26; font-size: 10px; -unity-text-align: middle-center; padding: 0;
-}
-.pd-frame #auto-btn.on #auto-mark { left: 20px; background-color: #5fe3ff; }
+/* 스위치(트랙·손잡이·표식)는 pd.uss의 .pd-sw (HTML .cont .sw 38 × 20) */
 
 /* 아래 조작부와 나눔선 */
 #ctrl-line { left: 29px; top: 611px; width: 332px; height: 1px; background-color: rgba(184, 138, 58, 0.45); }

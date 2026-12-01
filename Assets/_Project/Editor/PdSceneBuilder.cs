@@ -15,7 +15,8 @@ namespace PD.EditorTools
     /// <list type="number">
     /// <item><c>Config/PD_PanelSettings.asset</c>: UI Toolkit의 패널. 테마 <c>Art/UI/Styles/pd_theme.tss</c>, 390 × 760을 화면 안에 맞춤 (Scale With Screen Size, Expand: 남는 곳은 레터박스).</item>
     /// <item><c>Config/TableBundle.asset</c>: <c>Data/*.json</c> 전부와 표 목록, 원격 표의 설정 (표를 더하거나 빼면 다시 누른다).</item>
-    /// <item><c>Config/ArtCatalog.asset</c>: <c>Art/Characters/*.png</c> (메뉴 <c>PD/Import Design Art</c>가 만든 것. 없으면 로비는 HTML처럼 동그라미를 그린다)와
+    /// <item>전투 그림의 Addressables 그룹(Combat Sprites Remote)을 앱 안(Local.BuildPath·Local.LoadPath)으로 둔다 (원격 카탈로그 설정은 그대로. 원격 주소가 정해질 때까지).</item>
+    /// <item><c>Config/ArtCatalog.asset</c>: <c>Art/Characters/*.png</c> (바로 아래의 것만. 메뉴 <c>PD/Import Design Art</c>가 만든 것. 없으면 로비는 HTML처럼 동그라미를 그린다)와
     /// <c>Art/UI/PinballBg/frame_*.png</c> (같은 메뉴가 만든 사제 배경 컷. 인트로·로딩의 배경, U4-c).</item>
     /// <item><c>Scenes/Boot.unity</c>, <c>Lobby.unity</c>, <c>Dungeon.unity</c>, <c>Pinball.unity</c>: 카메라 하나와 UI(UIDocument + 화면 스크립트).</item>
     /// <item>빌드 설정의 장면 목록을 이 넷으로 바꾼다 (Boot가 0번. 템플릿의 SampleScene은 목록에서만 뺀다).</item>
@@ -48,6 +49,7 @@ namespace PD.EditorTools
             if (!EditorSceneManager.SaveCurrentModifiedScenesIfUserWantsTo()) return;
             try
             {
+                PD.SpriteArt.CombatSpriteImporter.EnsureInApp();   // 전투 그림을 앱 안(Local)으로: 원격 주소가 정해질 때까지 (폰 고칠 것 1)
                 PanelSettings panel = BuildPanelSettings();
                 TableBundleAsset bundle = BuildTableBundle();
                 ArtCatalog art = BuildArtCatalog();
@@ -130,7 +132,12 @@ namespace PD.EditorTools
             var list = new List<Texture2D>();
             if (!AssetDatabase.IsValidFolder(dir)) return list;
             var paths = new List<string>();
-            foreach (string guid in AssetDatabase.FindAssets("t:Texture2D", new[] { dir })) paths.Add(AssetDatabase.GUIDToAssetPath(guid));
+            foreach (string guid in AssetDatabase.FindAssets("t:Texture2D", new[] { dir }))
+            {
+                string p = AssetDatabase.GUIDToAssetPath(guid);
+                // 이 폴더 바로 아래의 그림만 (FindAssets는 아래 폴더까지 찾는다: Art/Characters/<id>/의 전투 시트 84장이 로비 장면에 딸려 들어가지 않게)
+                if (p.LastIndexOf('/') == dir.Length) paths.Add(p);
+            }
             paths.Sort(StringComparer.Ordinal);
             foreach (string p in paths)
             {
@@ -188,7 +195,7 @@ namespace PD.EditorTools
                 boot.SetArt(art);
             }
             else if (name == SceneNames.Lobby) ui.AddComponent<LobbyScreen>().SetArt(art);
-            else if (name == SceneNames.Dungeon) ui.AddComponent<DungeonScreen>();
+            else if (name == SceneNames.Dungeon) ui.AddComponent<DungeonScreen>().SetArt(art);   // 전투 그림을 못 불러오면 대신할 로비의 그림 (폰 고칠 것 1)
             else if (name == SceneNames.Pinball) ui.AddComponent<PinballScreen>().SetArt(art);   // 판의 사제 배경 (U4-e)
             else throw new InvalidOperationException("모르는 장면: " + name);
 

@@ -158,7 +158,7 @@ namespace PD.Game
             frame.Clear();
             frame.RemoveFromClassList("pd-intro");
             Ui.Text(frame, BootResult.FatalTitle, "pd-disp", "pd-title");
-            var list = new ScrollView();
+            var list = Ui.Scroll();
             list.AddToClassList("pd-grow");
             frame.Add(list);
             foreach (string e in errors) Ui.Text(list, "· " + e, "pd-error");

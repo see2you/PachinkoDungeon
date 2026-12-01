@@ -131,6 +131,27 @@ namespace PD.Game
         }
 
         /// <summary>
+        /// 같은 배율 구역의 시작 (적지 않는다: HTML에 없다). 화면은 (cx, cy)를 가운데로 가로세로를 같은 배율로 그린다 (<see cref="CanvasMap"/>).
+        /// 룰렛의 바퀴가 쓴다 (2026-12-01 현의 폰 확인, 고칠 것 4). <see cref="UniformEnd"/>까지.
+        /// </summary>
+        public void UniformBegin(double cx, double cy)
+        {
+            Cmds.Add(new CanvasCmd { Op = "uniform", A = new[] { cx, cy } });
+        }
+
+        /// <summary>같은 배율 구역의 끝 (적지 않는다).</summary>
+        public void UniformEnd()
+        {
+            Cmds.Add(new CanvasCmd { Op = "uniformEnd", A = new double[0] });
+        }
+
+        /// <summary>HTML에 없는 유니티의 나눔 (층, 같은 배율 구역): <see cref="Log"/>에 적지 않는다.</summary>
+        public static bool UnityOnly(string op)
+        {
+            return op == "layer" || op == "uniform" || op == "uniformEnd";
+        }
+
+        /// <summary>
         /// 캔버스 밖의 그림을 부른 자리 (HTML의 <c>Art.draw(c, …)</c>, <c>Art.light(c, …)</c>): 'art|인자…'. 수는 String(수), 참거짓은 true·false.
         /// 화면은 그리지 않는다 (유니티의 스프라이트가 따로 그린다).
         /// </summary>
@@ -228,7 +249,7 @@ namespace PD.Game
             for (int i = 0; i < Cmds.Count; i++)
             {
                 CanvasCmd c = Cmds[i];
-                if (c.Op == "layer") continue;          // 층은 유니티의 나눔이라 HTML에 없다
+                if (UnityOnly(c.Op)) continue;          // 층과 같은 배율 구역은 유니티의 나눔이라 HTML에 없다
                 if (!first) sb.Append('\n');
                 first = false;
                 if (c.Op == "set")

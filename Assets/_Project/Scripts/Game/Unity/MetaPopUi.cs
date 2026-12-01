@@ -83,7 +83,7 @@ namespace PD.Game
                 }
                 if (line == MetaPop.TableMark && p.Options.Count > 0)
                 {
-                    var olist = new ScrollView();                   // 장비 고르기의 줄
+                    var olist = Ui.Scroll();                   // 장비 고르기의 줄
                     olist.AddToClassList("pd-eqpick");
                     box.Add(olist);
                     foreach (EquipOptView o in p.Options)
@@ -127,7 +127,7 @@ namespace PD.Game
                 if (line == MetaPop.TableMark)
                 {
                     List<MetaPopRow> rows = p.Tables.Count > 0 ? p.Tables[ti++] : p.Table;
-                    var table = new ScrollView();
+                    var table = Ui.Scroll();
                     table.AddToClassList("pd-pop-table");
                     box.Add(table);
                     foreach (MetaPopRow r in rows)

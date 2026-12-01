@@ -10,7 +10,7 @@ namespace PD.Game
     /// HTML 2D 캔버스에 부른 것(<see cref="Canvas2D"/>의 목록)을 이 요소 안에 그린다 (핀볼 판). 요소의 크기가 캔버스의 기기 픽셀 크기와 같다고 본다
     /// (HTML #board 352 × 447. 판 좌표를 가로세로 따로 늘리는 것은 목록 안의 setTransform이 한다).
     /// 변환(setTransform, translate, scale, save, restore), 길(moveTo, lineTo, arc, quadraticCurveTo, rect, closePath), fill, stroke, 점선, 잘라 내기(clip: 볼록한 다각형),
-    /// 사제 배경(drawImage: 잘라 낸 모양의 그림 면), 글(fillText, strokeText: Label)을 옮긴다.
+    /// 사제 배경(drawImage: 잘라 낸 모양의 그림 면), 글(fillText, strokeText: Label. 바깥선은 같은 글을 여덟 방향에 비껴 놓는다: <see cref="CanvasLabels"/>)을 옮긴다.
     /// 근사: 그라데이션은 칠하는 모양의 가운데에서 본 색 하나로 칠한다 (UI Toolkit의 Painter2D는 그라데이션 칠이 없다). clearRect는 매 장 처음에만 오므로 지우지 않는다.
     /// </summary>
     public sealed class Canvas2DView : VisualElement
@@ -70,12 +70,12 @@ namespace PD.Game
         }
 
         readonly List<Prim> _prims = new List<Prim>();
-        readonly List<Label> _labels = new List<Label>();
-        int _labelUsed;
+        readonly CanvasLabels _texts;
 
         public Canvas2DView()
         {
             pickingMode = PickingMode.Ignore;
+            _texts = new CanvasLabels(this);
             generateVisualContent += Draw;
         }
 
@@ -83,9 +83,9 @@ namespace PD.Game
         public void Set(IList<Cmd2D> cmds)
         {
             _prims.Clear();
-            _labelUsed = 0;
+            _texts.Begin();
             Interpret(cmds);
-            for (int i = _labelUsed; i < _labels.Count; i++) _labels[i].style.display = DisplayStyle.None;
+            _texts.End();
             MarkDirtyRepaint();
         }
 
@@ -533,17 +533,6 @@ namespace PD.Game
 
         void Text(Cmd2D c, State st, float outline, Color outlineColor)
         {
-            Label l;
-            if (_labelUsed < _labels.Count) l = _labels[_labelUsed];
-            else
-            {
-                l = new Label();
-                l.AddToClassList("pd-dtext");
-                l.pickingMode = PickingMode.Ignore;
-                _labels.Add(l);
-                Add(l);
-            }
-            _labelUsed++;
             float size = 10;
             string f = st.Font ?? "";
             int px = f.IndexOf("px", StringComparison.Ordinal);
@@ -555,22 +544,9 @@ namespace PD.Game
             Vector2 at = st.Mx.P(c.A[0], c.A[1]);
             bool left = st.Align == "left" || st.Align == "start";
             const float Wide = 1000;
-            l.text = c.S;
-            l.EnableInClassList("disp", disp);
-            l.EnableInClassList("body", !disp);
-            l.style.display = fs > 0.5f ? DisplayStyle.Flex : DisplayStyle.None;
-            l.style.fontSize = Math.Max(1, fs);
-            l.style.color = CssColor(st.Fill, (float)st.Alpha);
-            l.style.top = at.y - asc;
-            l.style.height = h;
-            l.style.left = at.x - Wide;
-            l.style.width = Wide * 2;
-            l.style.paddingLeft = left ? Wide : 0;
-            l.style.unityTextAlign = left ? TextAnchor.MiddleLeft : TextAnchor.MiddleCenter;
-            l.style.scale = new Scale(new Vector2(sy > 0 ? sx / sy : 1, 1));
-            l.style.unityTextOutlineWidth = outline > 0 ? outline / 2 * sy : 0;
             outlineColor.a *= (float)st.Alpha;
-            l.style.unityTextOutlineColor = outlineColor;
+            _texts.Place(c.S, disp, fs, CssColor(st.Fill, (float)st.Alpha), at.x - Wide, at.y - asc, Wide * 2, h, left ? Wide : 0, 0,
+                left ? TextAnchor.MiddleLeft : TextAnchor.MiddleCenter, sy > 0 ? sx / sy : 1, outline, sy, outlineColor, fs > 0.5f);
         }
 
         // ───── 그리기 ─────

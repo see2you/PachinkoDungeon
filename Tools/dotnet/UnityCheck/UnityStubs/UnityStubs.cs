@@ -506,6 +506,30 @@ namespace UnityEngine.UIElements
         public static implicit operator StyleScale(Scale v) { return default(StyleScale); }
     }
 
+    // 폰 고칠 것 4 (CanvasLabels: 바깥선의 비낌): Style/Translate.cs, StyleTranslate.cs
+    public struct Translate
+    {
+        public Translate(Length x, Length y) { }
+        public Translate(Length x, Length y, float z) { }
+    }
+
+    public struct StyleTranslate
+    {
+        public static implicit operator StyleTranslate(Translate v) { return default(StyleTranslate); }
+    }
+
+    // 폰 고칠 것 3 (Ui.MobileScroll): VisualElementScheduler.cs
+    public interface IVisualElementScheduledItem
+    {
+        void ExecuteLater(long delayMs);
+        IVisualElementScheduledItem StartingIn(long delayMs);
+    }
+
+    public interface IVisualElementScheduler
+    {
+        IVisualElementScheduledItem Execute(Action updateEvent);
+    }
+
     public struct StyleBackground
     {
         public StyleBackground(Background v) { }
@@ -626,6 +650,7 @@ namespace UnityEngine.UIElements
         StyleLength fontSize { get; set; }
         StyleEnum<TextAnchor> unityTextAlign { get; set; }
         StyleScale scale { get; set; }
+        StyleTranslate translate { get; set; }
         StyleFloat unityTextOutlineWidth { get; set; }
         StyleColor unityTextOutlineColor { get; set; }
         StyleColor backgroundColor { get; set; }
@@ -655,6 +680,7 @@ namespace UnityEngine.UIElements
     public struct Length
     {
         public Length(float value, LengthUnit unit) { }
+        public static implicit operator Length(float value) { return default(Length); }
     }
 
     public enum FillRule
@@ -791,6 +817,7 @@ namespace UnityEngine.UIElements
         public void RemoveFromClassList(string className) { }
         public void EnableInClassList(string className, bool enable) { }
         public void SetEnabled(bool value) { }
+        public IVisualElementScheduler schedule { get { return null; } }
     }
 
     public class TextElement : VisualElement
@@ -817,9 +844,44 @@ namespace UnityEngine.UIElements
         public event Action clicked;
     }
 
+    // 폰 고칠 것 3 (Ui.Scroll): Controls/ScrollView.cs, Controls/Scroller.cs
+    public enum ScrollViewMode
+    {
+        Vertical,
+        Horizontal,
+        VerticalAndHorizontal,
+    }
+
+    public enum ScrollerVisibility
+    {
+        Auto,
+        AlwaysVisible,
+        Hidden,
+    }
+
+    public class Scroller : VisualElement
+    {
+        public event Action<float> valueChanged;
+        void Unused() { valueChanged?.Invoke(0); }
+    }
+
     public class ScrollView : VisualElement
     {
+        public enum TouchScrollBehavior
+        {
+            Unrestricted,
+            Elastic,
+            Clamped,
+        }
+
         public ScrollView() { }
+        public ScrollView(ScrollViewMode scrollViewMode) { }
+        public TouchScrollBehavior touchScrollBehavior { get; set; }
+        public float elasticity { get; set; }
+        public float scrollDecelerationRate { get; set; }
+        public ScrollerVisibility horizontalScrollerVisibility { get; set; }
+        public ScrollerVisibility verticalScrollerVisibility { get; set; }
+        public Scroller verticalScroller { get { return null; } }
     }
 
     public sealed class UIDocument : MonoBehaviour
@@ -1260,6 +1322,7 @@ namespace UnityEditor.AddressableAssets.Settings
     {
         public bool SetVariableByName(AddressableAssetSettings settings, string profileVariableName) { return true; }
         public string GetValue(AddressableAssetSettings settings) { return null; }
+        public string GetName(AddressableAssetSettings settings) { return null; }
     }
 
     public class AddressableAssetEntry

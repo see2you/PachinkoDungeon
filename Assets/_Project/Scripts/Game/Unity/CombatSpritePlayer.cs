@@ -25,6 +25,8 @@ namespace PD.SpriteArt
         private Sprite portrait;
         private Color originalColor;
         private float vanishLeft = -1, vanishLen;
+        private bool still;
+        private Sprite stillSprite;
 
         /// <summary>재생 빠르기 (던전의 배속). 0이면 멈춘다 (컷인). 전투 시계와 같은 빠르기로 돌려야 맞는 칸이 피해와 같은 때에 온다.</summary>
         public float Speed = 1f;
@@ -32,8 +34,10 @@ namespace PD.SpriteArt
         public bool Loaded => metadata != null && sprites.Count > 0;
         /// <summary>지금 동작 (idle, run, attack, die. 숨었으면 null).</summary>
         public string Action => action;
-        /// <summary>표(json)의 공격 맞는 때 (초). 몬스터처럼 없으면 0.</summary>
-        public float AttackHitSec => (float?)metadata?["timing"]?["attack"]?["hit_sec"] ?? 0f;
+        /// <summary>표(json)의 공격 맞는 때 (초). 몬스터처럼 없으면 0. 대신 그림(<see cref="UseStill"/>)이면 0 (HTML의 그림이 없을 때와 같이 기본 lead).</summary>
+        public float AttackHitSec => still ? 0f : (float?)metadata?["timing"]?["attack"]?["hit_sec"] ?? 0f;
+        /// <summary>전투 그림을 불러오지 못해 대신 그림(로비의 서 있는 그림 한 장)을 쓰고 있다.</summary>
+        public bool IsStill => still;
 
         // Timing callbacks are presentation hooks; the combat engine owns damage and movement.
         public async Task LoadAsync(string id, bool monster)
@@ -75,7 +79,8 @@ namespace PD.SpriteArt
             {
                 if (this == null) completion.TrySetCanceled();
                 else if (result.Status == AsyncOperationStatus.Succeeded) completion.TrySetResult(result.Result);
-                else completion.TrySetException(result.OperationException ?? new InvalidOperationException(key));
+                else completion.TrySetException(new InvalidOperationException("Addressables '" + key + "': " + result.Status
+                    + (result.OperationException != null ? " (" + result.OperationException.Message + ")" : ""), result.OperationException));
             };
             return await completion.Task;
         }
@@ -212,9 +217,42 @@ namespace PD.SpriteArt
             if (view != null && vanishLeft < 0 && action != "die") view.color = originalColor;
         }
 
+        /// <summary>
+        /// 전투 그림을 불러오지 못했을 때의 대신 그림: 로비와 같은 캐릭터 그림(ArtCatalog, 서 있는 모습 한 장)을 모든 동작의 한 칸으로 쓴다.
+        /// 발이 피벗, 높이는 전투 그림의 키(<paramref name="height"/> 세계 단위)에 맞춘다. 동작의 시간은 대기 1초, 공격 0.4초, 쓰러짐 0.8초 (근사).
+        /// </summary>
+        public void UseStill(string id, Texture2D texture, float height)
+        {
+            Release();
+            if (texture == null) return;
+            view = GetComponent<SpriteRenderer>();
+            originalColor = view.color;
+            float ppu = texture.height / Mathf.Max(0.01f, height);
+            stillSprite = Sprite.Create(texture, new Rect(0, 0, texture.width, texture.height), new Vector2(.5f, 0f), ppu, 0, SpriteMeshType.FullRect);
+            stillSprite.name = id + "_still";
+            var one = new[] { stillSprite };
+            foreach (var anim in new[] { "idle", "run", "attack", "die" }) sprites[anim] = one;
+            metadata = JObject.Parse("{\"id\":\"" + id + "\",\"timing\":{"
+                + "\"idle\":{\"loop\":true,\"frame_sec\":[1],\"length_sec\":1},"
+                + "\"run\":{\"loop\":true,\"frame_sec\":[1],\"length_sec\":1},"
+                + "\"attack\":{\"loop\":false,\"frame_sec\":[0.4],\"length_sec\":0.4},"
+                + "\"die\":{\"loop\":false,\"frame_sec\":[0.8],\"length_sec\":0.8}}}");
+            still = true;
+            PlayIdle();
+        }
+
         public Sprite GetFacePortrait()
         {
             if (portrait != null) return portrait;
+            if (still && stillSprite != null)
+            {
+                // 로비의 얼굴 칸과 같이 위쪽 가운데를 자른다 (MetaUi.Face: 폭의 1 / 1.9, 위에서 2% 아래부터)
+                var tex = stillSprite.texture;
+                float side = tex.width / 1.9f, top = tex.height * 0.98f;
+                var cut = Rect.MinMaxRect((tex.width - side) / 2f, Mathf.Max(0, top - side), (tex.width + side) / 2f, top);
+                portrait = Sprite.Create(tex, cut, new Vector2(.5f, .5f), stillSprite.pixelsPerUnit, 0, SpriteMeshType.FullRect);
+                return portrait;
+            }
             var face = metadata?["face_px"];
             if (face == null) return null;
             var idle = sprites["idle"][0];
@@ -245,6 +283,9 @@ namespace PD.SpriteArt
             if (view != null) view.sprite = null;
             if (portrait != null) Destroy(portrait);
             portrait = null;
+            if (stillSprite != null) Destroy(stillSprite);
+            stillSprite = null;
+            still = false;
             foreach (var handle in handles)
                 if (handle.IsValid()) Addressables.Release(handle);
             handles.Clear();

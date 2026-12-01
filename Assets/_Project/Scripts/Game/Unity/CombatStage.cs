@@ -24,12 +24,17 @@ namespace PD.Game
         const float Ppu = 100;
 
         static readonly HashSet<string> MonsterArt = new HashSet<string>(StringComparer.Ordinal) { "waterslime", "crystalbat", "oregolem", "g_rock" };
+        /// <summary>불러오지 못한 몬스터 그림 (이 실행 동안). HTML에서 그림을 못 불러온 것(onerror)과 같이 슬롯의 기본 그림으로 그린다.</summary>
+        static readonly HashSet<string> FailedMonsterArt = new HashSet<string>(StringComparer.Ordinal);
 
-        /// <summary>이 종의 몬스터 그림(Codex 16칸을 자른 시트)이 있나 (HTML의 c16Imgs).</summary>
+        /// <summary>이 종의 몬스터 그림(Codex 16칸을 자른 시트)이 있나 (HTML의 c16Imgs). 불러오다 실패한 종은 없는 것으로 본다.</summary>
         public static bool HasMonsterArt(string species)
         {
-            return species != null && MonsterArt.Contains(species);
+            return species != null && MonsterArt.Contains(species) && !FailedMonsterArt.Contains(species);
         }
+
+        /// <summary>전투 그림을 불러오지 못한 캐릭터의 대신 그림 (로비와 같은 ArtCatalog의 서 있는 그림). DungeonScreen이 정한다. 없으면 그 캐릭터는 그리지 않는다.</summary>
+        public Func<string, Texture2D> StillArt;
 
         /// <summary>판 좌표 → 세계 좌표 (DungeonScreen이 화면의 캔버스 자리로 정한다).</summary>
         public Func<double, double, Vector3> DesignToWorld = (x, y) => Vector3.zero;
@@ -79,7 +84,15 @@ namespace PD.Game
                 CombatSpritePlayer p = MakePlayer("hero_" + id, 30);
                 heroOf[id] = p;
                 try { await p.LoadAsync(id, false); }
-                catch (Exception e) { Debug.LogException(e); }
+                catch (Exception e)
+                {
+                    if (p == null) continue;
+                    Texture2D still = StillArt != null ? StillArt(id) : null;
+                    Debug.LogWarning("[PD] 전투 그림을 불러오지 못했다: " + id + " — " + Reason(e) + (still != null
+                        ? ". 로비의 그림(ArtCatalog)으로 대신한다."
+                        : ". 대신할 로비의 그림도 없어 그리지 않는다 (메뉴 PD/Import Design Art → PD/Build Scenes)."));
+                    if (still != null) p.UseStill(id, still, SpriteHeight);
+                }
                 if (p != null) p.gameObject.SetActive(false);
             }
         }
@@ -228,7 +241,19 @@ namespace PD.Game
         {
             try { await p.LoadAsync(species, true); }
             catch (OperationCanceledException) { }            // 다 불러오기 전에 방이 바뀌어 지웠다
-            catch (Exception e) { Debug.LogException(e); }
+            catch (Exception e)
+            {
+                if (FailedMonsterArt.Add(species))
+                    Debug.LogWarning("[PD] 몬스터 그림을 불러오지 못했다: " + species + " — " + Reason(e) + ". HTML에서 그림을 못 불러왔을 때처럼 슬롯의 기본 그림으로 그린다.");
+            }
+        }
+
+        /// <summary>콘솔에 적을 실패의 까닭 (안쪽 예외까지).</summary>
+        static string Reason(Exception e)
+        {
+            string r = e.GetType().Name + ": " + e.Message;
+            for (Exception x = e.InnerException; x != null; x = x.InnerException) r += " ← " + x.GetType().Name + ": " + x.Message;
+            return r;
         }
 
         CombatSpritePlayer MakePlayer(string name, int order)
