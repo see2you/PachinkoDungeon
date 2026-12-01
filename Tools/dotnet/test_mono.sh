@@ -34,7 +34,7 @@ if [ ! -f "$deps/Newtonsoft.Json.dll" ]; then
 fi
 
 p="$root/Assets/_Project"
-mapfile -t srcs < <(find "$p/Scripts/Core" "$p/Scripts/Data" "$p/Scripts/Save" "$p/Scripts/Game/Boot" "$p/Scripts/Game/Model" "$p/Tests/EditMode" -name '*.cs' | sort)
+mapfile -t srcs < <(find "$p/Scripts/Core" "$p/Scripts/Data" "$p/Scripts/Save" "$p/Scripts/Game/Boot" "$p/Scripts/Game/Model" "$p/Scripts/Game/Release" "$p/Tests/EditMode" -name '*.cs' | sort)
 mcs -nologo -langversion:experimental -warnaserror -target:library -out:"$out/PD.All.dll" \
     -r:System.Numerics.dll -r:"$deps/Newtonsoft.Json.dll" -r:"$deps/nunit.framework.dll" "${srcs[@]}"
 mcs -nologo -out:"$out/PD.MonoRunner.exe" -r:"$out/PD.All.dll" -r:"$deps/nunitlite.dll" -r:"$deps/nunit.framework.dll" \

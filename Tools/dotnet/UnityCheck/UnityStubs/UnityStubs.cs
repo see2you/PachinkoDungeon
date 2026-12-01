@@ -372,6 +372,7 @@ namespace UnityEngine
         public static string version { get { return null; } }
         public static int targetFrameRate { get; set; }
         public static bool isBatchMode { get { return false; } }
+        public static string unityVersion { get { return null; } }
     }
 
     public static class Time
@@ -886,6 +887,7 @@ namespace UnityEditor
         public delegate void CallbackFunction();
         public static CallbackFunction delayCall;
         public static bool isPlaying { get { return false; } set { } }
+        public static bool isCompiling { get { return false; } }
     }
 
     public struct GUID
@@ -995,17 +997,187 @@ namespace UnityEditor
         public static string OpenFolderPanel(string title, string folder, string defaultName) { return null; }
         public static bool DisplayDialog(string title, string message, string ok) { return true; }
         public static bool DisplayDialog(string title, string message, string ok, string cancel) { return true; }
+        public static void RevealInFinder(string path) { }
     }
 
     public class EditorBuildSettingsScene
     {
         public EditorBuildSettingsScene() { }
         public EditorBuildSettingsScene(string path, bool enabled) { }
+        public bool enabled { get; set; }
+        public string path { get; set; }
+    }
+
+    // U6-a Android 빌드 (PdAndroidBuild): PlayerSettings, PlayerSettingsAndroid, BuildPipeline, EditorUserBuildSettings의 참고 소스에서
+    public enum BuildTarget
+    {
+        NoTarget = -2,
+        StandaloneOSX = 2,
+        Android = 13,
+    }
+
+    public enum BuildTargetGroup
+    {
+        Unknown = 0,
+        Standalone = 1,
+        Android = 7,
+    }
+
+    [Flags]
+    public enum BuildOptions
+    {
+        None = 0,
+        Development = 1 << 0,
+        AutoRunPlayer = 1 << 2,
+        CompressWithLz4HC = 1 << 19,
+    }
+
+    public struct BuildPlayerOptions
+    {
+        public string[] scenes { get; set; }
+        public string locationPathName { get; set; }
+        public string assetBundleManifestPath { get; set; }
+        public BuildTargetGroup targetGroup { get; set; }
+        public BuildTarget target { get; set; }
+        public int subtarget { get; set; }
+        public BuildOptions options { get; set; }
+        public string[] extraScriptingDefines { get; set; }
+    }
+
+    public class BuildPipeline
+    {
+        public static bool isBuildingPlayer { get { return false; } }
+        public static UnityEditor.Build.Reporting.BuildReport BuildPlayer(BuildPlayerOptions buildPlayerOptions) { return null; }
+    }
+
+    public partial class EditorUserBuildSettings : UnityEngine.Object
+    {
+        public static BuildTarget activeBuildTarget { get { return BuildTarget.NoTarget; } }
+        public static bool buildAppBundle { get; set; }
+        public static bool SwitchActiveBuildTarget(UnityEditor.Build.NamedBuildTarget namedBuildTarget, BuildTarget target) { return true; }
+    }
+
+    [Flags]
+    public enum AndroidArchitecture : uint
+    {
+        None = 0,
+        ARMv7 = 1 << 0,
+        ARM64 = 1 << 1,
+        X86_64 = 1 << 3,
+        All = 0xffffffff,
+    }
+
+    public enum AndroidSdkVersions
+    {
+        AndroidApiLevelAuto = 0,
+        AndroidApiLevel25 = 25,
+        AndroidApiLevel26 = 26,
+    }
+
+    public enum ScriptingImplementation
+    {
+        Mono2x = 0,
+        IL2CPP = 1,
+    }
+
+    public enum UIOrientation
+    {
+        Portrait = 0,
+        PortraitUpsideDown = 1,
+        LandscapeRight = 2,
+        LandscapeLeft = 3,
+        AutoRotation = 4,
+    }
+
+    public enum InsecureHttpOption
+    {
+        NotAllowed = 0,
+        DevelopmentOnly = 1,
+        AlwaysAllowed = 2,
+    }
+
+    public enum TextureCompressionFormat
+    {
+        Unknown = 0,
+        ETC = 1,
+        ETC2 = 2,
+        ASTC = 3,
+        DXTC = 5,
+        BPTC = 6,
+        DXTC_RGTC = 7,
+    }
+
+    public sealed partial class PlayerSettings : UnityEngine.Object
+    {
+        public static string productName { get; set; }
+        public static string bundleVersion { get; set; }
+        public static UnityEngine.ColorSpace colorSpace { get; set; }
+        public static UIOrientation defaultInterfaceOrientation { get; set; }
+        public static InsecureHttpOption insecureHttpOption { get; set; }
+        public static string GetApplicationIdentifier(UnityEditor.Build.NamedBuildTarget buildTarget) { return null; }
+        public static ScriptingImplementation GetScriptingBackend(UnityEditor.Build.NamedBuildTarget buildTarget) { return ScriptingImplementation.Mono2x; }
+
+        public sealed partial class Android
+        {
+            public static int bundleVersionCode { get; set; }
+            public static AndroidSdkVersions minSdkVersion { get; set; }
+            public static AndroidSdkVersions targetSdkVersion { get; set; }
+            public static AndroidArchitecture targetArchitectures { get; set; }
+            public static TextureCompressionFormat[] textureCompressionFormats { get; set; }
+            public static bool useCustomKeystore { get; set; }
+            public static string keystoreName { get; set; }
+            public static string keystorePass { get; set; }
+            public static string keyaliasName { get; set; }
+            public static string keyaliasPass { get; set; }
+        }
     }
 
     public partial class EditorBuildSettings : UnityEngine.Object
     {
         public static EditorBuildSettingsScene[] scenes { get; set; }
+    }
+}
+
+namespace UnityEditor.Build
+{
+    public struct NamedBuildTarget
+    {
+        public static readonly NamedBuildTarget Android = default(NamedBuildTarget);
+        public string TargetName { get { return null; } }
+    }
+}
+
+namespace UnityEditor.Build.Reporting
+{
+    public enum BuildResult
+    {
+        Unknown = 0,
+        Succeeded = 1,
+        Failed = 2,
+        Cancelled = 3,
+    }
+
+    public struct BuildSummary
+    {
+        public string outputPath { get { return null; } }
+        public ulong totalSize { get { return 0; } }
+        public TimeSpan totalTime { get { return TimeSpan.Zero; } }
+        public int totalErrors { get { return 0; } }
+        public int totalWarnings { get { return 0; } }
+        public BuildResult result { get { return BuildResult.Unknown; } }
+    }
+
+    public sealed class BuildReport : UnityEngine.Object
+    {
+        public BuildSummary summary { get { return default(BuildSummary); } }
+    }
+}
+
+namespace UnityEditor.Build.Profile
+{
+    public sealed partial class BuildProfile : UnityEngine.ScriptableObject
+    {
+        public static BuildProfile GetActiveBuildProfile() { return null; }
     }
 }
 
@@ -1087,6 +1259,7 @@ namespace UnityEditor.AddressableAssets.Settings
     public class ProfileValueReference
     {
         public bool SetVariableByName(AddressableAssetSettings settings, string profileVariableName) { return true; }
+        public string GetValue(AddressableAssetSettings settings) { return null; }
     }
 
     public class AddressableAssetEntry
@@ -1098,11 +1271,16 @@ namespace UnityEditor.AddressableAssets.Settings
     public class AddressableAssetGroup : UnityEngine.ScriptableObject
     {
         public TSchema GetSchema<TSchema>() where TSchema : AddressableAssetGroupSchema { return null; }
+        public virtual string Name { get { return null; } set { } }
+        public virtual ICollection<AddressableAssetEntry> entries { get { return null; } }
     }
 
     public class AddressableAssetSettings : UnityEngine.ScriptableObject
     {
         public bool BuildRemoteCatalog { get; set; }
+        public ProfileValueReference RemoteCatalogLoadPath { get { return null; } }
+        public List<AddressableAssetGroup> groups { get { return null; } }
+        public static void BuildPlayerContent(out UnityEditor.AddressableAssets.Build.AddressablesPlayerBuildResult result) { result = null; }
         public AddressableAssetGroup FindGroup(string name) { return null; }
         public AddressableAssetGroup CreateGroup(string groupName, bool setAsDefaultGroup, bool readOnly, bool postEvent, List<AddressableAssetGroupSchema> schemasToCopy, params Type[] types) { return null; }
         public void AddLabel(string label, bool postEvent = true) { }
@@ -1124,11 +1302,32 @@ namespace UnityEditor.AddressableAssets.Settings.GroupSchemas
         public UnityEditor.AddressableAssets.Settings.ProfileValueReference BuildPath { get { return null; } }
         public UnityEditor.AddressableAssets.Settings.ProfileValueReference LoadPath { get { return null; } }
         public BundlePackingMode BundleMode { get; set; }
+        public bool IncludeInBuild { get; set; }
     }
 
     public class ContentUpdateGroupSchema : UnityEditor.AddressableAssets.Settings.AddressableAssetGroupSchema
     {
         public bool StaticContent { get; set; }
+    }
+}
+
+namespace UnityEditor.AddressableAssets.Build
+{
+    public class AddressableAssetBuildResult
+    {
+        public double Duration { get; set; }
+        public int LocationCount { get; set; }
+        public string Error { get; set; }
+        public string OutputPath { get; set; }
+    }
+
+    public class AddressablesPlayerBuildResult : AddressableAssetBuildResult
+    {
+    }
+
+    public static class ContentUpdateScript
+    {
+        public static string GetContentStateDataPath(bool browse) { return null; }
     }
 }
 
@@ -1179,4 +1378,10 @@ namespace UnityEditor.U2D.Sprites
         public void Init() { }
         public ISpriteEditorDataProvider GetSpriteEditorDataProviderFromObject(UnityEngine.Object obj) { return null; }
     }
+}
+
+// Addressables 2.10의 플레이어 빌드 훅 (이름 공간이 없다: Editor/Build/AddressablesPlayerBuildProcessor.cs)
+public class AddressablesPlayerBuildProcessor
+{
+    public static Func<UnityEditor.AddressableAssets.Settings.AddressableAssetSettings, UnityEditor.AddressableAssets.Build.AddressablesPlayerBuildResult> BuildAddressablesOverride { get; set; }
 }
