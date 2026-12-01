@@ -212,6 +212,7 @@ namespace PD.Game
             _ballTxt = Txt(pill, "ball-txt", "", "pd-disp");
             Button bench = Btn(f, "bench-btn", () => Toast(LobbyActions.Soon().Toast), "pd-mini");
             bench.text = "기록";
+            bench.EnableInClassList("hidden", !_s.View.TestMode);   // HTML: $('benchBtn').hidden = !TEST (로비·던전과 같이 시험 모드에서만)
 
             BuildResult(f);
             foreach (string n in new[] { "pin-sign", "pin-view", "pin-canvas", "pin-mult", "pin-fever", "pin-rule", "pin-leave", "pin-fire", "pin-lockbar", "pin-burst", "pin-multcycle" })
