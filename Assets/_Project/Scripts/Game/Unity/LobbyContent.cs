@@ -150,7 +150,7 @@ namespace PD.Game
             _toastUntil = GameApp.NowMs + ToastMs;
         }
 
-        /// <summary>미션의 "가기". 아직 없는 화면은 "준비 중" (U4-f, U5-c).</summary>
+        /// <summary>미션의 "가기" (HTML data-go2: <c>if (g === 'pinball') goPinball(); else setPhase(g)</c>). 강화·뽑기·인벤토리는 로비 위의 판 사이 화면 (U4-f6).</summary>
         void Go(string go)
         {
             if (go == "lobby") return;
@@ -165,6 +165,12 @@ namespace PD.Game
                 LobbyAction a = LobbyActions.Pinball(_s);
                 Toast(a.Toast);
                 if (a.Scene != null) SceneManager.LoadScene(a.Scene);
+                return;
+            }
+            LobbyScreen lobby = GetComponent<LobbyScreen>();
+            if (lobby != null && (go == "chars" || go == "gacha" || go == "inv"))
+            {
+                lobby.OpenMeta(go);
                 return;
             }
             Toast(LobbyActions.Soon().Toast);

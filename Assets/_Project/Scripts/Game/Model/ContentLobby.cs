@@ -77,6 +77,19 @@ namespace PD.Game
         {
             { "dungeon_run", "lobby" }, { "ball_shot", "pinball" }, { "enh", "chars" }, { "rd_run", "challenge" }, { "tower_floor", "tower" }, { "gacha", "gacha" }, { "box_open", "inv" },
         };
+
+        /// <summary>미션의 종류마다 "가기"가 가는 화면 (HTML <c>MS_GO</c>). 없으면 null (가기 버튼이 없다).</summary>
+        public static string GoOf(string type)
+        {
+            string go;
+            return type != null && MsGo.TryGetValue(type, out go) ? go : null;
+        }
+
+        /// <summary>HTML <c>MS_GO</c>의 열쇠 (테스트가 HTML의 표와 견준다).</summary>
+        public static IEnumerable<string> GoTypes
+        {
+            get { return MsGo.Keys; }
+        }
         static readonly string[][] AchGroups = { new[] { "prog", "진행" }, new[] { "collect", "수집" }, new[] { "grow", "성장" }, new[] { "pinball", "핀볼" } };
         /// <summary>시간이 쌓이는 화면 (IR-1. HTML <c>NOBATTLE</c>: 정산·던전·핀볼은 아니다).</summary>
         public static readonly string[] NoBattle = { "lobby", "deck", "chars", "detail", "gacha", "gres", "inv", "challenge", "rd", "tower" };

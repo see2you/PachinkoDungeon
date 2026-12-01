@@ -95,14 +95,19 @@ namespace PD.Tests
         }
 
         [Test]
+#if UNITY_EDITOR
+        [Timeout(600000)]                                          // 유니티 Test Runner의 기본 시간 제한(180초)을 넘지 않게 (TestBudget으로 줄였지만 느린 기기를 위해)
+#endif
         public void RunsSameAsHtml()
         {
             RulesDb db = RulesJson.DbFromTables(Tables);
             DungeonCfg dcfg = DungeonJson.CfgFromTables(Tables);
             ViewCfg view = ViewJson.CfgFromTables(Tables);
-            int runs = 0, frames = 0, events = 0, badEvents = 0, badBlocks = 0, badFull = 0, badEnd = 0;
+            int runs = 0, frames = 0, events = 0, badEvents = 0, badBlocks = 0, badFull = 0, badEnd = 0, idx = 0;
+            const int every = 4;                                   // 에디터에서는 네 판마다 하나 (TestBudget)
             foreach (JObject r in (JArray)G["runs"])
             {
+                if (!TestBudget.Take(idx++, every)) continue;
                 string name = (string)r["name"];
                 uint seed = (uint)(double)r["seed"];
                 SaveState save = GameRules.LoadSave(db, (string)r["start"], new Lcg(seed + 7));
@@ -223,9 +228,9 @@ namespace PD.Tests
                     }
                 }
             }
-            Console.WriteLine("판 " + runs + ", 프레임 " + frames + ", 일 " + events);
-            Assert.That(runs, Is.GreaterThanOrEqualTo(16));
-            Assert.That(frames, Is.GreaterThan(40000));
+            Console.WriteLine("판 " + runs + ", 프레임 " + frames + ", 일 " + events + TestBudget.Note(every));
+            Assert.That(runs, Is.GreaterThanOrEqualTo(TestBudget.Least(16, every)));
+            Assert.That(frames, Is.GreaterThan(TestBudget.Least(40000, every)));
             Assert.That(badEvents, Is.EqualTo(0), "일");
             Assert.That(badEnd, Is.EqualTo(0), "끝");
             Assert.That(badFull, Is.EqualTo(0), "그리기 글");

@@ -42,7 +42,7 @@ namespace PD.Tests
             }
         }
 
-        static GameSession Boot(string raw)
+        internal static GameSession Boot(string raw)
         {
             string dir = Path.Combine(Path.GetTempPath(), "pd_u4f_" + Guid.NewGuid().ToString("N"));
             Directory.CreateDirectory(dir);

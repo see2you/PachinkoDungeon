@@ -113,10 +113,14 @@ namespace PD.Game
                 _lobbyCounted = true;
                 _queue.Done++;
             }
+            if (_leftAt >= 0 && now - _leftAt > FadeMs + 50)
+            {
+                Destroy(gameObject);                   // 그리기보다 먼저: 그리다 멈춰도 로비 위에 남지 않게
+                return;
+            }
             _flow.Advance(now);
             _view.Show(_flow, now - _builtAt);
             if (_leftAt < 0 && _flow.Gate == IntroGate.Lobby && !_flow.LoadOn) Leave(now);
-            if (_leftAt >= 0 && now - _leftAt > FadeMs + 50) Destroy(gameObject);
         }
 
         /// <summary>로딩을 끈 때: 로비 장면을 켜고, 로딩이 사라지는 동안 이 UI를 로비 위에 남긴다.</summary>
@@ -127,6 +131,7 @@ namespace PD.Game
             UIDocument doc = GetComponent<UIDocument>();
             doc.sortingOrder = 100;                    // 로비(0) 위에
             _view.Reveal();
+            UiProbe.IgnoreAll(doc.rootVisualElement);  // 사라지는 동안 로비의 누름을 막지 않게 (인트로·로딩의 모든 요소)
             if (_lobby != null) _lobby.allowSceneActivation = true;
             else SceneManager.LoadScene(SceneNames.Lobby);
         }

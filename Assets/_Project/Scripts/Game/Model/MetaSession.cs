@@ -48,6 +48,8 @@ namespace PD.Game
         public string EnhKey, Back;
         public string StatWord, StatNow, StatNext, StepText, Lack;
         public List<EnhBtnView> EnhBtns = new List<EnhBtnView>();
+        /// <summary>정산의 "상자 열기" (openBoxPicker): 상자 넷의 줄 (1개, bulk개, 전부). 있으면 글 줄 대신 이 줄을 그린다 (글 줄은 그 줄의 글).</summary>
+        public List<BoxRowView> Boxes = new List<BoxRowView>();
     }
 
     public sealed class MetaPopHead
@@ -84,6 +86,8 @@ namespace PD.Game
         public double Enhanced;
         /// <summary>장면을 바꿀 곳 (로비 밖으로 나갈 때). 없으면 null.</summary>
         public string Scene;
+        /// <summary>상자를 열었다 (정산이면 "상자 열기" 버튼을 다시 쓴다: HTML openBox의 then).</summary>
+        public bool Opened;
     }
 
     /// <summary>
@@ -660,7 +664,29 @@ namespace PD.Game
             ContentRules.AchAdd(Content, Save, "ach_equip_epic", epic);
             Flush();
             Pop = MetaInvPops.BoxResult(this, r);
+            res.Opened = true;
             return res;
+        }
+
+        /// <summary>정산의 "상자 열기" (HTML <c>$('resOpen')</c>의 click: <c>openBoxPicker()</c>): 종류를 고르는 팝업.</summary>
+        public MetaResult OpenBoxPicker()
+        {
+            Pop = MetaInvPops.BoxPicker(this);
+            return new MetaResult();
+        }
+
+        /// <summary>
+        /// 상자 열기 팝업의 줄 버튼 (HTML <c>[data-open]</c>: <c>closePop(); openBox(bx, n)</c>). 그 줄의 상자가 0개였으면 버튼이 꺼져 있다 (누르지 못한다).
+        /// "모두 열기"는 팝업의 버튼 (<see cref="PopPress"/>: <c>openBox('all', 'all')</c>, 난수는 <see cref="GameSession.Rand"/>).
+        /// </summary>
+        public MetaResult PickBox(string bx, string n, IRandom rand)
+        {
+            if (Pop == null || Pop.Kind != "boxPick") return new MetaResult();
+            BoxRowView row = null;
+            foreach (BoxRowView x in Pop.Boxes) if (x.Box == bx) row = x;
+            if (row == null || row.N == 0 || Array.IndexOf(row.Ns, n) < 0) return new MetaResult();
+            Pop = null;
+            return OpenBox(bx, n, rand);
         }
 
         public MetaResult ShowBoxRates()
@@ -792,6 +818,9 @@ namespace PD.Game
                     break;
                 case "eqPut":
                     TryEquip(pop.Cid, pop.Part, pop.Sel);
+                    break;
+                case "boxAll":
+                    res = OpenBox("all", "all", Game.Rand);       // 정산의 상자 열기 팝업: "모두 열기"
                     break;
                 case "boxGo":
                     InvTab = "box";                             // HTML: invTab = 'box'; setPhase('inv')

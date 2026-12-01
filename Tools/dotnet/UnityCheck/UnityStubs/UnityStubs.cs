@@ -367,6 +367,7 @@ namespace UnityEngine
 
     public static class Application
     {
+        public static bool isEditor { get { return false; } }
         public static string persistentDataPath { get { return null; } }
         public static string version { get { return null; } }
         public static int targetFrameRate { get; set; }
@@ -450,6 +451,7 @@ namespace UnityEngine.SceneManagement
 {
     public struct Scene
     {
+        public string name { get { return null; } }
     }
 
     public class SceneManager
@@ -457,6 +459,7 @@ namespace UnityEngine.SceneManagement
         public static void LoadScene(string sceneName) { }
         public static void LoadScene(int sceneBuildIndex) { }
         public static AsyncOperation LoadSceneAsync(string sceneName) { return null; }
+        public static Scene GetActiveScene() { return default(Scene); }
     }
 }
 
@@ -594,6 +597,17 @@ namespace UnityEngine.UIElements
 
     public interface IPanel
     {
+        VisualElement visualTree { get; }
+    }
+
+    public interface IEventHandler
+    {
+    }
+
+    public enum TrickleDown
+    {
+        NoTrickleDown = 0,
+        TrickleDown = 1,
     }
 
     public interface IStyle
@@ -718,11 +732,13 @@ namespace UnityEngine.UIElements
 
     public abstract class EventBase
     {
+        public IEventHandler target { get { return null; } }
     }
 
     public abstract class PointerEventBase<T> : EventBase
     {
         public int pointerId { get { return 0; } }
+        public Vector3 position { get { return default(Vector3); } }
     }
 
     public sealed class PointerDownEvent : PointerEventBase<PointerDownEvent> { }
@@ -764,7 +780,9 @@ namespace UnityEngine.UIElements
         public PickingMode pickingMode { get; set; }
         public Rect contentRect { get { return default(Rect); } }
         public Action<MeshGenerationContext> generateVisualContent { get; set; }
-        public void RegisterCallback<TEventType>(EventCallback<TEventType> callback) where TEventType : EventBase { }
+        public void RegisterCallback<TEventType>(EventCallback<TEventType> callback, TrickleDown useTrickleDown = TrickleDown.NoTrickleDown) where TEventType : EventBase { }
+        public System.Collections.Generic.IEnumerable<VisualElement> Children() { return null; }
+        public System.Collections.Generic.IEnumerable<string> GetClasses() { return null; }
         public void MarkDirtyRepaint() { }
         public void Add(VisualElement child) { }
         public void Clear() { }

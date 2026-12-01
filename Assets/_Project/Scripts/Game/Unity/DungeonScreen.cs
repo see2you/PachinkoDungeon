@@ -309,9 +309,9 @@ namespace PD.Game
             }
             else
             {
-                // 덱을 키워 보자 (뽑기, 강화, 장비): 그 화면은 U4-f. 지금은 로비로
-                Toast(LobbyActions.Soon().Toast);
-                SceneManager.LoadScene(SceneNames.Lobby);
+                // 덱을 키워 보자 (뽑기, 강화, 장비: HTML [data-grow]의 run = null; setPhase(그 화면)). 판 사이 화면은 로비 장면의 덮개라 로비를 켜고 연다 (U4-f6)
+                LobbyAction a = LobbyActions.ToMeta(_s, p);
+                SceneManager.LoadScene(a.Scene);
             }
         }
 

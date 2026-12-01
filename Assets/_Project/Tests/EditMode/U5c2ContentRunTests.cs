@@ -109,15 +109,20 @@ namespace PD.Tests
         }
 
         [Test]
+#if UNITY_EDITOR
+        [Timeout(600000)]                                          // 유니티 Test Runner의 기본 시간 제한(180초)을 넘지 않게 (TestBudget으로 줄였지만 느린 기기를 위해)
+#endif
         public void RunsSameAsHtml()
         {
             RulesDb db = RulesJson.DbFromTables(Tables);
             DungeonCfg dcfg = DungeonJson.CfgFromTables(Tables);
             ViewCfg view = ViewJson.CfgFromTables(Tables);
             ContentDb cdb = ContentJson.DbFromTables(Tables, db);
-            int runs = 0, frames = 0, events = 0, badEvents = 0, badBlocks = 0, badFull = 0, badEnd = 0, contentRuns = 0, pops = 0;
+            int runs = 0, frames = 0, events = 0, badEvents = 0, badBlocks = 0, badFull = 0, badEnd = 0, contentRuns = 0, pops = 0, idx = 0;
+            const int every = 4;                                   // 에디터에서는 긴 판(본 진행, 1,000프레임 넘음)을 네 판마다 하나 (TestBudget)
             foreach (JObject r in (JArray)G["runs"])
             {
+                if (!TestBudget.Take(idx++, every) && (double)r["out"]["framesRun"] > 1000) continue;
                 string name = (string)r["name"];
                 uint seed = (uint)(double)r["seed"];
                 cdb.Zone = Zone((string)r["tz"]);
@@ -270,7 +275,7 @@ namespace PD.Tests
                     }
                 }
             }
-            Console.WriteLine("판 " + runs + " (반복 던전·탑 " + contentRuns + "), 프레임 " + frames + ", 일 " + events + ", 팝업 " + pops);
+            Console.WriteLine("판 " + runs + " (반복 던전·탑 " + contentRuns + "), 프레임 " + frames + ", 일 " + events + ", 팝업 " + pops + TestBudget.Note(every));
             Assert.That(contentRuns, Is.GreaterThanOrEqualTo(10));
             Assert.That(pops, Is.GreaterThanOrEqualTo(20));
             Assert.That(badEvents, Is.EqualTo(0), "일");

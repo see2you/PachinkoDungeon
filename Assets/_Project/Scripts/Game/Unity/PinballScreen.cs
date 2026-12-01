@@ -11,7 +11,8 @@ namespace PD.Game
     /// <summary>
     /// Pinball 장면 (scn_pinball): HTML 핀볼 화면의 틀 (재화 줄, 전광판, 판 머리의 배수, 판 캔버스 352 × 447, 피버 띠, 로비로·발사·발사 배수, 소리·배속·구슬·기록).
     /// 판의 규칙은 <see cref="PD.Core.Pinball.PinballBoard"/>, 화면의 상태와 그리기는 <see cref="PinballView"/>(HTML과 같음을 Tests/Golden/u4e_pinball_view.json으로 본다),
-    /// 이것은 그 DOM 쓰기를 UI 요소에 옮기고 판 캔버스를 <see cref="Canvas2DView"/>로 그린다. 정산 화면(scn_result)은 U4-f: 지금은 끝나면 로비로 간다.
+    /// 이것은 그 DOM 쓰기를 UI 요소에 옮기고 판 캔버스를 <see cref="Canvas2DView"/>로 그린다. 판이 끝나면 같은 장면에서 정산(scn_result, <see cref="ResultView"/>)을 보인다.
+    /// 정산의 [상자 열기]는 종류를 고르는 팝업(<see cref="MetaSession.OpenBoxPicker"/>, 판 사이 화면과 같은 팝업 <see cref="MetaPopUi"/>), [뽑기]는 로비 장면의 뽑기 화면으로 (U4-f6).
     /// </summary>
     [RequireComponent(typeof(UIDocument))]
     [DisallowMultipleComponent]
@@ -46,6 +47,9 @@ namespace PD.Game
         VisualElement _resBox, _resTiles, _resBoxes, _barFill;
         Label _resLine, _resFirst, _lvBadge, _lvMsg, _resHint, _resSideSmall, _resSideTxt, _resFireLabel, _resFireSub;
         Button _resOpen, _resGacha, _resSide, _resFire;
+        // 정산의 상자 열기 팝업 (U4-f6)
+        MetaSession _ms;
+        VisualElement _popLayer;
 
         public void SetArt(ArtCatalog catalog)
         {
@@ -217,6 +221,7 @@ namespace PD.Game
             }
 
             _toast = Txt(f, "toast", "", "pd-abs", "hidden");
+            _popLayer = Abs(f, "meta-pop", "hidden");          // 정산의 상자 열기 팝업 (판 사이 화면의 팝업과 같은 모양)
         }
 
         // 정산 (#viewResult)
@@ -243,10 +248,10 @@ namespace PD.Game
             _resHint = Txt(_resBox, "res-hint", "동료를 늘리면 더 깊이 갈 수 있어요", "hidden");
             var btns = new VisualElement { name = "res-btns" };
             _resBox.Add(btns);
-            _resOpen = new Button(() => Toast(LobbyActions.Soon().Toast)) { name = "res-open" };
+            _resOpen = new Button(OnResOpen) { name = "res-open" };
             _resOpen.AddToClassList("pd-resbtn");
             btns.Add(_resOpen);
-            _resGacha = new Button(() => Toast(LobbyActions.Soon().Toast)) { name = "res-gacha" };
+            _resGacha = new Button(OnResGacha) { name = "res-gacha" };
             _resGacha.AddToClassList("pd-resbtn");
             _resGacha.AddToClassList("main");
             btns.Add(_resGacha);
@@ -500,6 +505,50 @@ namespace PD.Game
             if (string.IsNullOrEmpty(html)) return "";
             string s = html.Replace("<span class=\"tag-first\">", "<color=#ff6fb5>").Replace("</span>", "</color>");
             return s;
+        }
+
+        // ───── 정산의 상자 열기와 뽑기 (U4-f6) ─────
+
+        bool PopShown
+        {
+            get { return _ms != null && _ms.Pop != null; }
+        }
+
+        // HTML $('resOpen') click: tap(); openBoxPicker()
+        void OnResOpen()
+        {
+            if (_res == null || PopShown) return;
+            _ms = MetaSession.Of(_s);
+            _ms.Clock = () => GameApp.NowMs;
+            DoPop(_ms.OpenBoxPicker());
+        }
+
+        // 팝업의 버튼을 누른 결과: 알림, 상자를 열었으면 [상자 열기]와 재화 줄을 다시 쓰고(HTML openBox의 then), 팝업을 다시 그린다
+        void DoPop(MetaResult r)
+        {
+            Toast(r.Toast);
+            if (r.Opened && _res != null)
+            {
+                _res.BoxOpened(_s.Save);
+                _resOpen.text = ResultView.OpenText(_s.Save);
+                _resOpen.EnableInClassList("hidden", !_res.ShowOpen);
+                LobbyView lv = LobbyView.From(_s);           // HTML renderHud: 재화 줄은 저장을 따른다 (열린 상자, 자동 판매의 골드)
+                _gold.text = lv.Gold;
+                _gold.EnableInClassList("tight", lv.GoldTight);
+                _box.text = lv.Box;
+                _box.EnableInClassList("tight", lv.BoxTight);
+                _ticket.text = lv.Ticket;
+                _ticket.EnableInClassList("tight", lv.TicketTight);
+            }
+            MetaPopUi.Render(_popLayer, _ms, DoPop);
+        }
+
+        // HTML #resGacha[data-go=gacha]: tap(); setPhase('gacha'). 뽑기 화면은 로비 장면의 덮개라 로비를 켜고 연다
+        void OnResGacha()
+        {
+            if (PopShown) return;
+            LobbyAction a = LobbyActions.ToMeta(_s, "gacha");
+            SceneManager.LoadScene(a.Scene);
         }
 
         // 다음 출격 (HTML mainAction의 정산 갈래: sortie)

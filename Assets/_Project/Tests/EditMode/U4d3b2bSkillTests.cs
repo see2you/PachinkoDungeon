@@ -47,6 +47,9 @@ namespace PD.Tests
         }
 
         [Test]
+#if UNITY_EDITOR
+        [Timeout(600000)]                                          // 유니티 Test Runner의 기본 시간 제한(180초)을 넘지 않게 (TestBudget으로 줄였지만 느린 기기를 위해)
+#endif
         public void BigSkillsSameAsHtml()
         {
             U4d3b2SkillTests.SameAsHtml(G, Tables, 108, 11000);

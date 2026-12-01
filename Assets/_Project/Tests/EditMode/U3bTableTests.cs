@@ -113,14 +113,19 @@ namespace PD.Tests
         // ───── 표 검사가 HTML과 같은지 ─────
 
         [Test]
+#if UNITY_EDITOR
+        [Timeout(600000)]                                          // 유니티 Test Runner의 기본 시간 제한(180초)을 넘지 않게 (TestBudget으로 줄였지만 느린 기기를 위해)
+#endif
         public void ValidateSameAsHtml()
         {
             JObject g = TestPaths.Golden("u3b_validate.json");
             var cases = (JArray)g["cases"];
             var bad = new List<string>();
             int thrown = 0, lines = 0;
+            const int every = 3;                                   // 에디터에서는 세 판마다 하나 (TestBudget)
             for (int i = 0; i < cases.Count; i++)
             {
+                if (!TestBudget.Take(i, every)) continue;
                 var c = (JObject)cases[i];
                 var t = new Dictionary<string, JsNode>(BaseNodes, StringComparer.Ordinal);
                 var own = new HashSet<string>(StringComparer.Ordinal);
@@ -147,8 +152,8 @@ namespace PD.Tests
             }
             if (bad.Count > 0) Assert.Fail(bad.Count + "판이 HTML과 다르다 (" + cases.Count + "판 가운데). 처음 넷:\n" + string.Join("\n", bad.GetRange(0, Math.Min(4, bad.Count))));
             Assert.Greater(cases.Count, 300);
-            Assert.Greater(thrown, 10, "멈추는 판이 너무 적다");
-            Assert.Greater(lines, 500, "검사 글이 너무 적다");
+            Assert.Greater(thrown, TestBudget.Least(10, every), "멈추는 판이 너무 적다");
+            Assert.Greater(lines, TestBudget.Least(500, every), "검사 글이 너무 적다");
             TestContext.WriteLine(cases.Count + "판, 멈춤 " + thrown + ", 검사 글 " + lines + "줄");
         }
 

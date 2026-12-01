@@ -107,6 +107,9 @@ namespace PD.Tests
         }
 
         [Test]
+#if UNITY_EDITOR
+        [Timeout(600000)]                                          // 유니티 Test Runner의 기본 시간 제한(180초)을 넘지 않게 (TestBudget으로 줄였지만 느린 기기를 위해)
+#endif
         public void SkillsSameAsHtml()
         {
             SameAsHtml(G, Tables, 36, 3500);
@@ -116,9 +119,11 @@ namespace PD.Tests
         internal static void SameAsHtml(JObject g, TableSet tables, int minCases, int minDraws)
         {
             FxCfg cfg = FxJson.CfgFromTables(tables);
-            int cases = 0, draws = 0, bad = 0, badFull = 0, badEnd = 0, fullN = 0;
+            int cases = 0, draws = 0, bad = 0, badFull = 0, badEnd = 0, fullN = 0, idx = 0;
+            int every = minCases > 50 ? 12 : 7;                    // 에디터에서는 열두 판(고유 큰 스킬) 또는 일곱 판(역할의 스킬)마다 하나 (TestBudget)
             foreach (JObject c in (JArray)g["cases"])
             {
+                if (!TestBudget.Take(idx++, every)) continue;
                 string name = c["fx"] + " " + c["id"] + " 등급 " + c["grade"] + ((bool)c["big"] ? " 큰 스킬" : " 작은 스킬");
                 var shas = (JArray)c["out"]["draws"];
                 var full = new Dictionary<int, string>();
@@ -145,9 +150,9 @@ namespace PD.Tests
                 }
                 cases++;
             }
-            Console.WriteLine("판 " + cases + ", 그리기 " + draws + " (글 전체 " + fullN + ")");
-            Assert.That(cases, Is.GreaterThanOrEqualTo(minCases));
-            Assert.That(draws, Is.GreaterThan(minDraws));
+            Console.WriteLine("판 " + cases + ", 그리기 " + draws + " (글 전체 " + fullN + ")" + TestBudget.Note(every));
+            Assert.That(cases, Is.GreaterThanOrEqualTo(TestBudget.Least(minCases, every)));
+            Assert.That(draws, Is.GreaterThan(TestBudget.Least(minDraws, every)));
             Assert.AreEqual(0, badFull, "그리기 글");
             Assert.AreEqual(0, bad, "그리기 지문");
             Assert.AreEqual(0, badEnd, "끝");

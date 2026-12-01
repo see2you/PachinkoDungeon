@@ -11,7 +11,7 @@ namespace PD.Game
     /// Lobby 장면 (U4-b 뼈대): HTML 빌드의 로비와 같은 자리에 재화 줄(경험치 칸은 11-30 결정으로 뺌), 계정 레벨, 로고, 지속 콘텐츠 아이콘 셋,
     /// 덱 카드(타일 판 3 × 3과 자리 넷: 1번 앞 줄 오른쪽, 2번 뒤 줄 오른쪽, 3번 앞 줄 왼쪽, 4번 뒤 줄 왼쪽, 덱 설정, 덱 전투력 줄), 메뉴 넷,
     /// 연속 진행, 핀볼·출격·도전, 소리·배속·구슬·기록. 자리와 색은 <c>Art/UI/Styles/lobby.uss</c>.
-    /// 보이는 글은 <see cref="LobbyView"/>(HTML과 같은 글, 테스트), 버튼은 <see cref="LobbyActions"/>. 아직 옮기지 않은 화면으로 가는 버튼은 "준비 중".
+    /// 보이는 글은 <see cref="LobbyView"/>(HTML과 같은 글, 테스트), 버튼은 <see cref="LobbyActions"/>. 아직 옮기지 않은 화면으로 가는 버튼(기록)은 "준비 중".
     /// </summary>
     [RequireComponent(typeof(UIDocument))]
     [DisallowMultipleComponent]
@@ -53,9 +53,16 @@ namespace PD.Game
             _board = TileBoard.Lobby(_s.View.LobbyTile, DeckBoxWidth);
             UIDocument doc = GetComponent<UIDocument>();
             VisualElement frame = Ui.Frame(doc);
+            UiProbe.Attach(doc);                // 에디터에서만: 누름을 받은 요소를 콘솔에 (총괄 12-01: 로비의 버튼이 눌리지 않음)
             Build(frame);
             Refresh();
             LobbyContent.Attach(this, frame);   // 방치·미션·출석·도감(업적)의 팝업과 빨간 점 (U5-b)
+            if (_s.MetaOpen != null)            // 던전 종료의 "덱을 키워 보자", 정산의 [뽑기]에서 왔다 (U4-f6)
+            {
+                string p = _s.MetaOpen;
+                _s.MetaOpen = null;
+                OpenMeta(p);
+            }
         }
 
         void Update()
@@ -340,8 +347,8 @@ namespace PD.Game
             Toast(LobbyActions.Soon().Toast);
         }
 
-        /// <summary>판 사이 화면 (U4-f: 덱 편성, 캐릭터, 뽑기, 인벤토리)을 로비 위에 연다. 로비로 돌아오면 다시 그린다.</summary>
-        void OpenMeta(string phase)
+        /// <summary>판 사이 화면 (U4-f: 덱 편성, 캐릭터, 뽑기, 인벤토리)을 로비 위에 연다. 로비로 돌아오면 다시 그린다. 미션의 "가기"도 부른다 (U4-f6).</summary>
+        public void OpenMeta(string phase)
         {
             MetaScreen m = GetComponent<MetaScreen>();
             if (m == null) m = gameObject.AddComponent<MetaScreen>();

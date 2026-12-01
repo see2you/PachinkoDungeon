@@ -167,12 +167,19 @@ namespace PD.Tests
         }
 
         [Test]
+#if UNITY_EDITOR
+        [Timeout(600000)]                                          // 유니티 Test Runner의 기본 시간 제한(180초)을 넘지 않게 (TestBudget으로 줄였지만 느린 기기를 위해)
+#endif
         public void ViewSameAsHtml()
         {
             int fullEvery = (int)G["fullEvery"], blockN = (int)G["block"];
             var fails = new List<string>();
+            int idx = 0, runs = 0;
+            const int every = 4;                                   // 에디터에서는 네 판마다 하나 (TestBudget)
             foreach (JObject sc in (JArray)G["runs"])
             {
+                if (!TestBudget.Take(idx++, every)) continue;
+                runs++;
                 string name = (string)sc["name"];
                 var o = (JObject)sc["out"];
                 Run run = RunScenario(sc, fullEvery, blockN);
@@ -225,6 +232,7 @@ namespace PD.Tests
                 Assert.AreEqual((double)end["box"], run.Save.Cur.Box, name + ": 끝 상자");
                 Assert.AreEqual((double)end["ticket"], run.Save.Cur.Ticket, name + ": 끝 뽑기권");
             }
+            Console.WriteLine("판 " + runs + TestBudget.Note(every));
             if (fails.Count > 0) Assert.Fail(string.Join("\n", fails));
         }
 

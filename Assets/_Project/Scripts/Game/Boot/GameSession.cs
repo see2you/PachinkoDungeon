@@ -54,6 +54,11 @@ namespace PD.Game
         /// <summary>rd로 돌아갈 때의 던전과 단계 (HTML <c>rdNow</c>).</summary>
         public string ContentBackDungeon;
         public double ContentBackTier;
+        /// <summary>
+        /// 다른 장면에서 판 사이 화면으로 갈 때 로비 장면이 켜지면 열 화면 (gacha, chars, inv: 던전 종료의 "덱을 키워 보자", 정산의 [뽑기], U4-f6).
+        /// HTML은 한 페이지라 <c>setPhase(그 화면)</c>이다. 유니티의 판 사이 화면은 로비 장면 위의 덮개라 로비를 켜고 연다. 로비가 받으면 비운다.
+        /// </summary>
+        public string MetaOpen;
 
         /// <summary>바뀐 것이 있다 (1초 안에 쓴다).</summary>
         public void Touch()

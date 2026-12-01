@@ -178,6 +178,29 @@ namespace PD.Game
             return p;
         }
 
+        /// <summary>
+        /// openBoxPicker(): 정산의 "상자 열기" (pop_box_open). 상자마다 이름·가진 수와 1개·bulk개·전부 (가진 것이 없으면 줄이 흐리고 버튼이 꺼짐),
+        /// 버튼은 [닫기] [모두 열기] (상자가 있으면 큰 버튼). 글 줄은 HTML의 줄마다 글(textContent)이다.
+        /// </summary>
+        public static MetaPop BoxPicker(MetaSession ms)
+        {
+            SaveState save = ms.Game.Save;
+            string bulk = JsNum.ToString(ms.Cfg.BoxOpenBulk);
+            var p = new MetaPop { Kind = "boxPick", Title = "상자 열기" };
+            foreach (string bx in RulesDb.BoxIds)
+            {
+                double n = save.Inv.Boxes.Get(bx, 0);
+                if (double.IsNaN(n)) n = 0;                    // save.inv.boxes[bx] || 0
+                var row = new BoxRowView { Box = bx, Name = ms.BoxName(bx), Count = GameRules.FmtNum(n) + "개", N = n, Labels = new[] { "1개", bulk + "개", "전부" }, Ns = new[] { "1", bulk, "all" } };
+                p.Boxes.Add(row);
+                p.Lines.Add(row.Name + row.Count + string.Join("", row.Labels));
+            }
+            p.Icons = p.Boxes.Count;                           // 줄마다 상자 아이콘 하나
+            p.Buttons.Add(new MetaPopButton { Label = "닫기" });
+            p.Buttons.Add(new MetaPopButton { Label = "모두 열기", Main = save.Cur.Box > 0, Act = "boxAll" });
+            return p;
+        }
+
         /// <summary>pct(v) = (Math.round(v * 100000) / 1000) + '%' (상자의 확률은 0 ~ 1).</summary>
         static string Pct(double v)
         {

@@ -93,17 +93,22 @@ namespace PD.Tests
         }
 
         [Test]
+#if UNITY_EDITOR
+        [Timeout(600000)]                                          // 유니티 Test Runner의 기본 시간 제한(180초)을 넘지 않게 (TestBudget으로 줄였지만 느린 기기를 위해)
+#endif
         public void BootSaveSameAsHtml()
         {
             JObject g = TestPaths.Golden("u4a_boot.json"), u3a = TestPaths.Golden("u3a_save.json");
             var cases = (JArray)u3a["cases"];
             var bases = (JArray)u3a["bases"];
-            int n = 0, skipped = 0, bad = 0, loaded = 0, flushed = 0;
+            int n = 0, skipped = 0, bad = 0, loaded = 0, flushed = 0, idx = 0;
+            const int every = 5;                                   // 에디터에서는 다섯 판마다 하나 (TestBudget: 판마다 표를 모두 읽어 켠다)
             string dir = TempDir();
             try
             {
                 foreach (JObject b in (JArray)g["boot"])
                 {
+                    if (!TestBudget.Take(idx++, every)) continue;
                     var c = (JObject)cases[(int)(long)b["u3a"]];
                     string raw = c["rawP"] == null ? null : Unpatch((string)bases[(int)(long)c["rawP"][0]], (JArray)c["rawP"], 1);
                     if (raw != null && !FileCanHold(raw))
@@ -142,8 +147,8 @@ namespace PD.Tests
             {
                 Directory.Delete(dir, true);
             }
-            Console.WriteLine("저장 글 " + n + "개 (읽힘 " + loaded + ", 바로 씀 " + flushed + "), 파일로 옮길 수 없어 뺀 글 " + skipped + "개");
-            Assert.That(n, Is.GreaterThan(200));
+            Console.WriteLine("저장 글 " + n + "개 (읽힘 " + loaded + ", 바로 씀 " + flushed + "), 파일로 옮길 수 없어 뺀 글 " + skipped + "개" + TestBudget.Note(every));
+            Assert.That(n, Is.GreaterThan(TestBudget.Least(200, every)));
             Assert.That(bad, Is.EqualTo(0));
         }
 

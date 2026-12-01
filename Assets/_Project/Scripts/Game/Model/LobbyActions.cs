@@ -14,7 +14,7 @@ namespace PD.Game
 
     /// <summary>
     /// 로비의 버튼 (HTML game.js의 <c>sortie</c>, <c>goPinball</c>, <c>setAuto</c>, 소리·배속 버튼). 규칙은 PD.Core를 부르고, 글은 HTML과 같다.
-    /// 아직 갈 곳이 없는 버튼(캐릭터, 뽑기, 인벤토리, 도감, 도전, 방치 보상, 미션, 출석, 덱 설정, 기록)은 <see cref="Soon"/>.
+    /// 판 사이 화면(덱, 캐릭터, 뽑기, 인벤토리)은 로비 장면 위의 덮개다. 다른 장면에서 그리로 가면 <see cref="ToMeta"/>. 아직 갈 곳이 없는 버튼(기록)은 <see cref="Soon"/>.
     /// UnityEngine을 쓰지 않는다. 확인: Tests/EditMode/U4bLobbyTests.
     /// </summary>
     public static class LobbyActions
@@ -68,6 +68,16 @@ namespace PD.Game
             if (double.IsNaN(s.Save.Set.Speed)) i = -1;
             s.Save.Set.Speed = speeds[(i + 1) % speeds.Count];
             s.Touch();
+        }
+
+        /// <summary>
+        /// 다른 장면(던전, 정산)에서 판 사이 화면으로 (HTML <c>setPhase('gacha' | 'chars' | 'inv')</c>, U4-f6): 로비 장면을 켜고 그 덮개를 연다 (<see cref="GameSession.MetaOpen"/>).
+        /// 던전 종료의 "덱을 키워 보자"(<c>[data-grow]</c>)와 정산의 [뽑기](<c>#resGacha[data-go=gacha]</c>).
+        /// </summary>
+        public static LobbyAction ToMeta(GameSession s, string phase)
+        {
+            s.MetaOpen = phase;
+            return new LobbyAction { Scene = SceneNames.Lobby };
         }
 
         /// <summary>아직 옮기지 않은 화면으로 가는 버튼.</summary>

@@ -233,6 +233,23 @@ namespace PD.Game
             D("attr", "sideBtn", "aria-label", "로비로");
         }
 
+        /// <summary>
+        /// 정산에서 상자를 연 뒤 (HTML openBox의 <c>then</c>: <c>phase === 'result'</c>이면 <c>resOpen</c>의 hidden과 글을 다시 쓴다, U4-f6).
+        /// 처음 받은 상자의 반짝임(glow)은 그대로 둔다.
+        /// </summary>
+        public void BoxOpened(SaveState save)
+        {
+            ShowOpen = !(save.Cur.Box <= 0);
+            D("hidden", "resOpen", ShowOpen ? "0" : "1");
+            D("text", "resOpen", OpenText(save));
+        }
+
+        /// <summary>"상자 열기 (n)".</summary>
+        public static string OpenText(SaveState save)
+        {
+            return "상자 열기 (" + Fmt(save.Cur.Box) + ")";
+        }
+
         /// <summary>지난 때 (밀리초, 연 때부터). 때가 된 막대의 움직임을 차례로 부른다.</summary>
         public void Advance(double ms)
         {
