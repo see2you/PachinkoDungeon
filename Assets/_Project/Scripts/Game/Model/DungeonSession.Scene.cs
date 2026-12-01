@@ -790,6 +790,18 @@ namespace PD.Game
             double tt = t + h.Idx * 0.37;
             c.Mark("art", id, x0 + lunge + jolt, Y, HeroSc, tt, since, true, w[1]);
             mk.Shown = true; mk.X = x0 + lunge + jolt; mk.Y = Y; mk.Alpha = 1; mk.Since = since; mk.Walk = w[1]; mk.DeadSec = -1;
+            // 보호막과 회복의 상태 표시 (스킬 아트 fx_status.js, 16차 1.5의 6). 막이 숨 쉬는 것은 실제 시계. 캐릭터 그림 위에 그리므로 층 3(스프라이트 앞)
+            if (Effects != null)
+            {
+                c.Layer(FrontLayer);
+                FxTheme sth = !string.IsNullOrEmpty(h.ShieldBy) ? Effects.Theme(h.ShieldBy, HeroCol(h.ShieldBy), false) : FxStatus.Steel;
+                double real = _now / 1000, hh = HeroH;
+                if (h.Shield > 0) FxStatus.Shield(c, x0, Y, hh, new FxStatusOpt { T = real, Th = sth, Frac = h.Shield / (h.ShieldMax != 0 ? h.ShieldMax : h.Shield) });
+                if (t - h.ShieldHitAt < FxStatus.LenShieldHit && h.Shield > 0) FxStatus.ShieldHit(c, x0, Y, hh, new FxStatusOpt { Age = t - h.ShieldHitAt, Th = sth });
+                if (t - h.ShieldBreakAt < FxStatus.LenShieldBreak) FxStatus.ShieldBreak(c, x0, Y, hh, new FxStatusOpt { Age = t - h.ShieldBreakAt, Th = sth });
+                if (t - h.Healed < FxStatus.LenHeal) FxStatus.HealFx(c, x0, Y, hh, new FxStatusOpt { Age = t - h.Healed });
+                c.Layer(1);
+            }
         }
 
         /// <summary>HTML <c>drawMob(m, x, t)</c>: 흐려져 사라진 적은 그리지 않는다. 그림은 모두 Codex 시트다.</summary>

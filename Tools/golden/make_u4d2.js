@@ -11,10 +11,9 @@
      zinfo, zk, blit, blitSpr, atkSpec, atkSince, drawHero, drawDunTiles, drawMobCodex, drawMob, drawScene. 상수 줄(TILE_D, HERO_H, HERO_SC, WALK_PX, SPR_WANT,
      C16, MOB_SLOT, MOB_STAGGER, SCENE, MOB_FADE 등)과 resize()의 스프라이트 배율 줄도 글 그대로인지 본다.
    이펙트(js/fx.js)는 진짜 (fx_loader.js): reset, tick, theme, startCut, endCut, drawCutin (U4-d3a: 큰 스킬의 컷인), attack, enemyAttack, sync, clearAttacks, releaseBattle,
-     sceneTransform, drawBack, drawFront, casting, atkCfg (U4-d3b1: 기본 공격과 적의 공격의 이펙트, 파편), playSkill (U4-d3b2: 스킬과 큰 스킬의 이펙트). 등급의 빛 Art.light도 진짜 (art.js + kit.js).
+     sceneTransform, drawBack, drawFront, casting, atkCfg (U4-d3b1: 기본 공격과 적의 공격의 이펙트, 파편), playSkill (U4-d3b2: 스킬과 큰 스킬의 이펙트), js/fx_status.js의 FxStatus (U4-d3b3: 보호막·회복의 상태 표시. 층 3). 등급의 빛 Art.light도 진짜 (art.js + kit.js).
      Art.tipOf(id)는 js/art/cast_img.js의 MARK.attack_right_end (Cast[ID].TIP: 공격 이펙트를 붙이는 자리).
    가짜로 두는 것: 화면(DOM), 소리, 캐릭터 그림(Art.draw는 부른 인자를 'art|…'로 적는다: 유니티는 스프라이트로 그린다),
-     스킬 아트의 상태 표시(window.FxStatus 없음: U4-d3b),
      그림(몬스터 Codex 시트는 'codex:종', 그림자 'img:shadow'. 빛깔을 입히는 작은 캔버스 c16Cv와 키우는 캔버스 upCv는 그 위에 한 일을 이름에 붙인다),
      Codex 시트는 모두 불러와 있다 (유니티는 넷 모두 그림이 있다). 지속 콘텐츠(Content: U5).
    화면 배율(devicePixelRatio, 캔버스 폭)은 판마다 준다 (sprK와 blit의 정수 맞춤이 바뀐다).
@@ -49,6 +48,11 @@ function srcInfo(rel) { return { file: rel, sha256: sha256(fs.readFileSync(path.
 function fail(msg) { console.error(msg); process.exit(1); }
 
 const gameJs = fs.readFileSync(path.join(build, 'js', 'game.js'), 'utf8');
+/* 상태 표시 (js/fx_status.js 그대로. 상태가 없어 판마다 새로 부르지 않는다) */
+const FxStatusBox = { Math: Math };
+FxStatusBox.window = FxStatusBox;
+require('vm').runInNewContext(fs.readFileSync(path.join(build, 'js', 'fx_status.js'), 'utf8'), FxStatusBox, { filename: 'fx_status.js' });
+if (!FxStatusBox.FxStatus) fail('fx_status.js에서 FxStatus를 찾지 못했다');
 const indexHtml = fs.readFileSync(path.join(build, 'index.html'), 'utf8');
 
 /* ───── game.js에서 잘라 오기 ───── */
@@ -90,6 +94,8 @@ inject('    // 피해와 획득 글자', '    env.layer(0);\n    // 피해와 �
 inject('    Fx.drawFront(c);\n', '    env.layer(3); Fx.drawFront(c);\n');
 inject('    if (!dead && shadowImg) {                          // 그림자 폭', '    env.layer(1);\n    if (!dead && shadowImg) {                          // 그림자 폭');
 inject('    if (m.alive) {                                     // 체력 막대', '    env.layer(0);\n    if (m.alive) {                                     // 체력 막대');
+inject('    const FS = window.FxStatus;\n', '    env.layer(3); const FS = window.FxStatus;\n');   // 상태 표시는 캐릭터 그림 앞 (유니티: 층 3)
+inject('FS.heal(c, x0, Y, HERO_H, { age: t - h.healed, reduce: reduceMotion });\n    }\n', 'FS.heal(c, x0, Y, HERO_H, { age: t - h.healed, reduce: reduceMotion });\n    }\n    env.layer(1);\n');
 body += lineText("  const heroCol = function (id) { return (DB.charOf[id] && DB.charOf[id].color) || COL.stone; };");
 body += lineText('  let fxHeroes = [];');
 body += lineText('  let chain = null;');
@@ -154,7 +160,7 @@ lineText("  let shadowImg = null;");
 lineText("  const HEROES = {}; DB.chars.forEach(function (c) { HEROES[c.id] = { id: c.id, name: c.name, glyph: c.name.charAt(0) }; });");
 
 const factory = new Function('env', "'use strict';\n" +
-  'const DB = env.DB, Rules = env.Rules, createRun = env.createRun, Content = env.Content, Fx = env.Fx, Art = env.Art, $ = env.$, state = env.state, window = {};\n' +
+  'const DB = env.DB, Rules = env.Rules, createRun = env.createRun, Content = env.Content, Fx = env.Fx, Art = env.Art, $ = env.$, state = env.state, window = { FxStatus: env.FxStatus };\n' +
   'const RCFG = DB.runCfg, DCFG = DB.dungeon, VIEW = DB.view, fmtS = Rules.fmtNum, TAU = Math.PI * 2, reduceMotion = false;\n' +
   'const COL = env.COL, FONT = "body", FONT_D = "disp";\n' +
   "const FLOOR = 468, COUNTER = { x: 49, y: 122 }, BADGE = { x: 357, y: 122 };\n" +
@@ -275,6 +281,7 @@ function runCase(c) {
   const env = {
     DB: DB, Rules: Rules, createRun: Dungeon.createRun, COL: COL, save: save, wCss: c.screen[0], dpr: c.screen[1],
     Content: { bump: function () { return false; }, achAdd: function () {} },
+    FxStatus: FxStatusBox.FxStatus,
     Fx: { reset: FxR.reset, tick: FxR.tick, theme: FxR.theme, startCut: function (q) { cutAt.push(frameNo); FxR.startCut(q); }, endCut: FxR.endCut, drawCutin: FxR.drawCutin,
       sync: FxR.sync, clearAttacks: FxR.clearAttacks, attack: FxR.attack, enemyAttack: FxR.enemyAttack, playSkill: FxR.playSkill, releaseBattle: FxR.releaseBattle,
       atkCfg: FxR.atkCfg, sceneTransform: FxR.sceneTransform, drawBack: FxR.drawBack, drawFront: FxR.drawFront, casting: FxR.casting },
@@ -537,7 +544,7 @@ const CASES = [
   const golden = {
     shadow: shadowRows(),
     note: 'Tools/golden/make_u4d2.js가 HTML 빌드의 game.js(던전 장면의 함수들)를 node로 돌려 만든 기준 결과. 손으로 고치지 않는다.',
-    node: process.version, src: [srcInfo('js/game.js'), srcInfo('js/rules.js'), srcInfo('js/dungeon_core.js'), srcInfo('index.html')],
+    node: process.version, src: [srcInfo('js/game.js'), srcInfo('js/fx_status.js'), srcInfo('js/rules.js'), srcInfo('js/dungeon_core.js'), srcInfo('index.html')],
     col: COL, measure: measured, runs: runs
   };
   const file = path.join(outDir, 'u4d2_scene.json');
